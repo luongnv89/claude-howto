@@ -16,12 +16,12 @@
 | الميزة | داخلية | أمثلة | المجموع | المرجع |
 |---------|----------|----------|-------|-----------|
 | **الأوامر السريعة** | 60+ | 8 | 68+ | [../../01-slash-commands/](../../01-slash-commands/) |
-| **الوكلاء** | 6 | 9 | 15 | [../04-subagents/](../04-subagents/) |
-| **المهارات** | 20 مدمجة | 6 | 26 | [../03-skills/](../03-skills/) |
-| **الإضافات** | - | 3 | 3 | [../07-plugins/](../07-plugins/) |
-| **خوادم MCP** | - | 4 | 4 | [../05-mcp/](../05-mcp/) |
-| **الأحداث** | 33 حدث | 11 | 44 | [../06-hooks/](../06-hooks/) |
-| **الذاكرة** | 7 أنواع | 3 | 10 | [../02-memory/](../02-memory/) |
+| **الوكلاء** | 6 | 9 | 15 | [../04-subagents/](04-subagents/) |
+| **المهارات** | 20 مدمجة | 6 | 26 | [../03-skills/](03-skills/) |
+| **الإضافات** | - | 3 | 3 | [../07-plugins/](07-plugins/) |
+| **خوادم MCP** | - | 4 | 4 | [../05-mcp/](05-mcp/) |
+| **الأحداث** | 33 حدث | 11 | 44 | [../06-hooks/](06-hooks/) |
+| **الذاكرة** | 7 أنواع | 3 | 10 | [../02-memory/](02-memory/) |
 | **المجموع** | **126** | **44** | **170** | |
 
 ---
@@ -136,7 +136,7 @@ cp ../../01-slash-commands/*.md .claude/commands/
 | `bypassPermissions` | تجاوز طلبات الأذونات؛ ما زالت القواعد والإجراءات التي لا يقبلها أي وضع تلقائياً (مثل `rm` على مسار حرجة) تُطلب أو تُرفض | CI/CD والبيئات الخالية من التفاعل |
 | `dontAsk` | تجاوز الأدوات التي ستنطوي على أذونات | البرمجة غير التفاعلية |
 
-> **ملاحظة**: يتطلب وضع `auto` خطة ونموذج ومزوّداً مؤهلاً — راجع [../09-advanced-features/](../09-advanced-features/#وضع-الآلي). استخدم `bypassPermissions` فقط في بيئات موثوقة ومحمية.
+> **ملاحظة**: يتطلب وضع `auto` خطة ونموذج ومزوّداً مؤهلاً — راجع [../09-advanced-features/](09-advanced-features/#وضع-الآلي). استخدم `bypassPermissions` فقط في بيئات موثوقة ومحمية.
 
 **المرجع**: [الوثائق الرسمية](https://code.claude.com/docs/en/permissions)
 
@@ -146,7 +146,7 @@ cp ../../01-slash-commands/*.md .claude/commands/
 
 مساعدات ذكاء اصطناعي متخصصة بسياقات منفصلة للمهام المحددة.
 
-> **الإنشاء المتداخل مفعّل افتراضياً، بعمق 3 (v2.1.219)**: يمكن للوكلاء إنشاء وكلاء خاصين بهم حتى ثلاث طبقات تحت المحادثة الرئيسية. اضبط `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` لتغيير الحد، أو اضبط `1` لإلغاء التداخل. (التاريخ: v2.1.172–v2.1.216 كان التداخل مفعلاً بعمق 5 افتراضياً دون وسيلة لتغييره؛ في v2.1.217 جعل التداخل خياراً عند العمق 1؛ في v2.1.219 غيّر الافتراضي إلى 3). راجع [../04-subagents/README.md](../04-subagents/README.md#تقييد-الوكلاء-القابل-ل-ل-ل) لصياغة `Agent(agent_type)` التي تحد من وكلاء ما يمكن أن ينشروا.
+> **الإنشاء المتداخل مفعّل افتراضياً، بعمق 3 (v2.1.219)**: يمكن للوكلاء إنشاء وكلاء خاصين بهم حتى ثلاث طبقات تحت المحادثة الرئيسية. اضبط `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` لتغيير الحد، أو اضبط `1` لإلغاء التداخل. (التاريخ: v2.1.172–v2.1.216 كان التداخل مفعلاً بعمق 5 افتراضياً دون وسيلة لتغييره؛ في v2.1.217 جعل التداخل خياراً عند العمق 1؛ في v2.1.219 غيّر الافتراضي إلى 3). راجع [../04-subagents/README.md](04-subagents/README.md#تقييد-الوكلاء-القابل-ل-ل-ل) لصياغة `Agent(agent_type)` التي تحد من وكلاء ما يمكن أن ينشروا.
 
 ### الوكلاء المدمجون
 
@@ -187,7 +187,7 @@ cp ../../01-slash-commands/*.md .claude/commands/
 
 > **النطاق**: `User` = شخصي (`~/.claude/agents/`)، `Project` = مشترك للفريق (`.claude/agents/`)
 
-**المرجع**: [../04-subagents/](../04-subagents/) | [الوثائق الرسمية](https://code.claude.com/docs/en/sub-agents)
+**المرجع**: [../04-subagents/](04-subagents/) | [الوثائق الرسمية](https://code.claude.com/docs/en/sub-agents)
 
 **التثبيت السريع (كل الوكلاء المخصصين)**:
 ```bash
@@ -234,7 +234,7 @@ cp ../04-subagents/*.md .claude/agents/
 | `effort` | string | مستوى الجهد (`low`، `medium`، `high`، `xhigh`، `max`؛ يعتمد على النموذج) |
 | `shell` | string | المدير الطرفي لكتل `` !`command` `` (`bash` افتراضياً، أو `powershell`) |
 
-**المرجع**: [../03-skills/](../03-skills/) | [الوثائق الرسمية](https://code.claude.com/docs/en/skills)
+**المرجع**: [../03-skills/](03-skills/) | [الوثائق الرسمية](https://code.claude.com/docs/en/skills)
 
 **التثبيت السريع (كل المهارات)**:
 ```bash
@@ -300,7 +300,7 @@ my-plugin/
 └── scripts/          # سكربتات مساعدة
 ```
 
-**المرجع**: [../07-plugins/](../07-plugins/) | [الوثائق الرسمية](https://code.claude.com/docs/en/plugins)
+**المرجع**: [../07-plugins/](07-plugins/) | [الوثائق الرسمية](https://code.claude.com/docs/en/plugins)
 
 **أوامر إدارة الإضافات**:
 ```bash
@@ -348,7 +348,7 @@ claude plugin update <name>   # تحديث إضافة (CLI)
 }
 ```
 
-**المرجع**: [../05-mcp/](../05-mcp/) | [وثائق بروتوكول MCP](https://modelcontextprotocol.io)
+**المرجع**: [../05-mcp/](05-mcp/) | [وثائق بروتوكول MCP](https://modelcontextprotocol.io)
 
 **التثبيت السريع (GitHub MCP)**:
 ```bash
@@ -383,8 +383,8 @@ export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontex
 | `Stop` | يكتمل استجابة Claude | اكتمال الرد | التنظيف والتقارير |
 | `StopFailure` | تنتهي الدورة بخطأ واجهة برمجة التطبيقات | يحدث خطأ API | استعادة الأخطاء والتسجيل |
 | `TeammateIdle` | وكيل الفريق في حالة خمول | تنسيق فرق الوكلاء | توزيع المهام |
-| `TaskCompleted` | تم وضع علامة على اكتمال المهمة (يُطلق فقط عندما تُمكّن أدوات المهام — راجع [الأحداث](../06-hooks/README.md#أحداث-الأحداث)) | اكتملت المهمة | معالجة ما بعد المهمة |
-| `TaskCreated` | تم إنشاء مهمة عبر TaskCreate (يُطلق فقط عندما تُمكّن أدوات المهام — راجع [الأحداث](../06-hooks/README.md#أحداث-الأحداث)) | تم إنشاء مهمة جديدة | تتبع المهام والتسجيل |
+| `TaskCompleted` | تم وضع علامة على اكتمال المهمة (يُطلق فقط عندما تُمكّن أدوات المهام — راجع [الأحداث](06-hooks/README.md#أحداث-الأحداث)) | اكتملت المهمة | معالجة ما بعد المهمة |
+| `TaskCreated` | تم إنشاء مهمة عبر TaskCreate (يُطلق فقط عندما تُمكّن أدوات المهام — راجع [الأحداث](06-hooks/README.md#أحداث-الأحداث)) | تم إنشاء مهمة جديدة | تتبع المهام والتسجيل |
 | `ConfigChange` | تم تحديث الإعدادات | تم تعديل الإعدادات | الرد على تغييرات الإعدادات |
 | `CwdChanged` | تغيّر الدليل العام | تم تغيير الدليل | إعدادات محددة لكل دليل |
 | `DirectoryAdded` | تسجيل دليل عام جديد أثناء الجلسة | عبر `/add-dir` أو `register_repo_root` في SDK | إعداد أدوات الدليل الجديد |
@@ -442,7 +442,7 @@ export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontex
 }
 ```
 
-**المرجع**: [../06-hooks/](../06-hooks/) | [الوثائق الرسمية](https://code.claude.com/docs/en/hooks)
+**المرجع**: [../06-hooks/](06-hooks/) | [الوثائق الرسمية](https://code.claude.com/docs/en/hooks)
 
 **التثبيت السريع (كل الأحداث)**:
 ```bash
@@ -469,7 +469,7 @@ mkdir -p ~/.claude/hooks && cp ../06-hooks/*.sh ~/.claude/hooks/ && chmod +x ~/.
 
 > **النطاق**: `Organization` = تديرها المسؤولون، `Project` = مشتركة للفريق عبر Git، `User` = تفضيلات شخصية، `Local` = غير مُتتبَّعة، `Session` = تديرها تلقائياً
 
-**المرجع**: [../02-memory/](../02-memory/) | [الوثائق الرسمية](https://code.claude.com/docs/en/memory)
+**المرجع**: [../02-memory/](02-memory/) | [الوثائق الرسمية](https://code.claude.com/docs/en/memory)
 
 **التثبيت السريع**:
 ```bash
@@ -488,20 +488,20 @@ cp ../02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **/recap** | عرض ملخص للجلسة عند العودة لجلسة موجودة (v2.1.108) | شغّل `/recap` بعد الغياب للحصول على سياق ما تم إنجازه |
 | **/tui** | ضبط عارض واجهة الطرفية: `/tui fullscreen` لعرض بلا وميض، و`/tui default` للتبديل. أمر `/tui` بلا وسائط يطبع العارض النشط (v2.1.110) | استخدم `/tui fullscreen` في الطرفيات أو tmux ذات الشاشة الكاملة |
 | **/undo** | اسم بديل لـ `/rewind` (v2.1.108) | استخدم `/undo` أو `/checkpoint` أو `/rewind` بالتناوب |
-| **أداة المراقبة** | مراقبة تدفق مخرجات أمر خلفي والاستجابة للأحداث بدل الاستطلاع (v2.1.98+) | استخدم أداة Monitor عبر [الميزات المتقدمة](../09-advanced-features/) |
-| **أنماط المخرجات** | تغيير دور وصوت وتنسيق الرد الافتراضي عبر نظام الت prompt. مدمجة: الافتراضي، المبادرة، التفسيري، التعليمي، المختصر | `/config` → نمط المخرجات، أو شغّل `/output-style` (أُعيدت في v2.1.269 بعد الإزالة في v2.1.91). راجع [الميزات المتقدمة](../09-advanced-features/#أنماط-المخرجات) |
-| **سطر الحالة** | عرض سطر حالة مخصص من أمر يستلم JSON للجلسة والنموذج والتكلفة والسياق على stdin | `/statusline` أو إعداد `statusLine`. راجع [الميزات المتقدمة](../09-advanced-features/#سطر-الحالة) |
+| **أداة المراقبة** | مراقبة تدفق مخرجات أمر خلفي والاستجابة للأحداث بدل الاستطلاع (v2.1.98+) | استخدم أداة Monitor عبر [الميزات المتقدمة](09-advanced-features/) |
+| **أنماط المخرجات** | تغيير دور وصوت وتنسيق الرد الافتراضي عبر نظام الت prompt. مدمجة: الافتراضي، المبادرة، التفسيري، التعليمي، المختصر | `/config` → نمط المخرجات، أو شغّل `/output-style` (أُعيدت في v2.1.269 بعد الإزالة في v2.1.91). راجع [الميزات المتقدمة](09-advanced-features/#أنماط-المخرجات) |
+| **سطر الحالة** | عرض سطر حالة مخصص من أمر يستلم JSON للجلسة والنموذج والتكلفة والسياق على stdin | `/statusline` أو إعداد `statusLine`. راجع [الميزات المتقدمة](09-advanced-features/#سطر-الحالة) |
 | **السوق المجتمعي** | إضافات طرف ثالثة اجتازت التحقق التلقائي لدى Anthropic، كل منها مثبّت عند commit SHA | `/plugin marketplace add anthropics/claude-plugins-community`، ثم `/plugin install <name>@claude-community` |
 | **/team-onboarding** | توليد دليل تقدم الفريق تلقائياً من إعدادات Claude Code لهذا المشروع (v2.1.101) | شغّل `/team-onboarding` في مشروعك |
-| **التحكم عن بُعد** | التحكم في جلسات Claude Code عن بُعد عبر API. **لم يعد تحليبية** — أي جهاز يعمل `claude remote-control` يظهر كبطاقة جهاز في تبويب Code في تطبيق Claude، لذا يمكن بدء جلسة منه من هاتف | شغّل `claude remote-control` على الجهاز، ثم اختر بطاقته في تطبيق Claude. راجع [الميزات المتقدمة](../09-advanced-features/README.md) |
+| **التحكم عن بُعد** | التحكم في جلسات Claude Code عن بُعد عبر API. **لم يعد تحليبية** — أي جهاز يعمل `claude remote-control` يظهر كبطاقة جهاز في تبويب Code في تطبيق Claude، لذا يمكن بدء جلسة منه من هاتف | شغّل `claude remote-control` على الجهاز، ثم اختر بطاقته في تطبيق Claude. راجع [الميزات المتقدمة](09-advanced-features/README.md) |
 | **جلسات الويب** | تشغيل Claude Code في جلسة سحابية | ابدأ بـ `claude --cloud "task"` أو في claude.ai/code |
 | **تطبيق Desktop** | تطبيق سطح المكتب الأصلي لـ Claude Code | استخدم `/desktop` أو نزّله من موقع Anthropic |
-| **المراسلة عبر الجلسات المتعددة** | يمكن للجلسات أن تراسل بعضها — بما في ذلك جلساتك الأخرى وأجهزةك والجلسات السحابية — باستخدام `ListAgents` (v2.1.224+ على macOS/Linux؛ v2.1.234 على Windows الأصلي) | راجع [الميزات المتقدمة](../09-advanced-features/README.md#المراسلة-عبر-الجلسات)؛ وأدر الإدخال باستخدام `crossSessionInbound` |
-| **المشغّل المضيف** | تشغيل جلسات الويب والموبايل والسطح المكتبي لـ Claude Code على أجهزتك أو حاوياتك الخاصة (v2.1.224+، Team/Enterprise) | `claude self-hosted-runner setup`؛ راجع [CLI](../10-cli/README.md) |
-| **`archive` plugin source** | تثبيت إضافة من ملف zip عبر HTTPS، واختيار تثبيتها عند commit SHA (v2.1.224+) | راجع [الإضافات](../07-plugins/README.md#archive-source-v21224) |
-| **`command` plugin source** | أداة مثبتة محلياً تطبع مسار مجلد الإضافة (v2.1.229+) | راجع [الإضافات](../07-plugins/README.md#command-source-v21229) |
-| **مستويات مفتاح الموردين** | `"owner/*"` يسمح أو يمنع كل مستودع marketplace تحت مالك GitHub — فقط `strictKnownMarketplaces` و `blockedMarketplaces` (v2.1.223+) | راجع [الإضافات](../07-plugins/README.md#marketplace-configuration) |
-| **تحجيم كلمات المرور** | أمروص تُقرأ كلمات مرور حقيقية عبر بوابة البيانات (v2.1.221+، Linux/WSL) | راجع [الميزات المتقدمة](../09-advanced-features/README.md#تحجيم-كلمات-المرور-v21221-v21224) |
+| **المراسلة عبر الجلسات المتعددة** | يمكن للجلسات أن تراسل بعضها — بما في ذلك جلساتك الأخرى وأجهزةك والجلسات السحابية — باستخدام `ListAgents` (v2.1.224+ على macOS/Linux؛ v2.1.234 على Windows الأصلي) | راجع [الميزات المتقدمة](09-advanced-features/README.md#المراسلة-عبر-الجلسات)؛ وأدر الإدخال باستخدام `crossSessionInbound` |
+| **المشغّل المضيف** | تشغيل جلسات الويب والموبايل والسطح المكتبي لـ Claude Code على أجهزتك أو حاوياتك الخاصة (v2.1.224+، Team/Enterprise) | `claude self-hosted-runner setup`؛ راجع [CLI](10-cli/README.md) |
+| **`archive` plugin source** | تثبيت إضافة من ملف zip عبر HTTPS، واختيار تثبيتها عند commit SHA (v2.1.224+) | راجع [الإضافات](07-plugins/README.md#archive-source-v21224) |
+| **`command` plugin source** | أداة مثبتة محلياً تطبع مسار مجلد الإضافة (v2.1.229+) | راجع [الإضافات](07-plugins/README.md#command-source-v21229) |
+| **مستويات مفتاح الموردين** | `"owner/*"` يسمح أو يمنع كل مستودع marketplace تحت مالك GitHub — فقط `strictKnownMarketplaces` و `blockedMarketplaces` (v2.1.223+) | راجع [الإضافات](07-plugins/README.md#marketplace-configuration) |
+| **تحجيم كلمات المرور** | أمروص تُقرأ كلمات مرور حقيقية عبر بوابة البيانات (v2.1.221+، Linux/WSL) | راجع [الميزات المتقدمة](09-advanced-features/README.md#تحجيم-كلمات-المرور-v21221-v21224) |
 | **فرق الوكلاء** | تنسيق عمل وكلاء متعددين على مهام مرتبطة | تكوين وكلاء زملاء يعملون معاً ويشاركون السياق |
 | **قائمة المهام** | إدارة ومراقبة المهام الخلفية | استخدم `/tasks` لعرض وإدارة العمليات غير المتوقفة |
 | **اقتراحات الطلبات** | اقتراحات أوامر ذكية حسب السياق | تظهر الاقتراحات تلقائياً بناءً على السياق الحالي |
@@ -523,15 +523,15 @@ cp ../02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **`claude plugin init`** | إنشاء إضافة جديدة في `.claude/skills`؛ تُحمّل هذه الإضافات تلقائياً دون marketplace (v2.1.157) | شغّل `claude plugin init <name>` |
 | **الوضع الآلي لمزوّدين طرف ثالثين** | متوفر افتراضياً على Amazon Bedrock وGoogle Cloud Agent Platform وMicrosoft Foundry وجلسات Gateway للمستخدمين المسجّلين، حيث النماذج المدعومة هي Claude Sonnet 5 أو أحدث، وOpus 4.7 أو أحدث، وHaiku 5.5 (v2.1.293+)، والنماذج Fable (يتطلب الاشتراك الاختياري v2.1.158–v2.1.206؛ أُزيل في v2.1.207 — لا يزال `CLAUDE_CODE_ENABLE_AUTO_MODE` مقبولاً لكنه لا يؤثر) | `Shift+Tab` للتنقل إليه، أو `--permission-mode auto` |
 | **أوامر الحوار الفوري** | يمكن فتح `/permissions` أثناء عمل Claude (تُطبق تغييرات القواعد على باقي الدورة)، وأدوات `/add-dir` و`/autocompact` و`/theme` و`/help` و`/config` و`/advisor` تفتح أثناء الدورة **في الواجهة الكاملة** بدل الانتظار حتى يكتمل رد Claude (`/bug` كان كذلك منذ v2.1.232) (v2.1.234) | شغّل أحد هذه الأوامر أثناء عمل Claude. راجع [الأوامر السريعة](../../01-slash-commands/README.md) |
-| **`CLAUDE_CODE_PROJECT_DIR_NAME`** | متغير بيئة يتحكم في تسمية دليل transcripts لكل مشروع (v2.1.234) | اضبطه في بيئة/شاشة Bash قبل تشغيل Claude Code؛ يُتجاهل إلا إذا كان `CLAUDE_CONFIG_DIR` مضبوطاً أيضاً. راجع [CLI](../10-cli/README.md) |
+| **`CLAUDE_CODE_PROJECT_DIR_NAME`** | متغير بيئة يتحكم في تسمية دليل transcripts لكل مشروع (v2.1.234) | اضبطه في بيئة/شاشة Bash قبل تشغيل Claude Code؛ يُتجاهل إلا إذا كان `CLAUDE_CONFIG_DIR` مضبوطاً أيضاً. راجع [CLI](10-cli/README.md) |
 | **عتبة متابعة الأهداف** | أثناء تفعيل `/goal`، يتحقق Claude من التقدم كل 30+ دقيقة إذا كانت مهمة خلفية لا تُحقق تقدماً، بدل الاستمرار بصمت؛ اضبط `CLAUDE_CODE_GOAL_CHECKIN_MINUTES`، أو اضبط `0` لإلغاء (v2.1.234) | اضبط `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=<n>` مع `/goal` نشط. راجع [الأوامر السريعة](../../01-slash-commands/README.md) |
-| **الاستمرار التلقائي عند الحدود** | يستمر Claude Code الجلسة تلقائياً عند إعادة تعيين حد استخدام claude.ai إذا كانت محجوزة عند هذا الحد (v2.1.234) | مفعّل افتراضياً؛ ألغِه في `/config` → "Continue automatically at usage limit". راجع [الميزات المتقدمة](../09-advanced-features/) |
-| **`spellcheck` setting** | يسقط الكلمات غير الصحيحة في حقل الطلب حسب أقرب أداة من aspell أو hunspell أو ispell الموجودة في PATH؛ معطلة افتراضياً (v2.1.235) | ثبّت أداة، ثم اضبط `"spellcheck": { "enabled": true }` في `~/.claude/settings.json`. المستخدمون وأمر `--settings` والإعدادات المُدارة فقط — تُتجاهل في إعدادات المشروع. راجع [الميزات المتقدمة](../09-advanced-features/) |
-| **النموذج الافتراضي لفرق الوكلاء** | أزل إعداد `/config` "Default teammate model"؛ والآن يتوارث الوكلاء نموذج قائد الفريق افتراضياً ما لم يُحدد استدعاء الإنشاء نموذجاً صريحاً (v2.1.234) | راجع [الوكلاء — فرق الوكلاء](../04-subagents/README.md#agent-teams-experimental) |
+| **الاستمرار التلقائي عند الحدود** | يستمر Claude Code الجلسة تلقائياً عند إعادة تعيين حد استخدام claude.ai إذا كانت محجوزة عند هذا الحد (v2.1.234) | مفعّل افتراضياً؛ ألغِه في `/config` → "Continue automatically at usage limit". راجع [الميزات المتقدمة](09-advanced-features/) |
+| **`spellcheck` setting** | يسقط الكلمات غير الصحيحة في حقل الطلب حسب أقرب أداة من aspell أو hunspell أو ispell الموجودة في PATH؛ معطلة افتراضياً (v2.1.235) | ثبّت أداة، ثم اضبط `"spellcheck": { "enabled": true }` في `~/.claude/settings.json`. المستخدمون وأمر `--settings` والإعدادات المُدارة فقط — تُتجاهل في إعدادات المشروع. راجع [الميزات المتقدمة](09-advanced-features/) |
+| **النموذج الافتراضي لفرق الوكلاء** | أزل إعداد `/config` "Default teammate model"؛ والآن يتوارث الوكلاء نموذج قائد الفريق افتراضياً ما لم يُحدد استدعاء الإنشاء نموذجاً صريحاً (v2.1.234) | راجع [الوكلاء — فرق الوكلاء](04-subagents/README.md#agent-teams-experimental) |
 | **`/design`** | لوحة التصميم — تصميم مرئي متعدد الألواح (مخططات واجهة، تدفقات شاشات، صفحات هبوط، بوسترات) مبني على artifacts ويُصقل بصرياً لا في الكود. يتطلب v2.1.265+؛ Pro/Max/Ultra/Team/Enterprise | شغّل `/design` في CLI أو تطبيق Desktop. راجع [الأوامر السريعة](../../01-slash-commands/README.md) |
-| **`notify_when_idle`** | مدخلات `SendMessage` عبر الجلسات تُرسل إشعاراً إلى جلسة أخرى على نفس الجهاز عند دخولها في حالة خمول — اختياري، مرة واحدة، بلا استطلاع (v2.1.236). تتعلق: `ListAgents` يبلّغ عن اسم الجلسة نفسها ويعرّف الوكلاء الحية، واكتسبت Windows المراسلة عبر الجلسات (v2.1.239) | امر بـ `notify_when_idle` في `SendMessage`. راجع [الميزات المتقدمة](../09-advanced-features/README.md#المراسلة-عبر-الجلسات) |
-| **حقول ملف إضافة** | يقبل `plugin.json` حقول `workflows` و `channels` و `dependencies` (semver) و `outputStyles` و `keywords` و `metadata` و `lspServers` و `experimental.themes` / `experimental.monitors`. اكتسب CLI `claude plugin new` و `remove`/`rm` و `prune`/`autoremove` و العلمات `--with` و `-f`/`--force` و `--available` و `--push` و `--dry-run` | راجع [الإضافات](../07-plugins/README.md) |
-| **الوضع المقيد** | يزيل الأدوات المدمجة التي تنفذ أوامر أو أكواد (مثل Bash وPowerShell) وWebFetch ما لم يسمح بها `--tools` بشكل فردي (وليس عبر إعداد `default`); يتجاهل إعدادات المستخدم والمشروع والمحلي (تُطبق الإعدادات المُدارة و `--settings`)؛ يحد من أدوات الملفات لمسارات العمل؛ يرفض `bypassPermissions`؛ ويرفض إنشاء جلسات سحابية (v2.1.248+) | `claude --restricted`، أو `CLAUDE_CODE_RESTRICTED=1`. راجع [CLI](../10-cli/README.md) |
+| **`notify_when_idle`** | مدخلات `SendMessage` عبر الجلسات تُرسل إشعاراً إلى جلسة أخرى على نفس الجهاز عند دخولها في حالة خمول — اختياري، مرة واحدة، بلا استطلاع (v2.1.236). تتعلق: `ListAgents` يبلّغ عن اسم الجلسة نفسها ويعرّف الوكلاء الحية، واكتسبت Windows المراسلة عبر الجلسات (v2.1.239) | امر بـ `notify_when_idle` في `SendMessage`. راجع [الميزات المتقدمة](09-advanced-features/README.md#المراسلة-عبر-الجلسات) |
+| **حقول ملف إضافة** | يقبل `plugin.json` حقول `workflows` و `channels` و `dependencies` (semver) و `outputStyles` و `keywords` و `metadata` و `lspServers` و `experimental.themes` / `experimental.monitors`. اكتسب CLI `claude plugin new` و `remove`/`rm` و `prune`/`autoremove` و العلمات `--with` و `-f`/`--force` و `--available` و `--push` و `--dry-run` | راجع [الإضافات](07-plugins/README.md) |
+| **الوضع المقيد** | يزيل الأدوات المدمجة التي تنفذ أوامر أو أكواد (مثل Bash وPowerShell) وWebFetch ما لم يسمح بها `--tools` بشكل فردي (وليس عبر إعداد `default`); يتجاهل إعدادات المستخدم والمشروع والمحلي (تُطبق الإعدادات المُدارة و `--settings`)؛ يحد من أدوات الملفات لمسارات العمل؛ يرفض `bypassPermissions`؛ ويرفض إنشاء جلسات سحابية (v2.1.248+) | `claude --restricted`، أو `CLAUDE_CODE_RESTRICTED=1`. راجع [CLI](10-cli/README.md) |
 | **نموذج نص `/advisor`** | تعمل `/advisor` و `/advisor <model>` و `/advisor off` كأوامر نصية في تطبيق Desktop والتشغيل عن بُعد والتطبيقات الأخرى الخالية من التفاعل (`-p` / Agent SDK)، وليس فقط كحوار (v2.1.260+) | اكتب `/advisor off` في جلسة خالية من التفاعل. راجع [الأوامر السريعة](../../01-slash-commands/README.md) |
 
 ---

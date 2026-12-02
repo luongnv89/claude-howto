@@ -116,24 +116,24 @@
 
 | المستوى | يمكنك... | ابدأ هنا | الوقت |
 |-------|-----------|------------|------|
-| **مبتدئ** | ابدأ بـ Claude Code وتحدث | [أوامر Slash](../01-slash-commands/) | ~2.5 ساعة |
-| **متوسط** | استخدم CLAUDE.md وأوامر مخصصة | [Skills](../03-skills/) | ~3.5 ساعة |
-| **متقدم** | اضبط خوادم MCP وhooks | [الميزات المتقدمة](../09-advanced-features/) | ~5 ساعات |
+| **مبتدئ** | ابدأ بـ Claude Code وتحدث | [أوامر Slash](01-slash-commands/) | ~2.5 ساعة |
+| **متوسط** | استخدم CLAUDE.md وأوامر مخصصة | [Skills](03-skills/) | ~3.5 ساعة |
+| **متقدم** | اضبط خوادم MCP وhooks | [الميزات المتقدمة](09-advanced-features/) | ~5 ساعات |
 
 **مسار التعلم الكامل مع كل 10 وحدات:**
 
 | الترتيب | الوحدة | المستوى | الوقت |
 |-------|--------|-------|------|
-| 1 | [Slash Commands](../01-slash-commands/) | مبتدئ | 30 دقيقة |
-| 2 | [Memory](../02-memory/) | مبتدئ+ | 45 دقيقة |
-| 3 | [Checkpoints](../08-checkpoints/) | متوسط | 45 دقيقة |
-| 4 | [أساسيات CLI](../10-cli/) | مبتدئ+ | 30 دقيقة |
-| 5 | [Skills](../03-skills/) | متوسط | ساعة |
-| 6 | [Hooks](../06-hooks/) | متوسط | ساعة |
-| 7 | [MCP](../05-mcp/) | متوسط+ | ساعة |
-| 8 | [Subagents](../04-subagents/) | متوسط+ | 1.5 ساعة |
-| 9 | [الميزات المتقدمة](../09-advanced-features/) | متقدم | 2-3 ساعات |
-| 10 | [Plugins](../07-plugins/) | متقدم | ساعتان |
+| 1 | [Slash Commands](01-slash-commands/) | مبتدئ | 30 دقيقة |
+| 2 | [Memory](02-memory/) | مبتدئ+ | 45 دقيقة |
+| 3 | [Checkpoints](08-checkpoints/) | متوسط | 45 دقيقة |
+| 4 | [أساسيات CLI](10-cli/) | مبتدئ+ | 30 دقيقة |
+| 5 | [Skills](03-skills/) | متوسط | ساعة |
+| 6 | [Hooks](06-hooks/) | متوسط | ساعة |
+| 7 | [MCP](05-mcp/) | متوسط+ | ساعة |
+| 8 | [Subagents](04-subagents/) | متوسط+ | 1.5 ساعة |
+| 9 | [الميزات المتقدمة](09-advanced-features/) | متقدم | 2-3 ساعات |
+| 10 | [Plugins](07-plugins/) | متقدم | ساعتان |
 
 **[Complete Learning Roadmap ->](LEARNING-ROADMAP.md)**
 
@@ -237,16 +237,16 @@ cp -r ../03-skills/code-review-specialist ~/.claude/skills/
 | Feature | Description | Folder |
 |---------|-------------|--------|
 | **Feature Catalog** | Complete reference with installation commands | [CATALOG.md](CATALOG.md) |
-| **Slash Commands** | User-invoked shortcuts | [../01-slash-commands/](../01-slash-commands/) |
-| **Memory** | Persistent context | [../02-memory/](../02-memory/) |
-| **Skills** | Reusable capabilities | [../03-skills/](../03-skills/) |
-| **Subagents** | Specialized AI assistants | [../04-subagents/](../04-subagents/) |
-| **MCP Protocol** | External tool access | [../05-mcp/](../05-mcp/) |
-| **Hooks** | Event-driven automation | [../06-hooks/](../06-hooks/) |
-| **Plugins** | Bundled features | [../07-plugins/](../07-plugins/) |
-| **Checkpoints** | Session snapshots & rewind | [../08-checkpoints/](../08-checkpoints/) |
-| **Advanced Features** | Planning, thinking, background tasks | [../09-advanced-features/](../09-advanced-features/) |
-| **CLI Reference** | Commands, flags, and options | [../10-cli/](../10-cli/) |
+| **Slash Commands** | User-invoked shortcuts | [../01-slash-commands/](01-slash-commands/) |
+| **Memory** | Persistent context | [../02-memory/](02-memory/) |
+| **Skills** | Reusable capabilities | [../03-skills/](03-skills/) |
+| **Subagents** | Specialized AI assistants | [../04-subagents/](04-subagents/) |
+| **MCP Protocol** | External tool access | [../05-mcp/](05-mcp/) |
+| **Hooks** | Event-driven automation | [../06-hooks/](06-hooks/) |
+| **Plugins** | Bundled features | [../07-plugins/](07-plugins/) |
+| **Checkpoints** | Session snapshots & rewind | [../08-checkpoints/](08-checkpoints/) |
+| **Advanced Features** | Planning, thinking, background tasks | [../09-advanced-features/](09-advanced-features/) |
+| **CLI Reference** | Commands, flags, and options | [../10-cli/](10-cli/) |
 | **Blog Posts** | Real-world usage examples | [Blog Posts](https://medium.com/@luongnv89) |
 
 </details>
@@ -312,7 +312,7 @@ claude --plugin-dir ./../07-plugins/pr-review
 <details>
 <summary>01. Slash Commands</summary>
 
-**Location**: [../01-slash-commands/](../01-slash-commands/)
+**Location**: [../01-slash-commands/](01-slash-commands/)
 
 **What**: User-invoked shortcuts stored as Markdown files
 
@@ -340,7 +340,7 @@ cp ../01-slash-commands/*.md /path/to/project/.claude/commands/
 <details>
 <summary>02. Memory</summary>
 
-**Location**: [../02-memory/](../02-memory/)
+**Location**: [../02-memory/](02-memory/)
 
 **What**: Persistent context across sessions
 
@@ -368,7 +368,7 @@ cp ../02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 <details>
 <summary>03. Skills</summary>
 
-**Location**: [../03-skills/](../03-skills/)
+**Location**: [../03-skills/](03-skills/)
 
 **What**: Reusable, auto-invoked capabilities with instructions and scripts
 
@@ -393,7 +393,7 @@ cp -r ../03-skills/code-review-specialist /path/to/project/.claude/skills/
 <details>
 <summary>04. Subagents</summary>
 
-**Location**: [../04-subagents/](../04-subagents/)
+**Location**: [../04-subagents/](04-subagents/)
 
 **What**: Specialized AI assistants with isolated contexts and custom prompts
 
@@ -416,7 +416,7 @@ cp ../04-subagents/*.md /path/to/project/.claude/agents/
 <details>
 <summary>05. MCP Protocol</summary>
 
-**Location**: [../05-mcp/](../05-mcp/)
+**Location**: [../05-mcp/](05-mcp/)
 
 **What**: Model Context Protocol for accessing external tools and APIs
 
@@ -444,7 +444,7 @@ claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --head
 <details>
 <summary>06. Hooks</summary>
 
-**Location**: [../06-hooks/](../06-hooks/)
+**Location**: [../06-hooks/](06-hooks/)
 
 **What**: Event-driven shell commands that execute automatically in response to Claude Code events
 
@@ -495,7 +495,7 @@ Configure hooks in `~/.claude/settings.json`:
 <details>
 <summary>07. Plugins</summary>
 
-**Location**: [../07-plugins/](../07-plugins/)
+**Location**: [../07-plugins/](07-plugins/)
 
 **What**: Bundled collections of commands, agents, MCP, and hooks
 
@@ -519,7 +519,7 @@ claude --plugin-dir ./../07-plugins/documentation
 <details>
 <summary>08. Checkpoints and Rewind</summary>
 
-**Location**: [../08-checkpoints/](../08-checkpoints/)
+**Location**: [../08-checkpoints/](08-checkpoints/)
 
 **What**: Save conversation state and rewind to previous points to explore different approaches
 
@@ -555,7 +555,7 @@ claude --plugin-dir ./../07-plugins/documentation
 <details>
 <summary>09. Advanced Features</summary>
 
-**Location**: [../09-advanced-features/](../09-advanced-features/)
+**Location**: [../09-advanced-features/](09-advanced-features/)
 
 **What**: Advanced capabilities for complex workflows and automation
 
@@ -575,7 +575,7 @@ See [config-examples.json](../09-advanced-features/config-examples.json) for com
 <details>
 <summary>10. CLI Reference</summary>
 
-**Location**: [../10-cli/](../10-cli/)
+**Location**: [../10-cli/](10-cli/)
 
 **What**: Complete command-line interface reference for Claude Code
 
