@@ -1019,7 +1019,10 @@ def render_landing(
     keep their README at index.html because their heading anchors differ.
     """
     template_dir = Path(__file__).parent / "website_templates"
-    roadmap_path = config.roadmap_path or (template_dir / "roadmap.json")
+    roadmap_path = config.roadmap_path or (
+        template_dir
+        / ("roadmap-ar.json" if config.language == "ar" else "roadmap.json")
+    )
     data = json.loads(roadmap_path.read_text(encoding="utf-8"))
 
     levels, module_count, lesson_count, problems = _resolve_landing_roadmap(data, state)
@@ -1221,7 +1224,7 @@ def main() -> int:
         repo_url=args.repo_url,
         branch=args.branch,
         language=args.lang,
-        landing=(args.lang == "en"),
+        landing=(args.lang in ("en", "ar")),
     )
 
     try:
