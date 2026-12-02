@@ -214,6 +214,10 @@ class TestIsExcludedDir:
     def test_known_dir_excluded(self) -> None:
         assert is_excluded_dir("node_modules") is True
 
+    def test_translation_dir_ar_excluded_from_website(self) -> None:
+        assert is_excluded_dir("fa") is True
+        assert is_excluded_dir("ar") is True
+
     def test_chapter_dir_kept(self) -> None:
         assert is_excluded_dir("01-slash-commands") is False
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="{{ lang | default('en') }}" dir="{{ dir | default('ltr') }}" class="no-js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -458,6 +458,7 @@
         <a href="{{ repo_url }}/blob/{{ branch }}/uk/README.md" target="_blank" rel="noopener noreferrer">Українська</a>
         <a href="{{ repo_url }}/blob/{{ branch }}/ko/README.md" target="_blank" rel="noopener noreferrer">한국어</a>
         <a href="{{ repo_url }}/blob/{{ branch }}/fa/README.md" target="_blank" rel="noopener noreferrer">فارسی</a>
+        <a href="{{ repo_url }}/blob/{{ branch }}/ar/README.md" target="_blank" rel="noopener noreferrer">العربية</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">Docs</p>

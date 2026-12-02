@@ -10,6 +10,7 @@ cp ../01-slash-commands/*.md .claude/commands/
 
 # تثبيت أمر محدد
 cp ../01-slash-commands/optimize.md .claude/commands/
+```
 
 ### الذاكرة
 
@@ -154,4 +155,3 @@ claude --plugin-dir ./../07-plugins/pr-review
 - [Claude Code Documentation](https://code.claude.com/docs/en/overview)
 - [MCP Protocol Specification](https://modelcontextprotocol.io)
 - [EPUB Generation](#التثبيت-الكامل) — توليد كتاب EPUB
-`

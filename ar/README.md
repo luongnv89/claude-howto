@@ -33,7 +33,7 @@
 - [لست متأكداً من أين تبدأ](#لست-متأكداً-من-أين-تبدأ)
 - [ابدأ في 15 دقيقة](#ابدأ-في-15-دقيقة)
 - [ماذا يمكنك بناءه بهذا](#ماذا-يمكنك-بناءه-بهذا)
-- [الأسئلة الشائعة](#الأسئية-الشائعة)
+- [الأسئلة الشائعة](#الأسئلة-الشائعة)
 - [ابدأ إتقان Claude Code اليوم](#ابدأ-إتقان-claude-code-اليوم)
 - [المساهمات](#المساهمات)
 - [الترخيص](#الترخيص)
@@ -178,11 +178,11 @@ cp -r ../03-skills/code-review-specialist ~/.claude/skills/
 # Follow the learning path for guided setup
 ```
 
-**[View the Full Installation Reference](#get-started-in-15-minutes)**
+**[عرض مرجع التثبيت الكامل](#ابدأ-في-15-دقيقة)**
 
 ---
 
-## What Can You Build With This?
+## ماذا يمكنك بناءه بهذا؟
 
 | Use Case | Features You Will Combine |
 |----------|------------------------|
@@ -214,7 +214,7 @@ cp -r ../03-skills/code-review-specialist ~/.claude/skills/
 نعم. جميع القوالب تعمل مع Claude Fable 5.2 وClaude Fable 5.1 وClaude Fable 5 وClaude Opus 5.5 وClaude Opus 5 وClaude Sonnet 5.5 وClaude Sonnet 5 وClaude Sonnet 4.6 وClaude Opus 4.8 وClaude Haiku 5.5 وClaude Haiku 4.5.
 
 **هل يمكنني المساهم؟**
-بشكل كامل. انظر [Contributing Guide](https://github.com/luongnv89/claude-howto/blob/main/CONTRIBUTING.md) للإرشادات. نرحب بمساهمات جديدة وأمثلة وإصلاحات واقتضاءات توثيقية وقوالب مجتمعية.
+بشكل كامل. انظر [Contributing Guide](../CONTRIBUTING.md) للإرشادات. نرحب بمساهمات جديدة وأمثلة وإصلاحات واقتضاءات توثيقية وقوالب مجتمعية.
 
 **هل يمكنني قراءة هذا دون اتصال؟**
 نعم. شغّل `uv run scripts/build_epub.py` لإنشاء كتاب EPUB يحتوي على كل المحتوى والرسوم البيانية.
@@ -227,7 +227,7 @@ cp -r ../03-skills/code-review-specialist ~/.claude/skills/
 
 مرخّص MIT. مجاني إلى الأبد. انسخه، واشقِه، واجعله خاصاً بك.
 
-**[Start the Learning Path ->](LEARNING-ROADMAP.md)** | **[Browse the Feature Catalog](CATALOG.md)** | **[Get Started in 15 Minutes](#get-started-in-15-minutes)**
+**[ابدأ مسار التعلم ->](LEARNING-ROADMAP.md)** | **[تصفح كتالوج الميزات](CATALOG.md)** | **[ابدأ في 15 دقيقة](#ابدأ-في-15-دقيقة)**
 
 ---
 
@@ -797,7 +797,7 @@ bandit -c scripts/pyproject.toml -r scripts/ --exclude scripts/tests/
 mypy scripts/ --ignore-missing-imports
 ```
 
-Tests run automatically on every push to `main`/`develop` and every PR to `main`. See [TESTING.md](https://github.com/luongnv89/claude-howto/blob/main/.github/TESTING.md) for detailed information.
+Tests run automatically on every push to `main`/`develop` and every PR to `main`. See [TESTING.md](../.github/TESTING.md) for detailed information.
 
 </details>
 
@@ -812,7 +812,7 @@ uv run scripts/build_epub.py
 
 This creates `claude-howto-guide.epub` with all content, including rendered Mermaid diagrams.
 
-See [scripts/README.md](https://github.com/luongnv89/claude-howto/blob/main/scripts/README.md) for more options.
+See [scripts/README.md](../scripts/README.md) for more options.
 
 </details>
 
@@ -821,7 +821,7 @@ See [scripts/README.md](https://github.com/luongnv89/claude-howto/blob/main/scri
 
 Found an issue or want to contribute an example? We'd love your help!
 
-**Please read [Contributing Guide](https://github.com/luongnv89/claude-howto/blob/main/CONTRIBUTING.md) for detailed guidelines on:**
+**Please read [Contributing Guide](../CONTRIBUTING.md) for detailed guidelines on:**
 - Types of contributions (examples, docs, features, bugs, feedback)
 - How to set up your development environment
 - Directory structure and how to add content
@@ -829,15 +829,15 @@ Found an issue or want to contribute an example? We'd love your help!
 - Commit and PR process
 
 **Our Community Standards:**
-- [CODE_OF_CONDUCT.md](https://github.com/luongnv89/claude-howto/blob/main/CODE_OF_CONDUCT.md) - How we treat each other
-- [SECURITY.md](https://github.com/luongnv89/claude-howto/blob/main/SECURITY.md) - Security policy and vulnerability reporting
+- [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) - How we treat each other
+- [SECURITY.md](../SECURITY.md) - Security policy and vulnerability reporting
 
 ### Reporting Security Issues
 
 If you discover a security vulnerability, please report it responsibly:
 
 1. **Use GitHub Private Vulnerability Reporting**: https://github.com/luongnv89/claude-howto/security/advisories
-2. **Or read** [.github/SECURITY_REPORTING.md](https://github.com/luongnv89/claude-howto/blob/main/.github/SECURITY_REPORTING.md) for detailed instructions
+2. **Or read** [.github/SECURITY_REPORTING.md](../.github/SECURITY_REPORTING.md) for detailed instructions
 3. **Do NOT** open a public issue for security vulnerabilities
 
 Quick start:
@@ -865,7 +865,7 @@ Quick start:
 
 ## المساهمات
 
-We welcome contributions! Please see our [Contributing Guide](https://github.com/luongnv89/claude-howto/blob/main/CONTRIBUTING.md) for details on how to get started.
+We welcome contributions! Please see our [Contributing Guide](../CONTRIBUTING.md) for details on how to get started.
 
 ---
 

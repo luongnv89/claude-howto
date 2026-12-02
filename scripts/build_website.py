@@ -104,6 +104,7 @@ EXCLUDE_DIRS = {
     "uk",
     "ko",
     "fa",
+    "ar",
 }
 
 # Top-level markdown files that should not be rendered as standalone pages.
@@ -150,6 +151,9 @@ class WebsiteConfig:
     language: str = "en"
     landing: bool = False  # render the marketing landing page as index.html
     roadmap_path: Path | None = None  # defaults to website_templates/roadmap.json
+    # Arabic edition (language == "ar") renders right-to-left with Arabic type.
+    ar_site_title: str = "دليل Claude Code"
+    ar_site_subtitle: str = "أتقن Claude Code خلال عطلة نهاية الأسبوع"
 
 
 @dataclass
@@ -830,6 +834,14 @@ def render_pages(
 
     nav_skeleton = build_nav_skeleton(state)
 
+    # Arabic edition renders right-to-left with Arabic display strings.
+    if config.language == "ar":
+        site_title = config.ar_site_title
+        site_subtitle = config.ar_site_subtitle
+    else:
+        site_title = config.site_title
+        site_subtitle = config.site_subtitle
+
     for idx, page in enumerate(state.pages):
         nav = localize_nav(nav_skeleton, page.output_url)
         if page.content is not None:
@@ -855,8 +867,10 @@ def render_pages(
         next_page = state.pages[idx + 1] if idx < total - 1 else None
 
         rendered = template.render(
-            site_title=config.site_title,
-            site_subtitle=config.site_subtitle,
+            site_title=site_title,
+            site_subtitle=site_subtitle,
+            lang=config.language,
+            dir="rtl" if config.language == "ar" else "ltr",
             page_title=page.title,
             section=page.section,
             content=html_content,
@@ -1022,10 +1036,19 @@ def render_landing(
         if match:
             version = match.group(1)
 
+    if config.language == "ar":
+        site_title = config.ar_site_title
+        site_subtitle = config.ar_site_subtitle
+    else:
+        site_title = config.site_title
+        site_subtitle = config.site_subtitle
+
     template = env.get_template("landing.html.j2")
     rendered = template.render(
-        site_title=config.site_title,
-        site_subtitle=config.site_subtitle,
+        site_title=site_title,
+        site_subtitle=site_subtitle,
+        lang=config.language,
+        dir="rtl" if config.language == "ar" else "ltr",
         levels=levels,
         module_count=module_count,
         lesson_count=lesson_count,
@@ -1153,7 +1176,7 @@ def main() -> int:
         "--lang",
         type=str,
         default="en",
-        choices=["en", "vi", "zh", "ja", "uk", "ko", "fa"],
+        choices=["en", "vi", "zh", "ja", "uk", "ko", "fa", "ar"],
         help="Language code for the source tree (default: en — root markdown)",
     )
     parser.add_argument(
@@ -1184,6 +1207,7 @@ def main() -> int:
         "uk": repo_root / "uk",
         "ko": repo_root / "ko",
         "fa": repo_root / "fa",
+        "ar": repo_root / "ar",
     }
     source_root = lang_root_map[args.lang].resolve()
 
