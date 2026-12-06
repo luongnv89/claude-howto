@@ -148,6 +148,14 @@ repos:
         entry: 'github\.com/luongnv89/claude-howto/(blob|tree)/'
         types: [markdown]
 
+      - id: no-mermaid-init
+        name: no-mermaid-init
+        description: Mermaid %%{init}%% directives are ignored; the website applies its own palette
+        language: pygrep
+        entry: '%%\{init'
+        types: [markdown]
+        exclude: (^|/)STYLE_GUIDE\.md$
+
   # Vietnamese documentation checks
   - repo: local
     hooks:
