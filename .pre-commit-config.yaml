@@ -141,6 +141,13 @@ repos:
         args: [--multiline, --negate]
         stages: [commit-msg]
 
+      - id: no-absolute-self-links
+        name: no-absolute-self-links
+        description: Link to this repo's own files with relative paths, not github.com URLs
+        language: pygrep
+        entry: 'github\.com/luongnv89/claude-howto/(blob|tree)/'
+        types: [markdown]
+
   # Vietnamese documentation checks
   - repo: local
     hooks:
