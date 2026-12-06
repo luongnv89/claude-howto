@@ -56,12 +56,6 @@ This creates:
 
 ## Typography
 
-### Logo Font
-- **Family**: Inter, SF Pro Display, -apple-system, Segoe UI, sans-serif
-- **"Claude"**: 42px, weight 700 (bold), Black
-- **"How-To"**: 32px, weight 500 (medium), Gray (#6B7280)
-- **Subtitle**: 10px, weight 500, Gray, letter-spacing 1.5px, uppercase
-
 ### Interface Font
 - **Family**: Inter, SF Pro, system fonts (sans-serif)
 - **Weight**: 400-600

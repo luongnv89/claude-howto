@@ -355,7 +355,6 @@ Use full URLs with descriptive anchor text:
 [Anthropic's official documentation](https://code.claude.com/docs/en/overview)
 ```
 
-- Never use "click here" or "this link" as anchor text
 - Use descriptive text that makes sense out of context
 
 ### Section Anchors
@@ -422,7 +421,7 @@ graph TB
 - Use `["Label text"]` for node labels (enables special characters)
 - Use `<br/>` for line breaks within labels
 - Keep labels plain text and write numbered labels as-is (`["1. Load file"]`, no backslash before the period)
-- Don't rely on `%%{init}%%` directives or Mermaid themes: the website applies its own light and dark palette
+- Don't rely on Mermaid themes: the website applies its own light and dark palette
 - Keep diagrams simple (max 10-12 nodes)
 - Add a brief text description below the diagram for accessibility
 - Use top-to-bottom (`TB`) for hierarchies, left-to-right (`LR`) for workflows

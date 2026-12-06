@@ -62,22 +62,6 @@ pytest scripts/tests/test_build_epub.py::test_function_name -v
 ptw scripts/tests/
 ```
 
-### Run Linting
-
-```bash
-# Check code formatting
-ruff format --check scripts/
-
-# Auto-fix formatting issues
-ruff format scripts/
-
-# Run linter
-ruff check scripts/
-
-# Auto-fix linter issues
-ruff check --fix scripts/
-```
-
 ### Run Security Scan
 
 ```bash
