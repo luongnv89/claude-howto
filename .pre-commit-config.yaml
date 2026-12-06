@@ -133,6 +133,14 @@ repos:
         args: [--ignore-case]
         stages: [commit-msg]
 
+      - id: conventional-commit
+        name: conventional-commit
+        description: 'Require a conventional-commit first line: type(scope)?: subject (merges and reverts pass)'
+        language: pygrep
+        entry: '\A(?:(?:feat|fix|docs|refactor|style|test|chore|ci|perf|build|revert|i18n)(?:\([^)\n]+\))?!?: \S|Merge |Revert "|fixup! |squash! )'
+        args: [--multiline, --negate]
+        stages: [commit-msg]
+
   # Vietnamese documentation checks
   - repo: local
     hooks:
