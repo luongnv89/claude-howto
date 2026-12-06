@@ -5,6 +5,9 @@
 default_language_version:
   python: python3.11
 
+# commit-msg hooks below need `pre-commit install` to set up both hook types.
+default_install_hook_types: [pre-commit, commit-msg]
+
 repos:
   # Ruff - Fast Python linter and formatter
   # Keep this in step with the `ruff` floor in scripts/requirements-dev.txt and
@@ -118,6 +121,17 @@ repos:
       # .github/workflows/test.yml): it is a slow full-book build. The mermaid
       # hooks above already render every diagram with the same Pele bundle
       # the EPUB uses, so a broken diagram still fails at commit time.
+
+  # Commit message and repo-convention checks
+  - repo: local
+    hooks:
+      - id: no-claude-coauthor
+        name: no-claude-coauthor
+        description: Reject a Co-Authored-By trailer that credits Claude
+        language: pygrep
+        entry: '^co-authored-by:\s*claude'
+        args: [--ignore-case]
+        stages: [commit-msg]
 
   # Vietnamese documentation checks
   - repo: local
