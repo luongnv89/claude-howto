@@ -9,5 +9,8 @@
   "MD037": true,
   "MD038": true,
   "MD039": true,
-  "MD047": true
+  "MD047": true,
+  "MD059": {
+    "prohibited_texts": ["click here", "here", "link", "more", "this link"]
+  }
 }
