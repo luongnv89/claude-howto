@@ -621,8 +621,6 @@ Before submitting content, verify:
 - [ ] Heading hierarchy is correct (no skipped levels)
 - [ ] All code blocks have language tags
 - [ ] Code examples are copy-paste ready
-- [ ] Internal links use relative paths
-- [ ] External links have descriptive anchor text
 - [ ] Tables are properly formatted
 - [ ] Emojis follow the standard set (if used at all)
 - [ ] Mermaid diagrams use the standard color palette
@@ -631,7 +629,6 @@ Before submitting content, verify:
 - [ ] Images have alt text
 - [ ] Paragraphs are short and focused
 - [ ] Related guides section links to relevant lessons
-- [ ] Commit message follows conventional commits format
 
 ---
 

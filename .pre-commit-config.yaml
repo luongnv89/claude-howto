@@ -7,6 +7,8 @@ default_language_version:
 
 # commit-msg hooks below need `pre-commit install` to set up both hook types.
 default_install_hook_types: [pre-commit, commit-msg]
+# Hooks without their own `stages` run only at these stages, not at commit-msg.
+default_stages: [pre-commit, pre-push, manual]
 
 repos:
   # Ruff - Fast Python linter and formatter
