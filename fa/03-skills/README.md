@@ -143,7 +143,7 @@ Show concrete examples of using this Skill.
 - **description** (توصیه‌شده): کاری که مهارت انجام می‌دهد **و** چه زمانی از آن استفاده شود. اگر حذف شود، Claude Code از نخستین خط غیرخالی محتوای markdown استفاده می‌کند. متن ترکیبی `description` + `when_to_use` در فهرست مهارت‌ها در **۱,۵۳۶ کاراکتر** بریده می‌شود (قابل پیکربندی از طریق `skillListingMaxDescChars`). این همان چیزی است که Claude با آن تطبیق می‌دهد تا تصمیم بگیرد چه زمانی مهارت را فعال کند.
 - **name** (اختیاری): به‌طور پیش‌فرض **نام دایرکتوری** مهارت است. وقتی داده شود، نام نمایشی را تعیین می‌کند — حروف کوچک، اعداد و خط تیره تنها (حداکثر ۶۴ کاراکتر) شکل توصیه‌شده و قابل حمل است (الزامی برای claude.ai و Skills API). خود Claude Code (نسخه 2.1.299 به بعد) مهارت یا دستوری را که نامش شامل کاراکترهای پنهان، تغییردهنده جهت یا شبه‌فاصله، `<` یا `>` باشد یا بیش از ۲۵۶ کاراکتر باشد رد می‌کند، تا زمانی که نامش را تغییر دهید. در Claude Code، `anthropic-skills` و `synced` رزرو شده‌اند و بیرون از یک پلاگین بارگذاری نمی‌شوند، و در Macهایی که computer use روشن است، `computer-use` نیز رزرو شده است (نسخه 2.1.332، برگرفته از changelog): مهارت یا دستور خودتان با این نام دیگر بارگذاری نمی‌شود و یک اعلان هنگام راه‌اندازی می‌گوید نام آن را تغییر دهید؛ ممنوعیت سخت‌گیرانه‌تر روی «anthropic» یا «claude» برای مهارت‌هایی اعمال می‌شود که در claude.ai یا Skills API بارگذاری می‌شوند. برای مهارت‌های پلاگین، `name` آخرین بخش دستور را هم تعیین می‌کند.
 
-همه فیلدهای frontmatter در SKILL.md اختیاری هستند؛ `description` تنها فیلد توصیه‌شده است.
+همه فیلدهای frontmatter در SKILL.md اختیاری هستند؛ `description` تنها فیلد توصیه‌شده است. از نسخه 2.1.340، مهارت، دستور یا ایجنتی از یک پروژه یا پلاگین که frontmatter بالای فایلش بیش از ۶۴ کیلوبایت باشد بارگذاری نمی‌شود؛ `/status` نام آن فایل را نشان می‌دهد (برگرفته از changelog؛ مستندات مهارت‌ها هنوز این محدودیت را فهرست نکرده‌اند).
 
 ### فیلدهای اختیاری frontmatter
 
@@ -940,4 +940,5 @@ chmod +x ~/.claude/skills/my-skill/scripts/*.py
 - https://code.claude.com/docs/en/model-config#set-the-effort-level
 - https://code.claude.com/docs/en/skills#angle-brackets-in-a-skill-description
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/changelog#2-1-340
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

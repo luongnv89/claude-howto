@@ -187,7 +187,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 |---------|-------------|
 | **Interactive OAuth** | `/mcp`를 사용하여 브라우저 기반 OAuth 흐름을 트리거합니다. |
 | **Pre-configured OAuth clients** | Notion, Stripe 등 일반 서비스용 내장 OAuth 클라이언트 (v2.1.30 이상) |
-| **Pre-configured credentials** | 자동 설정을 위한 `--client-id`, `--client-secret`, `--callback-port` 플래그 |
+| **Pre-configured credentials** | 자동 설정을 위한 `--client-id`, `--client-secret`, `--callback-port` 플래그. `--callback-port`를 지정하지 않으면 Claude Code는 OAuth 콜백에 사용 가능한 임의의 포트를 고릅니다. 서버가 미리 등록된 `http://localhost:PORT/callback` 리디렉션 URI를 요구하면 이 플래그를 설정하세요. v2.1.341에서 MCP 로그인이 로컬 포트를 고르는 방식이 바뀌었으므로, 사용하는 제공자가 포트 하나만 허용하는 경우에도 설정하세요(changelog) |
 | **Token storage** | 토큰은 시스템 키체인에 안전하게 저장됩니다. |
 | **Step-up auth** | 권한이 필요한 작업에 대한 단계별 인증을 지원합니다. |
 | **Discovery caching** | OAuth 검색 메타데이터는 더 빠른 재연결을 위해 캐시됩니다. |
@@ -1406,4 +1406,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#add-a-connector-from-your-terminal
 - https://code.claude.com/docs/en/commands
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
+- https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
+- https://code.claude.com/docs/en/changelog#2-1-341
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

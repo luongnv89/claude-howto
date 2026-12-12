@@ -183,7 +183,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 |---------|-------------|
 | **Interactive OAuth** | Use `/mcp` to trigger the browser-based OAuth flow |
 | **Pre-configured OAuth clients** | Built-in OAuth clients for common services like Notion, Stripe, and others (v2.1.30+) |
-| **Pre-configured credentials** | `--client-id`, `--client-secret`, `--callback-port` flags for automated setup |
+| **Pre-configured credentials** | `--client-id`, `--client-secret`, `--callback-port` flags for automated setup. Without `--callback-port`, Claude Code picks a random available port for the OAuth callback; set it when the server needs a pre-registered `http://localhost:PORT/callback` redirect URI. v2.1.341 changed how MCP sign-in picks its local port, so also set it if your provider accepts only one port (changelog) |
 | **Token storage** | Tokens are stored securely in your system keychain |
 | **Step-up auth** | Supports step-up authentication for privileged operations |
 | **Discovery caching** | OAuth discovery metadata is cached for faster reconnections |
@@ -1382,7 +1382,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.335
+**Claude Code Version**: 2.1.341
 **Sources**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1421,4 +1421,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#add-a-connector-from-your-terminal
 - https://code.claude.com/docs/en/commands
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
+- https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
+- https://code.claude.com/docs/en/changelog#2-1-341
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

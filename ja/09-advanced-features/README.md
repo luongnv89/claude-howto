@@ -366,6 +366,8 @@ export CLAUDE_CODE_EFFORT_LEVEL=xhigh
 - **プロバイダ：** Anthropic API、Claude Platform on AWS、Claude Models on Google Cloud (Anthropic managed)、Amazon Bedrock、Google Cloud の Agent Platform（Vertex AI）、Microsoft Foundry、サインイン済みの Claude apps gateway セッションでデフォルトで利用可能。v2.1.158 から v2.1.206 までは、Anthropic API と Claude Platform on AWS 以外では `CLAUDE_CODE_ENABLE_AUTO_MODE=1` を設定するまでオートモードはオフだったが、v2.1.207 でこの要件は削除された。この変数は互換性のために引き続き受け付けられるが、v2.1.207 以降は効果がない
 - **分類器：** 追加のトークンコストが発生する。ただし Enterprise プランと Claude API アカウントでは、v2.1.278 以降サーバー側でチェックが実行され、課金されない
 
+> **組み込みチェックの終了（v2.1.339、changelog）：** Anthropic に直接またはゲートウェイ経由で接続し、それに代わるサーバー側のチェックを受けないセッションでは、Claude Code はオートモードの組み込み安全チェックが終了することを警告するようになり、終了後にツール入力を編集するフックで何が変わるかも警告する。権限モードのドキュメントには、サーバーがセッションをレビューしない場合、Claude Code は自身の分類器リクエストにフォールバックできると引き続き書かれている。
+
 ### オートモードの有効化
 
 ```bash
@@ -1737,6 +1739,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.network.deniedDomains` | `allowedDomains` のワイルドカードで許可されてもブロックするドメイン（v2.1.113 以降） |
 | `sandbox.enableWeakerNetworkIsolation` | macOS で弱いネットワーク隔離を有効化 |
 
+> **サンドボックスを起動できない場合（Linux と WSL、v2.1.341）：** Claude Code はその理由を示すようになった（changelog）。`/status` と入力すると、理由を添えた **Sandbox not running** 行が表示される（v2.1.327+）。サンドボックスに必要なプログラムがない場合、`/sandbox` は **Dependencies** タブだけを表示する。このタブは不足しているプログラムを示し、Ubuntu の AppArmor による bubblewrap の制限も報告できる。それらをインストールするか制限を解除してから、Claude Code を再起動する。
+
 `deniedDomains` が広いワイルドカードを上書きする例（v2.1.113 以降）：
 
 ```json
@@ -2129,7 +2133,7 @@ Claude Code および関連機能の詳細：
 ---
 
 **最終更新：** 2026 年 12 月 12 日
-**Claude Code バージョン：** 2.1.335
+**Claude Code バージョン：** 2.1.341
 **情報源：**
 - https://code.claude.com/docs/en/desktop#run-a-session-in-its-own-worktree
 - https://code.claude.com/docs/en/settings-reference#worktree-sparsepaths
@@ -2189,5 +2193,10 @@ Claude Code および関連機能の詳細：
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/desktop-linux
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/permission-modes#server-side-classifier-review
+- https://code.claude.com/docs/en/sandbox-setup
+- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
 
 **互換モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

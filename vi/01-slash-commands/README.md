@@ -59,7 +59,7 @@ Lệnh tích hợp sẵn là các lối tắt cho các hành động phổ biế
 | `/mcp` | Quản lý MCP servers và OAuth |
 | `/memory` | Chỉnh sửa `CLAUDE.md`, bật/tắt auto-memory |
 | `/mobile` | Mã QR cho ứng dụng di động (bí danh: `/ios`, `/android`) |
-| `/model [model]` | Chọn mô hình với mũi tên trái/phải cho nỗ lực |
+| `/model [model]` | Chọn mô hình với mũi tên trái/phải cho nỗ lực. Từ v2.1.336, bộ chọn không liệt kê các mô hình đã ngừng hoạt động (retired), trừ mô hình đang dùng, và từ v2.1.339 nó liệt kê Haiku 5.5 trên Bedrock, Vertex và Foundry (cả hai đều lấy từ changelog; ở đó bí danh `haiku` vẫn phân giải thành Haiku 4.5, theo tài liệu cấu hình mô hình). |
 | `/output-style [name]` | Liệt kê và chuyển đổi output style (được thêm lại ở v2.1.269 sau khi bị xóa ở v2.1.91). Không có tham số thì lệnh liệt kê các style và đánh dấu style hiện tại. Hoạt động trong phiên headless và Remote Control; lựa chọn được lưu vào `.claude/settings.local.json` |
 | `/passes` | Chia sẻ tuần miễn phí Claude Code |
 | `/permissions` | Xem/cập nhật quyền (bí danh: `/allowed-tools`) |
@@ -130,6 +130,7 @@ Những skills này được gửi kèm với Claude Code và được gọi nh�
 - `/desktop` và `claude --desktop` hoạt động trên máy tính Windows Arm64 (v2.1.334) và trên desktop Linux (v2.1.335)
 - Tab hoàn thành đối số của `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` và `/color`; trong các lệnh này và trong menu `/plugin` và `/config`, Enter chạy nội dung bạn đã gõ trừ khi bạn dùng phím mũi tên để chọn một hàng (v2.1.335)
 - `/mcp enable` và `/mcp disable` khi không có tên server sẽ mở màn hình MCP trong terminal; gõ `all` để thay đổi mọi server (v2.1.335)
+- `/plugin install` nhận một địa chỉ git trong phiên terminal — một `owner/repo` của GitHub, một URL clone `https://` không có tên người dùng, hoặc một địa chỉ `git@` — và cài đặt mà không có bước xác nhận, vì vậy hãy đọc mã nguồn của plugin trước (v2.1.337); gõ `/plugin install <plugin>@<marketplace>`, hoặc chọn plugin từ danh sách gợi ý của lệnh, sẽ cài đặt ở phạm vi user mà không có bước xác nhận (v2.1.339)
 
 ## Lệnh Tùy Chỉnh (Hiện Là Skills)
 
@@ -579,6 +580,11 @@ Nếu cả hai tồn tại với cùng tên, **skill sẽ được ưu tiên**. 
 - https://code.claude.com/docs/en/hooks#hook-lifecycle
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
+- https://code.claude.com/docs/en/changelog#2-1-336
+- https://code.claude.com/docs/en/changelog#2-1-337
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Phần của series hướng dẫn [Claude How To](../)*

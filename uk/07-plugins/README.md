@@ -681,6 +681,18 @@ claude plugin disable <n>                 # Вимкнути плагін
 claude plugin validate <path>                # Валідація структури плагіна за шляхом <path>
 ```
 
+### Встановлення безпосередньо з git-адреси (v2.1.337+)
+
+У термінальній сесії `/plugin install` також приймає адресу репозиторію: GitHub `owner/repo`, URL `https://` для клонування без імені користувача або адресу `git@`. Claude Code встановлює без кроку підтвердження, тож спершу клонуйте репозиторій і прочитайте вихідний код плагіна.
+
+```text
+/plugin install your-org/deploy-helper
+```
+
+Коли репозиторій містить один плагін, Claude Code встановлює його в області користувача (user scope) і запускає `/reload-plugins`. Якщо плагінів кілька, ви побачите їхні назви; встановіть один із них командою `/plugin install <plugin>@<marketplace>`.
+
+З v2.1.339 введення `/plugin install <plugin>@<marketplace>` або вибір плагіна зі списку підказок команди також встановлює його в області користувача без кроку підтвердження.
+
 ## Методи встановлення
 
 ### З маркетплейсу
@@ -1053,4 +1065,5 @@ claude plugin update plugin-name
 - https://code.claude.com/docs/en/plugins/publish
 - https://code.claude.com/docs/en/plugins/overview
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

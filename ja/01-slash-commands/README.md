@@ -63,7 +63,7 @@
 | `/mcp` | MCP サーバーと OAuth を管理 |
 | `/memory` | `CLAUDE.md` を編集、自動メモリを切り替え |
 | `/mobile` | モバイルアプリの QR コード（エイリアス: `/ios`、`/android`） |
-| `/model [model]` | モデル選択。左右キーで思考量を変更 |
+| `/model [model]` | モデル選択。左右キーで思考量を変更。v2.1.336 以降は使用中のものを除いて提供終了したモデルを表示せず、v2.1.339 以降は Bedrock、Vertex、Foundry で Haiku 5.5 を表示する（いずれも changelog による情報。モデル設定のドキュメントによれば、これらでは `haiku` エイリアスは引き続き Haiku 4.5 に解決される） |
 | `/output-style [name]` | 出力スタイルの一覧表示と切り替え（v2.1.91 で削除された後、v2.1.269 で再追加）。引数なしで実行するとスタイルを一覧表示し、現在のものを示す。headless と Remote Control のセッションでも動作し、選択内容は `.claude/settings.local.json` に保存される |
 | `/passes` | Claude Code 無料 1 週間を共有 |
 | `/permissions` | 権限を表示／更新（エイリアス: `/allowed-tools`） |
@@ -151,6 +151,7 @@
 - `/desktop` と `claude --desktop` が Windows Arm64 のコンピューター（v2.1.334）と Linux デスクトップ（v2.1.335）で動作するようになった
 - Tab で `/model`、`/effort`、`/mcp`、`/advisor`、`/tui`、`/color` の引数を補完できる。これらと `/plugin`、`/config` のメニューでは、矢印キーで行に移動しない限り、Enter は入力した内容を実行する（v2.1.335）
 - サーバー名を指定しない `/mcp enable` と `/mcp disable` は、ターミナルで MCP 画面を開く。`all` と入力するとすべてのサーバーを変更できる（v2.1.335）
+- ターミナルセッションでは `/plugin install` が git アドレス（GitHub の `owner/repo`、ユーザー名を含まない `https://` のクローン URL、または `git@` アドレス）を受け付け、確認ステップなしでインストールするため、先にプラグインのソースを読むこと（v2.1.337）。`/plugin install <plugin>@<marketplace>` と入力するか、コマンドの候補リストからプラグインを選ぶと、確認ステップなしでユーザースコープにインストールされる（v2.1.339）
 
 ### `/team-onboarding` — チームメイト向けランプアップガイド
 
@@ -629,6 +630,11 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/commands#all-commands
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
+- https://code.claude.com/docs/en/changelog#2-1-336
+- https://code.claude.com/docs/en/changelog#2-1-337
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *[Claude How To](../) ガイドシリーズの一部*

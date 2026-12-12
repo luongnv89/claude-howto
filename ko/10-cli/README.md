@@ -191,6 +191,8 @@ claude --model opusplan "design and implement the caching layer"
 
 > **1M 모델에서 400K 근처 자동 압축 (v2.1.334, 단계적 배포 중)**: Anthropic이 모델별로 조정하는 자동 압축 창인 `auto`가 이제 네이티브 1M 창을 가진 대부분의 현재 모델에서 400K 근처이며, `-p` 및 SDK 실행에서도 마찬가지입니다. 이 변경은 단계적으로 배포 중이며, 서드파티 제공자를 사용하거나 원격 측정이 꺼져 있으면 지금 바로 적용됩니다(변경 로그 기준. 모델 구성 문서는 이제 이러한 단서 없이 "On current models with a native 1M context window, `auto` is 400K"라고 적고 있습니다). 이 변경이 적용된 세션은 1M 한도 근처가 아니라 400K 토큰 근처에서 압축합니다. 현재 모델에서 1M 전체를 사용하려면 `/autocompact 1M`을 실행하고, `/autocompact auto`로 조정된 창으로 돌아갑니다. v2.1.334는 `/autocompact`가 설정하는 크기를 확인하고 변경할 수 있는 **Auto-compact window** 행도 `/config`에 추가합니다.
 
+> **한 번만 표시되는 400K 프롬프트**: **Autocompact now defaults to 400k tokens**라는 제목의 프롬프트가 표시되면, 네이티브 1M 모델 중 어떤 모델이 400K인 `auto`를 사용할지 선택합니다. **Apply (all models)**는 해당 모델을 모두 `auto`로 옮기고 그 모델들에 저장해 둔 크기를 삭제합니다. 현재 모델에 대한 **Apply**는 그 모델만 옮기며, 나머지 모델은 저장된 크기를 유지하거나 `auto`였다면 1M이 저장됩니다. **Keep**은 저장된 크기를 유지하고, `/model` 선택기에 있는 모델 중 `auto`였던 모델에는 1M을 저장합니다. 프롬프트를 닫으면 아무 설정도 바뀌지 않으며, 나중에 `/autocompact 1M` 또는 `/autocompact auto`를 실행해 답을 바꿀 수 있습니다(모델 구성 문서 기준). v2.1.336은 `~/.claude.json`이 읽기 전용이거나 실행 사이에 초기화될 때 실행할 때마다 프롬프트가 다시 나타나던 문제와, 여러 터미널이 함께 시작될 때 터미널마다 답해야 하던 문제를 해결했습니다(변경 로그 기준).
+
 > **조직 기본 모델 (v2.1.196)**: 조직 관리자가 기본 모델을 설정하면 `/model`에 "Org default"(또는 "Role default")로 표시됩니다.
 
 ## 시스템 프롬프트 사용자 정의
@@ -346,6 +348,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|-------------|---------|
 | `--session-id` | 특정 세션 ID (UUID)를 사용합니다 | `claude --session-id "550e8400-..."` |
 | `--fork-session` | 재개 시 새 세션을 생성합니다 | `claude --resume abc123 --fork-session` |
+| `--allow-account-switch` | `--resume` 또는 `--continue`와 함께 실행한 `claude -p`가 `This session was started with` 메시지와 함께 멈추면, 현재 claude.ai 계정으로 세션을 계속합니다 (v2.1.341+). 다른 계정이나 API 키의 세션에서 이렇게 멈추는 동작은 단계적으로 배포 중입니다. `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`로도 실행을 계속할 수 있으며, 이 변수는 v2.1.339부터 대화형 "This session belongs to another account" 대화 상자도 끕니다 (변경 로그 기준) | `claude -p --continue --allow-account-switch "query"` |
 
 ### 세션 예시
 
@@ -819,7 +822,7 @@ Claude Code는 다양한 기능을 가진 여러 모델을 지원합니다:
 |-------|-----|----------------|-------|
 | Opus 5.5 | `claude-opus-5-5` | 1M 토큰 | v2.1.280부터 Pro, Max, Team, Enterprise, Anthropic API, Claude Platform on AWS, Amazon Bedrock, Google Cloud's Agent Platform에서 기본 모델이자 기본 Opus 모델 (Pro와 Team Standard는 이전에 Sonnet 5가 기본값); Microsoft Foundry에서는 v2.1.332부터 `opus`가 Opus 5.5로, `default`가 Sonnet 5.5로 해석됩니다(이전에는 Opus 4.6과 Sonnet 4.5). 적응형 노력 수준 `low → max`, 기본 노력 `medium`; 사고를 끌 수 없음. v2.1.280+ 필요 |
 | Sonnet 5.5 | `claude-sonnet-5-5` | 1M 토큰 | v2.1.284부터 Anthropic API의 기본 Sonnet 모델 (그곳에서 `sonnet` 별칭이 이 모델로 해석됨), v2.1.332부터는 Google Cloud's Agent Platform과 Microsoft Foundry에서도 기본 Sonnet 모델이며 Foundry에서는 기본 모델이기도 함; Amazon Bedrock에서는 `sonnet`이 Sonnet 4.5로 유지되고, Mantle만 단독으로 쓸 때는 Sonnet 5를 의미함; 적응형 노력 수준 `low → max`, 기본 노력 `medium`; 사고를 끌 수 없음; 빠른 모드에서 사용 불가. v2.1.284+ 필요 |
-| Haiku 5.5 | `claude-haiku-5-5` | 1M 토큰 | v2.1.293부터 Anthropic API의 기본 Haiku 모델 (그곳에서 `haiku` 별칭이 이 모델로 해석됨. Bedrock, Vertex, Foundry, Claude Platform on AWS는 여전히 `haiku`를 Haiku 4.5로 해석); 적응형 노력 수준 `low → max`, 기본 노력 `medium`; 사고를 끌 수 없음. v2.1.293+ 필요 |
+| Haiku 5.5 | `claude-haiku-5-5` | 1M 토큰 | v2.1.293부터 Anthropic API의 기본 Haiku 모델 (그곳에서 `haiku` 별칭이 이 모델로 해석됨. Bedrock, Vertex, Foundry, Claude Platform on AWS는 여전히 `haiku`를 Haiku 4.5로 해석하지만, v2.1.339부터 `/model`은 Bedrock, Vertex, Foundry에서 Haiku 5.5를 나열함(변경 로그 기준)); 적응형 노력 수준 `low → max`, 기본 노력 `medium`; 사고를 끌 수 없음. v2.1.293+ 필요 |
 | Sonnet 5 | `claude-sonnet-5` | 1M 토큰 | v2.1.197부터 v2.1.280까지 Pro / Team Standard 시트의 기본값이었으며, 이후 해당 플랜은 Opus 5.5로 이동; 네이티브 1M 토큰 컨텍스트 창 |
 | Opus 5 | `claude-opus-5` | 1M 토큰 | v2.1.219부터 v2.1.280까지 기본 Opus 모델 (현재는 Opus 5.5); 여전히 선택 가능; 적응형 노력 수준 `low → max`, 기본 노력 `high` |
 | Opus 4.8 | `claude-opus-4-8` | 1M 토큰 | 이전 플래그십 Opus, 여전히 선택 가능; 적응형 노력 수준 `low → max`; 기본 노력 `high` (v2.1.154) |
@@ -946,6 +949,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` | `CLAUDE_CODE_RETRY_WATCHDOG`가 설정되었을 때 각 API 요청이 `429` 및 `529` 오류를 기다리며 보내는 최대 시간(밀리초). 이를 다 쓰면 다음 오류에서 요청이 종료됩니다. 숫자만 쓴 양의 정수(예: 30분은 `1800000`); 설정하지 않으면 제한 없음 (v2.1.295) |
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` | 무인 재시도 모드(`CLAUDE_CODE_RETRY_WATCHDOG`)가 기다리는 가장 긴 사용량 한도 재설정 시간. 이보다 늦게 재설정되는 한도에 걸린 요청은 기다리지 않고 종료됩니다 (v2.1.301) |
 | `CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS` | `CLAUDE_CODE_RETRY_WATCHDOG`가 재설정을 기다리는 동안 claude.ai 사용량 한도가 일찍 풀렸는지 확인하는 최소 간격. `60000`부터 `10800000`까지 숫자만 사용. 설정하지 않으면 확인하지 않음 (v2.1.305) |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | 무인 재시도 모드(`CLAUDE_CODE_RETRY_WATCHDOG`)가 일부 사용량 한도에서 한도가 재설정될 때까지 잠들어 기다리는 대신 서브에이전트의 대기를 끝낼 수 있게 합니다 (v2.1.336; 변경 로그 기반이며 env-vars 문서 페이지에는 아직 나와 있지 않음) |
 | `CLAUDE_CODE_OVERLOADED_RETRY_BASE_DELAY_MS` | `529` 과부하 오류로 거부된 요청의 자동 재시도 사이 지수 백오프의 시작 지연(밀리초, 기본값 500 대신). 500부터 32000까지 숫자만 쓴 정수 밀리초; `CLAUDE_CODE_RETRY_WATCHDOG=1`이거나 빠른 모드에서는 효과 없음 (v2.1.292) |
 | `CLAUDE_ENABLE_STREAM_WATCHDOG` | 스트리밍 유휴 워치독(스트림 이벤트가 5분간 없으면 중단/재시도)은 모든 제공자에서 기본적으로 켜져 있습니다. 비활성화하려면 `0`으로 설정합니다 (v2.1.196). |
 | `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` | 응답 없이 지연되는 원격 MCP 도구 호출의 5분 유휴 중단 시간을 재정의합니다 (v2.1.187+). |
@@ -958,6 +962,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` | Workflow 도구의 실행당 동시 에이전트 한도를 높입니다. 1–256 허용 (v2.1.269) |
 | `CLAUDE_CODE_AUTO_MODE_SERVER` | 서버 측 검토 대신 Claude Code 자체의 자동 모드 분류기 요청을 사용하려면 `0`으로 설정합니다 — Bedrock, Vertex, Foundry, 게이트웨이에서는 v2.1.278부터, 직접 Anthropic API 연결에서는 v2.1.281부터 (후자에서는 로컬 분류기가 사용량에 포함되며 `1`로 옵트인) |
 | `CLAUDE_CODE_AUTO_MODE_MODEL` | 클라이언트 측 자동 모드 분류기에 사용할 전체 모델 ID(예: `claude-sonnet-4-6`). 지정하지 않으면 Sonnet 5를 사용하며, 서버 측 자동 모드의 모델은 바꾸지 않습니다. Opus 5, Sonnet 5.5, Opus 5.5 또는 조직 정책에서 제외한 모델이면 무시됩니다 (v2.1.302). v2.1.323부터는 서드파티 제공자의 Claude Desktop 세션용 관리형 설정에서도 작동하며, Claude Desktop에 해당 버전이 포함되면 적용됩니다 |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | v2.1.337부터 자동 모드가 작업을 검사하지 못한 뒤 끝난 `claude -p` 또는 Agent SDK 실행은 `is_error: true`와 종료 코드 1로 끝납니다 (변경 로그 기준). `success` 결과의 `is_error`를 false로 유지하려면 `1`로 설정합니다. 텍스트 또는 JSON 출력에서는 세션에 대해 자동 모드의 안전 검사가 실행되지 않으면 `claude -p`가 여전히 코드 1로 종료될 수 있습니다. 실행 환경에서만 읽습니다 (v2.1.337+) |
 | `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES` | `1`로 설정하면 서브에이전트 진행 상황 요약과 이를 작성하는 요청을 끕니다. v2.1.318부터 사용할 수 있으며 v2.1.323 변경 로그에서 발표되었습니다. env-vars 문서 페이지에는 아직 나와 있지 않습니다 |
 | `CLAUDE_CODE_RESUME_HINT_COMMAND` | Claude Code를 시작하는 프로그램이 이 변수를 설정하면 종료 시 힌트에 해당 프로그램 자체의 재개(resume) 명령이 표시됩니다 (v2.1.323; 변경 로그 기반이며 env-vars 문서 페이지에는 아직 나와 있지 않음) |
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | `--dangerously-skip-permissions` 및 자동 모드에서 위험한 `rm` 프롬프트의 2분 시간 제한을 끄려면 `1`로 설정합니다. 이 제한은 무인 세션이 계속 진행되도록 다시 작성 힌트와 함께 명령을 거부합니다 (v2.1.281) |
@@ -1014,6 +1019,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `bashOutputMaxChars` | (v2.1.261) **성공한** Bash 또는 PowerShell 명령 출력 중 Claude가 인라인으로 받는 문자 수 (최대 128K). 한도를 넘으면 Claude Code가 출력을 파일로 저장하고 Claude는 짧은 미리보기와 경로를 받습니다. 이 값을 설정하면 Claude Code는 `BASH_MAX_OUTPUT_LENGTH`를 무시합니다. |
 | `taskOutputMaxChars` | (v2.1.261) **v2.1.278에서 대체되어 효과가 없습니다.** 이전에는 `TaskOutput` 도구로 **백그라운드 작업** 출력을 읽을 때 Claude가 인라인으로 받는 문자 수를 제한했습니다. v2.1.278에서 `TaskOutput` 도구가 제거되어 이제 Claude는 백그라운드 작업의 출력 파일을 `Read`로 읽으므로, 이 키와 `TASK_MAX_OUTPUT_LENGTH`는 모두 효과가 없습니다. Claude Code는 여전히 이 키를 허용하므로 이를 설정한 설정 파일도 유효합니다. |
 | `maxEffortLevel` | (v2.1.267) Bedrock, Vertex, Foundry를 포함한 모든 제공자에서 Claude Code가 사용할 수 있는 노력 수준의 상한을 정합니다. 최상위 또는 `modelSettings` 아래 모델별로 설정합니다. 사용자는 여전히 더 낮은 수준을 선택할 수 있습니다. |
+| `lockedEffortLevel` | (v2.1.340) **관리형 설정.** 조직의 노력 수준을 고정합니다 (변경 로그 기반이며 설정 참조 문서에는 아직 나와 있지 않음). |
 | `bashEditDiffEnabled` | (v2.1.269) Bash 도구 결과에 명령이 변경한 파일의 diff를 포함합니다. |
 | `syncClaudeAiSkills` / `syncClaudeAiPlugins` | (v2.1.275) claude.ai 계정에서 활성화한 스킬이나 플러그인을 터미널 세션에 동기화하지 않으려면 둘 중 하나를 `false`로 설정합니다. |
 | `attribution` | (v2.1.281) 모든 커밋 및 PR 기여 표시를 숨기려면 `"attribution": false`로 설정합니다. 이전 CLI 버전은 이 값을 담은 설정 파일을 건너뛰므로, 여러 버전에서 공유하는 파일에는 객체 형식을 유지하십시오. |
@@ -1134,7 +1140,7 @@ claude -p --output-format json "query"
 ---
 
 **최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.335
+**Claude Code 버전**: 2.1.341
 **출처**:
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
 - https://code.claude.com/docs/en/workflows#set-a-size-guideline
@@ -1218,4 +1224,10 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/permission-modes#critical-paths
 - https://code.claude.com/docs/en/authentication
 - https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model
+- https://code.claude.com/docs/en/model-config#answer-the-one-time-400k-prompt
+- https://code.claude.com/docs/en/changelog#2-1-336
+- https://code.claude.com/docs/en/changelog#2-1-337
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/changelog#2-1-341
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

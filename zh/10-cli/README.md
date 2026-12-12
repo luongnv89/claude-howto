@@ -263,6 +263,7 @@ claude --mcp-config ./configs/strict-mcp.json --mcp github
 | `--new-session` | 强制开启新会话 | `claude --new-session` |
 | `--resume-last` | 恢复最近一次会话 | `claude --resume-last` |
 | `--fork-session` | 从当前会话分叉 | `claude --fork-session` |
+| `--allow-account-switch` | 如果带 `--resume` 或 `--continue` 的 `claude -p` 因 `This session was started with` 消息而停止，则在你当前的 claude.ai 账号上继续该会话（v2.1.341+）。这种针对其他账号或 API key 的会话的停止正在逐步推出；`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` 同样能让运行继续，并且自 v2.1.339 起会关闭交互式的 "This session belongs to another account" 对话框（来自 changelog） | `claude -p --continue --allow-account-switch "query"` |
 
 ### 会话示例
 
@@ -654,3 +655,5 @@ claude --working-directory ./backend --mcp-config ./mcp.json
 - https://code.claude.com/docs/en/model-config
 - https://code.claude.com/docs/en/remote-control
 - https://code.claude.com/docs/en/cli-reference#cli-flags
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341

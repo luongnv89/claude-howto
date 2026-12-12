@@ -188,6 +188,8 @@ claude --model opusplan "design and implement the caching layer"
 
 > **فشرده‌سازی خودکار نزدیک ۴۰۰ هزار در مدل‌های ۱ میلیونی (نسخه 2.1.334، در حال عرضهٔ تدریجی)**: `auto`، پنجرهٔ فشرده‌سازی خودکاری که Anthropic برای هر مدل تنظیم می‌کند، اکنون در بیشتر مدل‌های فعلی که پنجرهٔ بومی ۱ میلیونی دارند نزدیک ۴۰۰ هزار است، در اجراهای `-p` و SDK هم. این تغییر به‌تدریج عرضه می‌شود؛ با ارائه‌دهندگان شخص ثالث یا با تله‌متری خاموش، هم‌اکنون فعال است (برگرفته از changelog؛ مستندات پیکربندی مدل اکنون آن را بدون این قیدها بیان می‌کنند: «On current models with a native 1M context window, `auto` is 400K»). نشستی که این تغییر را دارد نزدیک ۴۰۰ هزار توکن فشرده می‌شود، نه نزدیک سقف ۱ میلیون. برای استفاده از کل ۱ میلیون روی مدل فعلی، `/autocompact 1M` را اجرا کنید؛ `/autocompact auto` به پنجرهٔ تنظیم‌شده برمی‌گردد. نسخه 2.1.334 همچنین ردیف **Auto-compact window** را به `/config` اضافه می‌کند تا اندازه‌ای را که `/autocompact` تعیین می‌کند ببینید و تغییر دهید.
 
+> **پرامپت یک‌بارهٔ ۴۰۰ هزار**: اگر پرامپتی با عنوان **Autocompact now defaults to 400k tokens** می‌بینید، انتخاب کنید کدام‌یک از مدل‌های شما با پنجرهٔ بومی ۱ میلیونی از `auto` در ۴۰۰ هزار استفاده کنند. **Apply (all models)** آن‌ها را به `auto` می‌برد و اندازه‌هایی را که برایشان ذخیره کرده‌اید کنار می‌گذارد؛ **Apply** برای مدل فعلی فقط همان مدل را می‌برد، و بقیه اندازهٔ ذخیره‌شدهٔ خود را نگه می‌دارند یا اگر روی `auto` بودند ۱ میلیون برایشان ذخیره می‌شود؛ **Keep** اندازه‌های ذخیره‌شدهٔ شما را نگه می‌دارد و برای مدل‌هایی در انتخاب‌گر `/model` شما که روی `auto` بودند ۱ میلیون ذخیره می‌کند. بستن پرامپت هیچ تنظیمی را تغییر نمی‌دهد؛ برای تغییر پاسخ خود بعداً `/autocompact 1M` یا `/autocompact auto` را اجرا کنید (مستندات پیکربندی مدل). نسخه 2.1.336 کاری کرد که پرامپت دیگر وقتی `~/.claude.json` فقط‌خواندنی است یا بین اجراها بازنشانی می‌شود در هر بار راه‌اندازی برنگردد، و وقتی چند ترمینال با هم شروع می‌شوند در هر ترمینال پاسخ نخواهد (changelog).
+
 > **مدل پیش‌فرض سازمان (نسخه 2.1.196)**: وقتی یک ادمین سازمان مدل پیش‌فرض تعیین می‌کند، `/model` آن را «Org default» (یا «Role default») برچسب می‌زند.
 
 ## سفارشی‌سازی پرامپت سیستم
@@ -343,6 +345,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|-------------|---------|
 | `--session-id` | استفاده از شناسه نشست مشخص (UUID) | `claude --session-id "550e8400-..."` |
 | `--fork-session` | ایجاد نشست جدید هنگام از سرگیری | `claude --resume abc123 --fork-session` |
+| `--allow-account-switch` | اگر `claude -p` همراه با `--resume` یا `--continue` با پیام `This session was started with` متوقف شود، نشست را روی حساب claude.ai فعلی شما ادامه می‌دهد (نسخه 2.1.341 به بعد). این توقف، برای نشستی که متعلق به حساب یا کلید API دیگری است، در حال عرضهٔ تدریجی است؛ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` هم اجازه می‌دهد اجرا ادامه یابد، و از نسخه 2.1.339 گفت‌وگوی تعاملی «This session belongs to another account» را خاموش می‌کند (changelog) | `claude -p --continue --allow-account-switch "query"` |
 
 ### مثال‌های نشست
 
@@ -816,7 +819,7 @@ Claude Code از چندین مدل با قابلیت‌های متفاوت پش�
 |-------|-----|----------------|-------|
 | Opus 5.5 | `claude-opus-5-5` | ۱ میلیون توکن | مدل پیش‌فرض و مدل پیش‌فرض Opus از نسخه 2.1.280 در Pro، Max، Ultra، Team، Enterprise، Anthropic API، Claude Platform روی AWS، Amazon Bedrock و Agent Platform گوگل کلاد (Pro و Team Standard پیش‌تر پیش‌فرض Sonnet 5 داشتند)؛ روی Microsoft Foundry، از نسخه 2.1.332 `opus` به Opus 5.5 و `default` به Sonnet 5.5 تبدیل می‌شود (پیش‌تر Opus 4.6 و Sonnet 4.5). سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.280 به بعد |
 | Sonnet 5.5 | `claude-sonnet-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Sonnet روی Anthropic API از نسخه 2.1.284 (مستعار `sonnet` در آنجا به آن تبدیل می‌شود)، و روی Agent Platform گوگل کلاد و Microsoft Foundry از نسخه 2.1.332، که در آنجا مدل پیش‌فرض Foundry هم هست؛ `sonnet` روی Amazon Bedrock همان Sonnet 4.5 می‌ماند و روی Mantle به‌تنهایی به معنای Sonnet 5 است؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود؛ در حالت fast در دسترس نیست. نیازمند نسخه 2.1.284 به بعد |
-| Haiku 5.5 | `claude-haiku-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Haiku روی Anthropic API از نسخه 2.1.293 (مستعار `haiku` در آنجا به آن تبدیل می‌شود؛ Bedrock، Vertex، Foundry و Claude Platform روی AWS هنوز `haiku` را به Haiku 4.5 تبدیل می‌کنند)؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.293 به بعد |
+| Haiku 5.5 | `claude-haiku-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Haiku روی Anthropic API از نسخه 2.1.293 (مستعار `haiku` در آنجا به آن تبدیل می‌شود؛ Bedrock، Vertex، Foundry و Claude Platform روی AWS هنوز `haiku` را به Haiku 4.5 تبدیل می‌کنند، هرچند از نسخه 2.1.339 `/model` مدل Haiku 5.5 را روی Bedrock، Vertex و Foundry فهرست می‌کند (changelog))؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.293 به بعد |
 | Sonnet 5 | `claude-sonnet-5` | ۱ میلیون توکن | پیش‌فرض روی صندلی‌های Pro / Team Standard از نسخه 2.1.197 تا نسخه 2.1.280، که آن طرح‌ها به Opus 5.5 منتقل شدند؛ پنجره زمینه بومی ۱ میلیون توکنی |
 | Opus 5 | `claude-opus-5` | ۱ میلیون توکن | مدل پیش‌فرض Opus از نسخه 2.1.219 تا نسخه 2.1.280 (اکنون Opus 5.5)؛ هنوز قابل انتخاب است؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `high` |
 | Opus 4.8 | `claude-opus-4-8` | ۱ میلیون توکن | پرچمدار قبلی Opus، هنوز قابل انتخاب؛ سطوح تلاش تطبیقی `low → max`؛ تلاش پیش‌فرض `high` (نسخه 2.1.154) |
@@ -943,6 +946,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` | حداکثر زمانی به میلی‌ثانیه که هر درخواست API برای گذراندن خطاهای `429` و `529` صرف می‌کند وقتی `CLAUDE_CODE_RETRY_WATCHDOG` تعیین شده باشد؛ پس از آن، خطای بعدی از این نوع درخواست را پایان می‌دهد. عدد صحیح مثبت با ارقام ساده (مثلاً `1800000` برای ۳۰ دقیقه)؛ تعیین‌نشدن یعنی بدون محدودیت (نسخه 2.1.295) |
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` | طولانی‌ترین بازنشانی محدودیت استفاده که حالت تلاش مجدد بدون نظارت (`CLAUDE_CODE_RETRY_WATCHDOG`) منتظرش می‌ماند؛ درخواستی که در محدودیتی است که دیرتر بازنشانی می‌شود، به‌جای انتظار پایان می‌یابد (نسخه 2.1.301) |
 | `CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS` | کمترین فاصلهٔ بین بررسی‌های برداشته‌شدن زودهنگام محدودیت مصرف claude.ai در حالی که `CLAUDE_CODE_RETRY_WATCHDOG` منتظر بازنشانی آن است؛ ارقام ساده از `60000` تا `10800000`. تنظیم‌نشده یعنی هیچ بررسی‌ای (نسخه 2.1.305) |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | به حالت تلاش مجدد بدون نظارت (`CLAUDE_CODE_RETRY_WATCHDOG`) اجازه می‌دهد انتظار یک زیرایجنت را در برخی محدودیت‌های مصرف پایان دهد، به‌جای اینکه تا بازنشانی آن‌ها در خواب بماند (نسخه 2.1.336؛ برگرفته از changelog، صفحهٔ مستندات env-vars هنوز آن را فهرست نکرده است) |
 | `CLAUDE_CODE_OVERLOADED_RETRY_BASE_DELAY_MS` | تأخیر شروع به میلی‌ثانیه، به‌جای پیش‌فرض ۵۰۰، برای عقب‌نشینی نمایی بین تلاش‌های مجدد خودکار یک درخواست ردشده با خطای بیش‌بار `529`. میلی‌ثانیه کامل از ۵۰۰ تا ۳۲۰۰۰ با ارقام ساده؛ بدون اثر وقتی `CLAUDE_CODE_RETRY_WATCHDOG=1` باشد یا در حالت fast (نسخه 2.1.292) |
 | `CLAUDE_ENABLE_STREAM_WATCHDOG` | نگهبان بی‌کاری استریم (لغو/تلاش مجدد پس از ۵ دقیقه بدون رویداد استریم) به‌طور پیش‌فرض برای همه ارائه‌دهندگان روشن است؛ برای غیرفعال کردن آن را `0` بگذارید (نسخه 2.1.196). |
 | `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` | بازنویسی قطع ۵ دقیقه‌ای بی‌کاری برای فراخوانی‌های ابزار MCP از راه دور که بدون پاسخ معلق می‌مانند (نسخه 2.1.187 به بعد). |
@@ -955,6 +959,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` | محدودیت ایجنت‌های هم‌زمان در هر اجرای ابزار Workflow را بالا می‌برد. ۱ تا ۲۵۶ را می‌پذیرد (نسخه 2.1.269) |
 | `CLAUDE_CODE_AUTO_MODE_SERVER` | برای استفاده از درخواست‌های طبقه‌بند حالت auto خود Claude Code به‌جای بازبینی سمت سرور آن را `0` بگذارید — در Bedrock، Vertex، Foundry و درگاه‌ها از نسخه 2.1.278، و در اتصال مستقیم Anthropic API از نسخه 2.1.281 (در آنجا طبقه‌بند محلی به مصرف شما اضافه می‌شود، و `1` انصراف می‌دهد) |
 | `CLAUDE_CODE_AUTO_MODE_MODEL` | شناسهٔ کامل مدل، مثل `claude-sonnet-4-6`، برای طبقه‌بند حالت auto سمت کلاینت که در غیر این صورت از Sonnet 5 استفاده می‌کند؛ مدل حالت auto سمت سرور را تغییر نمی‌دهد. برای Opus 5، Sonnet 5.5، Opus 5.5 یا مدلی که سیاست سازمان شما حذف کرده نادیده گرفته می‌شود (نسخه 2.1.302). از نسخه 2.1.323 در تنظیمات مدیریت‌شده برای نشست‌های Claude Desktop روی ارائه‌دهندگان شخص ثالث نیز کار می‌کند و زمانی اعمال می‌شود که Claude Desktop آن نسخه را در بر بگیرد |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | از نسخه 2.1.337، یک اجرای `claude -p` یا Agent SDK که پس از آنکه حالت auto نتوانسته یک اقدام را بررسی کند به پایان برسد، با `is_error: true` و کد خروج 1 تمام می‌شود (changelog). آن را `1` بگذارید تا `is_error` در یک نتیجهٔ `success` برابر false بماند؛ با خروجی text یا JSON، اگر بررسی ایمنی حالت auto برای نشست اجرا نشود، `claude -p` همچنان می‌تواند با کد 1 خارج شود. فقط از محیط راه‌اندازی خوانده می‌شود (نسخه 2.1.337 به بعد) |
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | آن را در محیط راه‌اندازی `1` بگذارید تا پرامپت `rm` مسیر بحرانی تغییر کند: در حالت `--dangerously-skip-permissions` (bypassPermissions) پرامپت ترمینال محدودیت زمانی ندارد و پنل گفت‌وگوی VS Code از شما می‌پرسد؛ در حالت auto به‌جای آن طبقه‌بند تصمیم می‌گیرد، در ترمینال، پنل VS Code، اجراهای `-p` و نشست‌های Agent SDK. بدون آن، پرامپت ترمینال پس از ۲ دقیقه دستور را با یک راهنمای بازنویسی رد می‌کند تا نشست‌های بدون نظارت ادامه یابند (نسخه 2.1.281) |
 | `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT` | در محیط راه‌انداز `1` بگذارید (در بلوک `env` تنظیمات نادیده گرفته می‌شود) تا پرامپت `rm` بازگشتی روی مسیر یک درایو mount‌شده مثل `/Volumes/USB` یا `/mnt/c` در WSL خاموش شود (نسخه 2.1.304) |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | در محیط راه‌انداز `1` بگذارید تا `claude ultrareview` در پوشه‌ای که نمی‌تواند دربارهٔ آن بپرسد (مثل CI) با `Error: Workspace not trusted` خارج نشود؛ فقط جایی استفاده کنید که هر اجرا در پوشه‌ای مورد اعتماد شما شروع می‌شود (نسخه 2.1.309) |
@@ -1015,6 +1020,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `bashOutputMaxChars` | (نسخه 2.1.261) Claude چند کاراکتر از خروجی یک دستور **موفق** Bash یا PowerShell را درون‌خطی دریافت می‌کند، تا ۱۲۸ هزار. فراتر از آن، Claude Code خروجی را در یک فایل ذخیره می‌کند و Claude یک پیش‌نمایش کوتاه به‌همراه مسیر می‌گیرد. تعیین آن باعث می‌شود Claude Code `BASH_MAX_OUTPUT_LENGTH` را نادیده بگیرد. |
 | `taskOutputMaxChars` | (نسخه 2.1.261) **در نسخه 2.1.278 جایگزین شد و بی‌اثر است.** پیش‌تر سقف می‌گذاشت بر چند کاراکتر از خروجی یک **وظیفه پس‌زمینه** که Claude هنگام خواندن با ابزار `TaskOutput` درون‌خطی دریافت می‌کرد. نسخه 2.1.278 ابزار `TaskOutput` را حذف کرد — Claude اکنون فایل خروجی یک وظیفه پس‌زمینه را با `Read` می‌خواند — بنابراین این کلید و `TASK_MAX_OUTPUT_LENGTH` هر دو بی‌اثرند. Claude Code هنوز کلید را می‌پذیرد، بنابراین فایل تنظیماتی که آن را تعیین کند معتبر می‌ماند. |
 | `maxEffortLevel` | (نسخه 2.1.267) سطح تلاشی که Claude Code می‌تواند استفاده کند را محدود می‌کند، در هر ارائه‌دهنده شامل Bedrock، Vertex و Foundry. آن را در سطح بالا یا به‌ازای هر مدل زیر `modelSettings` تعیین کنید. کاربران همچنان می‌توانند سطح پایین‌تری انتخاب کنند. |
+| `lockedEffortLevel` | (نسخه 2.1.340) **تنظیم مدیریت‌شده.** سطح تلاش را برای سازمان شما قفل می‌کند (برگرفته از changelog؛ مرجع تنظیمات هنوز آن را فهرست نکرده است). |
 | `bashEditDiffEnabled` | (نسخه 2.1.269) نتایج ابزار Bash شامل یک diff از فایل‌هایی است که دستور تغییر داده است. |
 | `syncClaudeAiSkills` / `syncClaudeAiPlugins` | (نسخه 2.1.275) هر کدام را `false` بگذارید تا از همگام‌سازی مهارت‌ها یا پلاگین‌هایی که در حساب claude.ai خود فعال کرده‌اید در نشست‌های ترمینال انصراف دهید. |
 | `attribution` | (نسخه 2.1.281) برای پنهان کردن همه انتساب‌های کامیت و PR `"attribution": false` را تعیین کنید. نسخه‌های قدیمی‌تر CLI فایلی را که آن را داشته باشد رد می‌کنند، بنابراین شکل شیئی را در فایل‌هایی که بین نسخه‌ها به اشتراک گذاشته می‌شوند نگه دارید. |
@@ -1135,7 +1141,7 @@ claude -p --output-format json "query"
 ---
 
 **آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.335
+**نسخه Claude Code**: 2.1.341
 **منابع**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1230,4 +1236,10 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/permission-modes#critical-paths
 - https://code.claude.com/docs/en/authentication
 - https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model
+- https://code.claude.com/docs/en/model-config#answer-the-one-time-400k-prompt
+- https://code.claude.com/docs/en/changelog#2-1-336
+- https://code.claude.com/docs/en/changelog#2-1-337
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/changelog#2-1-341
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

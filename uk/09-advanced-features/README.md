@@ -357,6 +357,8 @@ Auto mode доступний лише тоді, коли ваш акаунт в�
 - **Провайдер**: доступний за замовчуванням в Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, Agent Platform від Google Cloud (Vertex AI), Microsoft Foundry та сесіях Claude apps gateway із виконаним входом. З v2.1.158 по v2.1.206 auto mode був вимкнений у всіх цих провайдерів, окрім Anthropic API та Claude Platform on AWS, доки ви не встановлювали `CLAUDE_CODE_ENABLE_AUTO_MODE=1`; v2.1.207 прибрала цю вимогу. Змінна й далі приймається для сумісності, але з v2.1.207 не має жодного ефекту
 - **Класифікатор**: Додаткова вартість токенів, окрім планів Enterprise та акаунтів Claude API, де v2.1.278+ виконує перевірку на боці сервера без оплати
 
+> **Завершення вбудованої перевірки (v2.1.339, changelog)**: у сесіях, які підключаються до Anthropic напряму або через шлюз і не отримують серверної перевірки, що її замінює, Claude Code тепер попереджає, що вбудована перевірка безпеки auto mode завершується, і попереджає, що зміниться для хуків, які редагують вхідні дані інструментів, коли вона завершиться. Документація режимів дозволів досі каже, що Claude Code може повертатися до власних запитів класифікатора, коли сервер не перевіряє сесію.
+
 ### Увімкнення Auto Mode
 
 ```bash
@@ -1583,6 +1585,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.denyRead` | Шляхи з забороною читання |
 | `sandbox.enableWeakerNetworkIsolation` | Увімкнути слабшу ізоляцію мережі на macOS |
 
+> **Коли пісочниця не може запуститися (Linux і WSL, v2.1.341)**: Claude Code тепер пояснює чому (changelog). Введіть `/status`, щоб побачити рядок **Sandbox not running** із причиною (v2.1.327+). Коли бракує програми, потрібної пісочниці, `/sandbox` показує лише свою вкладку **Dependencies**, яка позначає відсутні програми й також може повідомити про обмеження AppArmor в Ubuntu для bubblewrap; встановіть їх або усуньте обмеження, а потім перезапустіть Claude Code.
+
 ### Приклад конфігурації
 
 ```json
@@ -1953,7 +1957,7 @@ claude --teammate-mode in-process
 
 ---
 **Останнє оновлення**: 12 грудня 2026
-**Версія Claude Code**: 2.1.335
+**Версія Claude Code**: 2.1.341
 **Джерела**:
 - https://code.claude.com/docs/en/desktop#run-a-session-in-its-own-worktree
 - https://code.claude.com/docs/en/settings-reference#worktree-sparsepaths
@@ -2007,4 +2011,9 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/desktop-linux
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/permission-modes#server-side-classifier-review
+- https://code.claude.com/docs/en/sandbox-setup
+- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

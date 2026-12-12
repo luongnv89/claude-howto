@@ -388,6 +388,8 @@ Auto mode is available only when your account meets all of these requirements:
 - **Provider**: available by default on the Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, Google Cloud's Agent Platform (Vertex AI), Microsoft Foundry, and signed-in Claude apps gateway sessions. In v2.1.158 through v2.1.206, auto mode was off on all of these except the Anthropic API and Claude Platform on AWS until you set `CLAUDE_CODE_ENABLE_AUTO_MODE=1`; v2.1.207 removed the requirement. The variable is still accepted for compatibility and has no effect from v2.1.207 onward.
 - **Classifier**: adds extra token cost, except on Enterprise plans and Claude API accounts, where v2.1.278+ runs the check server-side at no charge
 
+> **Built-in check ending (v2.1.339, changelog)**: in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it, Claude Code now warns that auto mode's built-in safety check is ending, and warns what will change for hooks that edit tool input once it ends. The permission modes docs still say Claude Code can fall back to its own classifier requests when the server doesn't review the session.
+
 ### Enabling Auto Mode
 
 ```bash
@@ -1626,6 +1628,8 @@ The status line is a custom command whose output renders at the bottom of the se
 | Repo | `pr.number`, `pr.review_state`, `workspace.project_dir`, `workspace.added_dirs`, `workspace.git_worktree`, `workspace.repo.host` |
 | Worktree | `worktree.name`, `.branch`, `.path`, `.original_branch`, `.original_cwd` |
 
+> **`used_percentage` counts against the auto-compact window (v2.1.336)**: in a local session, `context_window.used_percentage` is `total_input_tokens` as a percentage of your auto-compact window, or of `context_window_size` when auto-compact is off, and `remaining_percentage` is `100` minus it. The changelog adds that this matches `/context`. To track the model's full context window, compute `total_input_tokens * 100 / context_window_size`. Before v2.1.336, `used_percentage` was a percentage of `context_window_size`.
+
 ### Example
 
 ```bash
@@ -1900,7 +1904,9 @@ Admins on Team or Enterprise plans can block Remote Control entirely with the `d
 }
 ```
 
-The setting is honored at the **managed/policy** scope (e.g., `/Library/Application Support/ClaudeCode/managed-settings.json` on macOS) so it cannot be overridden by individual users. Useful when local-only execution must be enforced organization-wide.
+Put it in **managed/policy** settings (e.g., `/Library/Application Support/ClaudeCode/managed-settings.json` on macOS) for per-device enforcement. Since v2.1.339, a `true` from any settings scope applies even when a higher scope sets `false`, so to get Remote Control back where it's now off, remove `disableRemoteControl: true` from your settings files (settings reference; changelog). Useful when local-only execution must be enforced organization-wide.
+
+> **Auto-connect asks first (v2.1.339)**: when the auto-connect default that applies to you is on, Claude Code asks in a terminal session before it turns Remote Control on. An admin who sets `remoteControlAtStartup` to `true` in an MDM policy or a `managed-settings.json` file still turns it on, even for developers who chose off. Set only in server-managed settings, it leaves auto-connect off for developers who chose off and asks those who haven't chosen (Remote Control docs).
 
 > **When Remote Control is auto-disabled by API-key tiers (v2.1.139)**: Remote Control is **silently disabled** whenever any of these are set, even if you are simultaneously logged in with claude.ai:
 >
@@ -2221,7 +2227,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.enableWeakerNetworkIsolation` | Enable weaker network isolation on macOS |
 | `sandbox.bwrapPath` | (v2.1.133+, Linux/WSL) Path to the `bubblewrap` binary. Default: `$PATH` lookup. |
 | `sandbox.socatPath` | (v2.1.133+, Linux/WSL) Path to the `socat` binary. Default: `$PATH` lookup. |
-| `sandbox.credentials` | (v2.1.187+) Block sandboxed commands from reading credential files and secret environment variables. |
+| `sandbox.credentials` | (v2.1.187+) Block sandboxed commands from reading credential files and secret environment variables. Since v2.1.341, Claude Code also hides common credential locations by default; the `preset` key controls that list (see [Credentials Hidden by Default](#credentials-hidden-by-default-v21341)). |
 | `sandbox.allowAppleEvents` | (v2.1.181+, macOS) Opt in to let sandboxed commands send Apple Events. |
 | `sandbox.filesystem.disabled` | (v2.1.216+) Skip filesystem isolation entirely while keeping network isolation enforced — useful when file sandboxing breaks tooling but network egress control must stay active. Only honored from user settings, managed settings, or `--settings`; project settings can't set it. |
 | `sandbox.excludedCommands` | Command patterns in `Bash(...)` rule syntax, such as `"docker compose *"`, that run outside the sandbox and go through the regular permission flow — but only when your entries cover every command in the Bash call (a `docker compose *` entry alone leaves `npm ci && docker compose build` sandboxed), and some shapes, such as `sudo`, `cd`, a redirection, or a heredoc, stay sandboxed even then (v2.1.314 corrected the setting's description). Since v2.1.309, while the sandbox is enabled but can't run, they ask before writing to the sandbox's write-list paths |
@@ -2237,6 +2243,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
   }
 }
 ```
+
+> **When the sandbox can't start (Linux and WSL, v2.1.341)**: Claude Code now says why (changelog). Type `/status` to see a **Sandbox not running** line with the reason (v2.1.327+). When a program the sandbox needs is missing, `/sandbox` shows only its **Dependencies** tab, which marks the missing programs and can also report Ubuntu's AppArmor restriction on bubblewrap; install them or fix the restriction, then restart Claude Code.
 
 Example of `deniedDomains` overriding a broad wildcard (v2.1.113+):
 
@@ -2254,6 +2262,14 @@ Example of `deniedDomains` overriding a broad wildcard (v2.1.113+):
 The wildcard lets everything on `example.com` through, but `deniedDomains` still blocks the specifically-named host.
 
 > **Note** (v2.1.243): the sandboxed Bash tool's permission prompt **no longer lists the allowed network hosts**. Claude simply attempts the request, and you approve each new host as it comes up — so do not expect the prompt to show you the allowlist up front. The same release also stopped dropping network-violation details when the blocked command happens to exit `0`, so a silent-looking success now still reports what was blocked.
+
+### Credentials Hidden by Default (v2.1.341)
+
+On macOS, Linux, and WSL2, the sandbox now hides common credential locations from sandboxed commands by default: `~/.ssh` (except `known_hosts`, `allowed_signers`, and up to 100 `*.pub` files), `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.okta`, `~/.vault-token`, Terraform's `~/.terraform.d/credentials.tfrc.json` and `~/.terraformrc`, `~/.gnupg`, and Claude Code's own sign-in token files. Credentials for npm, the GitHub CLI, Git over HTTPS, Docker, and Kubernetes stay readable, and environment variables aren't covered.
+
+- The list applies only to sandboxed commands. Claude's Read tool and unsandboxed retries can still read these locations; to block the Read tool, add a deny rule such as `Read(~/.aws/**)`.
+- To let sandboxed commands read one location again, add its exact path to `sandbox.filesystem.allowRead` in your user settings. To turn the whole list off, set `sandbox.credentials.preset` to `"none"` (the default is `"standard"`; user or managed settings only).
+- Some Claude Desktop sessions leave these locations readable, even with `"standard"`.
 
 ### Credential Masking (v2.1.221, v2.1.224)
 
@@ -2575,6 +2591,7 @@ export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=30                  # (v2.1.234) Minutes
 # Newer variables (v2.1.268-v2.1.278) - changelog-sourced
 export CLAUDE_CODE_MCP_STARTUP_WAIT_MS=5000                 # (v2.1.274) How long the first non-interactive turn waits for MCP servers that are still connecting. 0 = do not wait, except for servers named by --allowedTools or an mcp_tool hook (still up to 2s, v2.1.284+).
 export CLAUDE_CODE_WEBFETCH_DEADLINE_MS=300000              # (v2.1.268) Overrides WebFetch's new 300-second deadline. 0 disables the deadline.
+export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) Fail a WebFetch after this long with no data arriving; default 30000 since v2.1.336, 0 turns the limit off (with 0 or over 60000, a fetch can still time out after 60s with no data)
 export CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS=32        # (v2.1.269) Raises the Workflow tool's per-run concurrent agent limit. Accepts 1-256.
 export CLAUDE_CODE_AUTO_MODE_SERVER=0                       # (v2.1.278; direct Anthropic API since v2.1.281) Opt out of server-side auto-mode classifier review
 
@@ -2820,7 +2837,7 @@ For more information about Claude Code and related features:
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.335
+**Claude Code Version**: 2.1.341
 **Sources**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2943,4 +2960,15 @@ For more information about Claude Code and related features:
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/desktop-linux
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/permission-modes#server-side-classifier-review
+- https://code.claude.com/docs/en/statusline#context-window-fields
+- https://code.claude.com/docs/en/settings-reference#disableremotecontrol
+- https://code.claude.com/docs/en/remote-control#enable-remote-control-for-all-sessions
+- https://code.claude.com/docs/en/sandbox-reference#credentials-hidden-by-default
+- https://code.claude.com/docs/en/settings-reference#sandbox-credentials-preset
+- https://code.claude.com/docs/en/sandbox-setup
+- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
+- https://code.claude.com/docs/en/env-vars
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

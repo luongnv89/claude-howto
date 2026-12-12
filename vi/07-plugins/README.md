@@ -980,6 +980,18 @@ Trong một phiên, `/plugin install <plugin> --marketplace <source>` chỉ đ�
 claude plugin install deploy-helper --marketplace your-org/plugins   # tương tự, từ shell của bạn (v2.1.292+)
 ```
 
+### Cài trực tiếp từ một địa chỉ git / Installing straight from a git address (v2.1.337+)
+
+Trong một phiên terminal, `/plugin install` cũng nhận một địa chỉ repository: một `owner/repo` của GitHub, một URL clone `https://` không có tên người dùng, hoặc một địa chỉ `git@`. Claude Code cài đặt mà không có bước xác nhận, vì vậy hãy clone repository và đọc mã nguồn của plugin trước.
+
+```text
+/plugin install your-org/deploy-helper
+```
+
+Khi repository chứa một plugin, Claude Code cài nó ở phạm vi user và chạy `/reload-plugins`. Khi có nhiều plugin, bạn sẽ thấy tên của chúng; hãy cài một plugin bằng `/plugin install <plugin>@<marketplace>`.
+
+Từ v2.1.339, gõ `/plugin install <plugin>@<marketplace>`, hoặc chọn plugin từ danh sách gợi ý của lệnh, cũng cài đặt ở phạm vi user mà không có bước xác nhận.
+
 ## Các Phương Thức Cài Đặt / Installation Methods
 
 ### Từ Marketplace / From Marketplace
@@ -1418,7 +1430,7 @@ Nếu `claude plugin list` hiển thị `Version: unknown` cho một plugin lấ
 ---
 
 **Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.335
+**Phiên Bản Claude Code**: 2.1.341
 **Nguồn**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference
@@ -1492,4 +1504,5 @@ Nếu `claude plugin list` hiển thị `Version: unknown` cho một plugin lấ
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
