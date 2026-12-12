@@ -71,7 +71,7 @@
 | `/auto-mode-setup` | نوش‌تن مدخل‌های `autoMode.environment` از پروژه و نشست‌های اخیرتان، بررسی آن‌ها و ذخیره در تنظیمات کاربر. Pro/Max/Ultra/Team نسخه 2.1.228+ (نسخه 2.1.233+ روی ویندوز بومی)؛ Enterprise یا کلید Console API نسخه 2.1.283+؛ روی Bedrock، Vertex، Foundry و نشست‌های با تلمتری خاموش نسخه 2.1.304+؛ در نشست‌های ابری نیست | آموزش محیط به حالت خودکار |
 | `/schedule [description]` | ایجاد، به‌روزرسانی، فهرست یا اجرای وظایف زمان‌بندی‌شدهٔ ابری (سابقاً routines) که بر اساس زمان‌بندی، فراخوانی API یا رویداد GitHub روی ابر Anthropic اجرا می‌شوند. نام مستعار: `/routines` | خودکارسازی تکرارشونده بدون نیاز به ماشین شما |
 | `/workflows` | مشاهده اجراهای جریان کاری پویا، در حال اجرا و تکمیل‌شده (نسخه 2.1.154) | هماهنگ‌سازی چند‌ایجنت |
-| `/release-notes` | نمایش یادداشت‌های انتشار | بررسی ویژگی‌های جدید |
+| `/changelog` | مرور و جستجوی یادداشت‌های انتشار (نسخه 2.1.345+؛ نام مستعار `/release-notes`، نام قدیمی آن) | بررسی ویژگی‌های جدید |
 | `/remote-control` | فعال‌سازی کنترل از راه دور | دسترسی از راه دور |
 | `/permissions` | مدیریت مجوزها | کنترل دسترسی |
 | `/rename` | تغییر نام نشست فعلی | سازمان‌دهی نشست‌ها |
@@ -595,7 +595,7 @@ chmod +x ~/.claude/hooks/*.sh
 ---
 
 **آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.335
+**نسخه Claude Code**: 2.1.346
 **منابع**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -641,4 +641,5 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/ultrareview#pricing-and-free-runs
 - https://code.claude.com/docs/en/changelog#2-1-316
 - https://code.claude.com/docs/en/changelog#2-1-321
+- https://code.claude.com/docs/en/changelog#2-1-345
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

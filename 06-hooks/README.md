@@ -333,7 +333,7 @@ Runs after Claude creates tool parameters and before processing. Use this to val
 
 **Output control:**
 - `permissionDecision`: `"allow"`, `"deny"`, `"ask"`, or `"defer"`
-  - `"allow"` skips the permission prompt (except for tools that require user interaction, and connector tools your organization set to `ask`)
+  - `"allow"` skips the permission prompt (except for tools that require user interaction, and connector tools your organization set to `ask`). Since v2.1.345, auto mode ignores an `"allow"` from a `PreToolUse` or `PermissionRequest` hook in a skill, command, or subagent; such a hook can still deny a call, and an `"allow"` with `updatedInput` still works for `AskUserQuestion` and `ExitPlanMode`. To lift the limit for a hook you trust, move it to a settings file ([Hook approvals in auto mode](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode))
   - `"deny"` prevents the tool call
   - `"ask"` prompts the user to confirm; the prompt names the plugin or skill the hook comes from (v2.1.301). In auto mode the call goes to the prompt instead of the classifier, except that the classifier can still deny calls Claude Code's own checks flag (protected paths, unsandboxed retries), and `SubagentHandback` calls run without a prompt — return `"deny"` to stop one
   - `"defer"` ends the turn so the tool can be resumed later, and works only in non-interactive mode with `-p` and only when Claude makes a single tool call in the turn (interactive sessions log a warning and ignore it); the result carries `stop_reason: "tool_deferred"`. `permissionDecisionReason`, `updatedInput` and `additionalContext` are all ignored for this value. A `defer` that can't be honored no longer drops another hook's `ask` (v2.1.321). If a deferred call's tool is missing when you resume (`stop_reason: "tool_deferred_unavailable"`), the call stays pending and the run exits 1 (v2.1.319); to drop it, resume with a prompt and `CLAUDE_CODE_DROP_UNAVAILABLE_DEFERRED_TOOL=1`.
@@ -750,6 +750,7 @@ All hooks receive JSON input via stdin:
 | `agent_type` | Agent name (for example, `"Explore"` or `"security-reviewer"`); present only when the session uses `--agent` or the hook fires inside a subagent |
 | `worktree` | Path to the git worktree, if the agent is running in one |
 | `effort.level` | (v2.1.133+) Effort level setting when the hook runs, including a skill's, subagent's, or `ultrathink` level: `low`, `medium`, `high`, `xhigh`, or `max`. A level you just changed can show here before it starts |
+| `model`, `context_window.context_window_size` | (v2.1.345) Tool, permission and Stop hooks also receive these two fields (changelog-sourced; the hooks docs list `model` only for `SessionStart` hooks) |
 
 ### Exit Codes
 
@@ -1662,7 +1663,7 @@ Edit `~/.claude/settings.json` or `.claude/settings.json` with the hook configur
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.341
+**Claude Code Version**: 2.1.346
 **Sources**:
 - https://code.claude.com/docs/en/hooks
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1709,4 +1710,6 @@ Edit `~/.claude/settings.json` or `.claude/settings.json` with the hook configur
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/hooks#http-hook-fields
 - https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
+- https://code.claude.com/docs/en/changelog#2-1-345
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

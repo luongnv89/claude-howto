@@ -260,7 +260,7 @@ Claude Code підтримує **35 подій хуків**:
 
 **Управління виводом:**
 - `permissionDecision`: `"allow"`, `"deny"`, `"ask"` або `"defer"`
-  - `"allow"` пропускає запит дозволу (крім інструментів, які потребують взаємодії з користувачем, та інструментів конекторів, для яких організація встановила `ask`)
+  - `"allow"` пропускає запит дозволу (крім інструментів, які потребують взаємодії з користувачем, та інструментів конекторів, для яких організація встановила `ask`). З v2.1.345 auto mode ігнорує `"allow"` від хука `PreToolUse` або `PermissionRequest` у навичці, команді чи субагенті; такий хук і далі може відхилити виклик, а `"allow"` з `updatedInput` і далі працює для `AskUserQuestion` та `ExitPlanMode`. Щоб зняти це обмеження для хука, якому ви довіряєте, перенесіть його у файл налаштувань ([Схвалення від хуків в auto mode](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode))
   - `"deny"` блокує виклик інструмента
   - `"ask"` просить користувача підтвердити
   - `"defer"` завершує хід, щоб інструмент можна було відновити пізніше, і працює лише в неінтерактивному режимі з `-p` (інтерактивні сесії записують попередження в журнал і ігнорують його); результат містить `stop_reason: "tool_deferred"`. `permissionDecisionReason`, `updatedInput` та `additionalContext` для цього значення ігноруються
@@ -521,6 +521,7 @@ hooks:
 | `agent_id` | Ідентифікатор агента, що запускає хук |
 | `agent_type` | Ім'я агента (наприклад, `"Explore"` або `"security-reviewer"`); присутнє лише тоді, коли сесія використовує `--agent` або хук спрацьовує всередині субагента |
 | `worktree` | Шлях до git worktree, якщо агент працює в ньому |
+| `model`, `context_window.context_window_size` | (v2.1.345) Хуки інструментів, дозволів і Stop також отримують ці два поля (за changelog; документація хуків наводить `model` лише для хуків `SessionStart`) |
 
 ### Коди виходу
 
@@ -1245,4 +1246,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-312
 - https://code.claude.com/docs/en/hooks#http-hook-fields
 - https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
+- https://code.claude.com/docs/en/changelog#2-1-345
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

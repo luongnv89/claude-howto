@@ -333,7 +333,7 @@ Claude Code از **۳۵ رویداد هوک** پشتیبانی می‌کند:
 
 **کنترل خروجی:**
 - `permissionDecision`: `"allow"`، `"deny"`، `"ask"` یا `"defer"`
-  - `"allow"` پرامپت مجوز را رد می‌کند (به‌جز ابزارهایی که نیازمند تعامل کاربر هستند، و ابزارهای کانکتوری که سازمان شما روی `ask` گذاشته است)
+  - `"allow"` پرامپت مجوز را رد می‌کند (به‌جز ابزارهایی که نیازمند تعامل کاربر هستند، و ابزارهای کانکتوری که سازمان شما روی `ask` گذاشته است). از نسخه 2.1.345، حالت خودکار یک `"allow"` از هوک `PreToolUse` یا `PermissionRequest` در یک مهارت، دستور یا زیرایجنت را نادیده می‌گیرد؛ چنین هوکی همچنان می‌تواند یک فراخوانی را رد کند، و یک `"allow"` همراه با `updatedInput` همچنان برای `AskUserQuestion` و `ExitPlanMode` کار می‌کند. برای برداشتن این محدودیت برای هوکی که به آن اعتماد دارید، آن را به یک فایل تنظیمات منتقل کنید ([تأییدهای هوک در حالت خودکار](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode))
   - `"deny"` از فراخوانی ابزار جلوگیری می‌کند
   - `"ask"` از کاربر می‌خواهد تأیید کند؛ پرامپت نام پلاگین یا مهارتی که هوک از آن آمده را نشان می‌دهد (نسخه 2.1.301). در حالت خودکار، فراخوانی به‌جای طبقه‌بند به پرامپت می‌رود، با این استثنا که طبقه‌بند همچنان می‌تواند فراخوانی‌هایی را که بررسی‌های خود Claude Code علامت می‌زنند (مسیرهای محافظت‌شده، تلاش‌های مجدد بدون سندباکس) رد کند، و فراخوانی‌های `SubagentHandback` بدون پرامپت اجرا می‌شوند — برای توقف یکی از آن‌ها `"deny"` برگردانید
   - `"defer"` نوبت را پایان می‌دهد تا ابزار بعداً از سر گرفته شود، و فقط در حالت غیرتعاملی با `-p` کار می‌کند (نشست‌های تعاملی هشدار ثبت و آن را نادیده می‌گیرند)؛ نتیجه `stop_reason: "tool_deferred"` را حمل می‌کند. برای این مقدار `permissionDecisionReason`، `updatedInput` و `additionalContext` همه نادیده گرفته می‌شوند
@@ -750,6 +750,7 @@ hooks:
 | `agent_type` | نام ایجنت (مثلاً `"Explore"` یا `"security-reviewer"`)؛ فقط وقتی موجود است که نشست از `--agent` استفاده کند یا هوک درون یک زیرایجنت فعال شود |
 | `worktree` | مسیر worktree گیت، اگر ایجنت در یکی اجرا شود |
 | `effort.level` | (نسخه 2.1.133 به بعد) تنظیم سطح تلاش هنگام اجرای هوک، از جمله سطح یک مهارت، زیرایجنت یا `ultrathink`: `low`، `medium`، `high`، `xhigh` یا `max`. سطحی که همین حالا تغییر داده‌اید ممکن است پیش از آغاز شدنش اینجا نشان داده شود |
+| `model`، `context_window.context_window_size` | (نسخه 2.1.345) هوک‌های ابزار، مجوز و Stop نیز این دو فیلد را دریافت می‌کنند (برگرفته از changelog؛ مستندات هوک‌ها `model` را فقط برای هوک‌های `SessionStart` فهرست می‌کنند) |
 
 ### کدهای خروج
 
@@ -1698,4 +1699,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/hooks#http-hook-fields
 - https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
+- https://code.claude.com/docs/en/changelog#2-1-345
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

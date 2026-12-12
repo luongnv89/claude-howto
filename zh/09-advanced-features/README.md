@@ -642,6 +642,8 @@ claude --remote-control --name my-session
 
 你可以在远程端连接到已经启动的本地会话，继续同一个上下文。
 
+在 claude.ai/code 上（v2.1.345）：在大多数新的云端会话和 Remote Control 会话中，正在运行的 subagent 的面板有自己的消息框；Remote Control 需要 Claude Code v2.1.339 或更高版本（来自 changelog）。在可以使用快速模式的会话中，模型菜单有一个 **Fast mode** 开关，它要求会话运行 v2.1.340 或更高版本。在服务器模式或桌面应用中，请使用该开关而不是 `/fast on`，并先确认费用，因为它会立即生效（[Remote Control 的局限](https://code.claude.com/docs/en/remote-control#limitations)）。
+
 ### 安全性
 
 远程控制会牵涉到会话和权限，因此建议只在可信环境中使用。
@@ -848,6 +850,8 @@ worktree 场景下依然可以配合工具和 hooks 自动化流程。
 <!-- 示例略 -->
 ```
 
+> **配置描述文件中键的位置**：在 `com.anthropic.claudecode` 域中使用与 `managed-settings.json` 相同的顶层键（[文档](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy)）。自 v2.1.341 起，Claude Code 也会读取嵌套在 `Settings` 键下的设置，但自 v2.1.345 起，它再次忽略那里的 `cleanupPeriodDays` 和 `desktopSessionCleanupPeriodDays`，与 v2.1.341 之前一样；请在 `Settings` 之外设置这两项（来自 changelog）。
+
 <a id="configuration-and-settings"></a>
 ## 配置与设置
 
@@ -964,3 +968,7 @@ worktree 场景下依然可以配合工具和 hooks 自动化流程。
 - https://code.claude.com/docs/en/interactive-mode
 - https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in
 - https://code.claude.com/docs/en/cli-reference#cli-flags
+- https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy
+- https://code.claude.com/docs/en/remote-control#limitations
+- https://code.claude.com/docs/en/fast-mode#use-fast-mode-in-cloud-sessions
+- https://code.claude.com/docs/en/changelog#2-1-345

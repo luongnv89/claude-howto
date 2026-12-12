@@ -237,7 +237,7 @@ Claude Code включає кілька вбудованих субагенті�
 |-------------|----------|
 | **Модель** | Успадковує від батька |
 | **Інструменти** | Read, Glob, Grep, Bash |
-| **Призначення** | Автоматичне дослідження кодової бази в режимі планування |
+| **Призначення** | Розробка планів реалізації. Claude може використовувати його в режимі планування; з v2.1.345 Claude вирішує, чи використовувати там агентів Explore і Plan (changelog) |
 
 **Коли використовується**: Коли Claude потрібно зрозуміти кодову базу перед представленням плану.
 
@@ -1134,8 +1134,8 @@ graph TD
 - [Посібник хуків](../06-hooks/) — для автоматизації за подіями
 
 ---
-**Останнє оновлення**: 21 листопада 2026
-**Версія Claude Code**: 2.1.330
+**Останнє оновлення**: 12 грудня 2026
+**Версія Claude Code**: 2.1.346
 **Джерела**:
 - https://code.claude.com/docs/en/sub-agents
 - https://code.claude.com/docs/en/commands
@@ -1154,4 +1154,6 @@ graph TD
 - https://code.claude.com/docs/en/changelog#2-1-317
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/sub-agents#built-in-subagents
+- https://code.claude.com/docs/en/changelog#2-1-345
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

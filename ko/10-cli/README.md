@@ -191,7 +191,9 @@ claude --model opusplan "design and implement the caching layer"
 
 > **1M 모델에서 400K 근처 자동 압축 (v2.1.334, 단계적 배포 중)**: Anthropic이 모델별로 조정하는 자동 압축 창인 `auto`가 이제 네이티브 1M 창을 가진 대부분의 현재 모델에서 400K 근처이며, `-p` 및 SDK 실행에서도 마찬가지입니다. 이 변경은 단계적으로 배포 중이며, 서드파티 제공자를 사용하거나 원격 측정이 꺼져 있으면 지금 바로 적용됩니다(변경 로그 기준. 모델 구성 문서는 이제 이러한 단서 없이 "On current models with a native 1M context window, `auto` is 400K"라고 적고 있습니다). 이 변경이 적용된 세션은 1M 한도 근처가 아니라 400K 토큰 근처에서 압축합니다. 현재 모델에서 1M 전체를 사용하려면 `/autocompact 1M`을 실행하고, `/autocompact auto`로 조정된 창으로 돌아갑니다. v2.1.334는 `/autocompact`가 설정하는 크기를 확인하고 변경할 수 있는 **Auto-compact window** 행도 `/config`에 추가합니다.
 
-> **한 번만 표시되는 400K 프롬프트**: **Autocompact now defaults to 400k tokens**라는 제목의 프롬프트가 표시되면, 네이티브 1M 모델 중 어떤 모델이 400K인 `auto`를 사용할지 선택합니다. **Apply (all models)**는 해당 모델을 모두 `auto`로 옮기고 그 모델들에 저장해 둔 크기를 삭제합니다. 현재 모델에 대한 **Apply**는 그 모델만 옮기며, 나머지 모델은 저장된 크기를 유지하거나 `auto`였다면 1M이 저장됩니다. **Keep**은 저장된 크기를 유지하고, `/model` 선택기에 있는 모델 중 `auto`였던 모델에는 1M을 저장합니다. 프롬프트를 닫으면 아무 설정도 바뀌지 않으며, 나중에 `/autocompact 1M` 또는 `/autocompact auto`를 실행해 답을 바꿀 수 있습니다(모델 구성 문서 기준). v2.1.336은 `~/.claude.json`이 읽기 전용이거나 실행 사이에 초기화될 때 실행할 때마다 프롬프트가 다시 나타나던 문제와, 여러 터미널이 함께 시작될 때 터미널마다 답해야 하던 문제를 해결했습니다(변경 로그 기준).
+> **한 번만 표시되는 400K 프롬프트**: **Autocompact now defaults to 400k tokens**라는 제목의 프롬프트가 표시되면, 네이티브 1M 모델 중 어떤 모델이 400K인 `auto`를 사용할지 선택합니다. **Apply (all models)**는 해당 모델을 모두 `auto`로 옮기고 그 모델들에 저장해 둔 크기를 삭제합니다. 현재 모델에 대한 **Apply**는 그 모델만 옮기며, 나머지 모델은 저장된 크기를 유지하거나 `auto`였다면 1M이 저장됩니다. **Keep**은 저장된 크기를 유지하고, `/model` 선택기에 있는 모델 중 `auto`였던 모델에는 1M을 저장합니다. 프롬프트를 닫으면 아무 설정도 바뀌지 않으며, 나중에 `/autocompact 1M` 또는 `/autocompact auto`를 실행해 답을 바꿀 수 있습니다(모델 구성 문서 기준). claude.ai 구독으로 로그인한 경우 **Apply** 또는 **Keep** 답변이 클라우드 세션에도 이어질 수 있습니다. v2.1.336은 `~/.claude.json`이 읽기 전용이거나 실행 사이에 초기화될 때 실행할 때마다 프롬프트가 다시 나타나던 문제와, 여러 터미널이 함께 시작될 때 터미널마다 답해야 하던 문제를 해결했습니다(변경 로그 기준).
+
+> **클라우드 세션의 자동 압축 크기 (v2.1.345)**: claude.ai 구독으로 로그인한 경우, 터미널, VS Code, 데스크톱 앱 또는 claude.ai/code 세션에서 크기를 지정해 `/autocompact`를 실행하면 현재 모델에 대한 그 크기가 계정에도 저장됩니다. 그러면 claude.ai/code 등에서 시작하는 대부분의 클라우드 세션은 저장소의 `.claude/settings.json`이나 클라우드 환경의 `CLAUDE_CODE_AUTO_COMPACT_WINDOW`처럼 이를 재정의하는 설정이 없는 한 그 크기를 사용합니다. 프로젝트 스레드, 클라우드 예약 작업, 자체 호스팅 세션은 이 크기를 사용하지 않습니다. 터미널이나 VS Code에서는 v2.1.340 이상이 필요하며 기능 플래그 가져오기가 켜져 있어야 합니다. 이 명령어는 프로젝트 스레드 밖에서 `CLAUDE_CODE_AUTO_COMPACT_WINDOW`를 설정하지 않은 상태로 실행하십시오. `/autocompact auto`는 현재 모델에 저장된 크기를 지웁니다 ([클라우드 세션용 자동 압축 창 저장](https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions)).
 
 > **조직 기본 모델 (v2.1.196)**: 조직 관리자가 기본 모델을 설정하면 `/model`에 "Org default"(또는 "Role default")로 표시됩니다.
 
@@ -922,11 +924,12 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_MAX_OUTPUT_TOKENS` | 대부분의 요청에 대한 최대 출력 토큰 수. 모델 상한을 넘는 값은 상한으로 낮춰집니다. Claude Code가 해석할 수 없는 모델 ID에서는 기본값이 32000, 상한이 128000입니다. 변경 로그의 재시도 이력: v2.1.326에서 `max_tokens`가 모델 한도를 넘을 때의 자동 재시도가 추가되었고, v2.1.329에서 제거되었으며(출력 토큰을 더 적게 받는 모델을 쓰는 게이트웨이 뒤에서는 이 변수를 그 한도로 설정), v2.1.330에서 복원되었습니다 |
 | `CLAUDE_CODE_FULL_SIGN_IN_LINK` | 짧은 링크에 오류가 표시되거나 스크립트가 링크에서 값을 읽을 때, 짧은 링크 대신 claude.ai 전체 로그인 링크를 출력하려면 `1`로 설정합니다. 셸 또는 사용자 설정에서 설정합니다 (v2.1.330+) |
 | `OTEL_RESOURCE_INCLUDE_HOST` | 머신의 이름과 ID를 OpenTelemetry 리소스 속성 `host.name`과 `host.id`로 추가하려면 `1`로 설정합니다(기본값은 꺼짐). 셸, 사용자 설정 또는 관리형 설정에서 설정하며, 프로젝트 및 로컬 설정에서는 무시됩니다 (v2.1.326+) |
-| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | 세션의 첫 Bash 명령이 승인되기 전에 셸 시작 파일이 실행되지 않도록 하려면 `1`로 설정합니다. v2.1.327부터는 속도를 높이기 위해, 명령이 나중에 거부되더라도 시작 파일이 미리 실행될 수 있습니다. v2.1.327 이상 필요 (env-vars) |
+| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | 세션의 첫 Bash 명령이 승인되기 전에 셸 시작 파일이 실행되지 않도록 하려면 `1`로 설정합니다. v2.1.327부터는 속도를 높이기 위해, 명령이 나중에 거부되더라도 시작 파일이 미리 실행될 수 있습니다. Windows에서는 PowerShell을 미리 시작하는 동작도 끄며, v2.1.346은 이 동작을 Bedrock, Vertex, Foundry와 원격 측정이 꺼진 세션까지 확대했습니다 (변경 로그 기준). v2.1.327 이상 필요 (env-vars) |
 | `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` | 전체 화면 대체 화면 렌더러를 사용하지 않으려면 `1`로 설정합니다. 세션은 일반 터미널 스크롤백에 유지됩니다. 대본을 로그로 파이프하거나 `script(1)`와 페어링할 때 유용합니다 (v2.1.132+). |
 | `CLAUDE_CODE_SESSION_ID` | Claude Code가 시작한 모든 Bash 도구 서브프로세스에 설정됩니다. 훅 입력 JSON의 `session_id`와 같습니다. Bash 로그를 훅 원격 측정과 연관시키는 데 사용합니다 (v2.1.132+). |
 | `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` | OpenTelemetry 데이터를 캡처하는 조직을 위해 Anthropic의 세션 품질 설문조사를 다시 활성화하려면 `1`로 설정합니다. OTEL 배포에서는 기본적으로 꺼져 있습니다 (v2.1.136+). |
-| `OTEL_LOG_TOOL_DETAILS` | OpenTelemetry 이벤트에서 사용자 정의 및 MCP 명령 이름을 비표시 처리 해제하려면 `1`로 설정합니다 (v2.1.117+). 비표시 처리는 기본값으로 유지됩니다. `tool_decision` 이벤트에 `classifier_category`도 추가합니다 (v2.1.301). |
+| `OTEL_LOG_TOOL_DETAILS` | OpenTelemetry 이벤트에서 사용자 정의 및 MCP 명령 이름을 비표시 처리 해제하려면 `1`로 설정합니다 (v2.1.117+). 비표시 처리는 기본값으로 유지됩니다. `tool_decision` 이벤트에 `classifier_category`도 추가합니다 (v2.1.301). v2.1.346부터는 모델에 제공된 도구의 이름도 OpenTelemetry 트레이스 스팬에 넣습니다 (변경 로그 기준). |
+| `OTEL_LOG_SYSTEM_PROMPTS` | (v2.1.346) 터미널 및 SDK 세션에서 사용자 정의 시스템 프롬프트와 덧붙인(appended) 시스템 프롬프트를 OpenTelemetry 트레이스 스팬에 넣습니다. 기본값은 꺼짐입니다 (변경 로그 기준이며 env-vars 문서 페이지에는 아직 나와 있지 않음) |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | OpenTelemetry 콘텐츠 속성에 적용되는 잘림 한도(기본값 60 KB)를 구성합니다 (v2.1.214) |
 | `FORCE_HYPERLINK` | 바닥글의 클릭 가능한 PR 배지 하이퍼링크(이제 터미널 지원을 자동 감지하지 못해도 렌더링됨)를 사용하지 않으려면 `0`으로 설정합니다 (v2.1.217) |
 | `ANTHROPIC_BEDROCK_SERVICE_TIER` | Bedrock 서비스 티어를 선택합니다: `default`, `flex`, 또는 `priority` (v2.1.122+) |
@@ -1140,7 +1143,7 @@ claude -p --output-format json "query"
 ---
 
 **최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.341
+**Claude Code 버전**: 2.1.346
 **출처**:
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
 - https://code.claude.com/docs/en/workflows#set-a-size-guideline
@@ -1230,4 +1233,7 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions
+- https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-346
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

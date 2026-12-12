@@ -825,7 +825,7 @@ Claude Code はコンテキストオーバーフローを防ぐため、MCP ツ�
 |------|----------|------|
 | **警告** | 10,000 トークン | 出力が大きいことを示す警告を表示 |
 | **デフォルト最大値** | 25,000 トークン | この上限を超えた出力はファイルに保存され、会話にはそのファイルパスが入る |
-| **ディスク永続化** | 50,000 文字 | 50K 文字を超えるツール結果はディスクに永続化される |
+| **ディスク永続化** | 50,000 文字 | 50K 文字を超えるツール結果はディスクに永続化される。v2.1.346 以降は、バックグラウンドの MCP ツールの結果も対象になる（changelog）。サーバーは `_meta["anthropic/maxResultSizeChars"]` で、1 つのツールのこのしきい値を最大 500,000 文字まで引き上げられる（[ドキュメント](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)） |
 
 最大出力上限は `MAX_MCP_OUTPUT_TOKENS` 環境変数で設定可能。
 
@@ -1236,4 +1236,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
+- https://code.claude.com/docs/en/changelog#2-1-346
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

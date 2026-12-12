@@ -333,7 +333,7 @@ Chạy sau khi Claude tạo tham số công cụ và trước khi xử lý. Sử
 
 **Điều khiển đầu ra:**
 - `permissionDecision`: `"allow"`, `"deny"`, `"ask"`, hoặc `"defer"`
-  - `"allow"` bỏ qua prompt quyền (trừ các công cụ yêu cầu tương tác người dùng, và các công cụ connector mà tổ chức của bạn đặt thành `ask`)
+  - `"allow"` bỏ qua prompt quyền (trừ các công cụ yêu cầu tương tác người dùng, và các công cụ connector mà tổ chức của bạn đặt thành `ask`). Từ v2.1.345, auto mode bỏ qua `"allow"` từ một hook `PreToolUse` hoặc `PermissionRequest` nằm trong một skill, command hoặc subagent; hook như vậy vẫn có thể từ chối một lệnh gọi, và `"allow"` kèm `updatedInput` vẫn hoạt động với `AskUserQuestion` và `ExitPlanMode`. Để gỡ giới hạn này cho một hook bạn tin cậy, hãy chuyển nó vào một file cài đặt ([Hook approvals in auto mode](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode))
   - `"deny"` ngăn lệnh gọi công cụ
   - `"ask"` nhắc người dùng xác nhận; prompt nêu tên plugin hoặc skill mà hook đến từ đó (v2.1.301). Ở auto mode, lệnh gọi sẽ đi tới prompt thay vì classifier, ngoại trừ việc classifier vẫn có thể từ chối các lệnh gọi bị chính các bước kiểm tra của Claude Code gắn cờ (đường dẫn được bảo vệ, lần thử lại không sandbox), và các lệnh gọi `SubagentHandback` chạy mà không có prompt — hãy trả về `"deny"` để chặn một lệnh như vậy
   - `"defer"` kết thúc turn để công cụ có thể được tiếp tục sau, và chỉ hoạt động ở chế độ không tương tác với `-p` (phiên tương tác ghi một cảnh báo vào log và bỏ qua nó); kết quả mang `stop_reason: "tool_deferred"`. `permissionDecisionReason`, `updatedInput` và `additionalContext` đều bị bỏ qua với giá trị này
@@ -750,6 +750,7 @@ Tất cả hooks nhận đầu vào JSON qua stdin:
 | `agent_type` | Tên agent (ví dụ `"Explore"` hoặc `"security-reviewer"`); chỉ có khi phiên dùng `--agent` hoặc hook chạy bên trong subagent |
 | `worktree` | Đường dẫn đến git worktree, nếu agent chạy trong một |
 | `effort.level` | (v2.1.133+) Thiết lập mức effort khi hook chạy, bao gồm mức của skill, của subagent, hoặc của `ultrathink`: `low`, `medium`, `high`, `xhigh`, hoặc `max`. Một mức bạn vừa thay đổi có thể hiện ở đây trước khi nó bắt đầu có hiệu lực |
+| `model`, `context_window.context_window_size` | (v2.1.345) Các hook công cụ, hook quyền và hook Stop cũng nhận hai trường này (lấy từ changelog; tài liệu hooks chỉ liệt kê `model` cho các hook `SessionStart`) |
 
 ### Exit Codes
 
@@ -1698,4 +1699,6 @@ Chỉnh sửa `~/.claude/settings.json` hoặc `.claude/settings.json` với c�
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/hooks#http-hook-fields
 - https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
+- https://code.claude.com/docs/en/changelog#2-1-345
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

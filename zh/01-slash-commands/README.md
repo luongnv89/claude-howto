@@ -59,7 +59,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | `/mcp` | 管理 MCP servers 和 OAuth |
 | `/memory` | 编辑 `CLAUDE.md`，切换自动记忆 |
 | `/mobile` | 生成移动端扫码二维码（别名：`/ios`、`/android`） |
-| `/model [model]` | 选择模型，并可用左右箭头调整 effort。自 v2.1.336 起，它不再列出已退役的模型（正在使用的那个除外）；自 v2.1.339 起，它在 Bedrock、Vertex 和 Foundry 上列出 Haiku 5.5（两者均来自 changelog；根据模型配置文档，在这些平台上 `haiku` 别名仍解析为 Haiku 4.5） |
+| `/model [model]` | 选择模型，并可用左右箭头调整 effort。自 v2.1.336 起，它不再列出已退役的模型（正在使用的那个除外）；自 v2.1.339 起，它在 Bedrock、Vertex 和 Foundry 上列出 Haiku 5.5（两者均来自 changelog；根据模型配置文档，在这些平台上 `haiku` 别名仍解析为 Haiku 4.5）。自 v2.1.345 起，在 Bedrock 和 Vertex 上，它还会列出比你用 `ANTHROPIC_DEFAULT_OPUS_MODEL` 等设置固定的版本更旧的版本（可用 `modelPicker` 设置你自己的列表）；在 Bedrock、Vertex 和 Foundry 上，它不再让你停留在你的账号无法使用的模型上，也不再隐藏你当前所用模型的其他版本（来自 changelog） |
 | `/output-style [name]` | 列出并切换 output style（v2.1.91 移除后，于 v2.1.269 重新加回）。不带参数时列出所有 style 并标记当前使用的那个。在 headless 和 Remote Control 会话中均可使用；选择结果保存到 `.claude/settings.local.json` |
 | `/passes` | 分享一周免费 Claude Code 使用权 |
 | `/permissions` | 查看或更新权限（别名：`/allowed-tools`） |
@@ -67,7 +67,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | `/plugin` | 管理插件 |
 | `/pr-comments [PR]` | 获取 GitHub PR 评论 |
 | `/privacy-settings` | 隐私设置（仅 Pro/Max/Ultra） |
-| `/release-notes` | 查看更新日志 |
+| `/changelog` | 浏览并搜索每个版本的更新说明（v2.1.345+）。别名：`/release-notes`，即该命令的旧名称 |
 | `/reload-plugins` | 重新加载当前插件。自 v2.1.221 起，大多数安装会立即生效，只有当安装摘要提示 `Run /reload-plugins to activate.` 时才需要执行 |
 | `/remote-control` | 从 claude.ai 进行远程控制（别名：`/rc`） |
 | `/remote-env` | 配置默认远程环境 |
@@ -97,6 +97,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | `/claude-api` | 加载 Claude API 参考，便于为项目所用语言编写代码 |
 | `/debug [description]` | 启用调试日志 |
 | `/loop [interval] [prompt]` | 按固定间隔重复运行提示词 |
+| `/eval-builder [question]` | 用你仓库过去的 bug 测试 `/code-review`，并根据结果调整 `REVIEW.md`；也可以测试 Claude Approvals 的自定义分类器。需要使用 Claude 订阅登录、Claude Code v2.1.346 或更高版本，并开启功能标志（feature flag）获取（[eval-builder 文档](https://code.claude.com/docs/en/eval-builder)） |
 | `/simplify [focus]` | 审查改动文件的代码质量 |
 
 ### 已弃用命令
@@ -123,6 +124,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 - Tab 可补全 `/model`、`/effort`、`/mcp`、`/advisor`、`/tui` 和 `/color` 的参数；在这些命令以及 `/plugin` 和 `/config` 菜单中，除非你用方向键移到某一行，否则按 Enter 会运行你输入的内容（v2.1.335）
 - 不带 server 名称的 `/mcp enable` 和 `/mcp disable` 会在终端中打开 MCP 界面；输入 `all` 可更改所有 server（v2.1.335）
 - 在终端会话中，`/plugin install` 可以接受 git 地址 —— GitHub 的 `owner/repo`、不含用户名的 `https://` 克隆 URL，或 `git@` 地址 —— 并且安装时没有确认步骤，因此请先阅读插件的源码（v2.1.337）；输入 `/plugin install <plugin>@<marketplace>`，或从该命令的建议列表中选择插件，会在用户范围（user scope）内安装，且没有确认步骤（v2.1.339）
+- `/release-notes` 现已更名为 `/changelog`，它会显示自你上次更新以来的新内容，并且可以搜索；旧名称仍然可用（v2.1.345）
 
 ## 自定义命令（现已归入 Skills）
 
@@ -576,6 +578,8 @@ allowed-tools: Bash(npm *), Bash(git *)
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/model-config#model-aliases
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/eval-builder
+- https://code.claude.com/docs/en/changelog#2-1-345
 **兼容模型**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 ---

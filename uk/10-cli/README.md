@@ -740,6 +740,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh або max (з
 | `ENABLE_TOOL_SEARCH` | Увімкнути пошук інструментів |
 | `MAX_MCP_OUTPUT_TOKENS` | Максимум токенів для виводу MCP-інструмента |
 | `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | Встановіть `1`, щоб запитувати нестиснені відповіді моделі, якщо ваш проксі залишає стиснені незавершеними. Не рекомендовано для self-hosted runner або Remote Control; ігнорується в налаштуваннях проєкту та локальних налаштуваннях (v2.1.331) |
+| `OTEL_LOG_SYSTEM_PROMPTS` | (v2.1.346) Записує кастомні та додані (append) системні промпти в span-и трасування OpenTelemetry у сесіях термінала та SDK; за замовчуванням вимкнено (за changelog; документація змінних оточення його ще не наводить) |
 
 ---
 
@@ -864,4 +865,5 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/model-config#adjust-effort-level
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/changelog#2-1-346
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

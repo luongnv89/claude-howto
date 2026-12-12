@@ -799,7 +799,7 @@ Claude Code встановлює ліміти на вивід інструмен
 |-------|-------|----------|
 | **Попередження** | 10 000 токенів | Відображається попередження про великий вивід |
 | **Максимум за замовч.** | 25 000 токенів | Більший вивід зберігається у файл, а в розмову потрапляє шлях до файлу |
-| **Збереження на диск** | 50 000 символів | Результати інструментів, що перевищують 50K символів, зберігаються на диск |
+| **Збереження на диск** | 50 000 символів | Результати інструментів, що перевищують 50K символів, зберігаються на диск; з v2.1.346 це стосується й результатів фонових інструментів MCP (changelog). Сервер може підняти поріг для окремого інструмента, до 500 000 символів, через `_meta["anthropic/maxResultSizeChars"]` ([документація](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)) |
 
 Максимальний ліміт виводу налаштовується через змінну оточення `MAX_MCP_OUTPUT_TOKENS`:
 
@@ -1207,4 +1207,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
+- https://code.claude.com/docs/en/changelog#2-1-346
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

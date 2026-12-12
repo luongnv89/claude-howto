@@ -69,7 +69,7 @@
 | `/sandbox` | Перемкнути режим пісочниці | Безпечне виконання команд |
 | `/doctor` | Запустити діагностику | Усунення неполадок |
 | `/reload-plugins` | Перезавантажити плагіни. Починаючи з v2.1.221 більшість установок активуються одразу; команда потрібна лише коли підсумок установки каже `Run /reload-plugins to activate.` | Управління плагінами |
-| `/release-notes` | Показати нотатки до релізу | Перевірка нових функцій |
+| `/changelog` | Переглянути нотатки до релізу та шукати в них (v2.1.345+; аліас `/release-notes` — стара назва команди) | Перевірка нових функцій |
 | `/remote-control` | Увімкнути віддалене керування | Віддалений доступ |
 | `/permissions` | Управління дозволами | Контроль доступу |
 | `/rename` | Перейменувати поточну сесію | Організація сесій |
@@ -555,3 +555,4 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/chrome
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/cli-reference
+- https://code.claude.com/docs/en/changelog#2-1-345

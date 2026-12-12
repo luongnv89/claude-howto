@@ -266,7 +266,7 @@ Claude がツールパラメータを生成した後、処理開始前に動作�
 
 **出力制御：**
 - `permissionDecision`: `"allow"`、`"deny"`、`"ask"`、`"defer"`
-  - `"allow"` は権限プロンプトをスキップする（ユーザー操作が必須のツール、および組織が `ask` に設定したコネクタツールを除く）
+  - `"allow"` は権限プロンプトをスキップする（ユーザー操作が必須のツール、および組織が `ask` に設定したコネクタツールを除く）。v2.1.345 以降、オートモードは、スキル、コマンド、サブエージェント内の `PreToolUse` フックまたは `PermissionRequest` フックからの `"allow"` を無視する。そうしたフックでも呼び出しを拒否することはでき、`updatedInput` を伴う `"allow"` は `AskUserQuestion` と `ExitPlanMode` では引き続き機能する。信頼できるフックについてこの制限を解除するには、そのフックを設定ファイルに移す（[Hook approvals in auto mode](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode)）
   - `"deny"` はツール呼び出しを阻止する
   - `"ask"` はユーザーに確認を求める
   - `"defer"` はターンを終了して後でツールを再開できるようにする。`-p` を使った非対話モードでのみ機能する（対話セッションでは警告をログに記録して無視する）。結果には `stop_reason: "tool_deferred"` が含まれる。この値では `permissionDecisionReason`、`updatedInput`、`additionalContext` はいずれも無視される
@@ -533,6 +533,7 @@ hooks:
 | `agent_id` | このフックを実行しているエージェントの識別子 |
 | `agent_type` | エージェント名（例：`"Explore"`、`"security-reviewer"`）。セッションが `--agent` を使う場合か、フックがサブエージェント内で発火した場合にのみ存在する |
 | `worktree` | エージェントが git ワークツリーで動作している場合のパス |
+| `model`、`context_window.context_window_size` | （v2.1.345）ツール、権限、Stop の各フックもこの 2 つのフィールドを受け取る（changelog による情報。フックのドキュメントでは、`model` は `SessionStart` フックについてのみ記載されている） |
 
 ### 終了コード
 
@@ -1416,4 +1417,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-312
 - https://code.claude.com/docs/en/hooks#http-hook-fields
 - https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
+- https://code.claude.com/docs/en/changelog#2-1-345
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

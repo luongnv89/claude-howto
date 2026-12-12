@@ -66,7 +66,7 @@ Commands là các lệnh tắt do người dùng gọi thực hiện các hành 
 | `/vim` | Bật/tắt vim mode | Chỉnh sửa kiểu Vim |
 | `/doctor` | Chạy chẩn đoán | Khắc phục sự cố |
 | `/reload-plugins` | Tải lại plugins đã cài đặt. Từ v2.1.221, hầu hết các lần cài đặt kích hoạt ngay; chỉ cần khi bản tóm tắt cài đặt hiển thị `Run /reload-plugins to activate.` | Quản lý plugin |
-| `/release-notes` | Hiển thị release notes | Kiểm tra tính năng mới |
+| `/changelog` | Duyệt và tìm kiếm release notes (v2.1.345+; bí danh `/release-notes`, tên cũ của lệnh) | Kiểm tra tính năng mới |
 | `/remote-control` | Bật điều khiển từ xa | Truy cập từ xa |
 | `/permissions` | Quản lý permissions | Kiểm soát truy cập |
 | `/rename` | Đổi tên session hiện tại | Tổ chức sessions |
@@ -545,3 +545,4 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/chrome
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/cli-reference
+- https://code.claude.com/docs/en/changelog#2-1-345

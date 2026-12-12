@@ -301,7 +301,7 @@ Claude Code چندین زیرایجنت داخلی دارد که همیشه در
 |----------|-------|
 | **مدل** | از والد به ارث می‌برد |
 | **ابزارها** | Read, Glob, Grep, Bash |
-| **هدف** | در حالت برنامه به‌صورت خودکار برای پژوهش کدبیس استفاده می‌شود |
+| **هدف** | طراحی برنامه‌های پیاده‌سازی. Claude می‌تواند در حالت برنامه از آن استفاده کند؛ از v2.1.345 به بعد، Claude خودش تصمیم می‌گیرد که در آنجا از ایجنت‌های Explore و Plan استفاده کند یا نه (changelog) |
 
 **زمان استفاده**: وقتی Claude باید پیش از ارائهٔ برنامه، کدبیس را درک کند.
 
@@ -1354,8 +1354,8 @@ graph TD
 
 ---
 
-**آخرین به‌روزرسانی**: ۲۱ نوامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.330
+**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.346
 **منابع**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1396,4 +1396,6 @@ graph TD
 - https://code.claude.com/docs/en/changelog#2-1-317
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/sub-agents#built-in-subagents
+- https://code.claude.com/docs/en/changelog#2-1-345
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

@@ -335,7 +335,7 @@ Claude가 도구 매개변수를 만든 뒤, 처리하기 전에 실행됩니다
 
 **출력 제어:**
 - `permissionDecision`: `"allow"`, `"deny"`, `"ask"`, `"defer"`
-  - `"allow"`는 권한 프롬프트를 건너뜁니다(사용자 상호 작용이 필요한 도구와 조직에서 `ask`로 설정한 커넥터 도구는 제외)
+  - `"allow"`는 권한 프롬프트를 건너뜁니다(사용자 상호 작용이 필요한 도구와 조직에서 `ask`로 설정한 커넥터 도구는 제외). v2.1.345부터 자동 모드는 스킬, 명령어 또는 서브에이전트에 있는 `PreToolUse` 또는 `PermissionRequest` 훅의 `"allow"`를 무시합니다. 이런 훅도 호출을 거부할 수는 있으며, `updatedInput`이 포함된 `"allow"`는 `AskUserQuestion`과 `ExitPlanMode`에서 계속 작동합니다. 신뢰하는 훅에 대해 이 제한을 해제하려면 해당 훅을 설정 파일로 옮기십시오([자동 모드에서의 훅 승인](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode))
   - `"deny"`는 도구 호출을 막습니다
   - `"ask"`는 사용자에게 확인을 요청하며, 프롬프트에 훅이 속한 플러그인이나 스킬의 이름이 표시됩니다(v2.1.301)
   - `"defer"`는 나중에 도구를 재개할 수 있도록 턴을 종료하며, `-p`를 사용한 비대화형 모드에서만 동작합니다(대화형 세션에서는 경고를 기록하고 무시합니다). 결과에는 `stop_reason: "tool_deferred"`가 포함됩니다. 이 값에서는 `permissionDecisionReason`, `updatedInput`, `additionalContext`가 모두 무시됩니다
@@ -752,6 +752,7 @@ hooks:
 | `agent_type` | 에이전트 이름(예: `"Explore"` 또는 `"security-reviewer"`)입니다. 세션이 `--agent`를 사용하거나 훅이 서브에이전트 안에서 실행될 때만 존재합니다 |
 | `worktree` | 에이전트가 git 워크트리에서 실행 중인 경우 해당 워크트리 경로 |
 | `effort.level` | (v2.1.133+) 활성 effort 수준: `low`, `medium`, `high`, `xhigh`, `max` |
+| `model`, `context_window.context_window_size` | (v2.1.345) 도구, 권한, Stop 훅도 이 두 필드를 받습니다 (변경 로그 기준이며, 훅 문서에는 `model`이 `SessionStart` 훅에만 나열되어 있음) |
 
 ### 종료 코드
 
@@ -1691,4 +1692,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/hooks#http-hook-fields
 - https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
+- https://code.claude.com/docs/en/changelog#2-1-345
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
