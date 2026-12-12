@@ -232,12 +232,14 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | Cờ | Mô Tả | Ví Dụ |
 |------|-------------|---------|
 | `--tools` | Giới hạn các công cụ tích hợp sẵn có thể dùng | `claude -p --tools "Bash,Edit,Read" "query"` |
-| `--allowedTools` | Các công cụ thực thi mà không cần hỏi | `"Bash(git log:*)" "Read"` |
+| `--allowedTools` | Các công cụ thực thi mà không cần hỏi | `"Bash(git log:*)"` |
 | `--disallowedTools` | Các công cụ bị gỡ khỏi ngữ cảnh | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | Bỏ qua mọi lời hỏi quyền | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | Bắt đầu ở chế độ quyền được chỉ định | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | Công cụ MCP trả lời các lời hỏi quyền ở chế độ print; truyền tên đầy đủ `mcp__<server>__<tool>` của nó, từ một server mà lần chạy có tải | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--permission-prompts` | (v2.1.259) Ai trả lời các lời hỏi quyền ở chế độ print. Mặc định `host` gửi chúng đến host Agent SDK hoặc công cụ `--permission-prompt-tool`; truyền `none` khi không ai có thể trả lời và Claude Code sẽ từ chối chúng | `claude -p --permission-prompts none "query"` |
+
+> **Một giá trị cho mỗi danh sách**: truyền nhiều tên công cụ cho `--allowedTools` hoặc `--tools` dưới dạng một giá trị phân tách bằng dấu phẩy, như [tài liệu headless](https://code.claude.com/docs/en/headless#auto-approve-tools) minh họa với `--allowedTools "Read,Edit,Bash"` (changelog 2.1.333: một số danh sách được truyền dưới dạng nhiều giá trị sẽ làm dừng việc khởi chạy; hãy đặt danh sách trong một giá trị. Ví dụ của chính [CLI reference](https://code.claude.com/docs/en/cli-reference#cli-flags) vẫn truyền nhiều giá trị.)
 
 > **Cập nhật v2.1.111**: `--enable-auto-mode` đã bị gỡ; chế độ auto giờ nằm trong vòng `Shift+Tab` theo mặc định — dùng `--permission-mode auto` để khởi động thẳng vào chế độ này.
 
@@ -264,8 +266,8 @@ claude --permission-mode plan "review this codebase"
 # Chỉ giới hạn ở các công cụ an toàn
 claude --tools "Read,Grep,Glob" -p "find all TODO comments"
 
-# Cho phép các lệnh git cụ thể mà không cần hỏi
-claude --allowedTools "Bash(git status:*)" "Bash(git log:*)"
+# Cho phép một lệnh git cụ thể mà không cần hỏi (một quy tắc cho mỗi giá trị; liệt kê nhiều quy tắc trong permissions.allow trong settings)
+claude --allowedTools "Bash(git log:*)"
 
 # Chặn các thao tác nguy hiểm
 claude --disallowedTools "Bash(rm -rf:*)" "Bash(git push --force:*)"
@@ -752,7 +754,7 @@ claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
 
 # Tự động hóa có giới hạn
 claude -p --max-turns 2 \
-  --allowedTools "Read" "Glob" \
+  --allowedTools "Read,Glob" \
   "find all hardcoded credentials"
 ```
 

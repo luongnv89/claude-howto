@@ -189,11 +189,13 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | フラグ | 説明 | 例 |
 |------|------|-----|
 | `--tools` | 利用可能な組み込みツールを制限 | `claude -p --tools "Bash,Edit,Read" "query"` |
-| `--allowedTools` | 確認なしで実行できるツール | `"Bash(git log:*)" "Read"` |
+| `--allowedTools` | 確認なしで実行できるツール | `"Bash(git log:*)"` |
 | `--disallowedTools` | コンテキストから除外するツール | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | 全ての権限プロンプトをスキップ | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | 指定した権限モードで開始 | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | 権限処理用の MCP ツール | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
+
+> **リストは 1 つの値で渡す**: `--allowedTools` や `--tools` に複数のツール名を渡すときは、[ヘッドレスのドキュメント](https://code.claude.com/docs/en/headless#auto-approve-tools)が `--allowedTools "Read,Edit,Bash"` で示しているように、カンマ区切りの 1 つの値として渡す（changelog 2.1.333: 複数の値として渡した一部のリストは起動を止めるため、リストは 1 つの値にまとめる。[CLI リファレンス](https://code.claude.com/docs/en/cli-reference#cli-flags)自身の例ではまだ複数の値を渡している。）
 
 > **Glob / Grep 注記（v2.1.113+）**: ネイティブな macOS／Linux ビルドでは、`Glob` と `Grep` は独立したファーストクラスツールではなく、Bash ツール経由で呼び出される組み込みの `bfs` および `ugrep` バイナリとして提供される。Windows 版および npm バンドル（JS）版では引き続きスタンドアロンツールとして公開される。サブエージェントの `allowedTools` ／ `disallowedTools` リストでは、バックエンド側の置換は透過的なため、どのプラットフォームでも設定では引き続き `Glob` ／ `Grep` を参照すればよい。
 
@@ -208,8 +210,8 @@ claude --permission-mode plan "review this codebase"
 # 安全なツールのみに制限
 claude --tools "Read,Grep,Glob" -p "find all TODO comments"
 
-# 特定の git コマンドを確認なしで許可
-claude --allowedTools "Bash(git status:*)" "Bash(git log:*)"
+# 特定の git コマンドを確認なしで許可（1 つの値に 1 つのルール。複数指定する場合は設定の permissions.allow に列挙する）
+claude --allowedTools "Bash(git log:*)"
 
 # 危険な操作をブロック
 claude --disallowedTools "Bash(rm -rf:*)" "Bash(git push --force:*)"
@@ -627,7 +629,7 @@ claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
 
 # 制限付き自動化
 claude -p --max-turns 2 \
-  --allowedTools "Read" "Glob" \
+  --allowedTools "Read,Glob" \
   "find all hardcoded credentials"
 ```
 

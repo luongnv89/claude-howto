@@ -1017,6 +1017,8 @@ claude plugin install plugin-name@marketplace-name
 v2.1.221 이전에는 `/reload-plugins`를 실행하거나 재시작하기 전까지 현재 세션에서
 설치가 적용되지 않았으므로, 오래된 가이드는 이 단계를 무조건 필요한 것으로 설명합니다.
 
+셸에서 설치한 플러그인의 경우 [플러그인 설치 문서](https://code.claude.com/docs/en/plugins/install#install-from-your-shell)는 새 세션을 시작하거나 이미 열려 있는 세션에서 `/reload-plugins`를 실행하라고 안내합니다. 변경 로그 v2.1.339는 이제 열려 있는 세션이 `/reload-plugins`를 요청하거나 기다리지 않고 새로 설치된 플러그인을 스스로 로드한다고 기재합니다.
+
 ### 활성화 / 비활성화(범위 자동 감지)
 ```bash
 /plugin enable plugin-name

@@ -1012,6 +1012,8 @@ the install summary:
 Before v2.1.221, no install took effect in the current session until you ran
 `/reload-plugins` or restarted, so older guides describe that step as unconditional.
 
+For a plugin installed from your shell, the [plugin install docs](https://code.claude.com/docs/en/plugins/install#install-from-your-shell) say to start a new session or run `/reload-plugins` in a session that's already open; changelog v2.1.339 says open sessions now load newly installed plugins on their own, instead of asking or waiting for `/reload-plugins`.
+
 ### Enable / Disable (with auto-detected scope)
 ```bash
 /plugin enable plugin-name

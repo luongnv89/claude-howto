@@ -693,6 +693,8 @@ claude plugin install plugin-name@marketplace-name
 
 在 v2.1.221 之前，任何安装都要等到你运行 `/reload-plugins` 或重启后才会在当前会话中生效。
 
+对于从 shell 安装的插件，[插件安装文档](https://code.claude.com/docs/en/plugins/install#install-from-your-shell)建议启动新会话，或在已打开的会话中运行 `/reload-plugins`；changelog v2.1.339 则称已打开的会话现在会自行加载新安装的插件，不再提示或等待 `/reload-plugins`。
+
 ### 启用 / 禁用（自动检测作用域）
 ```bash
 /plugin enable plugin-name

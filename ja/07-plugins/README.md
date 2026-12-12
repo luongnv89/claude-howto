@@ -771,6 +771,8 @@ claude plugin install plugin-name@marketplace-name
 
 v2.1.221 より前は、`/reload-plugins` を実行するか再起動するまで、どのインストールも現在のセッションには反映されなかった。
 
+シェルからインストールしたプラグインについて、[プラグインのインストールのドキュメント](https://code.claude.com/docs/en/plugins/install#install-from-your-shell)では新しいセッションを開始するか、すでに開いているセッションで `/reload-plugins` を実行するよう案内している。一方 changelog v2.1.339 では、開いているセッションが `/reload-plugins` を求めたり待ったりせず、新たにインストールされたプラグインを自動で読み込むようになったとしている。
+
 ### 有効化 / 無効化（スコープは自動検出）
 ```bash
 /plugin enable plugin-name

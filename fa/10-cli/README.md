@@ -232,12 +232,14 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | پرچم | توضیح | مثال |
 |------|-------------|---------|
 | `--tools` | محدود کردن ابزارهای داخلی موجود | `claude -p --tools "Bash,Edit,Read" "query"` |
-| `--allowedTools` | ابزارهایی که بدون پرسش اجرا می‌شوند | `"Bash(git log:*)" "Read"` |
+| `--allowedTools` | ابزارهایی که بدون پرسش اجرا می‌شوند | `"Bash(git log:*)"` |
 | `--disallowedTools` | ابزارهای حذف‌شده از زمینه | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | رد کردن همه پرامپت‌های مجوز | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | شروع در حالت مجوز مشخص‌شده | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | ابزار MCPی که در حالت چاپ به پرامپت‌های مجوز پاسخ می‌دهد؛ نام کامل `mcp__<server>__<tool>` آن را بدهید، از سروری که اجرا آن را بارگذاری می‌کند | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--permission-prompts` | (نسخه 2.1.259) چه کسی در حالت چاپ به پرامپت‌های مجوز پاسخ می‌دهد. پیش‌فرض `host` آن‌ها را به میزبان Agent SDK یا ابزار `--permission-prompt-tool` می‌فرستد؛ وقتی هیچ‌کس نمی‌تواند پاسخ دهد `none` بدهید تا Claude Code خودش آن‌ها را رد کند | `claude -p --permission-prompts none "query"` |
+
+> **یک مقدار برای هر فهرست**: چند نام ابزار را به‌صورت یک مقدار جداشده با کاما به `--allowedTools` یا `--tools` بدهید، همان‌طور که [مستندات headless](https://code.claude.com/docs/en/headless#auto-approve-tools) با `--allowedTools "Read,Edit,Bash"` نشان می‌دهند (changelog 2.1.333: برخی فهرست‌هایی که به‌صورت چند مقدار داده شوند جلوی اجرا را می‌گیرند؛ فهرست را در یک مقدار بگذارید. مثال خود [مرجع CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) هنوز چند مقدار می‌دهد.)
 
 > **به‌روزرسانی نسخه 2.1.111**: `--enable-auto-mode` حذف شد؛ حالت auto اکنون به‌طور پیش‌فرض در چرخه `Shift+Tab` است — برای شروع مستقیم در آن از `--permission-mode auto` استفاده کنید.
 
@@ -264,8 +266,8 @@ claude --permission-mode plan "review this codebase"
 # محدود کردن به ابزارهای ایمن
 claude --tools "Read,Grep,Glob" -p "find all TODO comments"
 
-# اجازه دادن به دستورهای مشخص git بدون پرسش
-claude --allowedTools "Bash(git status:*)" "Bash(git log:*)"
+# اجازه دادن به یک دستور مشخص git بدون پرسش (یک قاعده برای هر مقدار؛ چند قاعده را در permissions.allow در تنظیمات فهرست کنید)
+claude --allowedTools "Bash(git log:*)"
 
 # مسدود کردن عملیات خطرناک
 claude --disallowedTools "Bash(rm -rf:*)" "Bash(git push --force:*)"
@@ -752,7 +754,7 @@ claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
 
 # خودکارسازی محدود
 claude -p --max-turns 2 \
-  --allowedTools "Read" "Glob" \
+  --allowedTools "Read,Glob" \
   "find all hardcoded credentials"
 ```
 

@@ -235,12 +235,14 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | Flag | Description | Example |
 |------|-------------|---------|
 | `--tools` | 사용 가능한 내장 도구를 제한합니다 | `claude -p --tools "Bash,Edit,Read" "query"` |
-| `--allowedTools` | 프롬프트 없이 실행되는 도구 | `"Bash(git log:*)" "Read"` |
+| `--allowedTools` | 프롬프트 없이 실행되는 도구 | `"Bash(git log:*)"` |
 | `--disallowedTools` | 컨텍스트에서 제거된 도구 | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | 모든 권한 프롬프트를 건너뜁니다 | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | 지정된 권한 모드에서 시작합니다 | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | 인쇄 모드에서 권한 프롬프트에 응답하는 MCP 도구. 실행에서 로드하는 서버의 전체 `mcp__<server>__<tool>` 이름을 전달합니다 | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--permission-prompts` | (v2.1.259) 인쇄 모드에서 권한 프롬프트에 누가 응답할지 지정합니다. 기본값 `host`는 Agent SDK 호스트 또는 `--permission-prompt-tool` 도구로 보냅니다. 응답할 주체가 없으면 `none`을 전달하며, 이 경우 Claude Code가 프롬프트를 거부합니다 | `claude -p --permission-prompts none "query"` |
+
+> **목록은 값 하나로**: `--allowedTools` 또는 `--tools`에 여러 도구 이름을 전달할 때는 [헤드리스 문서](https://code.claude.com/docs/en/headless#auto-approve-tools)가 `--allowedTools "Read,Edit,Bash"`로 보여 주는 것처럼 쉼표로 구분한 값 하나로 전달하십시오(변경 로그 2.1.333: 여러 값으로 전달한 일부 목록은 실행을 중단시키므로 목록을 값 하나에 넣으십시오. [CLI 참조](https://code.claude.com/docs/en/cli-reference#cli-flags)의 자체 예시는 여전히 여러 값을 전달합니다.)
 
 > **v2.1.111 업데이트**: `--enable-auto-mode`는 제거되었습니다. 이제 자동 모드는 기본적으로 `Shift+Tab` 순환에 포함되며, 바로 자동 모드로 시작하려면 `--permission-mode auto`를 사용하십시오.
 
@@ -267,8 +269,8 @@ claude --permission-mode plan "review this codebase"
 # 안전한 도구로만 제한
 claude --tools "Read,Grep,Glob" -p "find all TODO comments"
 
-# 프롬프트 없이 특정 git 명령 허용
-claude --allowedTools "Bash(git status:*)" "Bash(git log:*)"
+# 프롬프트 없이 특정 git 명령 하나 허용 (값 하나당 규칙 하나; 여러 개는 설정의 permissions.allow에 나열)
+claude --allowedTools "Bash(git log:*)"
 
 # 위험한 작업 차단
 claude --disallowedTools "Bash(rm -rf:*)" "Bash(git push --force:*)"
@@ -755,7 +757,7 @@ claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
 
 # 제한된 자동화
 claude -p --max-turns 2 \
-  --allowedTools "Read" "Glob" \
+  --allowedTools "Read,Glob" \
   "find all hardcoded credentials"
 ```
 

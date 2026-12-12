@@ -173,12 +173,14 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | Прапорець | Опис | Приклад |
 |-----------|------|---------|
 | `--tools` | Обмежити доступні вбудовані інструменти | `claude -p --tools "Bash,Edit,Read" "query"` |
-| `--allowedTools` | Інструменти, що виконуються без запиту дозволу | `"Bash(git log:*)" "Read"` |
+| `--allowedTools` | Інструменти, що виконуються без запиту дозволу | `"Bash(git log:*)"` |
 | `--disallowedTools` | Інструменти, видалені з контексту | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | Пропустити всі запити дозволів | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | Починати у вказаному режимі дозволів | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | MCP-інструмент для обробки дозволів | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--enable-auto-mode` | Розблокувати auto permission mode | `claude --enable-auto-mode` |
+
+> **Одне значення на список**: передавайте кілька назв інструментів у `--allowedTools` або `--tools` одним значенням через кому, як показує [документація headless-режиму](https://code.claude.com/docs/en/headless#auto-approve-tools) з `--allowedTools "Read,Edit,Bash"` (changelog 2.1.333: деякі списки, передані кількома значеннями, зупиняють запуск; передавайте список одним значенням. Власний приклад у [довіднику CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) досі передає кілька значень.)
 
 ### Приклади дозволів
 
@@ -189,8 +191,8 @@ claude --permission-mode plan "review this codebase"
 # Обмеження до безпечних інструментів
 claude --tools "Read,Grep,Glob" -p "find all TODO comments"
 
-# Дозволити конкретні git-команди без запитів
-claude --allowedTools "Bash(git status:*)" "Bash(git log:*)"
+# Дозволити конкретну git-команду без запитів (одне правило на значення; кілька перелічіть у permissions.allow у налаштуваннях)
+claude --allowedTools "Bash(git log:*)"
 
 # Заблокувати небезпечні операції
 claude --disallowedTools "Bash(rm -rf:*)" "Bash(git push --force:*)"
@@ -601,7 +603,7 @@ claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
 
 # Обмежена автоматизація
 claude -p --max-turns 2 \
-  --allowedTools "Read" "Glob" \
+  --allowedTools "Read,Glob" \
   "find all hardcoded credentials"
 ```
 

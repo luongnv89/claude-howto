@@ -232,12 +232,14 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | Flag | Description | Example |
 |------|-------------|---------|
 | `--tools` | Restrict available built-in tools | `claude -p --tools "Bash,Edit,Read" "query"` |
-| `--allowedTools` | Tools that execute without prompting | `"Bash(git log:*)" "Read"` |
+| `--allowedTools` | Tools that execute without prompting | `"Bash(git log:*)"` |
 | `--disallowedTools` | Tools removed from context | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | Skip all permission prompts | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | Begin in specified permission mode | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | MCP tool that answers permission prompts in print mode; pass its full `mcp__<server>__<tool>` name, from a server the run loads | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--permission-prompts` | (v2.1.259) Who answers permission prompts in print mode. Default `host` sends them to the Agent SDK host or the `--permission-prompt-tool` tool; pass `none` when nobody can answer and Claude Code denies them instead | `claude -p --permission-prompts none "query"` |
+
+> **One value per list**: pass several tool names to `--allowedTools` or `--tools` as one comma-separated value, as the [headless docs](https://code.claude.com/docs/en/headless#auto-approve-tools) show with `--allowedTools "Read,Edit,Bash"` (changelog 2.1.333: some lists given as several values stop the launch; put the list in one value. The [CLI reference](https://code.claude.com/docs/en/cli-reference#cli-flags)'s own example still passes several values.)
 
 > **v2.1.111 update**: `--enable-auto-mode` was removed; auto mode is now in the `Shift+Tab` cycle by default — use `--permission-mode auto` to start in it directly.
 
@@ -266,8 +268,8 @@ claude --permission-mode plan "review this codebase"
 # Restrict to safe tools only
 claude --tools "Read,Grep,Glob" -p "find all TODO comments"
 
-# Allow specific git commands without prompts
-claude --allowedTools "Bash(git status:*)" "Bash(git log:*)"
+# Allow a specific git command without prompts (one rule per value; list several in permissions.allow in settings)
+claude --allowedTools "Bash(git log:*)"
 
 # Block dangerous operations
 claude --disallowedTools "Bash(rm -rf:*)" "Bash(git push --force:*)"
@@ -757,7 +759,7 @@ claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
 
 # Restricted automation
 claude -p --max-turns 2 \
-  --allowedTools "Read" "Glob" \
+  --allowedTools "Read,Glob" \
   "find all hardcoded credentials"
 ```
 

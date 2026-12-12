@@ -1012,6 +1012,8 @@ bản tóm tắt cài đặt:
 Trước v2.1.221, không lần cài đặt nào có hiệu lực trong phiên hiện tại cho đến khi bạn chạy
 `/reload-plugins` hoặc khởi động lại, nên các hướng dẫn cũ mô tả bước đó như bắt buộc.
 
+Với plugin được cài từ shell, [tài liệu cài đặt plugin](https://code.claude.com/docs/en/plugins/install#install-from-your-shell) ghi rằng hãy khởi động một phiên mới hoặc chạy `/reload-plugins` trong một phiên đang mở; changelog v2.1.339 ghi rằng các phiên đang mở giờ tự tải các plugin mới được cài, thay vì hỏi hoặc chờ `/reload-plugins`.
+
 ### Bật / Tắt (với phạm vi tự phát hiện) / Enable / Disable (with auto-detected scope)
 ```bash
 /plugin enable plugin-name
