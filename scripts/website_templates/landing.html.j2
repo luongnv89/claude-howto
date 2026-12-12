@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="{{ lang | default('en') }}" dir="{{ dir | default('ltr') }}" class="no-js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{{ site_title }} — Master Claude Code in a Weekend</title>
+  <title>{{ site_title }} — {{ site_subtitle if lang == 'ar' else 'Master Claude Code in a Weekend' }}</title>
   <meta
     name="description"
-    content="Go from typing claude to orchestrating agents, hooks, skills, and MCP servers — visual tutorials, copy-paste templates, and a guided learning path for Claude Code."
+    content="{% if lang == 'ar' %}ابدأ من كتابة أمر claude إلى تنسيق الوكلاء والخطافات والمهارات وخوادم MCP — دروس مرئية وقوالب جاهزة ومسار تعلم موجه لـ Claude Code.{% else %}Go from typing claude to orchestrating agents, hooks, skills, and MCP servers — visual tutorials, copy-paste templates, and a guided learning path for Claude Code.{% endif %}"
   />
   <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7" />
@@ -34,7 +34,7 @@
   <script src="assets/landing.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#roadmap">Skip to the roadmap</a>
+  <a class="skip-link" href="#roadmap">{% if lang == 'ar' %}تخطي إلى مسار التعلم{% else %}Skip to the roadmap{% endif %}</a>
 
   {# ============ Sticky nav ============ #}
   <header class="nav" id="top">
@@ -54,14 +54,14 @@
         />
       </a>
       <nav class="nav-links" id="nav-menu" aria-label="Primary">
-        <a href="#why">Why</a>
-        <a href="#vs-docs">vs&nbsp;Docs</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="{{ guide_url }}">Guide</a>
+        <a href="#why">{% if lang == 'ar' %}لماذا الدليل{% else %}Why{% endif %}</a>
+        <a href="#vs-docs">{% if lang == 'ar' %}مقارنة بالوثائق{% else %}vs&nbsp;Docs{% endif %}</a>
+        <a href="#roadmap">{% if lang == 'ar' %}المسار{% else %}Roadmap{% endif %}</a>
+        <a href="{{ guide_url }}">{% if lang == 'ar' %}الدليل{% else %}Guide{% endif %}</a>
         <a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm nav-cta" href="#roadmap">Start learning</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="#roadmap">{% if lang == 'ar' %}ابدأ التعلم{% else %}Start learning{% endif %}</a>
         <button
           class="theme-toggle"
           id="theme-toggle"
@@ -99,33 +99,33 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="eyebrow-row reveal" style="--d: 0s">
-            <p class="eyebrow">~/claude-howto · a weekend curriculum</p>
-            {% if version %}<span class="version-pill">Synced to v{{ version }}</span>{% endif %}
+            <p class="eyebrow" dir="ltr">~/claude-howto · {{ 'منهج عطلة نهاية الأسبوع' if lang == 'ar' else 'a weekend curriculum' }}</p>
+            {% if version %}<span class="version-pill">{% if lang == 'ar' %}محدّث إلى v{{ version }}{% else %}Synced to v{{ version }}{% endif %}</span>{% endif %}
           </div>
           <h1 class="hero-title reveal" style="--d: 0.08s">
-            Master <em>Claude&nbsp;Code</em><br />in a Weekend
+            {% if lang == 'ar' %}أتقن <em>Claude&nbsp;Code</em><br />خلال عطلة نهاية الأسبوع{% else %}Master <em>Claude&nbsp;Code</em><br />in a Weekend{% endif %}
           </h1>
           <p class="hero-sub reveal" style="--d: 0.16s">
-            Go from typing <code>claude</code> to orchestrating agents, hooks,
+            {% if lang == 'ar' %}ابدأ من كتابة أمر <code>claude</code> إلى تنسيق الوكلاء والخطافات والمهارات وخوادم MCP — مع دروس مرئية، وقوالب جاهزة للنسخ واللصق، ومسار تعلم موجّه.{% else %}Go from typing <code>claude</code> to orchestrating agents, hooks,
             skills, and MCP servers — with visual tutorials, copy&#8209;paste
-            templates, and a guided learning path.
+            templates, and a guided learning path.{% endif %}
           </p>
           <div class="hero-cta reveal" style="--d: 0.24s">
-            <a class="btn btn-primary" href="#roadmap">Start the roadmap</a>
-            <a class="btn btn-ghost" href="{{ guide_url }}">Read the guide</a>
+            <a class="btn btn-primary" href="#roadmap">{% if lang == 'ar' %}ابدأ مسار التعلم{% else %}Start the roadmap{% endif %}</a>
+            <a class="btn btn-ghost" href="{{ guide_url }}">{% if lang == 'ar' %}اقرأ الدليل{% else %}Read the guide{% endif %}</a>
           </div>
           <dl class="hero-stats reveal" style="--d: 0.32s">
             <div class="stat">
-              <dt>Modules</dt>
+              <dt>{% if lang == 'ar' %}الوحدات{% else %}Modules{% endif %}</dt>
               <dd>{{ module_count }}</dd>
             </div>
             <div class="stat">
-              <dt>Time</dt>
-              <dd>11–13&nbsp;h</dd>
+              <dt>{% if lang == 'ar' %}المدة{% else %}Time{% endif %}</dt>
+              <dd>{% if lang == 'ar' %}11–13&nbsp;ساعة{% else %}11–13&nbsp;h{% endif %}</dd>
             </div>
             <div class="stat">
-              <dt>Languages</dt>
-              <dd>6</dd>
+              <dt>{% if lang == 'ar' %}اللغات{% else %}Languages{% endif %}</dt>
+              <dd>7</dd>
             </div>
           </dl>
         </div>
@@ -133,6 +133,7 @@
         <div
           class="hero-term reveal"
           style="--d: 0.2s"
+          dir="ltr"
           role="img"
           aria-label="Terminal recording of a short Claude Code session: launching claude, running /init and /self-assessment, a hook firing, and a subagent delegating work"
         >
@@ -162,8 +163,8 @@
 
     {# ============ Why / value ============ #}
     <section class="section" id="why">
-      <p class="kicker reveal">Why this guide</p>
-      <h2 class="section-title reveal">The docs tell you <em>what</em>.<br />This shows you <em>how</em>.</h2>
+      <p class="kicker reveal">{% if lang == 'ar' %}لماذا هذا الدليل{% else %}Why this guide{% endif %}</p>
+      <h2 class="section-title reveal">{% if lang == 'ar' %}الوثائق تشرح لك <em>ماذا</em>.<br />وهذا الدليل يريك <em>كيف</em>.{% else %}The docs tell you <em>what</em>.<br />This shows you <em>how</em>.{% endif %}</h2>
       <div class="cards">
         <article class="card reveal">
           <div class="card-glyph" aria-hidden="true">
@@ -173,10 +174,10 @@
               <path d="M10 6.5h4a3 3 0 0 1 3 3V14M14 17.5h-4a3 3 0 0 1-3-3V10" />
             </svg>
           </div>
-          <h3>Visual by default</h3>
+          <h3>{% if lang == 'ar' %}بصري بطبيعته{% else %}Visual by default{% endif %}</h3>
           <p>
-            Mermaid diagrams show how each feature works under the hood — so
-            you understand <em>why</em>, not just <em>how</em>.
+            {% if lang == 'ar' %}مخططات Mermaid توضّح كيف يعمل كل نظام من الداخل — لتفهم <em>لماذا</em> وليس فقط <em>كيف</em>.{% else %}Mermaid diagrams show how each feature works under the hood — so
+            you understand <em>why</em>, not just <em>how</em>.{% endif %}
           </p>
         </article>
         <article class="card reveal" style="--d: 0.08s">
@@ -186,10 +187,10 @@
               <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
             </svg>
           </div>
-          <h3>Copy-paste templates</h3>
+          <h3>{% if lang == 'ar' %}قوالب جاهزة للنسخ واللصق{% else %}Copy-paste templates{% endif %}</h3>
           <p>
-            Production-ready slash commands, CLAUDE.md files, hook scripts, MCP
-            configs and plugin bundles — drop them into your project today.
+            {% if lang == 'ar' %}أوامر slash وملفات CLAUDE.md وسكربتات hooks وإعدادات MCP وحزم plugins جاهزة للإنتاج — أضفها لمشروعك اليوم.{% else %}Production-ready slash commands, CLAUDE.md files, hook scripts, MCP
+            configs and plugin bundles — drop them into your project today.{% endif %}
           </p>
         </article>
         <article class="card reveal" style="--d: 0.16s">
@@ -201,10 +202,10 @@
               <path d="M8.5 19H15" stroke-dasharray="2 2.6" />
             </svg>
           </div>
-          <h3>A guided path</h3>
+          <h3>{% if lang == 'ar' %}مسار تعلم موجّه{% else %}A guided path{% endif %}</h3>
           <p>
-            Ten modules in the order a learner needs them — beginner to power
-            user in 11–13 hours. No more guessing what to learn next.
+            {% if lang == 'ar' %}عشر وحدات بالترتيب الذي يحتاجه المتعلم — من المبتدئ إلى المستخدم المحترف خلال 11–13 ساعة دون حيرة.{% else %}Ten modules in the order a learner needs them — beginner to power
+            user in 11–13 hours. No more guessing what to learn next.{% endif %}
           </p>
         </article>
         <article class="card reveal" style="--d: 0.24s">
@@ -214,10 +215,10 @@
               <circle cx="12" cy="12" r="9" />
             </svg>
           </div>
-          <h3>Self-assessment built in</h3>
+          <h3>{% if lang == 'ar' %}تقييم ذاتي مدمج{% else %}Self-assessment built in{% endif %}</h3>
           <p>
-            Run <code>/self-assessment</code> or <code>/lesson-quiz</code> inside
-            Claude Code to find your gaps and get a personalized path.
+            {% if lang == 'ar' %}شغّل <code>/self-assessment</code> أو <code>/lesson-quiz</code> داخل Claude Code لاكتشاف ثغراتك وبناء مسار مخصص لك.{% else %}Run <code>/self-assessment</code> or <code>/lesson-quiz</code> inside
+            Claude Code to find your gaps and get a personalized path.{% endif %}
           </p>
         </article>
       </div>
@@ -225,59 +226,60 @@
 
     {# ============ Docs vs guide ============ #}
     <section class="section" id="vs-docs">
-      <p class="kicker reveal">Official docs vs this guide</p>
-      <h2 class="section-title reveal">Different jobs, same tool</h2>
+      <p class="kicker reveal">{% if lang == 'ar' %}الوثائق الرسمية مقابل هذا الدليل{% else %}Official docs vs this guide{% endif %}</p>
+      <h2 class="section-title reveal">{% if lang == 'ar' %}مهام مختلفة، لنفس الأداة{% else %}Different jobs, same tool{% endif %}</h2>
       <p class="section-sub reveal">
-        This guide complements the
+        {% if lang == 'ar' %}هذا الدليل يكمّل <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">الوثائق الرسمية</a> — هي المرجع، وهذا هو المنهج العملي.{% else %}This guide complements the
         <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener noreferrer">official docs</a>
-        — they are the reference; this is the curriculum.
+        — they are the reference; this is the curriculum.{% endif %}
       </p>
       <div class="versus reveal">
         <div class="versus-head" role="presentation">
           <span></span>
-          <span class="v-docs">Official docs</span>
-          <span class="v-guide">This guide</span>
+          <span class="v-docs">{% if lang == 'ar' %}الوثائق الرسمية{% else %}Official docs{% endif %}</span>
+          <span class="v-guide">{% if lang == 'ar' %}هذا الدليل{% else %}This guide{% endif %}</span>
         </div>
         <div class="versus-row">
-          <span class="v-label">Format</span>
-          <span class="v-docs">Reference documentation</span>
-          <span class="v-guide">Visual tutorials with Mermaid diagrams</span>
+          <span class="v-label">{% if lang == 'ar' %}الشكل{% else %}Format{% endif %}</span>
+          <span class="v-docs">{% if lang == 'ar' %}توثيق مرجعي{% else %}Reference documentation{% endif %}</span>
+          <span class="v-guide">{% if lang == 'ar' %}دروس مرئية مع مخططات Mermaid{% else %}Visual tutorials with Mermaid diagrams{% endif %}</span>
         </div>
         <div class="versus-row">
-          <span class="v-label">Depth</span>
-          <span class="v-docs">Feature descriptions</span>
-          <span class="v-guide">How it works under the hood</span>
+          <span class="v-label">{% if lang == 'ar' %}العمق{% else %}Depth{% endif %}</span>
+          <span class="v-docs">{% if lang == 'ar' %}وصف الميزات{% else %}Feature descriptions{% endif %}</span>
+          <span class="v-guide">{% if lang == 'ar' %}كيف يعمل من الداخل{% else %}How it works under the hood{% endif %}</span>
         </div>
         <div class="versus-row">
-          <span class="v-label">Examples</span>
-          <span class="v-docs">Basic snippets</span>
-          <span class="v-guide">Production-ready templates you use immediately</span>
+          <span class="v-label">{% if lang == 'ar' %}الأمثلة{% else %}Examples{% endif %}</span>
+          <span class="v-docs">{% if lang == 'ar' %}مقتطفات بسيطة{% else %}Basic snippets{% endif %}</span>
+          <span class="v-guide">{% if lang == 'ar' %}قوالب جاهزة للإنتاج تستخدمها فوراً{% else %}Production-ready templates you use immediately{% endif %}</span>
         </div>
         <div class="versus-row">
-          <span class="v-label">Structure</span>
-          <span class="v-docs">Feature-organized</span>
-          <span class="v-guide">Progressive learning path (beginner to advanced)</span>
+          <span class="v-label">{% if lang == 'ar' %}البنية{% else %}Structure{% endif %}</span>
+          <span class="v-docs">{% if lang == 'ar' %}مرتبة حسب الميزة{% else %}Feature-organized{% endif %}</span>
+          <span class="v-guide">{% if lang == 'ar' %}مسار تعلم تدريجي (مبتدئ إلى متقدم){% else %}Progressive learning path (beginner to advanced){% endif %}</span>
         </div>
         <div class="versus-row">
-          <span class="v-label">Onboarding</span>
-          <span class="v-docs">Self-directed</span>
-          <span class="v-guide">Guided roadmap with time estimates</span>
+          <span class="v-label">{% if lang == 'ar' %}التوجيه{% else %}Onboarding{% endif %}</span>
+          <span class="v-docs">{% if lang == 'ar' %}ذاتي{% else %}Self-directed{% endif %}</span>
+          <span class="v-guide">{% if lang == 'ar' %}خارطة طريق موجهة مع تقديرات زمنية{% else %}Guided roadmap with time estimates{% endif %}</span>
         </div>
         <div class="versus-row">
-          <span class="v-label">Self-assessment</span>
-          <span class="v-docs">None</span>
-          <span class="v-guide">Interactive quizzes that build a personalized path</span>
+          <span class="v-label">{% if lang == 'ar' %}التقييم الذاتي{% else %}Self-assessment{% endif %}</span>
+          <span class="v-docs">{% if lang == 'ar' %}لا يوجد{% else %}None{% endif %}</span>
+          <span class="v-guide">{% if lang == 'ar' %}اختبارات تفاعلية تبني مساراً مخصصاً{% else %}Interactive quizzes that build a personalized path{% endif %}</span>
         </div>
       </div>
     </section>
 
     {# ============ Roadmap ============ #}
     <section class="section roadmap" id="roadmap">
-      <p class="kicker reveal">The roadmap</p>
-      <h2 class="section-title reveal">Ten stations, one line</h2>
+      <p class="kicker reveal">{% if lang == 'ar' %}خارطة الطريق{% else %}The roadmap{% endif %}</p>
+      <h2 class="section-title reveal">{% if lang == 'ar' %}عشر محطات، مسار واحد{% else %}Ten stations, one line{% endif %}</h2>
       <p class="section-sub reveal">
-        Three levels, {{ module_count }} modules, {{ lesson_count }} lessons.
-        Progress is saved in your browser — check lessons off as you go.
+        {% if lang == 'ar' %}ثلاثة مستويات، {{ module_count }} وحدات، {{ lesson_count }} درساً.
+        يُحفظ تقدّمك تلقائياً في متصفحك — علّم الدروس التي تنهيها أولاً بأول.{% else %}Three levels, {{ module_count }} modules, {{ lesson_count }} lessons.
+        Progress is saved in your browser — check lessons off as you go.{% endif %}
       </p>
 
       <div class="progress-panel reveal" id="progress-panel">
@@ -288,21 +290,21 @@
           </svg>
           <div class="ring-label">
             <span class="ring-pct" id="ring-pct">0%</span>
-            <span class="ring-cap">complete</span>
+            <span class="ring-cap">{% if lang == 'ar' %}مكتمل{% else %}complete{% endif %}</span>
           </div>
         </div>
         <div class="progress-mid">
           <p class="counts">
-            <span><b id="c-done">0</b> done</span>
+            <span><b id="c-done">0</b> {% if lang == 'ar' %}مكتمل{% else %}done{% endif %}</span>
             <span class="counts-sep" aria-hidden="true">·</span>
-            <span><b id="c-prog">0</b> in progress</span>
+            <span><b id="c-prog">0</b> {% if lang == 'ar' %}قيد التقدم{% else %}in progress{% endif %}</span>
             <span class="counts-sep" aria-hidden="true">·</span>
-            <span><b id="c-todo">{{ lesson_count }}</b> not started</span>
+            <span><b id="c-todo">{{ lesson_count }}</b> {% if lang == 'ar' %}لم يبدأ{% else %}not started{% endif %}</span>
           </p>
           <div class="progress-actions">
-            <a class="btn btn-primary btn-sm" id="continue-btn" href="#roadmap">Continue</a>
-            <span class="all-done" id="all-done" hidden>All done — roadmap complete.</span>
-            <button class="btn btn-ghost btn-sm" id="reset-btn" type="button">Reset progress</button>
+            <a class="btn btn-primary btn-sm" id="continue-btn" href="#roadmap">{% if lang == 'ar' %}متابعة{% else %}Continue{% endif %}</a>
+            <span class="all-done" id="all-done" hidden>{% if lang == 'ar' %}اكتملت جميع الدروس — أحسنت!{% else %}All done — roadmap complete.{% endif %}</span>
+            <button class="btn btn-ghost btn-sm" id="reset-btn" type="button">{% if lang == 'ar' %}إعادة ضبط التقدم{% else %}Reset progress{% endif %}</button>
           </div>
         </div>
       </div>
@@ -331,7 +333,7 @@
                   </div>
                   <div class="station-side">
                     <span class="station-time">{{ module.time }}</span>
-                    <span class="pill" data-pill>Not started</span>
+                    <span class="pill" data-pill>{% if lang == 'ar' %}لم يبدأ{% else %}Not started{% endif %}</span>
                   </div>
                 </header>
                 <div class="station-bar">
@@ -344,7 +346,7 @@
                   aria-expanded="false"
                   aria-controls="lessons-{{ module.id }}"
                 >
-                  <span>{{ module.lesson_count }} lessons</span>
+                  <span>{{ module.lesson_count }} {% if lang == 'ar' %}دروس{% else %}lessons{% endif %}</span>
                   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
                     <path d="M4 6l4 4 4-4" />
                   </svg>
@@ -365,7 +367,7 @@
                       </svg>
                     </button>
                     <a class="lesson-link" href="{{ lesson.href }}">{{ lesson.title }}</a>
-                    <span class="lesson-status" data-lstatus>Not started</span>
+                    <span class="lesson-status" data-lstatus>{% if lang == 'ar' %}لم يبدأ{% else %}Not started{% endif %}</span>
                   </li>
                   {% endfor %}
                 </ul>
@@ -380,44 +382,44 @@
 
     {# ============ Get started ============ #}
     <section class="section" id="get-started">
-      <p class="kicker reveal">Get started</p>
-      <h2 class="section-title reveal">Fifteen minutes to your first workflow</h2>
+      <p class="kicker reveal">{% if lang == 'ar' %}ابدأ الآن{% else %}Get started{% endif %}</p>
+      <h2 class="section-title reveal">{% if lang == 'ar' %}15 دقيقة إلى أول مسار عمل لك{% else %}Fifteen minutes to your first workflow{% endif %}</h2>
       <ol class="steps">
         <li class="step reveal">
           <span class="step-num" aria-hidden="true">01</span>
-          <h3>Clone the repo</h3>
-          <p>Everything is markdown — templates included, nothing to install.</p>
-          <div class="code">
+          <h3>{% if lang == 'ar' %}انسخ المستودع{% else %}Clone the repo{% endif %}</h3>
+          <p>{% if lang == 'ar' %}كل شيء بصيغة Markdown مع القوالب جاهزة — دون الحاجة لتثبيت أي حزم.{% else %}Everything is markdown — templates included, nothing to install.{% endif %}</p>
+          <div class="code" dir="ltr">
             <code>git clone {{ repo_url }}.git</code>
             <button class="copy" type="button" data-copy="git clone {{ repo_url }}.git" aria-label="Copy clone command">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
                 <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
               </svg>
-              <span class="copy-label">Copy</span>
+              <span class="copy-label">{% if lang == 'ar' %}نسخ{% else %}Copy{% endif %}</span>
             </button>
           </div>
         </li>
         <li class="step reveal" style="--d: 0.08s">
           <span class="step-num" aria-hidden="true">02</span>
-          <h3>Take the self-assessment</h3>
-          <p>Inside Claude Code, find your level and skip what you know.</p>
-          <div class="code">
+          <h3>{% if lang == 'ar' %}ابدأ بالتقييم الذاتي{% else %}Take the self-assessment{% endif %}</h3>
+          <p>{% if lang == 'ar' %}داخل Claude Code، حدّد مستواك وتجاوز ما تعرفه مسبقاً.{% else %}Inside Claude Code, find your level and skip what you know.{% endif %}</p>
+          <div class="code" dir="ltr">
             <code>/self-assessment</code>
             <button class="copy" type="button" data-copy="/self-assessment" aria-label="Copy self-assessment command">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
                 <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
               </svg>
-              <span class="copy-label">Copy</span>
+              <span class="copy-label">{% if lang == 'ar' %}نسخ{% else %}Copy{% endif %}</span>
             </button>
           </div>
         </li>
         <li class="step reveal" style="--d: 0.16s">
           <span class="step-num" aria-hidden="true">03</span>
-          <h3>Follow the roadmap</h3>
-          <p>Work through the modules at your level — progress is tracked above.</p>
-          <a class="step-link" href="#roadmap">Start at your level →</a>
+          <h3>{% if lang == 'ar' %}اتبع خارطة الطريق{% else %}Follow the roadmap{% endif %}</h3>
+          <p>{% if lang == 'ar' %}تدرّج عبر الوحدات حسب مستواك — مع حفظ تقدمك في الأعلى.{% else %}Work through the modules at your level — progress is tracked above.{% endif %}</p>
+          <a class="step-link" href="#roadmap">{% if lang == 'ar' %}ابدأ من مستواك ←{% else %}Start at your level →{% endif %}</a>
         </li>
       </ol>
       <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
@@ -441,23 +443,24 @@
           onerror="this.style.display='none'"
         />
         <p class="footer-note">
-          A community guide to Claude Code. Markdown is the source of truth.
+          {% if lang == 'ar' %}دليل مجتمعي لـ Claude Code. ملفات Markdown هي المصدر الأساسي.{% else %}A community guide to Claude Code. Markdown is the source of truth.{% endif %}
         </p>
       </div>
       <div class="footer-col">
-        <p class="footer-head">Project</p>
+        <p class="footer-head">{% if lang == 'ar' %}المشروع{% else %}Project{% endif %}</p>
         <a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="{{ repo_url }}/blob/{{ branch }}/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>
-        <a href="{{ repo_url }}/blob/{{ branch }}/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+        <a href="{{ repo_url }}/blob/{{ branch }}/LICENSE" target="_blank" rel="noopener noreferrer">{% if lang == 'ar' %}رخصة MIT{% else %}MIT license{% endif %}</a>
+        <a href="{{ repo_url }}/blob/{{ branch }}/CHANGELOG.md" target="_blank" rel="noopener noreferrer">{% if lang == 'ar' %}سجل التغييرات{% else %}Changelog{% endif %}</a>
       </div>
       <div class="footer-col">
-        <p class="footer-head">Languages</p>
+        <p class="footer-head">{% if lang == 'ar' %}اللغات{% else %}Languages{% endif %}</p>
         <a href="{{ repo_url }}/blob/{{ branch }}/vi/README.md" target="_blank" rel="noopener noreferrer">Tiếng Việt</a>
         <a href="{{ repo_url }}/blob/{{ branch }}/zh/README.md" target="_blank" rel="noopener noreferrer">中文</a>
         <a href="{{ repo_url }}/blob/{{ branch }}/ja/README.md" target="_blank" rel="noopener noreferrer">日本語</a>
         <a href="{{ repo_url }}/blob/{{ branch }}/uk/README.md" target="_blank" rel="noopener noreferrer">Українська</a>
         <a href="{{ repo_url }}/blob/{{ branch }}/ko/README.md" target="_blank" rel="noopener noreferrer">한국어</a>
         <a href="{{ repo_url }}/blob/{{ branch }}/fa/README.md" target="_blank" rel="noopener noreferrer">فارسی</a>
+        <a href="{{ repo_url }}/blob/{{ branch }}/ar/README.md" target="_blank" rel="noopener noreferrer">العربية</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">Docs</p>
