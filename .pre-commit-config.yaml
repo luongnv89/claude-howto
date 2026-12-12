@@ -5,6 +5,11 @@
 default_language_version:
   python: python3.11
 
+# commit-msg hooks below need `pre-commit install` to set up both hook types.
+default_install_hook_types: [pre-commit, commit-msg]
+# Hooks without their own `stages` run only at these stages, not at commit-msg.
+default_stages: [pre-commit, pre-push, manual]
+
 repos:
   # Ruff - Fast Python linter and formatter
   # Keep this in step with the `ruff` floor in scripts/requirements-dev.txt and
@@ -118,6 +123,40 @@ repos:
       # .github/workflows/test.yml): it is a slow full-book build. The mermaid
       # hooks above already render every diagram with the same Pele bundle
       # the EPUB uses, so a broken diagram still fails at commit time.
+
+  # Commit message and repo-convention checks
+  - repo: local
+    hooks:
+      - id: no-claude-coauthor
+        name: no-claude-coauthor
+        description: Reject a Co-Authored-By trailer that credits Claude
+        language: pygrep
+        entry: '^co-authored-by:\s*claude'
+        args: [--ignore-case]
+        stages: [commit-msg]
+
+      - id: conventional-commit
+        name: conventional-commit
+        description: 'Require a conventional-commit first line: type(scope)?: subject (merges and reverts pass)'
+        language: pygrep
+        entry: '\A(?:(?:feat|fix|docs|refactor|style|test|chore|ci|perf|build|revert|i18n)(?:\([^)\n]+\))?!?: \S|Merge |Revert "|fixup! |squash! )'
+        args: [--multiline, --negate]
+        stages: [commit-msg]
+
+      - id: no-absolute-self-links
+        name: no-absolute-self-links
+        description: Link to this repo's own files with relative paths, not github.com URLs
+        language: pygrep
+        entry: 'github\.com/luongnv89/claude-howto/(blob|tree)/'
+        types: [markdown]
+
+      - id: no-mermaid-init
+        name: no-mermaid-init
+        description: Mermaid %%{init}%% directives are ignored; the website applies its own palette
+        language: pygrep
+        entry: '%%\{init'
+        types: [markdown]
+        exclude: (^|/)STYLE_GUIDE\.md$
 
   # Vietnamese documentation checks
   - repo: local

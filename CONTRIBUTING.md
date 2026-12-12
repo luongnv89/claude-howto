@@ -68,7 +68,7 @@ git checkout -b docs/improvement-area
 
 ### 3. Set Up Your Environment
 
-Pre-commit hooks run the same checks as CI locally before every commit. All five checks must pass before a PR will be accepted.
+Pre-commit hooks run the same checks as CI locally before every commit. All hooks must pass before a PR will be accepted.
 
 **Required dependencies:**
 
@@ -91,12 +91,6 @@ uv pip install pre-commit
 pre-commit install
 ```
 
-**Verify your setup:**
-
-```bash
-pre-commit run --all-files
-```
-
 The first run downloads Node.js 22 for the Mermaid hooks (pre-commit provisions it, so they work even without a system Node.js) and the pinned Pele bundle into `scripts/.vendor-cache/pele/`; later runs work offline. The Mermaid hooks run in strict mode and fail if Pele cannot run. To commit offline before that first download, skip them with `SKIP=mermaid,vietnamese-mermaid,japanese-mermaid,korean-mermaid,persian-mermaid`.
 
 The hooks that run on every commit are:
@@ -107,7 +101,20 @@ The hooks that run on every commit are:
 | `cross-references` | Relative links, anchors, code fences |
 | `mermaid-syntax` | All ` ```mermaid ` blocks parse correctly |
 | `link-check` | External URLs are reachable |
-| `build-epub` | EPUB generates without errors (on `.md` changes) |
+| `markdown-rendering` | Tutorial `README.md` files render correctly (inline code, table pipes, stray `$ARGUMENTS`, fences) |
+| `no-absolute-self-links` | Links to this repo's own files use relative paths, not `github.com/luongnv89/claude-howto/(blob\|tree)/` URLs |
+| `no-mermaid-init` | No Mermaid `init` directives (the website applies its own palette; `STYLE_GUIDE.md` files excluded) |
+
+These hooks check the commit message:
+
+| Hook | What it checks |
+|------|---------------|
+| `conventional-commit` | First line is `type(scope): subject`; merges, reverts, `fixup!` and `squash!` pass |
+| `no-claude-coauthor` | No `Co-Authored-By: Claude` trailer |
+
+`pre-commit install` sets up both hook types. If you installed the hooks before the commit-message hooks were added, run `pre-commit install` again.
+
+The EPUB build is not a commit hook. CI runs it (the `build-epub` job in `.github/workflows/test.yml`); to run it locally, use `uv run scripts/build_epub.py`.
 
 ## Directory Structure
 
