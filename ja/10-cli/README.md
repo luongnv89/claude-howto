@@ -195,7 +195,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--permission-mode` | 指定した権限モードで開始 | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | 権限処理用の MCP ツール | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 
-> **リストは 1 つの値で渡す**: `--allowedTools` や `--tools` に複数のツール名を渡すときは、[ヘッドレスのドキュメント](https://code.claude.com/docs/en/headless#auto-approve-tools)が `--allowedTools "Read,Edit,Bash"` で示しているように、カンマ区切りの 1 つの値として渡す（changelog 2.1.333: 複数の値として渡した一部のリストは起動を止めるため、リストは 1 つの値にまとめる。[CLI リファレンス](https://code.claude.com/docs/en/cli-reference#cli-flags)自身の `--allowedTools` の例ではまだ複数の値を渡している。）プロンプトはヘッドレスのドキュメントと同じく、これらのフラグより前に置く。リストオプションの後に入力したプロンプトは失われることがあり（2.1.326 で修正）、2.1.333 では複数の値として渡したリストが起動を止めることがある。
+> **リストは 1 つの値で渡す**: `--allowedTools` や `--tools` に複数のツール名を渡すときは、[ヘッドレスのドキュメント](https://code.claude.com/docs/en/headless#auto-approve-tools)が `--allowedTools "Read,Edit,Bash"` で示しているように、カンマ区切りの 1 つの値として渡す（changelog 2.1.333: 複数の値として渡した一部のリストは起動を止めるため、リストは 1 つの値にまとめる。[CLI リファレンス](https://code.claude.com/docs/en/cli-reference#cli-flags)自身の `--allowedTools` の例ではまだ複数の値を渡している。）プロンプトはヘッドレスのドキュメントと同じく、これらのフラグより前に置く。リストオプションの後に入力したプロンプトは失われることがあった（2.1.326 で修正）。
 
 > **Glob / Grep 注記（v2.1.113+）**: ネイティブな macOS／Linux ビルドでは、`Glob` と `Grep` は独立したファーストクラスツールではなく、Bash ツール経由で呼び出される組み込みの `bfs` および `ugrep` バイナリとして提供される。Windows 版および npm バンドル（JS）版では引き続きスタンドアロンツールとして公開される。サブエージェントの `allowedTools` ／ `disallowedTools` リストでは、バックエンド側の置換は透過的なため、どのプラットフォームでも設定では引き続き `Glob` ／ `Grep` を参照すればよい。
 

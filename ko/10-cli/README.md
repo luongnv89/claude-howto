@@ -242,7 +242,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--permission-prompt-tool` | 인쇄 모드에서 권한 프롬프트에 응답하는 MCP 도구. 실행에서 로드하는 서버의 전체 `mcp__<server>__<tool>` 이름을 전달합니다 | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--permission-prompts` | (v2.1.259) 인쇄 모드에서 권한 프롬프트에 누가 응답할지 지정합니다. 기본값 `host`는 Agent SDK 호스트 또는 `--permission-prompt-tool` 도구로 보냅니다. 응답할 주체가 없으면 `none`을 전달하며, 이 경우 Claude Code가 프롬프트를 거부합니다 | `claude -p --permission-prompts none "query"` |
 
-> **목록은 값 하나로**: `--allowedTools` 또는 `--tools`에 여러 도구 이름을 전달할 때는 [헤드리스 문서](https://code.claude.com/docs/en/headless#auto-approve-tools)가 `--allowedTools "Read,Edit,Bash"`로 보여 주는 것처럼 쉼표로 구분한 값 하나로 전달하십시오(변경 로그 2.1.333: 여러 값으로 전달한 일부 목록은 실행을 중단시키므로 목록을 값 하나에 넣으십시오. [CLI 참조](https://code.claude.com/docs/en/cli-reference#cli-flags)의 자체 `--allowedTools` 예시는 여전히 여러 값을 전달합니다.) 헤드리스 문서처럼 프롬프트는 이 플래그들보다 앞에 두십시오. 목록 옵션 뒤에 입력한 프롬프트는 사라질 수 있었고(2.1.326에서 수정), 2.1.333에서는 여러 값으로 전달한 목록이 실행을 중단시킬 수 있습니다.
+> **목록은 값 하나로**: `--allowedTools` 또는 `--tools`에 여러 도구 이름을 전달할 때는 [헤드리스 문서](https://code.claude.com/docs/en/headless#auto-approve-tools)가 `--allowedTools "Read,Edit,Bash"`로 보여 주는 것처럼 쉼표로 구분한 값 하나로 전달하십시오(변경 로그 2.1.333: 여러 값으로 전달한 일부 목록은 실행을 중단시키므로 목록을 값 하나에 넣으십시오. [CLI 참조](https://code.claude.com/docs/en/cli-reference#cli-flags)의 자체 `--allowedTools` 예시는 여전히 여러 값을 전달합니다.) 헤드리스 문서처럼 프롬프트는 이 플래그들보다 앞에 두십시오. 목록 옵션 뒤에 입력한 프롬프트는 사라질 수 있었습니다(2.1.326에서 수정).
 
 > **v2.1.111 업데이트**: `--enable-auto-mode`는 제거되었습니다. 이제 자동 모드는 기본적으로 `Shift+Tab` 순환에 포함되며, 바로 자동 모드로 시작하려면 `--permission-mode auto`를 사용하십시오.
 

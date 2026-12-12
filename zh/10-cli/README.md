@@ -176,7 +176,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--permission-prompt-tool` | 用于权限处理的 MCP tool | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--enable-auto-mode` | 解锁 auto permission mode | `claude --enable-auto-mode` |
 
-> **一个值承载一个列表**：向 `--allowedTools` 或 `--tools` 传入多个工具名时，请把它们写成一个逗号分隔的值，正如 [headless 文档](https://code.claude.com/docs/en/headless#auto-approve-tools)中 `--allowedTools "Read,Edit,Bash"` 的示例（changelog 2.1.333：某些以多个值传入的列表会导致启动中止；请把列表放进一个值中。[CLI 参考](https://code.claude.com/docs/en/cli-reference#cli-flags)自己的 `--allowedTools` 示例仍然传入多个值。）请把提示词放在这些标志之前，与 headless 文档的做法一致；写在列表选项之后的提示词可能会被丢弃（已在 2.1.326 修复），而在 2.1.333 中，以多个值传入的列表可能导致启动中止。
+> **一个值承载一个列表**：向 `--allowedTools` 或 `--tools` 传入多个工具名时，请把它们写成一个逗号分隔的值，正如 [headless 文档](https://code.claude.com/docs/en/headless#auto-approve-tools)中 `--allowedTools "Read,Edit,Bash"` 的示例（changelog 2.1.333：某些以多个值传入的列表会导致启动中止；请把列表放进一个值中。[CLI 参考](https://code.claude.com/docs/en/cli-reference#cli-flags)自己的 `--allowedTools` 示例仍然传入多个值。）请把提示词放在这些标志之前，与 headless 文档的做法一致；写在列表选项之后的提示词可能会被丢弃（已在 2.1.326 修复）。
 
 ### 权限示例
 
