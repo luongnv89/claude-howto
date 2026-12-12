@@ -168,13 +168,15 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 
 | 参数 | 说明 | 示例 |
 |------|-------------|---------|
-| `--tools` | 限制可用的内置工具 | `claude -p --tools "Bash,Edit,Read" "query"` |
-| `--allowedTools` | 无需提示即可执行的工具 | `"Bash(git log:*)" "Read"` |
+| `--tools` | 限制可用的内置工具 | `claude -p "query" --tools "Bash,Edit,Read"` |
+| `--allowedTools` | 无需提示即可执行的工具 | `"Bash(git log:*)"` |
 | `--disallowedTools` | 从上下文中移除的工具 | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | 跳过所有权限提示 | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | 以指定权限模式启动 | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | 用于权限处理的 MCP tool | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--enable-auto-mode` | 解锁 auto permission mode | `claude --enable-auto-mode` |
+
+> **一个值承载一个列表**：向 `--allowedTools` 或 `--tools` 传入多个工具名时，请把它们写成一个逗号分隔的值，正如 [headless 文档](https://code.claude.com/docs/en/headless#auto-approve-tools)中 `--allowedTools "Read,Edit,Bash"` 的示例（changelog 2.1.333：某些以多个值传入的列表会导致启动中止；请把列表放进一个值中。[CLI 参考](https://code.claude.com/docs/en/cli-reference#cli-flags)自己的 `--allowedTools` 示例仍然传入多个值。）请把提示词放在这些标志之前，与 headless 文档的做法一致；写在列表选项之后的提示词可能会被丢弃（已在 2.1.326 修复）。
 
 ### 权限示例
 
@@ -183,10 +185,10 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 claude --permission-mode plan "审查这个代码库"
 
 # 只允许安全工具
-claude --tools "Read,Grep,Glob" -p "找出所有 TODO 注释"
+claude -p "找出所有 TODO 注释" --tools "Read,Grep,Glob"
 
-# 允许特定 git 命令无需提示
-claude --allowedTools "Bash(git status:*)" "Bash(git log:*)"
+# 允许某个特定 git 命令无需提示（要允许多条限定范围的规则，请把它们列在设置的 permissions.allow 中）
+claude --allowedTools "Bash(git log:*)"
 
 # 阻止危险操作
 claude --disallowedTools "Bash(rm -rf:*)" "Bash(git push --force:*)"
@@ -485,7 +487,7 @@ claude --permission-mode plan -p "audit this repository"
 claude --disallowedTools "Bash(rm -rf:*)" "Bash(git push --force:*)"
 
 # 限制自动化
-claude --tools "Read,Grep,Glob" -p "inspect the codebase"
+claude -p "inspect the codebase" --tools "Read,Grep,Glob"
 ```
 
 ### 7. JSON API 集成

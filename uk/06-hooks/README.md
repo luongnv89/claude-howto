@@ -550,7 +550,7 @@ hooks:
 }
 ```
 
-> **`retry` (PermissionDenied)**: Використайте JSON `hookSpecificOutput.retry: true`, щоб повідомити модель, що вона може повторити відхилений виклик інструмента.
+> **`retry` (PermissionDenied)**: Використайте JSON `hookSpecificOutput.retry: true`, щоб повідомити модель, що вона може повторити відхилений виклик інструмента, як каже [документація хуків](https://code.claude.com/docs/en/hooks#permissiondenied-decision-control); changelog v2.1.331 каже, що `retry: true` змушує Claude повторити відхилений виклик, лише якщо ви просили саме про цей виклик.
 
 ## Змінні оточення
 

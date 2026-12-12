@@ -779,7 +779,7 @@ Tất cả hooks nhận đầu vào JSON qua stdin:
 }
 ```
 
-> **Phạm vi (v2.1.121+):** `hookSpecificOutput.updatedToolOutput` giờ được áp dụng cho **mọi** công cụ, không chỉ công cụ MCP. Một hook `PostToolUse` trên `Bash`, `Edit`, `Read`, v.v. có thể viết lại đầu ra của công cụ trước khi Claude nhìn thấy — hữu ích để che giấu secrets, chuẩn hóa diffs, hoặc lọc đầu ra lệnh nhiều nhiễu. Giá trị phải khớp với cấu trúc đầu ra của công cụ — `Bash` trả về một đối tượng có `stdout`, `stderr`, `interrupted`, và `isImage`; với công cụ tích hợp sẵn, giá trị không khớp sẽ bị bỏ qua và đầu ra gốc được dùng. Ví dụ (loại bỏ mã màu ANSI khỏi đầu ra `Bash`):
+> **Phạm vi (v2.1.121+):** `hookSpecificOutput.updatedToolOutput` giờ được áp dụng cho **mọi** công cụ, không chỉ công cụ MCP. Một hook `PostToolUse` trên `Bash`, `Edit`, `Read`, v.v. có thể viết lại đầu ra của công cụ trước khi Claude nhìn thấy — hữu ích để che giấu secrets, chuẩn hóa diffs, hoặc lọc đầu ra lệnh nhiều nhiễu. Giá trị phải khớp với cấu trúc đầu ra của công cụ — `Bash` trả về một đối tượng có `stdout`, `stderr`, `interrupted`, và `isImage`. Khi giá trị cho một công cụ tích hợp sẵn không khớp, [tài liệu hooks](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) ghi rằng Claude có thể nhận những gì công cụ trả về thay cho giá trị thay thế của bạn; changelog v2.1.334 ghi rằng với một hook `PostToolUse` được quản lý, Claude nhận một lỗi báo điều đó. Ví dụ (loại bỏ mã màu ANSI khỏi đầu ra `Bash`):
 >
 > ```json
 > {
@@ -795,7 +795,7 @@ Tất cả hooks nhận đầu vào JSON qua stdin:
 > }
 > ```
 
-> **`retry` (PermissionDenied)**: Dùng JSON `hookSpecificOutput.retry: true` để báo cho model biết nó có thể thử lại lệnh gọi công cụ đã bị từ chối.
+> **`retry` (PermissionDenied)**: Dùng JSON `hookSpecificOutput.retry: true` để báo cho model biết nó có thể thử lại lệnh gọi công cụ đã bị từ chối, như [tài liệu hooks](https://code.claude.com/docs/en/hooks#permissiondenied-decision-control) ghi; changelog v2.1.331 ghi rằng `retry: true` báo Claude thực hiện lại lệnh gọi bị từ chối chỉ khi bạn đã yêu cầu lệnh gọi đó.
 
 > **Dạng quyết định `PreToolUse` đã lỗi thời**: Với `PreToolUse`, các trường `decision` và `reason` ở cấp cao nhất đã **lỗi thời** — hãy dùng `hookSpecificOutput.permissionDecision` (`allow` / `deny` / `ask` / `defer`) và `permissionDecisionReason` thay thế. Thứ tự ưu tiên giữa các quyết định là `deny` > `defer` > `ask` > `allow`. Cũng lưu ý rằng `suppressOutput` được chấp nhận nhưng **không có tác dụng**.
 

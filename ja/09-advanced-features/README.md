@@ -52,7 +52,7 @@ Claude Code の高度な機能は、プランニング、推論、自動化、�
 - **拡張思考**：複雑な問題に対する深い推論を行う
 - **オートモード**：バックグラウンドの安全分類器が各アクションを実行前にレビューする
 - **バックグラウンドタスク**：会話をブロックせずに長時間処理を実行する
-- **コードモード**（実験的機能、デフォルトはオフ）：Claude が 1 ステップで複数のツール呼び出しを行う JavaScript を書く。シェルまたはユーザー設定で `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` を設定すると有効になる（プロジェクト設定では有効にできない）。v2.1.323+、対話型のターミナルセッション、Claude サブスクリプション、Console アカウント、または v2.1.331 以降なら Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry などのクラウドプロバイダ（ゲートウェイは不可）、および Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2 のいずれかが必要。OpenTelemetry のトレースをオンにしている場合は v2.1.333+ が必要で、また Anthropic への直接接続での `apiKeyHelper` など、一部の設定があると起動できない — [Code Mode](https://code.claude.com/docs/en/code-mode) を参照
+- **コードモード**（実験的機能、デフォルトはオフ）：Claude が 1 ステップで複数のツール呼び出しを行う JavaScript を書く。シェルまたはユーザー設定で `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` を設定すると有効になる（プロジェクト設定では有効にできない）。v2.1.323+、対話型のターミナルセッション、Claude サブスクリプション、Console アカウント、または v2.1.331 以降なら Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry などのクラウドプロバイダ（ゲートウェイは不可）、および Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2 のいずれかが必要。OpenTelemetry のトレースをオンにしている場合は v2.1.333+ が必要で、また Anthropic への直接接続での `apiKeyHelper` など、一部の設定があると起動できない — [Code Mode](https://code.claude.com/docs/en/code-mode) を参照。[Code Mode のドキュメント](https://code.claude.com/docs/en/code-mode#code-mode-limitations)では Remote Control は利用不可とされ、セッションをバックグラウンドセッションに切り替えることはできず、`/fork` でバックグラウンドのコピーを開始することもできないとしている。一方 changelog v2.1.339 では、Code Mode に Remote Control、`/background`、`/fork` を追加したとしている
 - **権限モード**：Claude が実行可能な操作を制御する（`default`、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`）
 - **プリントモード**：自動化や CI/CD のために Claude Code を非対話で実行する（`claude -p`）
 - **セッション管理**：複数の作業セッションを管理する
@@ -362,7 +362,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=xhigh
 
 - **プラン：** すべてのプラン
 - **組織：** Team と Enterprise では、オートモードはデフォルトで利用可能。管理者は managed settings で `permissions.disableAutoMode` を `"disable"` に設定すると、組織全体でオフにできる
-- **モデル：** Anthropic API、Claude Platform on AWS、Claude Models on Google Cloud (Anthropic managed) では Claude Opus 4.6 以降、Sonnet 4.6 以降、Haiku 5.5、または Fable モデル。Amazon Bedrock、Google Cloud の Agent Platform（Vertex AI）、Microsoft Foundry、サインイン済みの Claude apps gateway セッションでは Claude Sonnet 5 以降、Opus 4.7 以降、Haiku 5.5（v2.1.293+）、Fable モデルのみ。Sonnet 4.5、Opus 4.5、Haiku 4.5、claude-3 系の旧モデルはどのプロバイダでも非対応。`ANTHROPIC_BASE_URL` のゲートウェイ経由では、ゲートウェイ上の名前に "haiku" を含むモデルは `claude-haiku-5-5` を除き、Haiku 4.5 と同様に拒否される（v2.1.323）
+- **モデル：** Anthropic API、Claude Platform on AWS、Claude Models on Google Cloud (Anthropic managed) では Claude Opus 4.6 以降、Sonnet 4.6 以降、Haiku 5.5、または Fable モデル。Amazon Bedrock、Google Cloud の Agent Platform（Vertex AI）、Microsoft Foundry、サインイン済みの Claude apps gateway セッションでは Claude Sonnet 5 以降、Opus 4.7 以降、Haiku 5.5（v2.1.293+）、Fable モデルのみ（[パーミッションモードのドキュメント](https://code.claude.com/docs/en/permission-modes#auto-mode-on-bedrock-agent-platform-or-foundry)による）。一方 changelog v2.1.328 では、Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry、Claude apps gateway で Claude Opus 4.6 と Sonnet 4.6 向けのオートモードを追加したとしている。Sonnet 4.5、Opus 4.5、Haiku 4.5、claude-3 系の旧モデルはどのプロバイダでも非対応。`ANTHROPIC_BASE_URL` のゲートウェイ経由では、ゲートウェイ上の名前に "haiku" を含むモデルは `claude-haiku-5-5` を除き、Haiku 4.5 と同様に拒否される（v2.1.323）
 - **プロバイダ：** Anthropic API、Claude Platform on AWS、Claude Models on Google Cloud (Anthropic managed)、Amazon Bedrock、Google Cloud の Agent Platform（Vertex AI）、Microsoft Foundry、サインイン済みの Claude apps gateway セッションでデフォルトで利用可能。v2.1.158 から v2.1.206 までは、Anthropic API と Claude Platform on AWS 以外では `CLAUDE_CODE_ENABLE_AUTO_MODE=1` を設定するまでオートモードはオフだったが、v2.1.207 でこの要件は削除された。この変数は互換性のために引き続き受け付けられるが、v2.1.207 以降は効果がない
 - **分類器：** 追加のトークンコストが発生する。ただし Enterprise プランと Claude API アカウントでは、v2.1.278 以降サーバー側でチェックが実行され、課金されない
 
@@ -729,7 +729,7 @@ export CLAUDE_CODE_DISABLE_CRON=1
 | モード | 挙動 |
 |---|---|
 | `default` | ファイル読み取りのみ。それ以外の操作は確認を求める |
-| `acceptEdits` | ファイル読み取りと編集を許可。コマンドは確認を求める |
+| `acceptEdits` | ファイル読み取りと編集を許可。[パーミッションモードのドキュメント](https://code.claude.com/docs/en/permission-modes#auto-approve-file-edits-with-acceptedits-mode)によれば、一般的なファイルシステムコマンド（`mkdir`、`touch`、`rm`、`rmdir`、`mv`、`cp`、`sed`）も自動承認し、その他のコマンドは確認を求める。一方 changelog v2.1.340 では、`mv` は毎回確認を求め、このモードでのヘッドレス実行、バックグラウンド実行、スケジュール実行には `Bash(mv *)` などの許可ルールが必要としている |
 | `plan` | ファイル読み取りのみ（リサーチモード、編集なし） |
 | `auto` | バックグラウンドの安全分類器のチェック付きで全操作を許可 |
 | `bypassPermissions` | 全操作、権限チェックなし（危険） |
@@ -1736,7 +1736,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | 設定 | 説明 |
 |---------|-------------|
 | `sandbox.enabled` | サンドボックスを有効化／無効化 |
-| `sandbox.failIfUnavailable` | サンドボックスを起動できない場合、サンドボックスなしで実行する代わりに起動を拒否する。ただし Anthropic がホストする環境では、セッションはそれでも起動できる（設定リファレンス）。Claude Code on the web、クラウドスケジュールタスク、Cowork のクラウドセッションは、この設定があっても起動する（v2.1.325）。ホストされたコンテナにはコマンドサンドボックスがないため |
+| `sandbox.failIfUnavailable` | サンドボックスを起動できない場合、サンドボックスなしで実行する代わりに起動を拒否する。ただし Anthropic がホストする環境では、セッションはそれでも起動できる（設定リファレンス）。Claude Code on the web、クラウドスケジュールタスク、Cowork のクラウドセッションは、この設定があっても起動する（v2.1.325）。ホストされたコンテナにはコマンドサンドボックスがないため。このキーがない場合、[設定リファレンス](https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable)によれば Claude Code はコマンドをサンドボックスなしで実行する。一方 changelog v2.1.328 では、次のサンドボックス化された Bash コマンドが拒否され、そのセッションではサンドボックスがオフであることが通知されるとしている |
 | `sandbox.autoAllowBashIfSandboxed` | 権限プロンプトなしでサンドボックス内の Bash コマンドを実行する（自動許可モード）。設定リファレンスでは v2.1.324 以降デフォルト `false`（changelog では v2.1.325 に記載）のため、サンドボックス内のコマンドは allow ルールと権限モードを通る。`true` でも確認が出るケースは上記の注記を参照。v2.1.345 以降、オートモードではコマンドを承認しない |
 | `sandbox.filesystem.allowWrite` | 書き込みを許可するパス |
 | `sandbox.filesystem.allowRead` | 読み取りを許可するパス |

@@ -57,7 +57,7 @@ Claude Code의 고급 기능은 계획, 추론, 자동화 및 제어 메커니�
 - **확장 사고**: 복잡한 문제에 대한 심층적인 추론
 - **자동 모드**: 백그라운드 안전 분류기가 각 작업 실행 전에 검토
 - **백그라운드 작업**: 대화를 차단하지 않고 긴 작업 실행
-- **코드 모드** (실험적 기능, 기본적으로 꺼짐): Claude가 여러 도구 호출을 한 단계에서 수행하는 JavaScript를 작성합니다. 셸 또는 사용자 설정에서 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`로 켭니다(프로젝트 설정으로는 켤 수 없음). v2.1.323+, 대화형 터미널 세션, Claude 구독, Console 계정 또는 v2.1.331부터는 Amazon Bedrock, Google Cloud's Agent Platform 또는 Microsoft Foundry 같은 클라우드 제공자(게이트웨이는 불가), 그리고 Opus 5.5, Sonnet 5.5, Haiku 5.5 또는 Fable 5.2가 필요합니다. OpenTelemetry 트레이싱이 켜져 있으면 v2.1.333+가 필요하며, Anthropic에 직접 연결할 때의 `apiKeyHelper` 같은 일부 설정은 시작을 막습니다 — [Code Mode](https://code.claude.com/docs/en/code-mode) 참조
+- **코드 모드** (실험적 기능, 기본적으로 꺼짐): Claude가 여러 도구 호출을 한 단계에서 수행하는 JavaScript를 작성합니다. 셸 또는 사용자 설정에서 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`로 켭니다(프로젝트 설정으로는 켤 수 없음). v2.1.323+, 대화형 터미널 세션, Claude 구독, Console 계정 또는 v2.1.331부터는 Amazon Bedrock, Google Cloud's Agent Platform 또는 Microsoft Foundry 같은 클라우드 제공자(게이트웨이는 불가), 그리고 Opus 5.5, Sonnet 5.5, Haiku 5.5 또는 Fable 5.2가 필요합니다. OpenTelemetry 트레이싱이 켜져 있으면 v2.1.333+가 필요하며, Anthropic에 직접 연결할 때의 `apiKeyHelper` 같은 일부 설정은 시작을 막습니다 — [Code Mode](https://code.claude.com/docs/en/code-mode) 참조. [Code Mode 문서](https://code.claude.com/docs/en/code-mode#code-mode-limitations)는 Remote Control을 사용할 수 없는 기능으로 나열하고, 세션을 백그라운드 세션으로 전환할 수 없으며 `/fork`로 백그라운드 사본을 시작할 수 없다고 설명합니다. 변경 로그 v2.1.339는 Code Mode에 Remote Control, `/background`, `/fork`를 추가했다고 기재합니다
 - **권한 모드**: Claude가 수행할 수 있는 작업 제어 (`manual` — 이전 명칭 `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **인쇄 모드**: 자동화 및 CI/CD를 위해 Claude Code를 비대화형으로 실행 (`claude -p`)
 - **세션 관리**: 여러 작업 세션 관리
@@ -380,7 +380,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high
 
 ## 자동 모드
 
-자동 모드는 백그라운드 안전 분류기를 사용하여 각 작업을 실행하기 전에 검토하는 권한 모드입니다. Claude가 자율적으로 작업하면서 위험한 작업을 차단할 수 있도록 합니다. 모든 플랜에서 사용할 수 있지만 적격한 모델이 필요합니다(Anthropic API, Claude Platform on AWS 및 Claude Models on Google Cloud (Anthropic managed)에서는 Claude Opus 4.6 이상, Sonnet 4.6 이상, Haiku 5.5 또는 Fable 모델, Bedrock, Vertex, Foundry 및 로그인된 Claude apps gateway 세션에서는 Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5 또는 Fable 모델). `ANTHROPIC_BASE_URL`의 게이트웨이 뒤에서는 자동 모드가 게이트웨이 이름에 "haiku"가 포함된 모델을 `claude-haiku-5-5`를 제외하고 Haiku 4.5와 마찬가지로 거부합니다(v2.1.323). Team 및 Enterprise에서는 기본적으로 켜져 있으며, 관리자는 관리형 설정에서 조직 전체에 대해 끌 수 있습니다.
+자동 모드는 백그라운드 안전 분류기를 사용하여 각 작업을 실행하기 전에 검토하는 권한 모드입니다. Claude가 자율적으로 작업하면서 위험한 작업을 차단할 수 있도록 합니다. 모든 플랜에서 사용할 수 있지만 적격한 모델이 필요합니다(Anthropic API, Claude Platform on AWS 및 Claude Models on Google Cloud (Anthropic managed)에서는 Claude Opus 4.6 이상, Sonnet 4.6 이상, Haiku 5.5 또는 Fable 모델, Bedrock, Vertex, Foundry 및 로그인된 Claude apps gateway 세션에서는 Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5 또는 Fable 모델(문서 기준). 변경 로그 v2.1.328은 이 제공자들에 Opus 4.6과 Sonnet 4.6을 추가합니다. [요구 사항](#요구-사항) 참조). `ANTHROPIC_BASE_URL`의 게이트웨이 뒤에서는 자동 모드가 게이트웨이 이름에 "haiku"가 포함된 모델을 `claude-haiku-5-5`를 제외하고 Haiku 4.5와 마찬가지로 거부합니다(v2.1.323). Team 및 Enterprise에서는 기본적으로 켜져 있으며, 관리자는 관리형 설정에서 조직 전체에 대해 끌 수 있습니다.
 
 ### 요구 사항
 
@@ -388,7 +388,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high
 
 - **플랜**: 모든 플랜.
 - **조직**: Team 및 Enterprise에서는 자동 모드를 기본적으로 사용할 수 있습니다. 관리자는 관리형 설정에서 `permissions.disableAutoMode`를 `"disable"`로 설정하여 조직 전체에 대해 끌 수 있습니다.
-- **모델**: Anthropic API, Claude Platform on AWS 및 Claude Models on Google Cloud (Anthropic managed)에서는 Claude Opus 4.6 이상, Sonnet 4.6 이상, Haiku 5.5 또는 Fable 모델. Amazon Bedrock, Google Cloud's Agent Platform(Vertex AI), Microsoft Foundry 및 로그인된 Claude apps gateway 세션에서는 Claude Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5(v2.1.293+), Fable 모델만 해당합니다. 이전 모델 — Sonnet 4.5, Opus 4.5, Haiku 4.5 및 claude-3 모델 — 은 어떤 제공자에서도 지원되지 않습니다.
+- **모델**: Anthropic API, Claude Platform on AWS 및 Claude Models on Google Cloud (Anthropic managed)에서는 Claude Opus 4.6 이상, Sonnet 4.6 이상, Haiku 5.5 또는 Fable 모델. Amazon Bedrock, Google Cloud's Agent Platform(Vertex AI), Microsoft Foundry 및 로그인된 Claude apps gateway 세션에서는 Claude Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5(v2.1.293+), Fable 모델만 해당한다고 [권한 모드 문서](https://code.claude.com/docs/en/permission-modes#auto-mode-on-bedrock-agent-platform-or-foundry)는 설명합니다. 변경 로그 v2.1.328은 Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry 및 Claude apps gateway에서 Claude Opus 4.6과 Sonnet 4.6용 자동 모드를 추가했다고 기재합니다. 이전 모델 — Sonnet 4.5, Opus 4.5, Haiku 4.5 및 claude-3 모델 — 은 어떤 제공자에서도 지원되지 않습니다.
 - **제공자**: Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, Google Cloud's Agent Platform(Vertex AI), Microsoft Foundry 및 로그인된 Claude apps gateway 세션에서 기본적으로 사용할 수 있습니다. v2.1.158부터 v2.1.206까지는 Anthropic API와 Claude Platform on AWS를 제외한 모든 제공자에서 `CLAUDE_CODE_ENABLE_AUTO_MODE=1`을 설정하기 전까지 자동 모드가 꺼져 있었으며, v2.1.207에서 이 요구 사항이 제거되었습니다. 이 변수는 호환성을 위해 여전히 허용되지만 v2.1.207부터는 효과가 없습니다.
 - **분류기**: 추가 토큰 비용이 발생합니다. 단, Enterprise 플랜과 Claude API 계정에서는 v2.1.278+부터 검사를 서버 측에서 무료로 실행합니다
 
@@ -742,7 +742,7 @@ v2.1.219부터 동적 워크플로의 기본값은 **중간 크기 지침(에이
 ### 실행 및 보기
 
 - **실행**: Claude에게 작업을 위한 워크플로를 생성하도록 요청합니다 (예: "`src/`의 모든 파일을 검토하는 워크플로를 실행해 줘"). Claude는 오케스트레이션 스크립트를 작성하고 백그라운드에서 실행합니다.
-- **보기**: `/workflows` 명령어는 라이브 진행 상황과 함께 실행 중이거나 완료된 워크플로 실행을 표시합니다.
+- **보기**: `/workflows` 명령어는 라이브 진행 상황과 함께 실행 중이거나 완료된 워크플로 실행을 표시합니다. [워크플로 문서](https://code.claude.com/docs/en/workflows#resume-after-a-pause)에 따르면 일시 중지된 실행은 여기서 선택한 뒤 `p`를 눌러 재개하고, 중지한 실행은 Claude에게 요청해 다시 시작합니다. 변경 로그 v2.1.345는 `p`로 실패했거나 중지한 워크플로도 재개할 수 있으며, 이미 완료된 에이전트는 다시 실행되지 않는다고 기재합니다.
 - **`ultracode`**: `/effort` 슬라이더의 Ultracode 토글(Tab) 또는 `/effort ultracode [on|off]`로 켭니다. 그러면 Claude가 세션이 실행 중인 노력 수준에서 기본적으로 동적 워크플로를 조율합니다. v2.1.284부터 이 토글은 노력 수준을 바꾸지 않습니다(이전에는 `xhigh`를 강제했습니다). `--effort ultracode`와 Agent SDK의 `effortLevel: "ultracode"`는 여전히 `xhigh`를 설정합니다. `/effort ultracode`는 세션 동안 유지되며, 모든 세션을 이 기능과 함께 시작하려면 설정에서 `ultracode` 키를 설정하십시오(`effortLevel`과 `CLAUDE_CODE_EFFORT_LEVEL`은 `ultracode`를 허용하지 않습니다). (v2.1.160부터 트리거 키워드는 `ultracode`이며, "workflow" 단어만으로는 더 이상 실행되지 않습니다.)
 
 워크플로는 서브에이전트 모델을 기반으로 구축됩니다. 개별 에이전트가 정의되고 범위가 지정되는 방법은 [서브에이전트](../04-subagents/README.md)를 참조하십시오.
@@ -841,9 +841,9 @@ export CLAUDE_CODE_DISABLE_CRON=1
 | 모드 | 동작 |
 |---|---|
 | `manual` | 파일만 읽음; 다른 모든 작업에 대해 프롬프트를 표시. v2.1.200에서 `default`에서 이름이 바뀌었으며, `default`는 여전히 별칭으로 허용됩니다 |
-| `acceptEdits` | 파일 읽기 및 편집; 명령어에 대해 프롬프트를 표시 |
+| `acceptEdits` | 파일 읽기 및 편집. [권한 모드 문서](https://code.claude.com/docs/en/permission-modes#auto-approve-file-edits-with-acceptedits-mode)에 따르면 일반적인 파일 시스템 명령어(`mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed`)도 자동 승인하고 그 밖의 명령어에 대해서는 프롬프트를 표시합니다. 변경 로그 v2.1.340은 모든 `mv` 전에 확인을 요청하며, 이 모드의 헤드리스, 백그라운드 및 예약 실행에는 `Bash(mv *)` 같은 허용 규칙이 필요하다고 기재합니다 |
 | `plan` | 파일만 읽음 (연구 모드, 편집 불가) |
-| `auto` | 백그라운드 안전 분류기 검사를 거쳐 모든 작업 수행. 적격한 모델(모든 제공자에서 Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5 또는 Fable 모델. Anthropic API, Claude Platform on AWS 및 Claude Models on Google Cloud (Anthropic managed)에서는 Opus 4.6과 Sonnet 4.6도 해당)과 제공자가 필요합니다. 모든 플랜에서 사용 가능하며, [자동 모드](#자동-모드)를 참조하십시오 |
+| `auto` | 백그라운드 안전 분류기 검사를 거쳐 모든 작업 수행. 적격한 모델(모든 제공자에서 Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5 또는 Fable 모델. Anthropic API, Claude Platform on AWS 및 Claude Models on Google Cloud (Anthropic managed)에서는 Opus 4.6과 Sonnet 4.6도 해당(문서 기준). 변경 로그 v2.1.328은 Bedrock, Agent Platform, Foundry 및 Claude apps gateway에도 이를 추가)과 제공자가 필요합니다. 모든 플랜에서 사용 가능하며, [자동 모드](#자동-모드)를 참조하십시오 |
 | `bypassPermissions` | 모든 작업, 권한 검사 없음 (위험) |
 | `dontAsk` | 미리 승인된 도구만 실행; 다른 모든 것은 거부 |
 
@@ -2189,7 +2189,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | 설정 | 설명 |
 |---------|-------------|
 | `sandbox.enabled` | 샌드박싱 활성화 또는 비활성화 |
-| `sandbox.failIfUnavailable` | 샌드박스를 시작할 수 없을 때 샌드박스 없이 실행하는 대신 시작을 거부합니다. 단, Anthropic이 호스팅하는 환경에서는 세션이 그래도 시작될 수 있습니다(설정 참조). 웹의 Claude Code, 클라우드 예약 작업, Cowork 클라우드 세션은 이 설정이 있어도 시작됩니다(v2.1.325). 호스팅된 컨테이너에는 명령어 샌드박스가 없기 때문입니다 |
+| `sandbox.failIfUnavailable` | 샌드박스를 시작할 수 없을 때 샌드박스 없이 실행하는 대신 시작을 거부합니다. 단, Anthropic이 호스팅하는 환경에서는 세션이 그래도 시작될 수 있습니다(설정 참조). 웹의 Claude Code, 클라우드 예약 작업, Cowork 클라우드 세션은 이 설정이 있어도 시작됩니다(v2.1.325). 호스팅된 컨테이너에는 명령어 샌드박스가 없기 때문입니다. [설정 참조](https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable)에 따르면 이 키가 없을 때 Claude Code는 샌드박스 없이 명령어를 실행합니다. 변경 로그 v2.1.328은 다음 샌드박스 Bash 명령어가 거부되고 해당 세션에서 샌드박스가 꺼져 있다고 알려 준다고 기재합니다 |
 | `sandbox.autoAllowBashIfSandboxed` | 권한 프롬프트 없이 샌드박스 처리된 Bash 명령어를 실행합니다(자동 허용 모드). 설정 참조 기준 v2.1.324부터 기본값 `false`(변경 로그는 v2.1.325에 기재)이므로, 샌드박스 처리된 명령어는 허용 규칙과 권한 모드를 거칩니다. `true`일 때도 여전히 확인을 요청하는 경우는 위의 참고를 확인하십시오. v2.1.345부터는 자동 모드에서 명령어를 승인하지 않습니다 |
 | `sandbox.filesystem.allowWrite` | 쓰기 액세스 허용 경로 |
 | `sandbox.filesystem.allowRead` | 읽기 액세스 허용 경로 |
@@ -2198,8 +2198,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.network.deniedDomains` | `allowedDomains` 와일드카드가 허용하더라도 차단할 도메인 (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) 샌드박스 명령어에 대해 허용 목록에 없는 호스트를 프롬프트 없이 거부 |
 | `sandbox.enableWeakerNetworkIsolation` | macOS에서 약한 네트워크 격리 활성화 |
-| `sandbox.bwrapPath` | (v2.1.133+, Linux/WSL) `bubblewrap` 바이너리 경로. 관리형 설정 전용이며, Claude Code는 상대 경로를 버리므로 절대 경로를 사용하십시오. 기본값: `$PATH` 조회. |
-| `sandbox.socatPath` | (v2.1.133+, Linux/WSL) `socat` 바이너리 경로. 관리형 설정 전용이며, Claude Code는 상대 경로를 버리므로 절대 경로를 사용하십시오. 기본값: `$PATH` 조회. |
+| `sandbox.bwrapPath` | (v2.1.133+, Linux/WSL) `bubblewrap` 바이너리 경로. 관리형 설정 전용이며, Claude Code는 상대 경로를 버리므로 절대 경로를 사용하십시오. 기본값: 설정되지 않음, 따라서 Claude Code가 `PATH`에서 `bwrap`을 찾습니다([설정 참조](https://code.claude.com/docs/en/settings-reference#sandbox-bwrappath)). 변경 로그 v2.1.346은 이제 Linux의 샌드박스가 `PATH`에 다른 것이 먼저 있어도 시스템의 `bwrap`을 시작하며, 이 관리형 설정으로 다른 것을 지정한다고 기재합니다. |
+| `sandbox.socatPath` | (v2.1.133+, Linux/WSL) `socat` 바이너리 경로. 관리형 설정 전용이며, Claude Code는 상대 경로를 버리므로 절대 경로를 사용하십시오. 기본값: 설정되지 않음, 따라서 Claude Code가 `PATH`에서 `socat`을 찾습니다([설정 참조](https://code.claude.com/docs/en/settings-reference#sandbox-socatpath)). 변경 로그 v2.1.346은 이제 Linux의 샌드박스가 `PATH`에 다른 것이 먼저 있어도 시스템의 `socat`을 시작하며, 이 관리형 설정으로 다른 것을 지정한다고 기재합니다. |
 | `sandbox.credentials` | (v2.1.187+) 샌드박스 명령어가 자격 증명 파일 및 비밀 환경 변수를 읽는 것을 차단합니다. v2.1.341부터 Claude Code는 일반적인 자격 증명 위치도 기본적으로 숨기며, `preset` 키가 그 목록을 제어합니다([기본적으로 숨겨지는 자격 증명](#기본적으로-숨겨지는-자격-증명-v21341) 참조). |
 | `sandbox.allowAppleEvents` | (v2.1.181+, macOS) 샌드박스 명령어가 Apple Event를 보내도록 옵트인합니다. |
 | `sandbox.filesystem.disabled` | (v2.1.216+) 네트워크 격리는 유지하면서 파일 시스템 격리를 완전히 건너뜁니다. 파일 샌드박싱이 도구를 망가뜨리지만 네트워크 이그레스 제어는 계속 활성화해야 할 때 유용합니다. 사용자 설정, 관리형 설정 또는 `--settings`에서만 적용되며, 프로젝트 설정으로는 설정할 수 없습니다. |

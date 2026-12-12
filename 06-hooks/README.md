@@ -779,7 +779,7 @@ All hooks receive JSON input via stdin:
 }
 ```
 
-> **Scope (v2.1.121+):** `hookSpecificOutput.updatedToolOutput` is now honored for **all** tools, not just MCP tools. A `PostToolUse` hook on `Bash`, `Edit`, `Read`, etc. can rewrite the tool's output before Claude sees it — useful for redacting secrets, normalizing diffs, or filtering noisy command output. The value must match the tool's output shape — `Bash` returns an object with `stdout`, `stderr`, `interrupted`, and `isImage`; for built-in tools a value that doesn't match is ignored and the original output is used. Example (strip ANSI color codes from a `Bash` output):
+> **Scope (v2.1.121+):** `hookSpecificOutput.updatedToolOutput` is now honored for **all** tools, not just MCP tools. A `PostToolUse` hook on `Bash`, `Edit`, `Read`, etc. can rewrite the tool's output before Claude sees it — useful for redacting secrets, normalizing diffs, or filtering noisy command output. The value must match the tool's output shape — `Bash` returns an object with `stdout`, `stderr`, `interrupted`, and `isImage`. When a built-in tool's value doesn't match, the [hooks docs](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) say Claude can get what the tool returned instead of your replacement; changelog v2.1.334 says that for a managed `PostToolUse` hook, Claude gets an error that says so. Example (strip ANSI color codes from a `Bash` output):
 >
 > ```json
 > {
@@ -795,7 +795,7 @@ All hooks receive JSON input via stdin:
 > }
 > ```
 
-> **`retry` (PermissionDenied)**: Use JSON `hookSpecificOutput.retry: true` to tell the model it may retry the denied tool call.
+> **`retry` (PermissionDenied)**: Use JSON `hookSpecificOutput.retry: true` to tell the model it may retry the denied tool call, as the [hooks docs](https://code.claude.com/docs/en/hooks#permissiondenied-decision-control) say; changelog v2.1.331 says `retry: true` tells Claude to make the refused call again only if you asked for that call.
 
 > **Deprecated `PreToolUse` decision form**: For `PreToolUse`, the top-level `decision` and `reason` fields are **deprecated** — use `hookSpecificOutput.permissionDecision` (`allow` / `deny` / `ask` / `defer`) and `permissionDecisionReason` instead. Precedence among decisions is `deny` > `defer` > `ask` > `allow`. Note also that `suppressOutput` is accepted but **has no effect**.
 

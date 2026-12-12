@@ -779,7 +779,7 @@ hooks:
 }
 ```
 
-> **دامنه (نسخه 2.1.121 به بعد):** `hookSpecificOutput.updatedToolOutput` اکنون برای **همه** ابزارها اعمال می‌شود، نه فقط ابزارهای MCP. یک هوک `PostToolUse` روی `Bash`، `Edit`، `Read` و غیره می‌تواند خروجی ابزار را پیش از دیدن توسط Claude بازنویسی کند — مفید برای پوشاندن رازها، یکسان‌سازی diffها، یا فیلتر کردن خروجی پرنویز دستورات. مقدار باید با شکل خروجی ابزار مطابقت داشته باشد — `Bash` یک شیء با `stdout`، `stderr`، `interrupted` و `isImage` برمی‌گرداند؛ برای ابزارهای داخلی، مقداری که مطابقت نداشته باشد نادیده گرفته می‌شود و خروجی اصلی استفاده می‌شود. مثال (حذف کدهای رنگ ANSI از خروجی `Bash`):
+> **دامنه (نسخه 2.1.121 به بعد):** `hookSpecificOutput.updatedToolOutput` اکنون برای **همه** ابزارها اعمال می‌شود، نه فقط ابزارهای MCP. یک هوک `PostToolUse` روی `Bash`، `Edit`، `Read` و غیره می‌تواند خروجی ابزار را پیش از دیدن توسط Claude بازنویسی کند — مفید برای پوشاندن رازها، یکسان‌سازی diffها، یا فیلتر کردن خروجی پرنویز دستورات. مقدار باید با شکل خروجی ابزار مطابقت داشته باشد — `Bash` یک شیء با `stdout`، `stderr`، `interrupted` و `isImage` برمی‌گرداند. وقتی مقدار یک ابزار داخلی مطابقت نداشته باشد، [مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) می‌گویند Claude ممکن است به‌جای جایگزین شما همان چیزی را بگیرد که ابزار برگردانده است؛ changelog v2.1.334 می‌گوید برای یک هوک `PostToolUse` مدیریت‌شده، Claude خطایی دریافت می‌کند که همین را می‌گوید. مثال (حذف کدهای رنگ ANSI از خروجی `Bash`):
 >
 > ```json
 > {
@@ -795,7 +795,7 @@ hooks:
 > }
 > ```
 
-> **`retry` (PermissionDenied)**: از JSON `hookSpecificOutput.retry: true` استفاده کنید تا به مدل بگویید می‌تواند فراخوانی ابزار ردشده را دوباره امتحان کند.
+> **`retry` (PermissionDenied)**: از JSON `hookSpecificOutput.retry: true` استفاده کنید تا به مدل بگویید می‌تواند فراخوانی ابزار ردشده را دوباره امتحان کند، همان‌طور که [مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#permissiondenied-decision-control) می‌گویند؛ changelog v2.1.331 می‌گوید `retry: true` به Claude می‌گوید فراخوانی ردشده را فقط در صورتی دوباره انجام دهد که خودتان آن فراخوانی را خواسته باشید.
 
 > **شکل منسوخ تصمیم `PreToolUse`**: برای `PreToolUse`، فیلدهای سطح بالای `decision` و `reason` **منسوخ** هستند — به‌جای آن از `hookSpecificOutput.permissionDecision` (`allow` / `deny` / `ask` / `defer`) و `permissionDecisionReason` استفاده کنید. اولویت میان تصمیم‌ها `deny` > `defer` > `ask` > `allow` است. همچنین توجه کنید که `suppressOutput` پذیرفته می‌شود اما **هیچ اثری ندارد**.
 

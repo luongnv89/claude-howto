@@ -68,7 +68,7 @@ Lệnh tích hợp sẵn là các lối tắt cho các hành động phổ biế
 | `/powerup` | Khám phá tính năng thông qua các bài học tương tác với demo hoạt hình |
 | `/privacy-settings` | Cài đặt quyền riêng tư (chỉ Pro/Max/Ultra) |
 | `/changelog` | Duyệt và tìm kiếm ghi chú phát hành (release notes) của từng phiên bản (v2.1.345+). Bí danh: `/release-notes`, tên cũ của lệnh này |
-| `/reload-plugins` | Tải lại các plugins hoạt động. Từ v2.1.221, hầu hết các lần cài đặt đều kích hoạt ngay, nên chỉ cần lệnh này khi bản tóm tắt cài đặt hiển thị `Run /reload-plugins to activate.` |
+| `/reload-plugins` | Tải lại các plugins hoạt động. Từ v2.1.221, hầu hết các lần cài đặt đều kích hoạt ngay, nên chỉ cần lệnh này khi bản tóm tắt cài đặt hiển thị `Run /reload-plugins to activate.` Với plugin được cài từ shell, [tài liệu cài đặt plugin](https://code.claude.com/docs/en/plugins/install#install-from-your-shell) ghi rằng hãy khởi động một phiên mới hoặc chạy `/reload-plugins` trong một phiên đang mở; changelog v2.1.339 ghi rằng các phiên đang mở giờ tự tải các plugin mới được cài. |
 | `/remote-control` | Điều khiển từ xa từ claude.ai (bí danh: `/rc`) |
 | `/remote-env` | Cấu hình môi trường từ xa mặc định |
 | `/rename [name]` | Đổi tên phiên |

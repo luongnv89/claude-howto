@@ -74,7 +74,7 @@
 | `/privacy-settings` | プライバシー設定（Pro／Max／Ultra のみ） |
 | `/changelog` | バージョンごとのリリースノートを閲覧・検索する（v2.1.345+）。エイリアス: `/release-notes`（このコマンドの旧名） |
 | `/recap` | セッションへ戻ってきた際にセッションのおさらい／要約を表示（v2.1.108 で追加） |
-| `/reload-plugins` | アクティブなプラグインをリロード。v2.1.221 以降、ほとんどのインストールは即座に有効化されるため、インストール要約に `Run /reload-plugins to activate.` と表示された場合にのみ必要 |
+| `/reload-plugins` | アクティブなプラグインをリロード。v2.1.221 以降、ほとんどのインストールは即座に有効化されるため、インストール要約に `Run /reload-plugins to activate.` と表示された場合にのみ必要。シェルからインストールしたプラグインについて、[プラグインのインストールのドキュメント](https://code.claude.com/docs/en/plugins/install#install-from-your-shell)では新しいセッションを開始するか、すでに開いているセッションで `/reload-plugins` を実行するよう案内している。一方 changelog v2.1.339 では、開いているセッションが新たにインストールされたプラグインを自動で読み込むようになったとしている |
 | `/remote-control` | claude.ai からのリモート制御（エイリアス: `/rc`） |
 | `/remote-env` | デフォルトのリモート環境を設定 |
 | `/rename [name]` | セッションをリネーム |

@@ -781,7 +781,7 @@ hooks:
 }
 ```
 
-> **범위(v2.1.121+):** 이제 `hookSpecificOutput.updatedToolOutput`은 MCP 도구뿐 아니라 **모든** 도구에서 적용됩니다. `Bash`, `Edit`, `Read` 등에 대한 `PostToolUse` 훅은 Claude가 보기 전에 도구 출력을 재작성할 수 있으므로, 비밀 정보 마스킹, diff 정규화, 시끄러운 명령어 출력 필터링에 유용합니다. 값은 도구의 출력 형태와 일치해야 합니다. `Bash`는 `stdout`, `stderr`, `interrupted`, `isImage`를 가진 객체를 반환하며, 내장 도구에서 형태가 맞지 않는 값은 무시되고 원래 출력이 사용됩니다. 예시(`Bash` 출력에서 ANSI 색상 코드 제거):
+> **범위(v2.1.121+):** 이제 `hookSpecificOutput.updatedToolOutput`은 MCP 도구뿐 아니라 **모든** 도구에서 적용됩니다. `Bash`, `Edit`, `Read` 등에 대한 `PostToolUse` 훅은 Claude가 보기 전에 도구 출력을 재작성할 수 있으므로, 비밀 정보 마스킹, diff 정규화, 시끄러운 명령어 출력 필터링에 유용합니다. 값은 도구의 출력 형태와 일치해야 합니다. `Bash`는 `stdout`, `stderr`, `interrupted`, `isImage`를 가진 객체를 반환합니다. 내장 도구의 값이 형태와 맞지 않으면, [훅 문서](https://code.claude.com/docs/en/hooks#posttooluse-decision-control)에 따르면 Claude가 대체 값 대신 도구가 반환한 원래 출력을 받을 수 있습니다. 변경 로그 v2.1.334는 관리형 `PostToolUse` 훅의 경우 Claude가 그렇다고 알리는 오류를 받는다고 기재합니다. 예시(`Bash` 출력에서 ANSI 색상 코드 제거):
 >
 > ```json
 > {
@@ -797,7 +797,7 @@ hooks:
 > }
 > ```
 
-> **`retry`(PermissionDenied)**: JSON `hookSpecificOutput.retry: true`를 사용하면 거부된 도구 호출을 다시 시도해도 된다고 모델에게 알릴 수 있습니다.
+> **`retry`(PermissionDenied)**: JSON `hookSpecificOutput.retry: true`를 사용하면 거부된 도구 호출을 다시 시도해도 된다고 모델에게 알릴 수 있다고 [훅 문서](https://code.claude.com/docs/en/hooks#permissiondenied-decision-control)는 설명합니다. 변경 로그 v2.1.331은 `retry: true`가 사용자가 그 호출을 요청한 경우에만 거부된 호출을 다시 하도록 Claude에게 알린다고 기재합니다.
 
 > **지원 중단(deprecated)된 `PreToolUse` 결정 형식**: `PreToolUse`에서 최상위 `decision` 및 `reason` 필드는 **지원 중단**되었습니다. 대신 `hookSpecificOutput.permissionDecision`(`allow` / `deny` / `ask` / `defer`)과 `permissionDecisionReason`을 사용하십시오. 결정 간 우선순위는 `deny` > `defer` > `ask` > `allow`입니다. 또한 `suppressOutput`은 허용되지만 **아무 효과가 없습니다**.
 
