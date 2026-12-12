@@ -785,7 +785,7 @@ in 45 minutes, run the integration tests
 **Limits and behavior**:
 - Up to **50 scheduled tasks** per session
 - Session-scoped — restored on `--resume`/`--continue` unless expired
-- Recurring tasks auto-expire **7 days** after creation (they fire one final time, then delete themselves)
+- Recurring tasks auto-expire **30 days** after creation (7 days before v2.1.330; recurring tasks created with `CronCreate` on those versions keep that limit). They fire one final time, then delete themselves
 - A self-paced `/loop` (no interval) can also stop when an iteration ends without Claude scheduling the next one; set `CLAUDE_CODE_LOOP_KEEPALIVE=1` to run one extra iteration, about 20 minutes later, when an interactive self-paced loop's second or later iteration ends with nothing scheduled
 - Tasks only fire while Claude Code is running — no catch-up for missed fires
 
@@ -2907,7 +2907,7 @@ For more information about Claude Code and related features:
 - https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
 - https://code.claude.com/docs/en/remote-control#requirements
 - https://code.claude.com/docs/en/cli-reference#cli-flags
-- https://code.claude.com/docs/en/scheduled-tasks#seven-day-expiry
+- https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry
 - https://code.claude.com/docs/en/scheduled-tasks#jitter
 - https://code.claude.com/docs/en/scheduled-tasks#limitations
 - https://code.claude.com/docs/en/model-config#subagents-switch-or-fail-without-asking

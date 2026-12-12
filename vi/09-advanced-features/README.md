@@ -783,7 +783,7 @@ in 45 minutes, run the integration tests
 **Giới hạn và hành vi**:
 - Tối đa **50 tác vụ theo lịch** mỗi phiên
 - Gắn với phiên — được khôi phục khi `--resume`/`--continue` nếu chưa hết hạn
-- Tác vụ lặp lại tự hết hạn **7 ngày** sau khi tạo (chúng kích hoạt một lần cuối rồi tự xóa)
+- Tác vụ lặp lại tự hết hạn **30 ngày** sau khi tạo (7 ngày trước v2.1.330; các tác vụ lặp lại được tạo bằng `CronCreate` trên những phiên bản đó vẫn giữ giới hạn này). Chúng kích hoạt một lần cuối rồi tự xóa
 - Một `/loop` tự điều nhịp (không có khoảng thời gian) cũng có thể dừng khi một lần lặp kết thúc mà Claude không lên lịch cho lần tiếp theo; đặt `CLAUDE_CODE_LOOP_KEEPALIVE=1` để chạy thêm một lần lặp, khoảng 20 phút sau, khi lần lặp thứ hai trở đi của một loop tự điều nhịp tương tác kết thúc mà không có gì được lên lịch
 - Tác vụ chỉ kích hoạt khi Claude Code đang chạy — không bù cho các lần bị lỡ
 
@@ -2887,7 +2887,7 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
 - https://code.claude.com/docs/en/remote-control#requirements
 - https://code.claude.com/docs/en/cli-reference#cli-flags
-- https://code.claude.com/docs/en/scheduled-tasks#seven-day-expiry
+- https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry
 - https://code.claude.com/docs/en/scheduled-tasks#jitter
 - https://code.claude.com/docs/en/scheduled-tasks#limitations
 - https://code.claude.com/docs/en/model-config#subagents-switch-or-fail-without-asking

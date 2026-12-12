@@ -52,7 +52,7 @@ Claude Code の高度な機能は、プランニング、推論、自動化、�
 - **拡張思考**：複雑な問題に対する深い推論を行う
 - **オートモード**：バックグラウンドの安全分類器が各アクションを実行前にレビューする
 - **バックグラウンドタスク**：会話をブロックせずに長時間処理を実行する
-- **コードモード**（実験的機能、デフォルトはオフ）：Claude が 1 ステップで複数のツール呼び出しを行う JavaScript を書く。シェルまたはユーザー設定で `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` を設定すると有効になる（プロジェクト設定では有効にできない）。v2.1.323 以降、対話型のターミナルセッション、Claude サブスクリプションまたは Console アカウント（ゲートウェイやクラウドプロバイダは不可）、および Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2 のいずれかが必要 — [Code Mode](https://code.claude.com/docs/en/code-mode) を参照
+- **コードモード**（実験的機能、デフォルトはオフ）：Claude が 1 ステップで複数のツール呼び出しを行う JavaScript を書く。シェルまたはユーザー設定で `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` を設定すると有効になる（プロジェクト設定では有効にできない）。v2.1.323+、対話型のターミナルセッション、Claude サブスクリプションまたは Console アカウント（ゲートウェイやクラウドプロバイダは不可）、および Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2 のいずれかが必要 — [Code Mode](https://code.claude.com/docs/en/code-mode) を参照
 - **権限モード**：Claude が実行可能な操作を制御する（`default`、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`）
 - **プリントモード**：自動化や CI/CD のために Claude Code を非対話で実行する（`claude -p`）
 - **セッション管理**：複数の作業セッションを管理する
@@ -675,7 +675,7 @@ in 45 minutes, run the integration tests
 **制限と挙動：**
 - セッションあたり最大 **50 個のスケジュールタスク**
 - セッションスコープ — 期限切れでなければ `--resume`／`--continue` で復元される
-- 定期タスクは作成から **7 日後** に自動失効する（最後に 1 回実行してから自身を削除する）
+- 定期タスクは作成から **30 日後** に自動失効する（v2.1.330 より前は 7 日。それらのバージョンで `CronCreate` により作成された定期タスクは 7 日の制限のまま）。最後に 1 回実行してから自身を削除する
 - 自己ペースの `/loop`（間隔なし）は、Claude が次の回を予約しないままイテレーションが終わったときにも停止することがある。`CLAUDE_CODE_LOOP_KEEPALIVE=1` を設定すると、対話型の自己ペースのループで 2 回目以降のイテレーションが何も予約されずに終わったとき、約 20 分後に追加のイテレーションを 1 回実行する
 - タスクは Claude Code の動作中のみ実行される — 取りこぼしの追加実行はない
 
@@ -2166,7 +2166,7 @@ Claude Code および関連機能の詳細：
 - https://code.claude.com/docs/en/mcp#example-query-your-postgresql-database
 - https://code.claude.com/docs/en/cli-reference#cli-flags
 - https://code.claude.com/docs/en/model-config#adjust-effort-level
-- https://code.claude.com/docs/en/scheduled-tasks#seven-day-expiry
+- https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry
 - https://code.claude.com/docs/en/scheduled-tasks#jitter
 - https://code.claude.com/docs/en/scheduled-tasks#limitations
 - https://code.claude.com/docs/en/changelog#2-1-323

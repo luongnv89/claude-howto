@@ -785,7 +785,7 @@ in 45 minutes, run the integration tests
 **제한 및 동작**:
 - 세션당 최대 **50개의 예약된 작업**
 - 세션 범위 — 만료되지 않았다면 `--resume`/`--continue` 시 복원됩니다
-- 반복 작업은 생성 후 **7일**이 지나면 자동 만료됩니다(마지막으로 한 번 실행된 뒤 스스로 삭제됩니다)
+- 반복 작업은 생성 후 **30일**이 지나면 자동 만료됩니다(v2.1.330 이전에는 7일이며, 해당 버전에서 `CronCreate`로 만든 반복 작업은 그 한도를 유지합니다). 마지막으로 한 번 실행된 뒤 스스로 삭제됩니다
 - 자체 페이스 `/loop`(간격 없음)는 Claude가 다음 회차를 예약하지 않은 채 한 회차가 끝날 때에도 멈출 수 있습니다. `CLAUDE_CODE_LOOP_KEEPALIVE=1`을 설정하면 대화형 자체 페이스 루프의 두 번째 이후 회차가 아무것도 예약되지 않은 채 끝났을 때 약 20분 뒤에 추가 회차를 한 번 실행합니다
 - Claude Code가 실행 중일 때만 작업이 발생합니다 — 놓친 작업에 대한 따라잡기는 없습니다
 
@@ -2844,7 +2844,7 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 - https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
 - https://code.claude.com/docs/en/remote-control#requirements
 - https://code.claude.com/docs/en/cli-reference#cli-flags
-- https://code.claude.com/docs/en/scheduled-tasks#seven-day-expiry
+- https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry
 - https://code.claude.com/docs/en/scheduled-tasks#jitter
 - https://code.claude.com/docs/en/scheduled-tasks#limitations
 - https://code.claude.com/docs/en/model-config#subagents-switch-or-fail-without-asking

@@ -774,7 +774,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=xhigh   # low, medium, high, xhigh (default on O
 | `CLAUDE_CODE_MAX_OUTPUT_TOKENS` | ほとんどのリクエストの最大出力トークン数。モデルの上限を超える値はその上限まで引き下げられる。Claude Code が解決できないモデル ID では、デフォルトは 32000、上限は 128000。changelog によるリトライの経緯は次のとおり。v2.1.326 で `max_tokens` がモデルの上限を超えたときの自動リトライが追加され、v2.1.329 で削除され（出力トークン数の少ないモデルを使うゲートウェイの背後では、この変数をその上限に設定する）、v2.1.330 で復活した |
 | `CLAUDE_CODE_FULL_SIGN_IN_LINK` | `1` を設定すると、短いリンクの代わりに claude.ai の完全なサインインリンクを表示する。短いリンクでエラーが表示される場合や、スクリプトがリンクから値を読み取る場合に使う。シェルまたはユーザー設定で設定する（v2.1.330+） |
 | `OTEL_RESOURCE_INCLUDE_HOST` | `1` を設定すると、マシンの名前と ID を OpenTelemetry のリソース属性 `host.name` と `host.id` として追加する（デフォルトはオフ）。シェル、ユーザー設定、またはマネージド設定で設定する。プロジェクト設定とローカル設定では無視される（v2.1.326+） |
-| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | `1` を設定すると、セッションの最初の Bash コマンドが承認される前にシェルの起動ファイルが実行されるのを止める。v2.1.327 以降、高速化のため、コマンドがその後拒否された場合でも起動ファイルが先に実行されることがある。changelog で追加された内容で、env-vars ドキュメントにはまだ記載されていない |
+| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | `1` を設定すると、セッションの最初の Bash コマンドが承認される前にシェルの起動ファイルが実行されるのを止める。v2.1.327 以降、高速化のため、コマンドがその後拒否された場合でも起動ファイルが先に実行されることがある。v2.1.327 以降が必要（env-vars） |
 | `OTEL_LOG_TOOL_DETAILS` | `1` を設定すると OpenTelemetry イベント中のカスタムおよび MCP コマンド名のリダクションを解除する（v2.1.117+）。デフォルトはリダクション有効。 |
 
 > **Agent Platform（Vertex AI）とゲートウェイでの `ENABLE_TOOL_SEARCH`**: v2.1.221 より前は、`ENABLE_TOOL_SEARCH=true` を設定しない限り Google Cloud の Agent Platform ではツール検索がオフだった。現在は同プラットフォームで Claude Opus 4.5、Sonnet 4.5、Haiku 4.5 以降のモデルに対して有効である（それ以前のモデルはすべての MCP ツールを事前に読み込み、`true` を設定しても変わらない）。ツール検索はデフォルトで有効で、v2.1.304 以降はカスタムの `ANTHROPIC_BASE_URL` ゲートウェイ経由でも有効になる（v2.1.305 以降、ツール検索を 400 または 422 で拒否するゲートウェイに対してはツール検索なしで再試行される）。すべてのツールを事前に読み込むには `ENABLE_TOOL_SEARCH=false` を設定する。

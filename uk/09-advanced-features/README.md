@@ -599,7 +599,7 @@ in 45 minutes, run the integration tests
 **Обмеження та поведінка**:
 - До **50 запланованих завдань** на сесію
 - Привʼязані до сесії — відновлюються через `--resume`/`--continue`, якщо термін не минув
-- Повторювані завдання автоматично закінчуються через **7 днів** після створення (спрацьовують востаннє, а потім видаляють себе)
+- Повторювані завдання автоматично закінчуються через **30 днів** після створення (7 днів до v2.1.330; повторювані завдання, створені через `CronCreate` у тих версіях, зберігають це обмеження). Вони спрацьовують востаннє, а потім видаляють себе
 - Самокерований `/loop` (без інтервалу) також може зупинитися, коли ітерація завершується, а Claude не запланував наступну; встановіть `CLAUDE_CODE_LOOP_KEEPALIVE=1`, щоб запустити одну додаткову ітерацію приблизно через 20 хвилин, коли друга чи пізніша ітерація інтерактивного самокерованого циклу завершується, а нічого не заплановано
 - Завдання спрацьовують лише під час роботи Claude Code — пропущені запуски не компенсуються
 
@@ -1984,7 +1984,7 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/mcp#example-query-your-postgresql-database
 - https://code.claude.com/docs/en/cli-reference#cli-flags
 - https://code.claude.com/docs/en/model-config#adjust-effort-level
-- https://code.claude.com/docs/en/scheduled-tasks#seven-day-expiry
+- https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry
 - https://code.claude.com/docs/en/scheduled-tasks#jitter
 - https://code.claude.com/docs/en/scheduled-tasks#limitations
 - https://code.claude.com/docs/en/changelog#2-1-323

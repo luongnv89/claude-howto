@@ -783,7 +783,7 @@ in 45 minutes, run the integration tests
 **محدودیت‌ها و رفتار**:
 - حداکثر **۵۰ وظیفهٔ زمان‌بندی‌شده** در هر نشست
 - محدود به نشست — اگر منقضی نشده باشند، با `--resume`/`--continue` بازیابی می‌شوند
-- وظایف تکرارشونده **۷ روز** پس از ایجاد به‌طور خودکار منقضی می‌شوند (یک بار آخر اجرا می‌شوند و سپس خود را حذف می‌کنند)
+- وظایف تکرارشونده **۳۰ روز** پس از ایجاد به‌طور خودکار منقضی می‌شوند (پیش از v2.1.330، ۷ روز؛ وظایف تکرارشونده‌ای که در آن نسخه‌ها با `CronCreate` ساخته شده‌اند همان محدودیت را نگه می‌دارند). یک بار آخر اجرا می‌شوند و سپس خود را حذف می‌کنند
 - یک `/loop` خودگام (بدون بازهٔ زمانی) همچنین ممکن است وقتی یک تکرار تمام می‌شود و Claude تکرار بعدی را زمان‌بندی نکرده است، متوقف شود؛ `CLAUDE_CODE_LOOP_KEEPALIVE=1` را تنظیم کنید تا وقتی تکرار دوم یا بعدی یک حلقهٔ خودگام تعاملی بدون هیچ مورد زمان‌بندی‌شده‌ای تمام می‌شود، یک تکرار اضافه حدود ۲۰ دقیقه بعد اجرا شود
 - وظایف فقط زمانی فعال می‌شوند که Claude Code در حال اجرا باشد — جبرانی برای اجراهای ازدست‌رفته وجود ندارد
 
@@ -2887,7 +2887,7 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
 - https://code.claude.com/docs/en/remote-control#requirements
 - https://code.claude.com/docs/en/cli-reference#cli-flags
-- https://code.claude.com/docs/en/scheduled-tasks#seven-day-expiry
+- https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry
 - https://code.claude.com/docs/en/scheduled-tasks#jitter
 - https://code.claude.com/docs/en/scheduled-tasks#limitations
 - https://code.claude.com/docs/en/model-config#subagents-switch-or-fail-without-asking

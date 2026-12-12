@@ -917,7 +917,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_MAX_OUTPUT_TOKENS` | 대부분의 요청에 대한 최대 출력 토큰 수. 모델 상한을 넘는 값은 상한으로 낮춰집니다. Claude Code가 해석할 수 없는 모델 ID에서는 기본값이 32000, 상한이 128000입니다. 변경 로그의 재시도 이력: v2.1.326에서 `max_tokens`가 모델 한도를 넘을 때의 자동 재시도가 추가되었고, v2.1.329에서 제거되었으며(출력 토큰을 더 적게 받는 모델을 쓰는 게이트웨이 뒤에서는 이 변수를 그 한도로 설정), v2.1.330에서 복원되었습니다 |
 | `CLAUDE_CODE_FULL_SIGN_IN_LINK` | 짧은 링크에 오류가 표시되거나 스크립트가 링크에서 값을 읽을 때, 짧은 링크 대신 claude.ai 전체 로그인 링크를 출력하려면 `1`로 설정합니다. 셸 또는 사용자 설정에서 설정합니다 (v2.1.330+) |
 | `OTEL_RESOURCE_INCLUDE_HOST` | 머신의 이름과 ID를 OpenTelemetry 리소스 속성 `host.name`과 `host.id`로 추가하려면 `1`로 설정합니다(기본값은 꺼짐). 셸, 사용자 설정 또는 관리형 설정에서 설정하며, 프로젝트 및 로컬 설정에서는 무시됩니다 (v2.1.326+) |
-| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | 세션의 첫 Bash 명령이 승인되기 전에 셸 시작 파일이 실행되지 않도록 하려면 `1`로 설정합니다. v2.1.327부터는 속도를 높이기 위해, 명령이 나중에 거부되더라도 시작 파일이 미리 실행될 수 있습니다. 변경 로그에서 추가된 내용이며 env-vars 문서에는 아직 나와 있지 않습니다 |
+| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | 세션의 첫 Bash 명령이 승인되기 전에 셸 시작 파일이 실행되지 않도록 하려면 `1`로 설정합니다. v2.1.327부터는 속도를 높이기 위해, 명령이 나중에 거부되더라도 시작 파일이 미리 실행될 수 있습니다. v2.1.327 이상 필요 (env-vars) |
 | `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` | 전체 화면 대체 화면 렌더러를 사용하지 않으려면 `1`로 설정합니다. 세션은 일반 터미널 스크롤백에 유지됩니다. 대본을 로그로 파이프하거나 `script(1)`와 페어링할 때 유용합니다 (v2.1.132+). |
 | `CLAUDE_CODE_SESSION_ID` | Claude Code가 시작한 모든 Bash 도구 서브프로세스에 설정됩니다. 훅 입력 JSON의 `session_id`와 같습니다. Bash 로그를 훅 원격 측정과 연관시키는 데 사용합니다 (v2.1.132+). |
 | `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` | OpenTelemetry 데이터를 캡처하는 조직을 위해 Anthropic의 세션 품질 설문조사를 다시 활성화하려면 `1`로 설정합니다. OTEL 배포에서는 기본적으로 꺼져 있습니다 (v2.1.136+). |
