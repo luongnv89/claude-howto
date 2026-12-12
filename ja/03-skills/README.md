@@ -178,7 +178,7 @@ paths: "src/api/**/*.ts"               # スキルの発火を制限する glob 
 | `disable-model-invocation` | `true` = ユーザーのみが `/name` で呼び出せる。Claude は自動呼び出ししない。 |
 | `user-invocable` | `false` = `/` メニューから非表示。Claude のみが自動呼び出し可能。 |
 | `allowed-tools` | 許可プロンプトなしでスキルが利用可能なツールのカンマ区切りリスト。 |
-| `model` | スキルが有効な間のモデルの上書き（例: `opus`, `sonnet`）。 |
+| `model` | `/name` でスキルを実行したときのそのターンのモデル。`/model` の値（例: `opus`, `sonnet`）または `inherit` を指定できる。Claude がスキルを実行する場合、セッションは自身のモデルを維持し、v2.1.330 以降はサブエージェント、フォーク、圧縮、`/recap` もセッションのモデルのまま動作する（changelog）。プランモード、オートモード、またはモデル制限がある場合も、セッションが自身のモデルを維持することがある。`context: fork` の場合は、代わりにフォーク済みサブエージェントのモデルを設定する。 |
 | `effort` | 現在のターンの残りに適用される努力レベル（`CLAUDE_CODE_EFFORT_LEVEL` は上書きしない）: `low`, `medium`, `high`, `max`。 |
 | `context` | `fork` を指定するとスキルを独自のコンテキストウィンドウを持つフォーク済みサブエージェントコンテキストで実行する。 |
 | `agent` | `context: fork` の際のサブエージェントタイプ（例: `Explore`, `Plan`, `general-purpose`）。 |
