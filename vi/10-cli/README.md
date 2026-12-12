@@ -167,7 +167,7 @@ claude -p "list todos" | grep "URGENT"
 # Sử dụng Opus 5.5 cho các tác vụ phức tạp
 claude --model opus "design a caching strategy"
 
-# Sử dụng Haiku cho các tác vụ nhanh (Haiku 5.5 trên Anthropic API từ v2.1.293; Haiku 4.5 trên Bedrock, Vertex và Foundry)
+# Sử dụng Haiku cho các tác vụ nhanh (Haiku 5.5 trên Anthropic API từ v2.1.293; Haiku 4.5 trên Bedrock, Vertex, Foundry, Claude Platform on AWS và Claude Models on Google Cloud)
 claude --model haiku -p "format this JSON"
 
 # Tên mô hình đầy đủ
@@ -819,12 +819,12 @@ Claude Code hỗ trợ nhiều mô hình với các khả năng khác nhau:
 |-------|-----|----------------|-------|
 | Opus 5.5 | `claude-opus-5-5` | 1M tokens | Mô hình mặc định và mô hình Opus mặc định từ v2.1.280 trên Pro, Max, Ultra, Team, Enterprise, Anthropic API, Claude Platform on AWS, Amazon Bedrock, và Agent Platform của Google Cloud (Pro và Team Standard trước đây mặc định là Sonnet 5); trên Microsoft Foundry, `opus` phân giải thành Opus 5.5 và `default` thành Sonnet 5.5 từ v2.1.332 (trước đó là Opus 4.6 và Sonnet 4.5). Mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.280+ |
 | Sonnet 5.5 | `claude-sonnet-5-5` | 1M tokens | Mô hình Sonnet mặc định trên Anthropic API từ v2.1.284 (bí danh `sonnet` phân giải thành nó ở đó), và trên Agent Platform của Google Cloud và Microsoft Foundry từ v2.1.332, nơi nó cũng là mô hình mặc định của Foundry; `sonnet` vẫn là Sonnet 4.5 trên Amazon Bedrock và có nghĩa là Sonnet 5 khi chỉ dùng Mantle; mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking; không có ở fast mode. Yêu cầu v2.1.284+ |
-| Haiku 5.5 | `claude-haiku-5-5` | 1M tokens | Mô hình Haiku mặc định trên Anthropic API từ v2.1.293 (bí danh `haiku` phân giải thành nó ở đó; Bedrock, Vertex, Foundry, và Claude Platform on AWS vẫn phân giải `haiku` thành Haiku 4.5, dù từ v2.1.339 `/model` liệt kê Haiku 5.5 trên Bedrock, Vertex và Foundry (changelog)); mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.293+ |
+| Haiku 5.5 | `claude-haiku-5-5` | 1M tokens | Mô hình Haiku mặc định trên Anthropic API từ v2.1.293 (bí danh `haiku` phân giải thành nó ở đó; Bedrock, Vertex, Foundry, Claude Platform on AWS, và Claude Models on Google Cloud vẫn phân giải `haiku` thành Haiku 4.5, dù từ v2.1.339 `/model` liệt kê Haiku 5.5 trên Bedrock, Vertex và Foundry (changelog)); mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.293+ |
 | Sonnet 5 | `claude-sonnet-5` | 1M tokens | Mặc định trên các ghế Pro / Team Standard từ v2.1.197 đến v2.1.280, khi các gói đó chuyển sang Opus 5.5; cửa sổ ngữ cảnh 1M token native |
 | Opus 5 | `claude-opus-5` | 1M tokens | Mô hình Opus mặc định từ v2.1.219 đến v2.1.280 (nay là Opus 5.5); vẫn có thể chọn; mức effort thích ứng `low → max`, effort mặc định `high` |
 | Opus 4.8 | `claude-opus-4-8` | 1M tokens | Mô hình Opus chủ lực trước đây, vẫn có thể chọn; mức effort thích ứng `low → max`; effort mặc định `high` (v2.1.154) |
 | Sonnet 4.6 | `claude-sonnet-4-6` | 1M tokens | Cân bằng giữa tốc độ và khả năng; effort mặc định cho người dùng Pro/Max được nâng từ `medium` lên `high` ở v2.1.117 |
-| Haiku 4.5 | `claude-haiku-4-5` | 200K tokens | Haiku thế hệ trước, vẫn là bí danh `haiku` trên Bedrock, Vertex, Foundry, và Claude Platform on AWS; không có mức effort |
+| Haiku 4.5 | `claude-haiku-4-5` | 200K tokens | Haiku thế hệ trước, vẫn là bí danh `haiku` trên Bedrock, Vertex, Foundry, Claude Platform on AWS, và Claude Models on Google Cloud; không có mức effort |
 | Fable 5.2 | `claude-fable-5-2` | 1M tokens | Mô hình Fable hiện tại từ v2.1.321; bí danh `fable` phân giải thành nó, trừ trong các phiên Claude apps gateway (ở đó là Fable 5); effort mặc định `medium`; hỗ trợ fast mode. Yêu cầu v2.1.321+ |
 | Fable 5.1 | `claude-fable-5-1` | — | Mô hình Fable trước đây (bí danh `fable` trỏ tới nó từ v2.1.257 cho đến trước v2.1.321); chọn nó bằng `/model claude-fable-5-1`. Yêu cầu v2.1.257+ |
 | Fable 5 | `claude-fable-5` | — | Mô hình lớp Mythos, đã được làm an toàn để dùng phổ thông (v2.1.170) |

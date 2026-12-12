@@ -140,7 +140,7 @@ claude -p "list todos" | grep "URGENT"
 # 複雑なタスクには Opus 5.5
 claude --model opus "design a caching strategy"
 
-# 速いタスクには Haiku（Anthropic API では v2.1.293 以降 Haiku 5.5、Bedrock・Vertex・Foundry では Haiku 4.5）
+# 速いタスクには Haiku（Anthropic API では v2.1.293 以降 Haiku 5.5、Bedrock・Vertex・Foundry・Claude Platform on AWS・Claude Models on Google Cloud では Haiku 4.5）
 claude --model haiku -p "format this JSON"
 
 # モデル名のフルネーム指定

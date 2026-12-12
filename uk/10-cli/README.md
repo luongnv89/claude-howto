@@ -124,7 +124,7 @@ claude -p "list todos" | grep "URGENT"
 # Opus 5.5 для складних завдань
 claude --model opus "design a caching strategy"
 
-# Haiku для швидких завдань (Haiku 5.5 в Anthropic API з v2.1.293; Haiku 4.5 у Bedrock, Vertex і Foundry)
+# Haiku для швидких завдань (Haiku 5.5 в Anthropic API з v2.1.293; Haiku 4.5 у Bedrock, Vertex, Foundry, Claude Platform on AWS і Claude Models on Google Cloud)
 claude --model haiku -p "format this JSON"
 
 # Повна назва моделі

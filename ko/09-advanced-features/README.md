@@ -392,7 +392,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high
 - **제공자**: Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, Google Cloud's Agent Platform(Vertex AI), Microsoft Foundry 및 로그인된 Claude apps gateway 세션에서 기본적으로 사용할 수 있습니다. v2.1.158부터 v2.1.206까지는 Anthropic API와 Claude Platform on AWS를 제외한 모든 제공자에서 `CLAUDE_CODE_ENABLE_AUTO_MODE=1`을 설정하기 전까지 자동 모드가 꺼져 있었으며, v2.1.207에서 이 요구 사항이 제거되었습니다. 이 변수는 호환성을 위해 여전히 허용되지만 v2.1.207부터는 효과가 없습니다.
 - **분류기**: 추가 토큰 비용이 발생합니다. 단, Enterprise 플랜과 Claude API 계정에서는 v2.1.278+부터 검사를 서버 측에서 무료로 실행합니다
 
-> **내장 검사 종료 예정 (v2.1.339, 변경 로그 기준)**: Anthropic에 직접 또는 게이트웨이를 통해 연결하면서 이를 대체하는 서버 측 검사를 받지 않는 세션에서는, 이제 Claude Code가 자동 모드의 내장 안전 검사가 종료될 예정이라고 경고하고, 종료된 뒤 도구 입력을 수정하는 훅에 무엇이 달라지는지도 경고합니다. 권한 모드 문서에는 서버가 세션을 검토하지 않을 때 Claude Code가 자체 분류기 요청으로 대체할 수 있다고 여전히 나와 있습니다.
+> **내장 검사 종료 예정 (v2.1.339, 변경 로그 기준)**: Anthropic에 직접 또는 게이트웨이를 통해 연결하면서 이를 대체하는 서버 측 검사를 받지 않는 세션에서는, 이제 Claude Code가 자동 모드의 내장 안전 검사가 종료될 예정이라고 경고합니다. Anthropic에 직접 또는 게이트웨이를 통해 연결하는 세션에서는 종료된 뒤 도구 입력을 수정하는 훅에 무엇이 달라지는지도 경고합니다. 권한 모드 문서에는 서버가 세션을 검토하지 않을 때 Claude Code가 자체 분류기 요청으로 대체할 수 있다고 여전히 나와 있습니다.
 
 ### 자동 모드 활성화
 
@@ -2560,7 +2560,6 @@ export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=30                  # (v2.1.234) /goal�
 # 새 변수 (v2.1.268-v2.1.278) - 변경 로그 기반
 export CLAUDE_CODE_MCP_STARTUP_WAIT_MS=5000                 # (v2.1.274) 첫 비대화형 턴이 아직 연결 중인 MCP 서버를 기다리는 시간. 0 = 기다리지 않음. 단 --allowedTools나 mcp_tool 훅이 지정한 서버는 예외(여전히 최대 2초, v2.1.284+).
 export CLAUDE_CODE_WEBFETCH_DEADLINE_MS=300000              # (v2.1.268) WebFetch의 새 300초 기한 재정의. 0이면 기한 비활성화.
-export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) 데이터가 도착하지 않은 채 이 시간이 지나면 WebFetch 실패 처리. v2.1.336부터 기본값 30000, 0이면 한도 비활성화(0이거나 60000 초과로 설정해도 데이터 없이 60초가 지나면 가져오기가 시간 초과될 수 있음)
 export CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS=32        # (v2.1.269) Workflow 도구의 실행당 동시 에이전트 한도 상향. 1-256 허용.
 export CLAUDE_CODE_AUTO_MODE_SERVER=0                       # (v2.1.278; v2.1.281부터 직접 Anthropic API) 서버 측 자동 모드 분류기 검토 옵트아웃
 
@@ -2581,6 +2580,9 @@ export CLAUDE_CODE_WARN_DISK_FREE_GIB=10                    # (v2.1.304) 작업 
 export CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1            # (v2.1.304) 대화형 세션에서 Claude가 MCP 작업의 결과를 기다리게 함
 export CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS=600000  # (v2.1.305) CLAUDE_CODE_RETRY_WATCHDOG과 함께, 이 주기(60000-10800000 ms)로 사용 한도를 재확인하여 한도가 풀리면 일찍 재개
 export CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK=1        # (v2.1.309) 물어볼 수 없는 신뢰되지 않은 폴더(CI)에서 `claude ultrareview` 실행 허용; 체크아웃을 신뢰하는 경우에만 사용
+
+# 새 변수 (v2.1.333+)
+export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) 데이터가 도착하지 않은 채 이 시간이 지나면 WebFetch 실패 처리. v2.1.336부터 기본값 30000, 0이면 한도 비활성화(0이거나 60000 초과로 설정해도 데이터 없이 60초가 지나면 가져오기가 시간 초과될 수 있음)
 ```
 
 > **v2.1.223 — `CLAUDE_CODE_DISABLE_1M_CONTEXT` 범위 확대**: 이 변수는 이제 고정된 모델 ID 목록만이

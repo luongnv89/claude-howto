@@ -170,7 +170,7 @@ claude -p "list todos" | grep "URGENT"
 # 복잡한 작업을 위해 Opus 5.5를 사용합니다
 claude --model opus "design a caching strategy"
 
-# 빠른 작업을 위해 Haiku를 사용합니다 (Anthropic API에서는 v2.1.293부터 Haiku 5.5, Bedrock·Vertex·Foundry에서는 Haiku 4.5)
+# 빠른 작업을 위해 Haiku를 사용합니다 (Anthropic API에서는 v2.1.293부터 Haiku 5.5, Bedrock·Vertex·Foundry·Claude Platform on AWS·Claude Models on Google Cloud에서는 Haiku 4.5)
 claude --model haiku -p "format this JSON"
 
 # 전체 모델 이름
@@ -822,12 +822,12 @@ Claude Code는 다양한 기능을 가진 여러 모델을 지원합니다:
 |-------|-----|----------------|-------|
 | Opus 5.5 | `claude-opus-5-5` | 1M 토큰 | v2.1.280부터 Pro, Max, Team, Enterprise, Anthropic API, Claude Platform on AWS, Amazon Bedrock, Google Cloud's Agent Platform에서 기본 모델이자 기본 Opus 모델 (Pro와 Team Standard는 이전에 Sonnet 5가 기본값); Microsoft Foundry에서는 v2.1.332부터 `opus`가 Opus 5.5로, `default`가 Sonnet 5.5로 해석됩니다(이전에는 Opus 4.6과 Sonnet 4.5). 적응형 노력 수준 `low → max`, 기본 노력 `medium`; 사고를 끌 수 없음. v2.1.280+ 필요 |
 | Sonnet 5.5 | `claude-sonnet-5-5` | 1M 토큰 | v2.1.284부터 Anthropic API의 기본 Sonnet 모델 (그곳에서 `sonnet` 별칭이 이 모델로 해석됨), v2.1.332부터는 Google Cloud's Agent Platform과 Microsoft Foundry에서도 기본 Sonnet 모델이며 Foundry에서는 기본 모델이기도 함; Amazon Bedrock에서는 `sonnet`이 Sonnet 4.5로 유지되고, Mantle만 단독으로 쓸 때는 Sonnet 5를 의미함; 적응형 노력 수준 `low → max`, 기본 노력 `medium`; 사고를 끌 수 없음; 빠른 모드에서 사용 불가. v2.1.284+ 필요 |
-| Haiku 5.5 | `claude-haiku-5-5` | 1M 토큰 | v2.1.293부터 Anthropic API의 기본 Haiku 모델 (그곳에서 `haiku` 별칭이 이 모델로 해석됨. Bedrock, Vertex, Foundry, Claude Platform on AWS는 여전히 `haiku`를 Haiku 4.5로 해석하지만, v2.1.339부터 `/model`은 Bedrock, Vertex, Foundry에서 Haiku 5.5를 나열함(변경 로그 기준)); 적응형 노력 수준 `low → max`, 기본 노력 `medium`; 사고를 끌 수 없음. v2.1.293+ 필요 |
+| Haiku 5.5 | `claude-haiku-5-5` | 1M 토큰 | v2.1.293부터 Anthropic API의 기본 Haiku 모델 (그곳에서 `haiku` 별칭이 이 모델로 해석됨. Bedrock, Vertex, Foundry, Claude Platform on AWS, Claude Models on Google Cloud는 여전히 `haiku`를 Haiku 4.5로 해석하지만, v2.1.339부터 `/model`은 Bedrock, Vertex, Foundry에서 Haiku 5.5를 나열함(변경 로그 기준)); 적응형 노력 수준 `low → max`, 기본 노력 `medium`; 사고를 끌 수 없음. v2.1.293+ 필요 |
 | Sonnet 5 | `claude-sonnet-5` | 1M 토큰 | v2.1.197부터 v2.1.280까지 Pro / Team Standard 시트의 기본값이었으며, 이후 해당 플랜은 Opus 5.5로 이동; 네이티브 1M 토큰 컨텍스트 창 |
 | Opus 5 | `claude-opus-5` | 1M 토큰 | v2.1.219부터 v2.1.280까지 기본 Opus 모델 (현재는 Opus 5.5); 여전히 선택 가능; 적응형 노력 수준 `low → max`, 기본 노력 `high` |
 | Opus 4.8 | `claude-opus-4-8` | 1M 토큰 | 이전 플래그십 Opus, 여전히 선택 가능; 적응형 노력 수준 `low → max`; 기본 노력 `high` (v2.1.154) |
 | Sonnet 4.6 | `claude-sonnet-4-6` | 1M 토큰 | 균형 잡힌 속도와 기능; Pro/Max 구독자의 기본 노력은 v2.1.117에서 `medium`에서 `high`로 상향 조정됨 |
-| Haiku 4.5 | `claude-haiku-4-5` | 200K 토큰 | 이전 Haiku, Bedrock, Vertex, Foundry, Claude Platform on AWS에서는 여전히 `haiku` 별칭; 노력 수준 없음 |
+| Haiku 4.5 | `claude-haiku-4-5` | 200K 토큰 | 이전 Haiku, Bedrock, Vertex, Foundry, Claude Platform on AWS, Claude Models on Google Cloud에서는 여전히 `haiku` 별칭; 노력 수준 없음 |
 | Fable 5.2 | `claude-fable-5-2` | 1M 토큰 | v2.1.321부터 현재 Fable 모델; Claude apps 게이트웨이 세션(그곳에서는 Fable 5)을 제외하면 `fable` 별칭이 이 모델로 해석됨; 기본 effort `medium`; 빠른 모드 지원. v2.1.321+ 필요 |
 | Fable 5.1 | `claude-fable-5-1` | — | 이전 Fable 모델(v2.1.257부터 v2.1.321 이전까지 `fable` 별칭이 이 모델을 가리킴); `/model claude-fable-5-1`로 선택. v2.1.257+ 필요 |
 | Fable 5 | `claude-fable-5` | — | Mythos 등급 모델, 일반적인 사용에 안전하게 만들어짐 (v2.1.170) |

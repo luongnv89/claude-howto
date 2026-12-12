@@ -120,7 +120,7 @@ claude -p "列出待办事项" | grep "URGENT"
 # 复杂任务使用 Opus 5.5
 claude --model opus "设计一个缓存策略"
 
-# 快速任务使用 Haiku（自 v2.1.293 起在 Anthropic API 上为 Haiku 5.5；在 Bedrock、Vertex 和 Foundry 上为 Haiku 4.5）
+# 快速任务使用 Haiku（自 v2.1.293 起在 Anthropic API 上为 Haiku 5.5；在 Bedrock、Vertex、Foundry、Claude Platform on AWS 和 Claude Models on Google Cloud 上为 Haiku 4.5）
 claude --model haiku -p "格式化这个 JSON"
 
 # 使用完整模型名

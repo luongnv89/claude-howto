@@ -167,7 +167,7 @@ claude -p "list todos" | grep "URGENT"
 # استفاده از Opus 5.5 برای کارهای پیچیده
 claude --model opus "design a caching strategy"
 
-# استفاده از Haiku برای کارهای سریع (Haiku 5.5 روی Anthropic API از v2.1.293؛ Haiku 4.5 روی Bedrock، Vertex و Foundry)
+# استفاده از Haiku برای کارهای سریع (Haiku 5.5 روی Anthropic API از v2.1.293؛ Haiku 4.5 روی Bedrock، Vertex، Foundry، Claude Platform روی AWS و Claude Models on Google Cloud)
 claude --model haiku -p "format this JSON"
 
 # نام کامل مدل
@@ -819,12 +819,12 @@ Claude Code از چندین مدل با قابلیت‌های متفاوت پش�
 |-------|-----|----------------|-------|
 | Opus 5.5 | `claude-opus-5-5` | ۱ میلیون توکن | مدل پیش‌فرض و مدل پیش‌فرض Opus از نسخه 2.1.280 در Pro، Max، Ultra، Team، Enterprise، Anthropic API، Claude Platform روی AWS، Amazon Bedrock و Agent Platform گوگل کلاد (Pro و Team Standard پیش‌تر پیش‌فرض Sonnet 5 داشتند)؛ روی Microsoft Foundry، از نسخه 2.1.332 `opus` به Opus 5.5 و `default` به Sonnet 5.5 تبدیل می‌شود (پیش‌تر Opus 4.6 و Sonnet 4.5). سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.280 به بعد |
 | Sonnet 5.5 | `claude-sonnet-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Sonnet روی Anthropic API از نسخه 2.1.284 (مستعار `sonnet` در آنجا به آن تبدیل می‌شود)، و روی Agent Platform گوگل کلاد و Microsoft Foundry از نسخه 2.1.332، که در آنجا مدل پیش‌فرض Foundry هم هست؛ `sonnet` روی Amazon Bedrock همان Sonnet 4.5 می‌ماند و روی Mantle به‌تنهایی به معنای Sonnet 5 است؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود؛ در حالت fast در دسترس نیست. نیازمند نسخه 2.1.284 به بعد |
-| Haiku 5.5 | `claude-haiku-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Haiku روی Anthropic API از نسخه 2.1.293 (مستعار `haiku` در آنجا به آن تبدیل می‌شود؛ Bedrock، Vertex، Foundry و Claude Platform روی AWS هنوز `haiku` را به Haiku 4.5 تبدیل می‌کنند، هرچند از نسخه 2.1.339 `/model` مدل Haiku 5.5 را روی Bedrock، Vertex و Foundry فهرست می‌کند (changelog))؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.293 به بعد |
+| Haiku 5.5 | `claude-haiku-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Haiku روی Anthropic API از نسخه 2.1.293 (مستعار `haiku` در آنجا به آن تبدیل می‌شود؛ Bedrock، Vertex، Foundry، Claude Platform روی AWS و Claude Models on Google Cloud هنوز `haiku` را به Haiku 4.5 تبدیل می‌کنند، هرچند از نسخه 2.1.339 `/model` مدل Haiku 5.5 را روی Bedrock، Vertex و Foundry فهرست می‌کند (changelog))؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.293 به بعد |
 | Sonnet 5 | `claude-sonnet-5` | ۱ میلیون توکن | پیش‌فرض روی صندلی‌های Pro / Team Standard از نسخه 2.1.197 تا نسخه 2.1.280، که آن طرح‌ها به Opus 5.5 منتقل شدند؛ پنجره زمینه بومی ۱ میلیون توکنی |
 | Opus 5 | `claude-opus-5` | ۱ میلیون توکن | مدل پیش‌فرض Opus از نسخه 2.1.219 تا نسخه 2.1.280 (اکنون Opus 5.5)؛ هنوز قابل انتخاب است؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `high` |
 | Opus 4.8 | `claude-opus-4-8` | ۱ میلیون توکن | پرچمدار قبلی Opus، هنوز قابل انتخاب؛ سطوح تلاش تطبیقی `low → max`؛ تلاش پیش‌فرض `high` (نسخه 2.1.154) |
 | Sonnet 4.6 | `claude-sonnet-4-6` | ۱ میلیون توکن | سرعت و قابلیت متوازن؛ تلاش پیش‌فرض برای مشترکان Pro/Max در نسخه 2.1.117 از `medium` به `high` افزایش یافت |
-| Haiku 4.5 | `claude-haiku-4-5` | ۲۰۰ هزار توکن | Haiku قبلی، هنوز مستعار `haiku` در Bedrock، Vertex، Foundry و Claude Platform روی AWS؛ بدون سطوح تلاش |
+| Haiku 4.5 | `claude-haiku-4-5` | ۲۰۰ هزار توکن | Haiku قبلی، هنوز مستعار `haiku` در Bedrock، Vertex، Foundry، Claude Platform روی AWS و Claude Models on Google Cloud؛ بدون سطوح تلاش |
 | Fable 5.2 | `claude-fable-5-2` | ۱ میلیون توکن | مدل فعلی Fable از نسخه 2.1.321؛ مستعار `fable` به آن تبدیل می‌شود، جز در نشست‌های درگاه اپلیکیشن‌های Claude (آنجا Fable 5)؛ تلاش پیش‌فرض `medium`؛ از حالت fast پشتیبانی می‌کند. نیازمند نسخه 2.1.321 به بعد |
 | Fable 5.1 | `claude-fable-5-1` | — | مدل قبلی Fable (مستعار `fable` از نسخه 2.1.257 تا پیش از 2.1.321 به آن اشاره می‌کرد)؛ با `/model claude-fable-5-1` انتخابش کنید. نیازمند نسخه 2.1.257 به بعد |
 | Fable 5 | `claude-fable-5` | — | مدل کلاس Mythos، ایمن‌شده برای استفاده عمومی (نسخه 2.1.170) |

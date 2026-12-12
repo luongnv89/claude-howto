@@ -388,7 +388,7 @@ Auto mode is available only when your account meets all of these requirements:
 - **Provider**: available by default on the Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, Google Cloud's Agent Platform (Vertex AI), Microsoft Foundry, and signed-in Claude apps gateway sessions. In v2.1.158 through v2.1.206, auto mode was off on all of these except the Anthropic API and Claude Platform on AWS until you set `CLAUDE_CODE_ENABLE_AUTO_MODE=1`; v2.1.207 removed the requirement. The variable is still accepted for compatibility and has no effect from v2.1.207 onward.
 - **Classifier**: adds extra token cost, except on Enterprise plans and Claude API accounts, where v2.1.278+ runs the check server-side at no charge
 
-> **Built-in check ending (v2.1.339, changelog)**: in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it, Claude Code now warns that auto mode's built-in safety check is ending, and warns what will change for hooks that edit tool input once it ends. The permission modes docs still say Claude Code can fall back to its own classifier requests when the server doesn't review the session.
+> **Built-in check ending (v2.1.339, changelog)**: in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it, Claude Code now warns that auto mode's built-in safety check is ending; in sessions that connect to Anthropic directly or through a gateway, it also warns what will change for hooks that edit tool input once it ends. The permission modes docs still say Claude Code can fall back to its own classifier requests when the server doesn't review the session.
 
 ### Enabling Auto Mode
 
@@ -2591,7 +2591,6 @@ export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=30                  # (v2.1.234) Minutes
 # Newer variables (v2.1.268-v2.1.278) - changelog-sourced
 export CLAUDE_CODE_MCP_STARTUP_WAIT_MS=5000                 # (v2.1.274) How long the first non-interactive turn waits for MCP servers that are still connecting. 0 = do not wait, except for servers named by --allowedTools or an mcp_tool hook (still up to 2s, v2.1.284+).
 export CLAUDE_CODE_WEBFETCH_DEADLINE_MS=300000              # (v2.1.268) Overrides WebFetch's new 300-second deadline. 0 disables the deadline.
-export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) Fail a WebFetch after this long with no data arriving; default 30000 since v2.1.336, 0 turns the limit off (with 0 or over 60000, a fetch can still time out after 60s with no data)
 export CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS=32        # (v2.1.269) Raises the Workflow tool's per-run concurrent agent limit. Accepts 1-256.
 export CLAUDE_CODE_AUTO_MODE_SERVER=0                       # (v2.1.278; direct Anthropic API since v2.1.281) Opt out of server-side auto-mode classifier review
 
@@ -2612,6 +2611,9 @@ export CLAUDE_CODE_WARN_DISK_FREE_GIB=10                    # (v2.1.304) Warn Cl
 export CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1            # (v2.1.304) Make Claude wait for an MCP task's result in an interactive session
 export CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS=600000  # (v2.1.305) With CLAUDE_CODE_RETRY_WATCHDOG, re-check a usage limit this often (60000-10800000 ms) so a lifted limit resumes early
 export CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK=1        # (v2.1.309) Let `claude ultrareview` run in an untrusted folder it can't ask about (CI); only where you trust the checkout
+
+# Newer variables (v2.1.333+)
+export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) Fail a WebFetch after this long with no data arriving; default 30000 since v2.1.336, 0 turns the limit off (with 0 or over 60000, a fetch can still time out after 60s with no data)
 ```
 
 > **v2.1.223 — `CLAUDE_CODE_DISABLE_1M_CONTEXT` widened**: the variable now holds **every**

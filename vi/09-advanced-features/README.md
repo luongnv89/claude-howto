@@ -388,7 +388,7 @@ Chế độ auto chỉ khả dụng khi tài khoản của bạn đáp ứng t�
 - **Nhà cung cấp**: khả dụng mặc định trên Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, Google Cloud's Agent Platform (Vertex AI), Microsoft Foundry và các phiên Claude apps gateway đã đăng nhập. Từ v2.1.158 đến v2.1.206, chế độ auto bị tắt trên tất cả các nhà cung cấp này trừ Anthropic API và Claude Platform on AWS cho đến khi bạn đặt `CLAUDE_CODE_ENABLE_AUTO_MODE=1`; v2.1.207 đã bỏ yêu cầu này. Biến này vẫn được chấp nhận để tương thích và không còn tác dụng từ v2.1.207 trở đi.
 - **Bộ phân loại**: tốn thêm chi phí token, trừ trên gói Enterprise và tài khoản Claude API, nơi v2.1.278+ chạy việc kiểm tra phía server miễn phí
 
-> **Kiểm tra tích hợp sẵn sắp kết thúc (v2.1.339, changelog)**: trong các phiên kết nối tới Anthropic trực tiếp hoặc qua một gateway mà không nhận được kiểm tra phía server thay thế cho nó, Claude Code giờ cảnh báo rằng kiểm tra an toàn tích hợp sẵn của chế độ auto sắp kết thúc, và cảnh báo những gì sẽ thay đổi đối với các hook chỉnh sửa đầu vào của công cụ khi nó kết thúc. Tài liệu chế độ quyền vẫn ghi rằng Claude Code có thể quay về dùng các request bộ phân loại của chính nó khi server không review phiên.
+> **Kiểm tra tích hợp sẵn sắp kết thúc (v2.1.339, changelog)**: trong các phiên kết nối tới Anthropic trực tiếp hoặc qua một gateway mà không nhận được kiểm tra phía server thay thế cho nó, Claude Code giờ cảnh báo rằng kiểm tra an toàn tích hợp sẵn của chế độ auto sắp kết thúc; trong các phiên kết nối tới Anthropic trực tiếp hoặc qua một gateway, nó cũng cảnh báo những gì sẽ thay đổi đối với các hook chỉnh sửa đầu vào của công cụ khi nó kết thúc. Tài liệu chế độ quyền vẫn ghi rằng Claude Code có thể quay về dùng các request bộ phân loại của chính nó khi server không review phiên.
 
 ### Bật Chế Độ Auto
 
@@ -2583,7 +2583,6 @@ export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=30                  # (v2.1.234) Số ph
 # Các biến mới hơn (v2.1.268-v2.1.278) - lấy từ changelog
 export CLAUDE_CODE_MCP_STARTUP_WAIT_MS=5000                 # (v2.1.274) Thời gian lượt không tương tác đầu tiên chờ các MCP server vẫn đang kết nối. 0 = không chờ, trừ các server được nêu tên bởi --allowedTools hoặc một hook mcp_tool (vẫn tối đa 2 giây, v2.1.284+).
 export CLAUDE_CODE_WEBFETCH_DEADLINE_MS=300000              # (v2.1.268) Ghi đè thời hạn 300 giây mới của WebFetch. 0 tắt thời hạn.
-export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) Cho một lần WebFetch thất bại sau khoảng thời gian này nếu không có dữ liệu nào đến; mặc định 30000 từ v2.1.336, 0 tắt giới hạn này (với 0 hoặc trên 60000, một lần fetch vẫn có thể hết thời gian chờ sau 60 giây không có dữ liệu)
 export CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS=32        # (v2.1.269) Nâng giới hạn số tác nhân đồng thời mỗi lượt chạy của công cụ Workflow. Chấp nhận 1-256.
 export CLAUDE_CODE_AUTO_MODE_SERVER=0                       # (v2.1.278; Anthropic API trực tiếp từ v2.1.281) Không dùng review của bộ phân loại chế độ auto phía server
 
@@ -2604,6 +2603,9 @@ export CLAUDE_CODE_WARN_DISK_FREE_GIB=10                    # (v2.1.304) Cảnh 
 export CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1            # (v2.1.304) Bắt Claude chờ kết quả của tác vụ MCP trong phiên tương tác
 export CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS=600000  # (v2.1.305) Khi có CLAUDE_CODE_RETRY_WATCHDOG, kiểm tra lại giới hạn sử dụng theo chu kỳ này (60000-10800000 ms) để tiếp tục sớm khi giới hạn được gỡ
 export CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK=1        # (v2.1.309) Cho phép `claude ultrareview` chạy trong thư mục chưa tin cậy mà nó không thể hỏi (CI); chỉ dùng khi bạn tin tưởng bản checkout
+
+# Các biến mới hơn (v2.1.333+)
+export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) Cho một lần WebFetch thất bại sau khoảng thời gian này nếu không có dữ liệu nào đến; mặc định 30000 từ v2.1.336, 0 tắt giới hạn này (với 0 hoặc trên 60000, một lần fetch vẫn có thể hết thời gian chờ sau 60 giây không có dữ liệu)
 ```
 
 > **v2.1.223 — `CLAUDE_CODE_DISABLE_1M_CONTEXT` được mở rộng**: biến này giờ giữ **mọi**
