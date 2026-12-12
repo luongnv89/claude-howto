@@ -73,7 +73,7 @@
 | `/reload-plugins` | 설치된 플러그인 다시 로드. v2.1.221부터 대부분의 설치는 즉시 활성화되므로, 설치 요약에 `Run /reload-plugins to activate.`가 표시될 때만 필요합니다. v2.1.260+부터 헤드리스 세션에서도 사용할 수 있어 Claude Code Desktop과 SDK 명령어 목록에 표시됩니다 | 플러그인 관리 |
 | `/reload-skills` | 재시작 없이 스킬 디렉터리 다시 검색 (v2.1.152). v2.1.304부터 새로 추가되었거나 변경된 스킬만 Claude에게 보내며, 압축(compaction) 시에는 스킬 목록을 자동으로 다시 보냅니다 | 스킬 관리 |
 | `/workflows` | 실행 중 및 완료된 동적 워크플로 실행 내역 표시 (v2.1.154) | 멀티 에이전트 오케스트레이션 |
-| `/release-notes` | 릴리스 노트 표시 | 새로운 기능 확인 |
+| `/changelog` | 릴리스 노트 탐색 및 검색 (v2.1.345+; 별칭은 이전 이름인 `/release-notes`) | 새로운 기능 확인 |
 | `/remote-control` | 원격 제어 활성화 | 원격 접속 |
 | `/permissions` | 권한 관리 | 접근 권한 제어 |
 | `/auto-mode-setup` | 프로젝트와 최근 세션을 바탕으로 `autoMode.environment` 항목 초안을 만들고, 검토한 뒤 사용자 설정에 저장. Pro/Max/Team은 v2.1.228+(네이티브 Windows는 v2.1.233+), Enterprise 또는 Console API 키는 v2.1.283+, Bedrock·Vertex·Foundry 및 원격 측정이 꺼진 세션은 v2.1.304+. 클라우드 세션에서는 사용 불가 | 자동 모드에 환경 정보 알려 주기 |
@@ -598,7 +598,7 @@ chmod +x ~/.claude/hooks/*.sh
 ---
 
 **최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.335
+**Claude Code 버전**: 2.1.346
 **출처**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -641,4 +641,5 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
 - https://code.claude.com/docs/en/scheduled-tasks
 - https://code.claude.com/docs/en/changelog#2-1-321
+- https://code.claude.com/docs/en/changelog#2-1-345
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

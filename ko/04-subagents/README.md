@@ -305,7 +305,7 @@ Claude Code에는 항상 사용할 수 있는 여러 내장 서브에이전트�
 |----------|-------|
 | **모델** | 부모로부터 상속 |
 | **도구** | Read, Glob, Grep, Bash |
-| **목적** | 계획 모드에서 코드베이스를 조사하기 위해 자동으로 사용됩니다 |
+| **목적** | 구현 계획 설계. Claude는 계획 모드에서 이 에이전트를 사용할 수 있으며, v2.1.345부터는 계획 모드에서 Explore 및 Plan 에이전트를 사용할지 여부를 Claude가 결정합니다 (변경 로그 기준) |
 
 **사용 시기**: Claude가 계획을 제시하기 전에 코드베이스를 이해해야 할 때.
 
@@ -1357,8 +1357,8 @@ graph TD
 
 ---
 
-**최종 업데이트**: 2026년 11월 21일
-**Claude Code 버전**: 2.1.330
+**최종 업데이트**: 2026년 12월 12일
+**Claude Code 버전**: 2.1.346
 **출처**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1393,4 +1393,6 @@ graph TD
 - https://code.claude.com/docs/en/changelog#2-1-317
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/sub-agents#built-in-subagents
+- https://code.claude.com/docs/en/changelog#2-1-345
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

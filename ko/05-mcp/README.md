@@ -441,7 +441,7 @@ cat server.json | claude mcp add-json events-server -
 
 > **참고**: JSON 구성(`.mcp.json`, `~/.claude.json`, `claude mcp add-json`)에서 `type` 필드는 `http`의 별칭으로 `streamable-http`를 받습니다. MCP 사양은 이 전송을 `streamable-http`라고 부르므로, 서버 자체 문서에서 복사한 구성을 수정 없이 사용할 수 있습니다.
 
-v2.1.238부터 `claude mcp list`와 `claude mcp get`은 비활성화된 서버를 상태 확인을 위해 연결하지 않고 `⊘ Disabled`로 표시합니다.
+v2.1.238부터 `claude mcp list`와 `claude mcp get`은 비활성화된 서버를 상태 확인을 위해 연결하지 않고 `⊘ Disabled`로 표시합니다. v2.1.346부터 `claude mcp get`은 `Authorization` 토큰 같은 비밀 헤더 값과 환경 변수 값을 숨기므로, 이 값을 읽는 스크립트는 `[REDACTED]`를 받습니다 (변경 로그 기준).
 
 `claude mcp login <name>` / `claude mcp logout <name>`은 `/mcp` 메뉴의 OAuth 흐름과 상호 작용 없이 인증하거나 로그아웃하는 비대화형 방식입니다. `login`에 `--no-browser`를 추가하면 SSH 또는 헤드리스 세션에서 OAuth를 stdin을 통해 완료할 수 있습니다.
 
@@ -921,7 +921,7 @@ Claude Code는 컨텍스트 오버플로우를 방지하기 위해 MCP 도구 �
 |-------|-----------|----------|
 | **경고** | 10,000 토큰 | 출력이 크다는 경고가 표시됩니다. |
 | **기본 최대값** | 25,000 토큰 | 이보다 큰 출력은 파일로 저장되고, 대화에는 대신 파일 경로가 들어갑니다. |
-| **디스크 영속성** | 50,000 문자 | 5만 문자를 초과하는 도구 결과는 디스크에 영구적으로 저장됩니다. |
+| **디스크 영속성** | 50,000 문자 | 5만 문자를 초과하는 도구 결과는 디스크에 영구적으로 저장됩니다. v2.1.346부터는 백그라운드 MCP 도구의 결과에도 적용됩니다 (변경 로그 기준). 서버는 `_meta["anthropic/maxResultSizeChars"]`로 도구 하나의 임계값을 최대 500,000 문자까지 높일 수 있습니다 ([문서](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)). |
 
 최대 출력 제한은 `MAX_MCP_OUTPUT_TOKENS` 환경 변수를 통해 구성할 수 있습니다.
 
@@ -943,7 +943,7 @@ export CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=300000
 
 ### MCP 작업 (공개 베타, v2.1.304 이상)
 
-MCP tasks 확장을 지원하는 서버는 긴 작업을 직접 실행할 수 있습니다. 서버가 작업을 수락하는 즉시 Claude의 도구 호출이 반환되고, 하단에 `1 MCP task` 같은 개수가 표시되며, 작업이 끝나면 Claude가 결과를 받습니다. `/tasks`에서 `x`로 작업을 중지할 수 있습니다. 원격 서버의 작업은 종료한 뒤에도 계속 실행되며, 같은 세션을 재개하면 다시 추적할 수 있습니다. 작업을 사용하려면 프로토콜 리비전 2026-07-28과 터미널 CLI, Agent SDK 또는 GitHub Actions 세션이 필요하며, 기능 플래그 가져오기가 꺼져 있으면(예: Bedrock 또는 텔레메트리를 끈 환경) 대화형 터미널 세션에서만 사용할 수 있습니다. 비대화형 실행에서는 Agent SDK 또는 `claude -p --input-format stream-json`에서만 사용할 수 있으며, 둘 다 `CLAUDE_AUTO_BACKGROUND_TASKS=1`이 필요합니다(일반 `claude -p "<prompt>"`에서는 사용할 수 없음). v2.1.331부터는 기능 플래그를 가져오는 VS Code 세션과 로컬 데스크톱 앱 세션에서도 사용할 수 있으며, 기능 플래그를 가져오는 대화형 터미널 세션에서 주 대화가 시작한 포크가 아닌 서브에이전트의 호출도 작업이 될 수 있습니다. 단, 서버가 서브에이전트 자체 파일에 정의된 경우는 예외입니다. Claude가 작업 결과를 기다리게 하려면 `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1`을 설정하십시오(모든 MCP 호출을 기다리게 하려면 `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0`).
+MCP tasks 확장을 지원하는 서버는 긴 작업을 직접 실행할 수 있습니다. 서버가 작업을 수락하는 즉시 Claude의 도구 호출이 반환되고, 하단에 `1 MCP task` 같은 개수가 표시되며, 작업이 끝나면 Claude가 결과를 받습니다. `/tasks`에서 `x`로 작업을 중지할 수 있습니다. 원격 서버의 작업은 종료한 뒤에도 계속 실행되며, 같은 세션을 재개하면 다시 추적할 수 있습니다. 작업을 사용하려면 프로토콜 리비전 2026-07-28과 터미널 CLI, Agent SDK 또는 GitHub Actions 세션이 필요하며, 기능 플래그 가져오기가 꺼져 있으면(예: Bedrock 또는 텔레메트리를 끈 환경) 대화형 터미널 세션에서만 사용할 수 있습니다. 비대화형 실행에서는 Agent SDK 또는 `claude -p --input-format stream-json`에서만 사용할 수 있으며, 둘 다 `CLAUDE_AUTO_BACKGROUND_TASKS=1`이 필요합니다(일반 `claude -p "<prompt>"`에서는 사용할 수 없음). v2.1.331부터는 기능 플래그를 가져오는 VS Code 세션과 로컬 데스크톱 앱 세션에서도 사용할 수 있으며, 기능 플래그를 가져오는 대화형 터미널 세션에서 주 대화가 시작한 포크가 아닌 서브에이전트의 호출도 작업이 될 수 있습니다. 단, 서버가 서브에이전트 자체 파일에 정의된 경우는 예외입니다. 이러한 VS Code 및 데스크톱 앱 세션에서 작업이 질문을 하면, 사용자가 거절하거나 양식 또는 프롬프트가 열리지 않을 때 Claude Code는 서버에 작업 취소를 요청합니다. 단, `Elicitation` 훅이 요청을 수락하면 취소를 요청하지 않습니다. VS Code는 v2.1.346 이상에서 양식을 열 수 있고, 데스크톱 앱은 Claude가 아직 응답하는 중에 작업이 질문하면 프롬프트를 열 수 있습니다(데스크톱 앱에서 claude.ai 커넥터의 작업은 대신 카드를 표시합니다) ([VS Code 및 데스크톱 앱의 MCP 작업](https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app)). Claude가 작업 결과를 기다리게 하려면 `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1`을 설정하십시오(모든 MCP 호출을 기다리게 하려면 `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0`).
 
 ## MCP 서버의 스킬 (공개 베타)
 
@@ -1408,4 +1408,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app
+- https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
+- https://code.claude.com/docs/en/changelog#2-1-346
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

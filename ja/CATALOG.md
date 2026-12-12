@@ -71,7 +71,7 @@
 | `/sandbox` | サンドボックスモード切替 | 安全なコマンド実行 |
 | `/doctor` | 診断を実行 | 問題のトラブルシューティング |
 | `/reload-plugins` | インストール済みプラグインを再読込。v2.1.221 以降、ほとんどのインストールは即座に有効化されるため、インストール要約が `Run /reload-plugins to activate.` と示した場合にのみ必要 | プラグイン管理 |
-| `/release-notes` | リリースノートを表示 | 新機能の確認 |
+| `/changelog` | リリースノートを閲覧・検索（v2.1.345+。旧名の `/release-notes` はエイリアス） | 新機能の確認 |
 | `/remote-control` | リモートコントロールを有効化 | リモートアクセス |
 | `/permissions` | 権限を管理 | アクセス制御 |
 | `/rename` | 現在のセッションを改名 | セッション整理 |
@@ -567,4 +567,5 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/plugins/cli-reference
 - https://code.claude.com/docs/en/ultrareview#pricing-and-free-runs
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
+- https://code.claude.com/docs/en/changelog#2-1-345
 **互換モデル**：Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

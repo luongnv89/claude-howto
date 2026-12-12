@@ -301,7 +301,7 @@ Claude Code includes several built-in subagents that are always available:
 |----------|-------|
 | **Model** | Inherits from parent |
 | **Tools** | Read, Glob, Grep, Bash |
-| **Purpose** | Used automatically in plan mode to research codebase |
+| **Purpose** | Designing implementation plans. Claude can use it during plan mode; since v2.1.345, Claude decides whether to use the Explore and Plan agents there (changelog) |
 
 **When used**: When Claude needs to understand the codebase before presenting a plan.
 
@@ -1354,8 +1354,8 @@ See the OpenTelemetry section in [Advanced Features → Telemetry](../09-advance
 
 ---
 
-**Last Updated**: November 21, 2026
-**Claude Code Version**: 2.1.330
+**Last Updated**: December 12, 2026
+**Claude Code Version**: 2.1.346
 **Sources**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1397,4 +1397,6 @@ See the OpenTelemetry section in [Advanced Features → Telemetry](../09-advance
 - https://code.claude.com/docs/en/changelog#2-1-318
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/sub-agents#built-in-subagents
+- https://code.claude.com/docs/en/changelog#2-1-345
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

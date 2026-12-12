@@ -301,7 +301,7 @@ Claude Code bao gồm một số tác nhân con được tích hợp sẵn luôn
 |----------|-------|
 | **Mô Hình** | Kế thừa từ cha |
 | **Công Cụ** | Read, Glob, Grep, Bash |
-| **Mục Đích** | Được sử dụng tự động trong chế độ lập kế hoạch để nghiên cứu codebase |
+| **Mục Đích** | Thiết kế kế hoạch triển khai. Claude có thể dùng nó trong chế độ lập kế hoạch; từ v2.1.345, Claude tự quyết định có dùng các tác nhân Explore và Plan ở đó hay không (changelog) |
 
 **Khi sử dụng**: Khi Claude cần hiểu codebase trước khi trình bày kế hoạch.
 
@@ -1354,8 +1354,8 @@ Xem phần OpenTelemetry trong [Tính Năng Nâng Cao → Telemetry](../09-advan
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 21 tháng 11 năm 2026
-**Phiên Bản Claude Code**: 2.1.330
+**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.346
 **Nguồn**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1396,4 +1396,6 @@ Xem phần OpenTelemetry trong [Tính Năng Nâng Cao → Telemetry](../09-advan
 - https://code.claude.com/docs/en/changelog#2-1-317
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/sub-agents#built-in-subagents
+- https://code.claude.com/docs/en/changelog#2-1-345
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -448,7 +448,7 @@ cat server.json | claude mcp add-json events-server -
 
 > **Lưu ý**: Trong cấu hình JSON — `.mcp.json`, `~/.claude.json` hoặc `claude mcp add-json` — trường `type` chấp nhận `streamable-http` như một bí danh của `http`. Đặc tả MCP dùng tên `streamable-http` cho giao thức này, nên cấu hình sao chép từ tài liệu của chính server vẫn hoạt động mà không cần sửa.
 
-Từ v2.1.238, `claude mcp list` và `claude mcp get` hiển thị các server bị tắt là `⊘ Disabled` mà không kết nối tới chúng để kiểm tra sức khỏe. Một server bị chính sách của tổ chức bạn từ chối hiển thị là `✘ Blocked by enterprise managed policy` trong cả hai lệnh; server bị lọc bởi allowlist, denylist hoặc hạn chế MCP được quản lý khác thì bị ẩn thay vì được liệt kê.
+Từ v2.1.238, `claude mcp list` và `claude mcp get` hiển thị các server bị tắt là `⊘ Disabled` mà không kết nối tới chúng để kiểm tra sức khỏe. Một server bị chính sách của tổ chức bạn từ chối hiển thị là `✘ Blocked by enterprise managed policy` trong cả hai lệnh; server bị lọc bởi allowlist, denylist hoặc hạn chế MCP được quản lý khác thì bị ẩn thay vì được liệt kê. Từ v2.1.346, `claude mcp get` ẩn các giá trị header và biến môi trường bí mật, chẳng hạn như token `Authorization`; các script đọc chúng sẽ nhận được `[REDACTED]` (changelog).
 
 `claude mcp login <name>` / `claude mcp logout <name>` là phiên bản không tương tác của flow OAuth trong menu `/mcp` — xác thực hoặc đăng xuất mà không cần mở menu. Thêm `--no-browser` vào `login` để hoàn tất OAuth qua SSH hoặc trong phiên headless (nó chuyển hướng flow qua stdin). `claude mcp remove` xóa các token OAuth đã lưu nhưng không thu hồi chúng; để thu hồi ở nơi authorization server hỗ trợ, hãy chạy `claude mcp logout <name>` trước `claude mcp remove <name>`.
 
@@ -928,7 +928,7 @@ Claude Code áp dụng giới hạn lên đầu ra của công cụ MCP để tr
 |-------|-----------|----------|
 | **Cảnh báo** | 10.000 token | Hiển thị cảnh báo rằng đầu ra lớn |
 | **Tối đa mặc định** | 25.000 token | Đầu ra lớn hơn được lưu vào một file, và đường dẫn file được đưa vào cuộc hội thoại thay thế |
-| **Lưu xuống đĩa** | 50.000 ký tự | Kết quả công cụ vượt quá 50K ký tự được lưu xuống đĩa |
+| **Lưu xuống đĩa** | 50.000 ký tự | Kết quả công cụ vượt quá 50K ký tự được lưu xuống đĩa; từ v2.1.346, điều này cũng áp dụng cho kết quả của các công cụ MCP chạy nền (changelog). Một server có thể nâng ngưỡng của một công cụ, tối đa 500.000 ký tự, bằng `_meta["anthropic/maxResultSizeChars"]` ([tài liệu](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)) |
 
 Giới hạn đầu ra tối đa có thể cấu hình qua biến môi trường `MAX_MCP_OUTPUT_TOKENS`:
 
@@ -950,7 +950,7 @@ export CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=300000
 
 ### MCP Task (public beta, v2.1.304+)
 
-Một server hỗ trợ extension MCP tasks có thể tự chạy một công việc dài: lời gọi công cụ của Claude trả về ngay khi server chấp nhận công việc, footer hiển thị số đếm như `1 MCP task`, và Claude nhận kết quả khi công việc kết thúc. Dừng một task trong `/tasks` bằng `x`. Task trên server từ xa vẫn tiếp tục chạy sau khi bạn thoát; hãy tiếp tục lại cùng phiên để theo dõi nó. Task cần protocol revision 2026-07-28 và một phiên CLI terminal, Agent SDK hoặc GitHub Actions; khi việc lấy feature flag bị tắt (ví dụ trên Bedrock hoặc khi tắt telemetry), chỉ phiên terminal tương tác mới có task. Một lần chạy không tương tác chỉ có task từ Agent SDK hoặc `claude -p --input-format stream-json`, và cả hai đều cần `CLAUDE_AUTO_BACKGROUND_TASKS=1` (một lệnh `claude -p "<prompt>"` thông thường không có). Từ v2.1.331, các phiên VS Code và ứng dụng desktop cục bộ có lấy feature flag cũng có thể có task, và lời gọi từ một tác nhân con không phải fork do cuộc hội thoại chính khởi chạy trong một phiên terminal tương tác có lấy feature flag cũng có thể trở thành task, trừ khi server được định nghĩa trong chính file của tác nhân con đó. Để Claude chờ kết quả của task, đặt `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (hoặc `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` để chờ mọi lời gọi MCP).
+Một server hỗ trợ extension MCP tasks có thể tự chạy một công việc dài: lời gọi công cụ của Claude trả về ngay khi server chấp nhận công việc, footer hiển thị số đếm như `1 MCP task`, và Claude nhận kết quả khi công việc kết thúc. Dừng một task trong `/tasks` bằng `x`. Task trên server từ xa vẫn tiếp tục chạy sau khi bạn thoát; hãy tiếp tục lại cùng phiên để theo dõi nó. Task cần protocol revision 2026-07-28 và một phiên CLI terminal, Agent SDK hoặc GitHub Actions; khi việc lấy feature flag bị tắt (ví dụ trên Bedrock hoặc khi tắt telemetry), chỉ phiên terminal tương tác mới có task. Một lần chạy không tương tác chỉ có task từ Agent SDK hoặc `claude -p --input-format stream-json`, và cả hai đều cần `CLAUDE_AUTO_BACKGROUND_TASKS=1` (một lệnh `claude -p "<prompt>"` thông thường không có). Từ v2.1.331, các phiên VS Code và ứng dụng desktop cục bộ có lấy feature flag cũng có thể có task, và lời gọi từ một tác nhân con không phải fork do cuộc hội thoại chính khởi chạy trong một phiên terminal tương tác có lấy feature flag cũng có thể trở thành task, trừ khi server được định nghĩa trong chính file của tác nhân con đó. Trong các phiên VS Code và ứng dụng desktop đó, khi một task đặt câu hỏi, Claude Code yêu cầu server hủy task đó nếu bạn từ chối hoặc không có form hay prompt nào mở ra, trừ khi một hook `Elicitation` chấp nhận yêu cầu; VS Code có thể mở form từ v2.1.346 trở lên, còn ứng dụng desktop có thể mở prompt nếu task hỏi trong khi Claude vẫn đang trả lời (task của một connector claude.ai trong ứng dụng desktop thì hiển thị một thẻ thay vào đó) ([MCP tasks in VS Code and the desktop app](https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app)). Để Claude chờ kết quả của task, đặt `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (hoặc `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` để chờ mọi lời gọi MCP).
 
 ## Skill Từ Các MCP Server (public beta)
 
@@ -1381,7 +1381,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 ---
 
 **Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.341
+**Phiên Bản Claude Code**: 2.1.346
 **Nguồn**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1422,4 +1422,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app
+- https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
+- https://code.claude.com/docs/en/changelog#2-1-346
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -1291,6 +1291,8 @@ claude remote-control --name "Auth Refactor"
 2. **QR-код** — Натисніть `пробіл` після запуску для відображення QR-коду для сканування
 3. **Пошук за назвою** — Перегляньте ваші сесії на claude.ai/code або у мобільному додатку Claude (iOS/Android)
 
+На claude.ai/code (v2.1.345): у більшості нових хмарних сесій і сесій Remote Control панель запущеного субагента має власне поле для повідомлень; для Remote Control потрібен Claude Code v2.1.339 або новіший (changelog). У сесіях, де доступний швидкий режим, меню моделі має перемикач **Fast mode**; для нього сесія має працювати на v2.1.340 або новішій версії. У серверному режимі або в десктопному додатку використовуйте цей перемикач замість `/fast on` і спершу перевірте вартість, бо він діє одразу ([обмеження Remote Control](https://code.claude.com/docs/en/remote-control#limitations)).
+
 ### Безпека
 
 - **Жодних вхідних портів** не відкривається на вашому компʼютері
@@ -1573,7 +1575,9 @@ claude --settings '{"sandbox": {"enabled": true}}'
 
 > **Увімкнення пісочниці більше не пропускає запити дозволу (з v2.1.324 згідно з settings reference; changelog наводить це у v2.1.325)**: `sandbox.autoAllowBashIfSandboxed` тепер за замовчуванням `false`, тож Bash-команди в пісочниці проходять звичайний процес дозволів, і вирішують ваші правила allow та режим дозволів. Вкладка **Mode** у `/sandbox` називає це режимом звичайних дозволів (regular permissions); приклади з файлом налаштувань і для окремої сесії вище стартують у ньому. Щоб запускати команди в пісочниці без запиту дозволу (режим auto-allow), також встановіть `"autoAllowBashIfSandboxed": true` у блоці `sandbox`, наприклад `claude --settings '{"sandbox": {"enabled": true, "autoAllowBashIfSandboxed": true}}'`. У керованих налаштуваннях додайте його до блоку `sandbox` вашого керованого джерела з найвищим рангом.
 >
-> Auto-allow усе ж має обмеження: команди, які не можуть виконатися в пісочниці, проходять звичайний процес дозволів; правила `deny` та правила `ask` з обмеженням за вмістом, як-от `Bash(git push *)`, і далі діють, хоча просте правило ask `Bash` для команд у пісочниці пропускається, окрім режиму планування; `rm` або `rmdir`, спрямовані на критичний шлях (critical path), проходять звичайний процес дозволів; команди інструмента Monitor не схвалюються автоматично; а `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` вимикає auto-allow. Деякі команди в пісочниці, як-от `FOO=bar npm test`, `make CC=clang` або `eval "ls"`, теж проходять звичайний процес дозволів, де вирішують ваші правила allow та режим дозволів. У режимі планування auto-allow не розширює схвалення. Повний перелік — у [Auto-allow mode](https://code.claude.com/docs/en/sandboxing#auto-allow-mode).
+> Auto-allow усе ж має обмеження: команди, які не можуть виконатися в пісочниці, проходять звичайний процес дозволів; правила `deny` та правила `ask` з обмеженням за вмістом, як-от `Bash(git push *)`, і далі діють, хоча просте правило ask `Bash` для команд у пісочниці пропускається, окрім режиму планування та, з v2.1.345, auto mode; з v2.1.345 деякі команди, що вказують шлях, на який поширюється правило deny для `Read` або `Edit`, і далі можуть запитувати дозвіл або блокуватися, навіть коли цей шлях є у списку `allowRead`; `rm` або `rmdir`, спрямовані на критичний шлях (critical path), проходять звичайний процес дозволів; команди інструмента Monitor не схвалюються автоматично; а `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` вимикає auto-allow. Деякі команди в пісочниці, як-от `FOO=bar npm test`, `make CC=clang` або `eval "ls"`, теж проходять звичайний процес дозволів, де вирішують ваші правила allow та режим дозволів. У режимі планування auto-allow не розширює схвалення. Повний перелік — у розділі [Команди, про які auto-allow усе ще може запитувати](https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about).
+>
+> **Auto-allow і auto mode (v2.1.345)**: auto-allow — це режим пісочниці, а auto mode — режим дозволів. З v2.1.345 auto-allow не схвалює команди в auto mode: класифікатор перевіряє Bash-команди в пісочниці, як і будь-які інші, а просте правило ask `Bash` застосовується до кожної Bash-команди. Якщо в auto mode кожна команда запитує дозвіл, видаліть це правило або звузьте його до конкретних команд, як-от `Bash(git push *)`. У попередніх версіях команди, які схвалював auto-allow, могли оминати класифікатор ([Як дозволи взаємодіють із пісочницею](https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing)).
 
 ### Налаштування конфігурації
 
@@ -1581,21 +1585,27 @@ claude --settings '{"sandbox": {"enabled": true}}'
 |---------|-------------|
 | `sandbox.enabled` | Увімкнути або вимкнути пісочницю |
 | `sandbox.failIfUnavailable` | Не запускатися, якщо пісочниця не може запуститися, замість роботи без пісочниці — окрім середовища, розміщеного Anthropic, де сесія все одно може запуститися (settings reference). Claude Code у вебі, хмарні заплановані завдання та хмарні сесії Cowork запускаються попри це (v2.1.325): розміщений контейнер не має пісочниці для команд |
-| `sandbox.autoAllowBashIfSandboxed` | Запускати Bash-команди в пісочниці без запиту дозволу (режим auto-allow). За замовчуванням `false` з v2.1.324 згідно з settings reference (changelog наводить це у v2.1.325), тож команди в пісочниці проходять через ваші правила allow та режим дозволів; що й далі запитує дозвіл при `true`, див. у примітці вище |
+| `sandbox.autoAllowBashIfSandboxed` | Запускати Bash-команди в пісочниці без запиту дозволу (режим auto-allow). За замовчуванням `false` з v2.1.324 згідно з settings reference (changelog наводить це у v2.1.325), тож команди в пісочниці проходять через ваші правила allow та режим дозволів; що й далі запитує дозвіл при `true`, див. у примітці вище. З v2.1.345 це налаштування не схвалює команди в auto mode |
 | `sandbox.filesystem.allowWrite` | Шляхи з дозволом на запис |
 | `sandbox.filesystem.allowRead` | Шляхи з дозволом на читання |
 | `sandbox.filesystem.denyRead` | Шляхи з забороною читання |
 | `sandbox.enableWeakerNetworkIsolation` | Увімкнути слабшу ізоляцію мережі на macOS |
+| `sandbox.allowManagedExcludedCommandsOnly` | (v2.1.345, керовані налаштування) З ним виключати команди з пісочниці можуть лише адміністратори (за changelog; settings reference його ще не наводить) |
+| `sandbox.allowNewRepositories` | (v2.1.346+, macOS; користувацькі або керовані налаштування) Дозволити командам у пісочниці клонувати або створювати Git-репозиторій у новій теці до двох рівнів углиб вашої робочої директорії, як-от `lib` або `vendor/lib`; шлях, що починається з крапки, як-от `.build/lib`, і далі заблоковано. Увімкнення послаблює пісочницю. За замовчуванням `false`; тоді `git clone` у пісочниці в нову теку вашої робочої директорії може завершитися помилкою `Operation not permitted` |
 
 > **Коли пісочниця не може запуститися (Linux і WSL, v2.1.341)**: Claude Code тепер пояснює чому (changelog). Введіть `/status`, щоб побачити рядок **Sandbox not running** із причиною (v2.1.327+). Коли бракує програми, потрібної пісочниці, `/sandbox` показує лише свою вкладку **Dependencies**, яка позначає відсутні програми й також може повідомити про обмеження AppArmor в Ubuntu для bubblewrap; встановіть їх або усуньте обмеження, а потім перезапустіть Claude Code.
+
+> **Зміни пісочниці у v2.1.345 і v2.1.346 (changelog)**: на macOS і Linux пісочниця залишає власну програму Claude Code доступною лише для читання, тож якщо ваш проєкт встановлює Claude Code або Agent SDK, виконуйте `npm ci` чи оновлюйте цей пакет поза пісочницею (v2.1.346). Пісочниця також шукає `@anthropic-ai/sandbox-runtime` у вашому `PATH`; якщо Java-інструменти втрачають доступ до мережі, перевстановіть його з `--prefix ~/.npm-global` (v2.1.345).
 
 ### Облікові дані, приховані за замовчуванням (v2.1.341)
 
 На macOS, Linux і WSL2 пісочниця тепер за замовчуванням приховує від команд у пісочниці типові місця зберігання облікових даних: `~/.ssh` (крім `known_hosts`, `allowed_signers` і до 100 файлів `*.pub`), `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.okta`, `~/.vault-token`, `~/.terraform.d/credentials.tfrc.json` і `~/.terraformrc` від Terraform, `~/.gnupg` та файли токенів входу самого Claude Code. Облікові дані npm, GitHub CLI, Git через HTTPS, Docker і Kubernetes лишаються доступними для читання, а змінні середовища не охоплено.
 
 - Список стосується лише команд у пісочниці. Інструмент Read і повторні запуски поза пісочницею все ще можуть читати ці місця; щоб заблокувати інструмент Read, додайте правило заборони, наприклад `Read(~/.aws/**)`.
+- Список не діє, якщо ви вимикаєте ізоляцію файлової системи через `sandbox.filesystem.disabled` або, на Linux і WSL2, якщо задаєте `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`. Місце також доступне для читання, якщо ви запускаєте Claude Code всередині нього або надаєте до нього доступ на запис, наприклад через `filesystem.allowWrite` чи `--add-dir`. На Linux і WSL2 команда може прочитати місце, яке створено або замінено після запуску цієї команди.
+- На Linux з v2.1.346 більшість записів, які команда в пісочниці робить у прихований `~/.ssh`, `~/.aws` або `~/.okta`, завершуються помилкою; раніше вони непомітно губилися (changelog).
 - Щоб знову дозволити командам у пісочниці читати одне місце, додайте його точний шлях до `sandbox.filesystem.allowRead` у ваших користувацьких налаштуваннях. Щоб вимкнути весь список, задайте `sandbox.credentials.preset` як `"none"` (типове значення `"standard"`; лише користувацькі або керовані налаштування).
-- Деякі сесії Claude Desktop залишають ці місця доступними для читання навіть зі значенням `"standard"`.
+- Деякі сесії на вкладці **Code** у Claude Desktop залишають ці місця доступними для читання навіть зі значенням `"standard"`. Наприклад, з v2.1.345, коли пісочницю вмикає лише `allowedWorkspaceFolders` у Claude Desktop, команди в пісочниці там знову можуть читати збережені дані входу SSH і хмарних сервісів (changelog). Які сесії Desktop приховують ці місця, може змінюватися, тож у `~/.claude/settings.json` додайте запис `deny` до `sandbox.credentials.files` для кожного місця, яке потрібно приховати, а кожне місце, яке має бути доступним для читання, додайте до `sandbox.filesystem.allowRead` ([Приховані облікові дані в Claude Desktop](https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop)).
 
 ### Приклад конфігурації
 
@@ -1661,7 +1671,10 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `availableModels` | Обмежити моделі, доступні для вибору |
 | `allowedChannelPlugins` | Контролювати дозволені плагіни каналів |
 | `autoMode.environment` | Налаштувати довірену інфраструктуру для auto mode |
+| `permissions.webFetchAllowRulesSkipAsk` | (v2.1.345) Claude завантажує сайти, які ви дозволили, не питаючи, навіть якщо правило змушує його питати про всі інші (за changelog; settings reference його ще не наводить) |
 | Власні політики | Організаційні політики дозволів та інструментів |
+
+> **Недійсні значення в керованому блоці `sandbox` (несумісна зміна з v2.1.283, оголошена у v2.1.345)**: Claude Code більше не ігнорує їх, тож вони можуть обмежувати команди або зупиняти запуск; `claude doctor` показує більшість таких значень (changelog). Кожне поле перевіряється окремо: `"true"` або `"false"` у лапках вважається відповідним булевим значенням, а `/status` просить прибрати лапки; будь-яке інше недійсне булеве значення, яке вмикає пісочницю чи одне з її обмежень, як-от `enabled`, вважається `true`, а таке, що їх послаблює, як-от `allowUnsandboxedCommands`, вважається `false`; недійсне `failIfUnavailable` відкидається; у списку поза `credentials`, як-от `excludedCommands`, недійсний запис відкидається, а решта списку зберігається. Поки `network.deniedDomains` або будь-який запис у ньому недійсний, керований `network.allowedDomains` нічого не дозволяє, а поки `filesystem.denyRead`, `filesystem.denyWrite` або будь-який запис у будь-якому з них недійсний, і `filesystem.allowRead`, і `filesystem.allowWrite` не застосовуються, доки ви не виправите список заборон ([Недійсні значення всередині `sandbox`](https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox)).
 
 ### Приклад: macOS Plist
 
@@ -1684,6 +1697,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 </dict>
 </plist>
 ```
+
+> **Де розміщувати ключі в профілі**: використовуйте ті самі ключі верхнього рівня, що й у `managed-settings.json`, у домені `com.anthropic.claudecode` ([документація](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy)). З v2.1.341 Claude Code також читає налаштування, вкладені в ключ `Settings`, але з v2.1.345 знову ігнорує там `cleanupPeriodDays` і `desktopSessionCleanupPeriodDays`, як до v2.1.341; задавайте ці два ключі поза `Settings` (changelog).
 
 ---
 
@@ -1967,7 +1982,7 @@ claude --teammate-mode in-process
 
 ---
 **Останнє оновлення**: 12 грудня 2026
-**Версія Claude Code**: 2.1.341
+**Версія Claude Code**: 2.1.346
 **Джерела**:
 - https://code.claude.com/docs/en/desktop#run-a-session-in-its-own-worktree
 - https://code.claude.com/docs/en/settings-reference#worktree-sparsepaths
@@ -2006,7 +2021,7 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/scheduled-tasks#limitations
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed
-- https://code.claude.com/docs/en/sandboxing#auto-allow-mode
+- https://code.claude.com/docs/en/sandbox-setup#choose-a-sandbox-mode
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/interactive-mode#prompt-suggestions
 - https://code.claude.com/docs/en/vs-code#use-or-turn-off-suggested-prompts
@@ -2028,4 +2043,14 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
 - https://code.claude.com/docs/en/remote-control#enable-remote-control-for-all-sessions
 - https://code.claude.com/docs/en/sandbox-reference#credentials-hidden-by-default
+- https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop
+- https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about
+- https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing
+- https://code.claude.com/docs/en/settings-reference#sandbox-allownewrepositories
+- https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox
+- https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy
+- https://code.claude.com/docs/en/remote-control#limitations
+- https://code.claude.com/docs/en/fast-mode#use-fast-mode-in-cloud-sessions
+- https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-346
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -65,7 +65,7 @@
 | `/sandbox` | 切换 sandbox 模式 | 安全执行命令 |
 | `/doctor` | 运行诊断 | 排查问题 |
 | `/reload-plugins` | 重新加载已安装的 plugins。自 v2.1.221 起，大多数安装会立即生效；仅当安装摘要提示 `Run /reload-plugins to activate.` 时才需要 | 插件管理 |
-| `/release-notes` | 显示更新说明 | 查看新功能 |
+| `/changelog` | 浏览并搜索更新说明（v2.1.345+；别名 `/release-notes`，即它的旧名称） | 查看新功能 |
 | `/remote-control` | 启用远程控制 | 远程访问 |
 | `/permissions` | 管理权限 | 控制访问 |
 | `/rename` | 重命名当前会话 | 组织会话 |
@@ -553,3 +553,4 @@ claude --plugin-dir ./07-plugins/pr-review --plugin-dir ./07-plugins/devops-auto
 - https://code.claude.com/docs/en/chrome
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/cli-reference
+- https://code.claude.com/docs/en/changelog#2-1-345

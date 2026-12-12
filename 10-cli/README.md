@@ -188,7 +188,9 @@ claude --model opusplan "design and implement the caching layer"
 
 > **Auto-compact near 400K on 1M models (v2.1.334, rolling out)**: `auto`, the auto-compact window Anthropic tunes per model, is now near 400K on most current models with a native 1M window, in `-p` and SDK runs too. The change is rolling out; it is on now with third-party providers or with telemetry off (changelog; the model configuration docs now state it without these qualifiers: "On current models with a native 1M context window, `auto` is 400K"). A session on it compacts near 400K tokens instead of near the 1M limit. To use the full 1M on the current model, run `/autocompact 1M`; `/autocompact auto` goes back to the tuned window. v2.1.334 also adds an **Auto-compact window** row to `/config` to see and change the size `/autocompact` sets.
 
-> **The one-time 400K prompt**: if you see a prompt titled **Autocompact now defaults to 400k tokens**, choose which of your native 1M models use `auto` at 400K. **Apply (all models)** moves them to `auto` and drops the sizes you saved for them; **Apply** for the current model only moves that model, and the others keep their saved size or get 1M saved if they were on `auto`; **Keep** keeps your saved sizes and saves 1M for models in your `/model` picker that were on `auto`. Closing the prompt changes no setting; run `/autocompact 1M` or `/autocompact auto` later to change your answer (model configuration docs). v2.1.336 stopped the prompt coming back at each launch when `~/.claude.json` is read-only or reset between runs, and needing an answer in every terminal when several start together (changelog).
+> **The one-time 400K prompt**: if you see a prompt titled **Autocompact now defaults to 400k tokens**, choose which of your native 1M models use `auto` at 400K. **Apply (all models)** moves them to `auto` and drops the sizes you saved for them; **Apply** for the current model only moves that model, and the others keep their saved size or get 1M saved if they were on `auto`; **Keep** keeps your saved sizes and saves 1M for models in your `/model` picker that were on `auto`. Closing the prompt changes no setting; run `/autocompact 1M` or `/autocompact auto` later to change your answer (model configuration docs). If you're signed in with a claude.ai subscription, your **Apply** or **Keep** answer can carry over to your cloud sessions. v2.1.336 stopped the prompt coming back at each launch when `~/.claude.json` is read-only or reset between runs, and needing an answer in every terminal when several start together (changelog).
+
+> **Auto-compact size for cloud sessions (v2.1.345)**: if you're signed in with a claude.ai subscription, `/autocompact` with a size in a terminal, VS Code, Desktop app or claude.ai/code session also saves the size to your account for the current model. Most cloud sessions you start, such as from claude.ai/code, then use it unless something overrides it, such as the repository's `.claude/settings.json` or the cloud environment's `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; project threads, cloud scheduled tasks and self-hosted sessions don't use it. In a terminal or VS Code, this needs v2.1.340 or later with feature-flag fetching on. Run the command outside a project thread, with `CLAUDE_CODE_AUTO_COMPACT_WINDOW` unset; `/autocompact auto` clears the current model's saved size ([Save an auto-compact window for cloud sessions](https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions)).
 
 > **Org default model (v2.1.196)**: When an org admin sets a default model, `/model` labels it as "Org default" (or "Role default").
 
@@ -930,11 +932,12 @@ The "ultrathink" keyword in prompts activates deep reasoning; since v2.1.311, ty
 | `CLAUDE_CODE_MAX_OUTPUT_TOKENS` | Maximum output tokens for most requests; a value above a model's cap is lowered to the cap. For a model ID Claude Code can't resolve, the default is 32000 and the cap is 128000. The changelog's retry history: v2.1.326 added an automatic retry when `max_tokens` exceeds a model's limit, v2.1.329 removed it (behind a gateway whose model takes fewer output tokens, set this variable to that limit), and v2.1.330 restored it |
 | `CLAUDE_CODE_FULL_SIGN_IN_LINK` | Set to `1` to print the full claude.ai sign-in link instead of the short one, when the short link shows an error or a script reads values from it. Set it in your shell or user settings (v2.1.330+) |
 | `OTEL_RESOURCE_INCLUDE_HOST` | Set to `1` to add the machine's name and ID to OpenTelemetry resource attributes as `host.name` and `host.id` (off by default). Set it in your shell, user settings, or managed settings; project and local settings ignore it (v2.1.326+) |
-| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | Set to `1` to stop shell start-up files from running before a session's first Bash command is approved. Since v2.1.327 they may run early, even if the command is then refused, to speed it up. Requires v2.1.327 or later (env-vars) |
+| `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | Set to `1` to stop shell start-up files from running before a session's first Bash command is approved. Since v2.1.327 they may run early, even if the command is then refused, to speed it up. On Windows, it also turns off PowerShell's early start, which v2.1.346 extended to Bedrock, Vertex and Foundry and to sessions with telemetry off (changelog). Requires v2.1.327 or later (env-vars) |
 | `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` | Set to `1` to opt out of the fullscreen alternate-screen renderer; the session stays in normal terminal scrollback. Useful when piping transcripts to logs or pairing with `script(1)` (v2.1.132+). |
 | `CLAUDE_CODE_SESSION_ID` | Set in every Bash tool subprocess launched by Claude Code; equals the `session_id` in hook input JSON. Use to correlate bash logs with hook telemetry (v2.1.132+). |
 | `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` | Set to `1` to re-enable Anthropic's session-quality survey for organizations capturing OpenTelemetry data. Off by default in OTEL deployments (v2.1.136+). |
-| `OTEL_LOG_TOOL_DETAILS` | Set to `1` to unredact custom and MCP command names in OpenTelemetry events (v2.1.117+). Redaction remains the default. Also adds `classifier_category` to `tool_decision` events (v2.1.301). |
+| `OTEL_LOG_TOOL_DETAILS` | Set to `1` to unredact custom and MCP command names in OpenTelemetry events (v2.1.117+). Redaction remains the default. Also adds `classifier_category` to `tool_decision` events (v2.1.301). Since v2.1.346, it also puts the names of the tools offered to the model on OpenTelemetry trace spans (changelog). |
+| `OTEL_LOG_SYSTEM_PROMPTS` | (v2.1.346) Puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default (changelog-sourced; the env var docs don't list it yet) |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | Configures the truncation limit (default 60 KB) applied to OpenTelemetry content attributes (v2.1.214) |
 | `FORCE_HYPERLINK` | Set to `0` to opt out of clickable PR-badge hyperlinks in the footer, which now render even when terminal support can't be auto-detected (v2.1.217) |
 | `ANTHROPIC_BEDROCK_SERVICE_TIER` | Selects the Bedrock service tier: `default`, `flex`, or `priority` (v2.1.122+) |
@@ -1154,7 +1157,7 @@ claude -p --output-format json "query"
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.341
+**Claude Code Version**: 2.1.346
 **Sources**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1269,4 +1272,7 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions
+- https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-346
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

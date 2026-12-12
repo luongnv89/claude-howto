@@ -63,7 +63,7 @@
 | `/mcp` | MCP サーバーと OAuth を管理 |
 | `/memory` | `CLAUDE.md` を編集、自動メモリを切り替え |
 | `/mobile` | モバイルアプリの QR コード（エイリアス: `/ios`、`/android`） |
-| `/model [model]` | モデル選択。左右キーで思考量を変更。v2.1.336 以降は使用中のものを除いて提供終了したモデルを表示せず、v2.1.339 以降は Bedrock、Vertex、Foundry で Haiku 5.5 を表示する（いずれも changelog による情報。モデル設定のドキュメントによれば、これらでは `haiku` エイリアスは引き続き Haiku 4.5 に解決される） |
+| `/model [model]` | モデル選択。左右キーで思考量を変更。v2.1.336 以降は使用中のものを除いて提供終了したモデルを表示せず、v2.1.339 以降は Bedrock、Vertex、Foundry で Haiku 5.5 を表示する（いずれも changelog による情報。モデル設定のドキュメントによれば、これらでは `haiku` エイリアスは引き続き Haiku 4.5 に解決される）。v2.1.345 以降は、Bedrock と Vertex では `ANTHROPIC_DEFAULT_OPUS_MODEL` などの設定で固定したバージョンより古いバージョンも表示し（独自のリストを設定するには `modelPicker` を使う）、Bedrock、Vertex、Foundry では、アカウントで利用できないモデルを選んだままにしたり、使用中のモデルの他のバージョンを隠したりしなくなった（changelog） |
 | `/output-style [name]` | 出力スタイルの一覧表示と切り替え（v2.1.91 で削除された後、v2.1.269 で再追加）。引数なしで実行するとスタイルを一覧表示し、現在のものを示す。headless と Remote Control のセッションでも動作し、選択内容は `.claude/settings.local.json` に保存される |
 | `/passes` | Claude Code 無料 1 週間を共有 |
 | `/permissions` | 権限を表示／更新（エイリアス: `/allowed-tools`） |
@@ -72,7 +72,7 @@
 | `/proactive` | `/loop` のエイリアス（v2.1.105 で追加） |
 | `/powerup` | アニメーション付きデモのインタラクティブレッスンで機能を発見 |
 | `/privacy-settings` | プライバシー設定（Pro／Max／Ultra のみ） |
-| `/release-notes` | 変更履歴を表示 |
+| `/changelog` | バージョンごとのリリースノートを閲覧・検索する（v2.1.345+）。エイリアス: `/release-notes`（このコマンドの旧名） |
 | `/recap` | セッションへ戻ってきた際にセッションのおさらい／要約を表示（v2.1.108 で追加） |
 | `/reload-plugins` | アクティブなプラグインをリロード。v2.1.221 以降、ほとんどのインストールは即座に有効化されるため、インストール要約に `Run /reload-plugins to activate.` と表示された場合にのみ必要 |
 | `/remote-control` | claude.ai からのリモート制御（エイリアス: `/rc`） |
@@ -109,6 +109,7 @@
 | `/claude-api` | プロジェクトの言語に応じた Claude API リファレンスを読み込む |
 | `/debug [description]` | デバッグログを有効化 |
 | `/loop [interval] [prompt]` | プロンプトを定期的に繰り返し実行 |
+| `/eval-builder [question]` | リポジトリの過去のバグで `/code-review` をテストし、その結果から `REVIEW.md` を調整する。または Claude Approvals のカスタム分類器をテストする。Claude サブスクリプションでのサインイン、Claude Code v2.1.346 以降、フィーチャーフラグの取得が必要（[eval-builder のドキュメント](https://code.claude.com/docs/en/eval-builder)） |
 | `/simplify [focus]` | 変更されたファイルをコード品質の観点でレビュー |
 
 ### 非推奨コマンド
@@ -152,6 +153,7 @@
 - Tab で `/model`、`/effort`、`/mcp`、`/advisor`、`/tui`、`/color` の引数を補完できる。これらと `/plugin`、`/config` のメニューでは、矢印キーで行に移動しない限り、Enter は入力した内容を実行する（v2.1.335）
 - サーバー名を指定しない `/mcp enable` と `/mcp disable` は、ターミナルで MCP 画面を開く。`all` と入力するとすべてのサーバーを変更できる（v2.1.335）
 - ターミナルセッションでは `/plugin install` が git アドレス（GitHub の `owner/repo`、ユーザー名を含まない `https://` のクローン URL、または `git@` アドレス）を受け付け、確認ステップなしでインストールするため、先にプラグインのソースを読むこと（v2.1.337）。`/plugin install <plugin>@<marketplace>` と入力するか、コマンドの候補リストからプラグインを選ぶと、確認ステップなしでユーザースコープにインストールされる（v2.1.339）
+- `/release-notes` は `/changelog` になった。前回のアップデート以降の新機能を表示し、検索もできる。旧名も引き続き使える（v2.1.345）
 
 ### `/team-onboarding` — チームメイト向けランプアップガイド
 
@@ -635,6 +637,8 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/model-config#model-aliases
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/eval-builder
+- https://code.claude.com/docs/en/changelog#2-1-345
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *[Claude How To](../) ガイドシリーズの一部*

@@ -1856,6 +1856,8 @@ Three ways to connect from another device:
 2. **QR code** — Press `spacebar` after starting to display a scannable QR code
 3. **Find by name** — Browse your sessions at claude.ai/code or in the Claude mobile app (iOS/Android)
 
+At claude.ai/code (v2.1.345): in most new cloud and Remote Control sessions, a running subagent's panel has its own message box; Remote Control needs Claude Code v2.1.339 or later (changelog). In sessions where fast mode is available, the model menu has a **Fast mode** switch, which requires the session to run v2.1.340 or later. In server mode or the Desktop app, use that switch instead of `/fast on`, and check the cost first, since it applies right away ([Remote Control limitations](https://code.claude.com/docs/en/remote-control#limitations)).
+
 ### Security
 
 - **No inbound ports** opened on your machine
@@ -2209,7 +2211,9 @@ claude --settings '{"sandbox": {"enabled": true}}'
 
 > **Turning the sandbox on no longer skips prompts (since v2.1.324 per the settings reference; the changelog lists it in v2.1.325)**: `sandbox.autoAllowBashIfSandboxed` now defaults to `false`, so sandboxed Bash commands go through the regular permission flow, and your allow rules and permission mode decide. The `/sandbox` **Mode** tab calls this regular permissions mode; the settings-file and per-session examples above start in it. To run sandboxed commands without a permission prompt (auto-allow mode), also set `"autoAllowBashIfSandboxed": true` in the `sandbox` block, for example `claude --settings '{"sandbox": {"enabled": true, "autoAllowBashIfSandboxed": true}}'`. In managed settings, add it to the `sandbox` block of your highest-ranked managed source.
 >
-> Auto-allow still has limits: commands that can't run in the sandbox go through the regular permission flow; `deny` rules and content-scoped `ask` rules such as `Bash(git push *)` still apply, though a bare `Bash` ask rule is skipped for sandboxed commands, except in plan mode; `rm` or `rmdir` aimed at a critical path goes through the regular permission flow; Monitor tool commands aren't approved automatically; and `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` turns auto-allow off. Some sandboxed commands, such as `FOO=bar npm test`, `make CC=clang` or `eval "ls"`, also go through the regular permission flow, where your allow rules and permission mode decide. In plan mode, auto-allow doesn't widen approvals. [Auto-allow mode](https://code.claude.com/docs/en/sandboxing#auto-allow-mode) has the full list.
+> Auto-allow still has limits: commands that can't run in the sandbox go through the regular permission flow; `deny` rules and content-scoped `ask` rules such as `Bash(git push *)` still apply, though a bare `Bash` ask rule is skipped for sandboxed commands, except in plan mode and, since v2.1.345, auto mode; since v2.1.345, some commands that name a path under a `Read` or `Edit` deny rule can still ask or be blocked, even when the path is in the `allowRead` list; `rm` or `rmdir` aimed at a critical path goes through the regular permission flow; Monitor tool commands aren't approved automatically; and `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` turns auto-allow off. Some sandboxed commands, such as `FOO=bar npm test`, `make CC=clang` or `eval "ls"`, also go through the regular permission flow, where your allow rules and permission mode decide. In plan mode, auto-allow doesn't widen approvals. [Commands auto-allow can still ask about](https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about) has the full list.
+>
+> **Auto-allow and auto mode (v2.1.345)**: auto-allow is a sandbox mode, and auto mode is a permission mode. Since v2.1.345, auto-allow doesn't approve commands in auto mode: the classifier checks sandboxed Bash commands like any other, and a bare `Bash` ask rule applies to every Bash command. If every command prompts you in auto mode, remove that rule or narrow it to specific commands, such as `Bash(git push *)`. On earlier versions, commands that auto-allow approved could skip the classifier ([How permissions interact with sandboxing](https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing)).
 
 ### Configuration Settings
 
@@ -2217,7 +2221,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 |---------|-------------|
 | `sandbox.enabled` | Enable or disable sandboxing |
 | `sandbox.failIfUnavailable` | Refuse to start when the sandbox can't, instead of running unsandboxed — except in an Anthropic-hosted environment, where the session can start anyway (settings reference). Claude Code on the web, cloud scheduled tasks and Cowork cloud sessions start despite it (v2.1.325): the hosted container has no command sandbox |
-| `sandbox.autoAllowBashIfSandboxed` | Run sandboxed Bash commands without a permission prompt (auto-allow mode). Default `false` since v2.1.324 per the settings reference (the changelog lists it in v2.1.325), so sandboxed commands go through your allow rules and permission mode; see the note above for what still prompts with `true` |
+| `sandbox.autoAllowBashIfSandboxed` | Run sandboxed Bash commands without a permission prompt (auto-allow mode). Default `false` since v2.1.324 per the settings reference (the changelog lists it in v2.1.325), so sandboxed commands go through your allow rules and permission mode; see the note above for what still prompts with `true`. Since v2.1.345 it doesn't approve commands in auto mode |
 | `sandbox.filesystem.allowWrite` | Paths allowed for write access |
 | `sandbox.filesystem.allowRead` | Paths allowed for read access |
 | `sandbox.filesystem.denyRead` | Paths denied for read access |
@@ -2225,15 +2229,17 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.network.deniedDomains` | Domains to block even when `allowedDomains` wildcard would otherwise permit them (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) Deny non-allowlisted hosts for sandboxed commands without prompting |
 | `sandbox.enableWeakerNetworkIsolation` | Enable weaker network isolation on macOS |
-| `sandbox.bwrapPath` | (v2.1.133+, Linux/WSL) Path to the `bubblewrap` binary. Default: `$PATH` lookup. |
-| `sandbox.socatPath` | (v2.1.133+, Linux/WSL) Path to the `socat` binary. Default: `$PATH` lookup. |
+| `sandbox.bwrapPath` | (v2.1.133+, Linux/WSL) Path to the `bubblewrap` binary. Managed settings only; use an absolute path, since Claude Code drops a relative one. Default: `$PATH` lookup. |
+| `sandbox.socatPath` | (v2.1.133+, Linux/WSL) Path to the `socat` binary. Managed settings only; use an absolute path, since Claude Code drops a relative one. Default: `$PATH` lookup. |
 | `sandbox.credentials` | (v2.1.187+) Block sandboxed commands from reading credential files and secret environment variables. Since v2.1.341, Claude Code also hides common credential locations by default; the `preset` key controls that list (see [Credentials Hidden by Default](#credentials-hidden-by-default-v21341)). |
 | `sandbox.allowAppleEvents` | (v2.1.181+, macOS) Opt in to let sandboxed commands send Apple Events. |
 | `sandbox.filesystem.disabled` | (v2.1.216+) Skip filesystem isolation entirely while keeping network isolation enforced — useful when file sandboxing breaks tooling but network egress control must stay active. Only honored from user settings, managed settings, or `--settings`; project settings can't set it. |
 | `sandbox.excludedCommands` | Command patterns in `Bash(...)` rule syntax, such as `"docker compose *"`, that run outside the sandbox and go through the regular permission flow — but only when your entries cover every command in the Bash call (a `docker compose *` entry alone leaves `npm ci && docker compose build` sandboxed), and some shapes, such as `sudo`, `cd`, a redirection, or a heredoc, stay sandboxed even then (v2.1.314 corrected the setting's description). Since v2.1.309, while the sandbox is enabled but can't run, they ask before writing to the sandbox's write-list paths |
 | `sandbox.allowNestedUserNamespaces` | (v2.1.305+, Linux/WSL2) Let sandboxed commands create user namespaces (Chromium/Electron sandboxes, nested bubblewrap, `unshare`). This turns off a security boundary; honored only from user or managed settings or `--settings`. For rootless Podman, use `excludedCommands` instead |
+| `sandbox.allowManagedExcludedCommandsOnly` | (v2.1.345, managed settings) With it, only admins can exclude commands from the sandbox (changelog-sourced; the settings reference doesn't list it yet) |
+| `sandbox.allowNewRepositories` | (v2.1.346+, macOS; user or managed settings) Let sandboxed commands clone or create a Git repository in a new folder up to two levels inside your working directory, such as `lib` or `vendor/lib`; a path that starts with a dot, such as `.build/lib`, stays blocked. Turning it on weakens the sandbox. Default `false`, where a sandboxed `git clone` into a new folder in your working directory can fail with `Operation not permitted` |
 
-**Linux/WSL binary paths** (v2.1.133+) — point Claude Code at non-standard install locations:
+**Linux/WSL binary paths** (v2.1.133+) — in managed settings, point Claude Code at non-standard install locations:
 
 ```json
 {
@@ -2245,6 +2251,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 ```
 
 > **When the sandbox can't start (Linux and WSL, v2.1.341)**: Claude Code now says why (changelog). Type `/status` to see a **Sandbox not running** line with the reason (v2.1.327+). When a program the sandbox needs is missing, `/sandbox` shows only its **Dependencies** tab, which marks the missing programs and can also report Ubuntu's AppArmor restriction on bubblewrap; install them or fix the restriction, then restart Claude Code.
+
+> **Sandbox changes in v2.1.345 and v2.1.346 (changelog)**: on macOS and Linux, the sandbox keeps Claude Code's own program read-only, so if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox (v2.1.346). The sandbox also looks for `@anthropic-ai/sandbox-runtime` on your `PATH`; if Java tools lose the network, reinstall it with `--prefix ~/.npm-global` (v2.1.345).
 
 Example of `deniedDomains` overriding a broad wildcard (v2.1.113+):
 
@@ -2268,8 +2276,10 @@ The wildcard lets everything on `example.com` through, but `deniedDomains` still
 On macOS, Linux, and WSL2, the sandbox now hides common credential locations from sandboxed commands by default: `~/.ssh` (except `known_hosts`, `allowed_signers`, and up to 100 `*.pub` files), `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.okta`, `~/.vault-token`, Terraform's `~/.terraform.d/credentials.tfrc.json` and `~/.terraformrc`, `~/.gnupg`, and Claude Code's own sign-in token files. Credentials for npm, the GitHub CLI, Git over HTTPS, Docker, and Kubernetes stay readable, and environment variables aren't covered.
 
 - The list applies only to sandboxed commands. Claude's Read tool and unsandboxed retries can still read these locations; to block the Read tool, add a deny rule such as `Read(~/.aws/**)`.
+- The list doesn't apply if you disable filesystem isolation with `sandbox.filesystem.disabled`, or on Linux and WSL2 if you set `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`. A location is also readable if you start Claude Code inside it or grant write access to it, such as with `filesystem.allowWrite` or `--add-dir`. On Linux and WSL2, a command can read a location that's created or replaced after the command started.
+- On Linux, since v2.1.346, most writes a sandboxed command makes to a hidden `~/.ssh`, `~/.aws` or `~/.okta` fail with an error; before, they were silently lost (changelog).
 - To let sandboxed commands read one location again, add its exact path to `sandbox.filesystem.allowRead` in your user settings. To turn the whole list off, set `sandbox.credentials.preset` to `"none"` (the default is `"standard"`; user or managed settings only).
-- Some Claude Desktop sessions leave these locations readable, even with `"standard"`.
+- Some sessions in Claude Desktop's **Code** tab leave these locations readable, even with `"standard"`. For example, since v2.1.345, when only Claude Desktop's `allowedWorkspaceFolders` turns the sandbox on, sandboxed commands there can read saved SSH and cloud logins again (changelog). Which Desktop sessions hide them can change, so in `~/.claude/settings.json` add a `deny` entry to `sandbox.credentials.files` for each location you need hidden, and add each one you need readable to `sandbox.filesystem.allowRead` ([Hidden credentials in Claude Desktop](https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop)).
 
 ### Credential Masking (v2.1.221, v2.1.224)
 
@@ -2376,7 +2386,10 @@ Since v2.1.83, administrators can deploy multiple managed settings files into a 
 | `workflowSizeGuideline` | (v2.1.219) Set the advisory [dynamic workflow size guideline](#dynamic-workflows). Readable from any settings file, not just managed settings; while one sets it, the **Dynamic workflow size** row is hidden from `/config` |
 | `wslInheritsWindowsSettings` | Windows/WSL only (v2.1.118+): when `true`, Claude Code running inside WSL inherits managed settings from the Windows host, so enterprise policies deployed via Registry/MDM apply uniformly across the Windows and WSL shells |
 | `parentSettingsBehavior` | (v2.1.133+, admin-tier) Controls how the SDK's `managedSettings` merges with parent-process settings. `"first-wins"` keeps existing precedence (earlier setting wins on conflict); `"merge"` deep-merges values. |
+| `permissions.webFetchAllowRulesSkipAsk` | (v2.1.345) Claude fetches the sites you allow without asking, even if a rule makes it ask about all others (changelog-sourced; the settings reference doesn't list it yet) |
 | Custom policies | Organization-specific permission and tool policies |
+
+> **Invalid values in a managed `sandbox` block (breaking since v2.1.283, announced in v2.1.345)**: Claude Code no longer ignores them, so they can restrict commands or stop startup; `claude doctor` lists most such values (changelog). It checks each field on its own: a quoted `"true"` or `"false"` counts as that Boolean, and `/status` asks you to remove the quotes; any other invalid Boolean that turns the sandbox or one of its restrictions on, such as `enabled`, counts as `true`, and one that loosens it, such as `allowUnsandboxedCommands`, counts as `false`; an invalid `failIfUnavailable` is dropped; in a list outside `credentials`, such as `excludedCommands`, an invalid entry is dropped and the rest of the list kept. While `network.deniedDomains` or any entry in it is invalid, the managed `network.allowedDomains` grants nothing, and while `filesystem.denyRead`, `filesystem.denyWrite`, or any entry in either is invalid, both `filesystem.allowRead` and `filesystem.allowWrite` are withheld until you fix the deny list ([Invalid values inside `sandbox`](https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox)).
 
 ### Example: macOS Plist
 
@@ -2399,6 +2412,8 @@ Since v2.1.83, administrators can deploy multiple managed settings files into a 
 </dict>
 </plist>
 ```
+
+> **Where keys go in the profile**: use the same top-level keys as `managed-settings.json` in the `com.anthropic.claudecode` domain ([docs](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy)). Since v2.1.341, Claude Code also reads settings nested under a `Settings` key, but since v2.1.345 it ignores `cleanupPeriodDays` and `desktopSessionCleanupPeriodDays` there again, as before v2.1.341; set those two outside `Settings` (changelog).
 
 ---
 
@@ -2839,7 +2854,7 @@ For more information about Claude Code and related features:
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.341
+**Claude Code Version**: 2.1.346
 **Sources**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2945,7 +2960,7 @@ For more information about Claude Code and related features:
 - https://code.claude.com/docs/en/tools-reference#addresses-and-hosts-denied-to-websocket-watches
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed
-- https://code.claude.com/docs/en/sandboxing#auto-allow-mode
+- https://code.claude.com/docs/en/sandbox-setup#choose-a-sandbox-mode
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/interactive-mode#prompt-suggestions
 - https://code.claude.com/docs/en/vs-code#use-or-turn-off-suggested-prompts
@@ -2973,4 +2988,15 @@ For more information about Claude Code and related features:
 - https://code.claude.com/docs/en/sandbox-setup
 - https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
 - https://code.claude.com/docs/en/env-vars
+- https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop
+- https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about
+- https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing
+- https://code.claude.com/docs/en/settings-reference#sandbox-allownewrepositories
+- https://code.claude.com/docs/en/settings-reference#sandbox-bwrappath
+- https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox
+- https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy
+- https://code.claude.com/docs/en/remote-control#limitations
+- https://code.claude.com/docs/en/fast-mode#use-fast-mode-in-cloud-sessions
+- https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-346
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

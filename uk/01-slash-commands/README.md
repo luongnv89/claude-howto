@@ -61,7 +61,7 @@
 | `/mcp` | Управління MCP-серверами та OAuth |
 | `/memory` | Редагувати `CLAUDE.md`, перемкнути автопам'ять |
 | `/mobile` | QR-код для мобільного (аліаси: `/ios`, `/android`) |
-| `/model [model]` | Вибір моделі зі стрілками вліво/вправо для рівня зусиль. З v2.1.336 він не показує виведені з експлуатації моделі, окрім тієї, що використовується, а з v2.1.339 показує Haiku 5.5 у Bedrock, Vertex і Foundry (обидві зміни — за changelog; аліас `haiku` там і далі вказує на Haiku 4.5, згідно з документацією з конфігурації моделей) |
+| `/model [model]` | Вибір моделі зі стрілками вліво/вправо для рівня зусиль. З v2.1.336 він не показує виведені з експлуатації моделі, окрім тієї, що використовується, а з v2.1.339 показує Haiku 5.5 у Bedrock, Vertex і Foundry (обидві зміни — за changelog; аліас `haiku` там і далі вказує на Haiku 4.5, згідно з документацією з конфігурації моделей). З v2.1.345 у Bedrock і Vertex він також показує версії, старіші за ту, яку ви закріплюєте налаштуванням на кшталт `ANTHROPIC_DEFAULT_OPUS_MODEL` (щоб задати власний список, використовуйте `modelPicker`), а в Bedrock, Vertex і Foundry більше не лишає вас на моделі, якою ваш обліковий запис не може користуватися, і не приховує інших версій моделі, яку ви використовуєте (changelog) |
 | `/output-style [name]` | Перегляд списку та перемикання стилів виводу (повернена у v2.1.269 після видалення у v2.1.91). Без аргументу виводить список стилів і позначає поточний. Працює в headless- та Remote Control-сесіях; вибір зберігається у `.claude/settings.local.json` |
 | `/passes` | Поділитися безкоштовним тижнем Claude Code |
 | `/permissions` | Переглянути/оновити дозволи (аліас: `/allowed-tools`) |
@@ -69,7 +69,7 @@
 | `/plugin` | Управління плагінами |
 | `/powerup` | Інтерактивні уроки з анімованими демо |
 | `/privacy-settings` | Налаштування приватності (Pro/Max/Ultra) |
-| `/release-notes` | Переглянути журнал змін |
+| `/changelog` | Переглядати нотатки до релізу кожної версії та шукати в них (v2.1.345+). Аліас: `/release-notes`, стара назва команди |
 | `/reload-plugins` | Перезавантажити активні плагіни. Починаючи з v2.1.221 більшість установок активуються одразу, тож команда потрібна лише коли підсумок установки каже `Run /reload-plugins to activate.` |
 | `/remote-control` | Віддалене керування з claude.ai (аліас: `/rc`) |
 | `/remote-env` | Налаштування стандартного віддаленого середовища |
@@ -102,6 +102,7 @@
 | `/claude-api` | Завантажити довідник Claude API для мови проекту |
 | `/debug [description]` | Увімкнути налагоджувальне логування |
 | `/loop [interval] [prompt]` | Запускати промпт повторно за інтервалом |
+| `/eval-builder [question]` | Протестувати `/code-review` на минулих помилках вашого репозиторію й налаштувати `REVIEW.md` за результатами або протестувати власний класифікатор (custom classifier) Claude Approvals. Потребує входу з підпискою Claude, Claude Code v2.1.346 або новішого та отримання feature flags ([документація eval-builder](https://code.claude.com/docs/en/eval-builder)) |
 | `/simplify [focus]` | Перевірити змінені файли на якість коду |
 
 ### Застарілі команди
@@ -135,6 +136,7 @@
 - Tab доповнює аргументи `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` і `/color`; у них, а також у меню `/plugin` і `/config`, Enter виконує введене, якщо ви не перейшли стрілками до рядка (v2.1.335)
 - `/mcp enable` і `/mcp disable` без назви сервера відкривають екран MCP у терміналі; введіть `all`, щоб змінити всі сервери (v2.1.335)
 - `/plugin install` у термінальній сесії приймає git-адресу — GitHub `owner/repo`, URL `https://` для клонування без імені користувача або адресу `git@` — і встановлює без кроку підтвердження, тож спершу прочитайте вихідний код плагіна (v2.1.337); якщо ввести `/plugin install <plugin>@<marketplace>` або вибрати плагін зі списку підказок команди, він встановлюється в області користувача (user scope) без кроку підтвердження (v2.1.339)
+- `/release-notes` тепер називається `/changelog`: команда показує, що нового з часу вашого останнього оновлення, і підтримує пошук; стара назва і далі працює (v2.1.345)
 
 ## Кастомні команди (тепер навички)
 
@@ -604,6 +606,8 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/model-config#model-aliases
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/eval-builder
+- https://code.claude.com/docs/en/changelog#2-1-345
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Частина серії посібників [Claude How To](../)*

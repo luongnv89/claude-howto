@@ -449,7 +449,7 @@ cat server.json | claude mcp add-json events-server -
 
 > **نکته**: در پیکربندی‌های JSON — `.mcp.json`، `~/.claude.json` یا `claude mcp add-json` — فیلد `type` مقدار `streamable-http` را به‌عنوان نام جایگزین برای `http` می‌پذیرد. مشخصات MCP برای این ترنسپورت از نام `streamable-http` استفاده می‌کند، بنابراین پیکربندی‌هایی که از مستندات خود سرور کپی شده‌اند، بدون تغییر کار می‌کنند.
 
-از v2.1.238، دستورهای `claude mcp list` و `claude mcp get` سرورهای غیرفعال را به‌صورت `⊘ Disabled` نشان می‌دهند، بدون اینکه برای بررسی سلامت به آن‌ها متصل شوند. سروری که یکی از سیاست‌های سازمان شما آن را رد می‌کند در هر دو دستور به‌صورت `✘ Blocked by enterprise managed policy` نشان داده می‌شود؛ سروری که با فهرست مجاز، فهرست ممنوع یا محدودیت مدیریت‌شدهٔ دیگری برای MCP فیلتر شده باشد به‌جای فهرست شدن پنهان می‌شود.
+از v2.1.238، دستورهای `claude mcp list` و `claude mcp get` سرورهای غیرفعال را به‌صورت `⊘ Disabled` نشان می‌دهند، بدون اینکه برای بررسی سلامت به آن‌ها متصل شوند. سروری که یکی از سیاست‌های سازمان شما آن را رد می‌کند در هر دو دستور به‌صورت `✘ Blocked by enterprise managed policy` نشان داده می‌شود؛ سروری که با فهرست مجاز، فهرست ممنوع یا محدودیت مدیریت‌شدهٔ دیگری برای MCP فیلتر شده باشد به‌جای فهرست شدن پنهان می‌شود. از v2.1.346، `claude mcp get` مقادیر محرمانهٔ headerها و متغیرهای محیطی، مانند توکن‌های `Authorization`، را پنهان می‌کند؛ اسکریپت‌هایی که آن‌ها را می‌خوانند `[REDACTED]` دریافت می‌کنند (changelog).
 
 دستورهای `claude mcp login <name>` / `claude mcp logout <name>` معادل غیرتعاملی جریان OAuth در منوی `/mcp` هستند — بدون باز کردن آن، احراز هویت کنید یا خارج شوید. برای تکمیل OAuth از طریق SSH یا در یک نشست بدون رابط گرافیکی، `--no-browser` را به `login` اضافه کنید (این فلگ جریان را از طریق stdin هدایت می‌کند). `claude mcp remove` توکن‌های OAuth ذخیره‌شده را حذف می‌کند اما آن‌ها را باطل نمی‌کند؛ برای باطل کردن آن‌ها در جایی که سرور مجوز از آن پشتیبانی می‌کند، پیش از `claude mcp remove <name>` دستور `claude mcp logout <name>` را اجرا کنید.
 
@@ -929,7 +929,7 @@ Claude Code محدودیت‌هایی بر خروجی ابزار MCP اعمال 
 |-------|-----------|----------|
 | **هشدار** | ۱۰٬۰۰۰ توکن | هشداری نمایش داده می‌شود که خروجی حجیم است |
 | **حداکثر پیش‌فرض** | ۲۵٬۰۰۰ توکن | خروجی بزرگ‌تر در یک فایل ذخیره می‌شود و مسیر فایل به‌جای آن وارد گفتگو می‌شود |
-| **ماندگاری روی دیسک** | ۵۰٬۰۰۰ نویسه | نتایج ابزاری که از ۵۰ هزار نویسه فراتر می‌روند روی دیسک نگهداری می‌شوند |
+| **ماندگاری روی دیسک** | ۵۰٬۰۰۰ نویسه | نتایج ابزاری که از ۵۰ هزار نویسه فراتر می‌روند روی دیسک نگهداری می‌شوند؛ از v2.1.346 این شامل نتایج ابزارهای MCP پس‌زمینه هم می‌شود (changelog). یک سرور می‌تواند آستانهٔ یک ابزار را، تا ۵۰۰٬۰۰۰ نویسه، با `_meta["anthropic/maxResultSizeChars"]` بالا ببرد ([مستندات](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)) |
 
 حداکثر محدودیت خروجی از طریق متغیر محیطی `MAX_MCP_OUTPUT_TOKENS` قابل پیکربندی است:
 
@@ -951,7 +951,7 @@ export CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=300000
 
 ### MCP Tasks (بتای عمومی، v2.1.304+)
 
-سروری که افزونهٔ tasks در MCP را پشتیبانی می‌کند می‌تواند یک کار طولانی را خودش اجرا کند: فراخوانی ابزار Claude به‌محض پذیرش کار توسط سرور برمی‌گردد، پانوشت شمارشی مثل `1 MCP task` نشان می‌دهد و Claude با پایان کار نتیجه را می‌گیرد. با `x` در `/tasks` یکی را متوقف کنید. یک task روی سرور دوردست پس از خروج شما هم ادامه می‌یابد؛ همان نشست را ازسرگیری کنید تا دوباره آن را دنبال کنید. Tasks به بازبینی پروتکل 2026-07-28 و یک نشست ترمینال CLI، Agent SDK یا GitHub Actions نیاز دارند؛ وقتی واکشی feature-flag خاموش است (برای نمونه روی Bedrock یا با تلمتری خاموش)، فقط یک نشست ترمینال تعاملی آن‌ها را می‌گیرد. یک اجرای غیرتعاملی آن‌ها را فقط از Agent SDK یا `claude -p --input-format stream-json` می‌گیرد، و هر کدام `CLAUDE_AUTO_BACKGROUND_TASKS=1` لازم دارند (یک `claude -p "<prompt>"` ساده آن‌ها را نمی‌گیرد). از v2.1.331، نشست‌های VS Code و نشست‌های محلی اپ دسکتاپ که feature flagها را واکشی می‌کنند نیز می‌توانند آن‌ها را بگیرند، و فراخوانی‌های یک زیرایجنت غیرفورک که گفت‌وگوی اصلی آن را در یک نشست ترمینال تعاملی که feature flagها را واکشی می‌کند شروع کرده است نیز می‌توانند task شوند، مگر اینکه سرور در فایل خودِ زیرایجنت تعریف شده باشد. برای اینکه Claude منتظر نتیجهٔ یک task بماند، `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` را تنظیم کنید (یا `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` برای منتظرماندن روی هر فراخوانی MCP).
+سروری که افزونهٔ tasks در MCP را پشتیبانی می‌کند می‌تواند یک کار طولانی را خودش اجرا کند: فراخوانی ابزار Claude به‌محض پذیرش کار توسط سرور برمی‌گردد، پانوشت شمارشی مثل `1 MCP task` نشان می‌دهد و Claude با پایان کار نتیجه را می‌گیرد. با `x` در `/tasks` یکی را متوقف کنید. یک task روی سرور دوردست پس از خروج شما هم ادامه می‌یابد؛ همان نشست را ازسرگیری کنید تا دوباره آن را دنبال کنید. Tasks به بازبینی پروتکل 2026-07-28 و یک نشست ترمینال CLI، Agent SDK یا GitHub Actions نیاز دارند؛ وقتی واکشی feature-flag خاموش است (برای نمونه روی Bedrock یا با تلمتری خاموش)، فقط یک نشست ترمینال تعاملی آن‌ها را می‌گیرد. یک اجرای غیرتعاملی آن‌ها را فقط از Agent SDK یا `claude -p --input-format stream-json` می‌گیرد، و هر کدام `CLAUDE_AUTO_BACKGROUND_TASKS=1` لازم دارند (یک `claude -p "<prompt>"` ساده آن‌ها را نمی‌گیرد). از v2.1.331، نشست‌های VS Code و نشست‌های محلی اپ دسکتاپ که feature flagها را واکشی می‌کنند نیز می‌توانند آن‌ها را بگیرند، و فراخوانی‌های یک زیرایجنت غیرفورک که گفت‌وگوی اصلی آن را در یک نشست ترمینال تعاملی که feature flagها را واکشی می‌کند شروع کرده است نیز می‌توانند task شوند، مگر اینکه سرور در فایل خودِ زیرایجنت تعریف شده باشد. در آن نشست‌های VS Code و اپ دسکتاپ، وقتی یک task سؤالی می‌پرسد، اگر آن را رد کنید یا هیچ فرم یا پنجرهٔ پرسشی باز نشود، Claude Code از سرور می‌خواهد که task را لغو کند، مگر اینکه یک هوک `Elicitation` درخواست را بپذیرد؛ VS Code در v2.1.346 یا جدیدتر می‌تواند یک فرم باز کند، و اپ دسکتاپ اگر task در حالی بپرسد که Claude هنوز در حال پاسخ‌دادن است، می‌تواند یک پنجرهٔ پرسش باز کند (task یک کانکتور claude.ai در اپ دسکتاپ به‌جای آن یک کارت نشان می‌دهد) ([MCP tasks در VS Code و اپ دسکتاپ](https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app)). برای اینکه Claude منتظر نتیجهٔ یک task بماند، `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` را تنظیم کنید (یا `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` برای منتظرماندن روی هر فراخوانی MCP).
 
 ## مهارت‌ها از سرورهای MCP (بتای عمومی)
 
@@ -1382,7 +1382,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 ---
 
 **آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.341
+**نسخه Claude Code**: 2.1.346
 **منابع**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1423,4 +1423,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app
+- https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
+- https://code.claude.com/docs/en/changelog#2-1-346
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

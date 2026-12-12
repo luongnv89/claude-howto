@@ -1849,6 +1849,8 @@ claude remote-control --name "Auth Refactor"
 2. **کد QR** — پس از شروع، `spacebar` را فشار دهید تا یک کد QR قابل اسکن نمایش داده شود
 3. **یافتن با نام** — نشست‌های خود را در claude.ai/code یا در اپ موبایل Claude (iOS/Android) مرور کنید
 
+در claude.ai/code (v2.1.345): در بیشتر نشست‌های جدید ابری و کنترل از راه دور، پنل یک زیرایجنتِ در حال اجرا جعبهٔ پیام مخصوص خود را دارد؛ کنترل از راه دور به Claude Code v2.1.339 یا جدیدتر نیاز دارد (changelog). در نشست‌هایی که حالت سریع در دسترس است، منوی مدل یک سوئیچ **Fast mode** دارد که لازم است نشست روی v2.1.340 یا جدیدتر اجرا شود. در حالت سرور یا اپلیکیشن دسکتاپ، به‌جای `/fast on` از همین سوئیچ استفاده کنید و ابتدا هزینه را بررسی کنید، چون بلافاصله اعمال می‌شود ([محدودیت‌های کنترل از راه دور](https://code.claude.com/docs/en/remote-control#limitations)).
+
 ### امنیت
 
 - **هیچ پورت ورودی** روی دستگاه شما باز نمی‌شود
@@ -2201,7 +2203,9 @@ claude --settings '{"sandbox": {"enabled": true}}'
 
 > **روشن کردن سندباکس دیگر درخواست‌های مجوز را حذف نمی‌کند (از v2.1.324 طبق settings reference؛ changelog آن را در v2.1.325 فهرست می‌کند)**: `sandbox.autoAllowBashIfSandboxed` اکنون به‌طور پیش‌فرض `false` است، بنابراین دستورهای Bash سندباکس‌شده از جریان عادی مجوز عبور می‌کنند و قواعد allow و حالت مجوز شما تصمیم می‌گیرند. زبانهٔ **Mode** در `/sandbox` این را حالت مجوزهای عادی (regular permissions) می‌نامد؛ نمونه‌های فایل تنظیمات و به‌ازای هر نشست در بالا در همین حالت شروع می‌شوند. برای اجرای دستورهای سندباکس‌شده بدون درخواست مجوز (حالت auto-allow)، `"autoAllowBashIfSandboxed": true` را نیز در بلوک `sandbox` تنظیم کنید، برای مثال `claude --settings '{"sandbox": {"enabled": true, "autoAllowBashIfSandboxed": true}}'`. در تنظیمات مدیریت‌شده، آن را به بلوک `sandbox` در بالاترین منبع مدیریت‌شدهٔ خود از نظر رتبه اضافه کنید.
 >
-> مجازسازی خودکار همچنان محدودیت‌هایی دارد: دستورهایی که نمی‌توانند در سندباکس اجرا شوند از جریان عادی مجوز عبور می‌کنند؛ قواعد `deny` و قواعد `ask` وابسته به محتوا مانند `Bash(git push *)` همچنان اعمال می‌شوند، هرچند یک قاعدهٔ ask سادهٔ `Bash` برای دستورهای سندباکس‌شده نادیده گرفته می‌شود، مگر در حالت برنامه‌ریزی؛ `rm` یا `rmdir` که یک مسیر حیاتی (critical path) را هدف بگیرد از جریان عادی مجوز عبور می‌کند؛ دستورهای ابزار Monitor به‌طور خودکار تأیید نمی‌شوند؛ و `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` مجازسازی خودکار را خاموش می‌کند. برخی دستورهای سندباکس‌شده، مانند `FOO=bar npm test`، `make CC=clang` یا `eval "ls"`، نیز از جریان عادی مجوز عبور می‌کنند و قواعد allow و حالت مجوز شما تصمیم می‌گیرند. در حالت برنامه‌ریزی، مجازسازی خودکار دامنهٔ تأییدها را گسترش نمی‌دهد. فهرست کامل در [Auto-allow mode](https://code.claude.com/docs/en/sandboxing#auto-allow-mode) آمده است.
+> مجازسازی خودکار همچنان محدودیت‌هایی دارد: دستورهایی که نمی‌توانند در سندباکس اجرا شوند از جریان عادی مجوز عبور می‌کنند؛ قواعد `deny` و قواعد `ask` وابسته به محتوا مانند `Bash(git push *)` همچنان اعمال می‌شوند، هرچند یک قاعدهٔ ask سادهٔ `Bash` برای دستورهای سندباکس‌شده نادیده گرفته می‌شود، مگر در حالت برنامه‌ریزی و، از v2.1.345، در حالت خودکار؛ از v2.1.345، برخی دستورهایی که مسیری زیر یک قاعدهٔ deny برای `Read` یا `Edit` را نام می‌برند همچنان ممکن است درخواست مجوز کنند یا مسدود شوند، حتی وقتی آن مسیر در فهرست `allowRead` باشد؛ `rm` یا `rmdir` که یک مسیر حیاتی (critical path) را هدف بگیرد از جریان عادی مجوز عبور می‌کند؛ دستورهای ابزار Monitor به‌طور خودکار تأیید نمی‌شوند؛ و `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` مجازسازی خودکار را خاموش می‌کند. برخی دستورهای سندباکس‌شده، مانند `FOO=bar npm test`، `make CC=clang` یا `eval "ls"`، نیز از جریان عادی مجوز عبور می‌کنند و قواعد allow و حالت مجوز شما تصمیم می‌گیرند. در حالت برنامه‌ریزی، مجازسازی خودکار دامنهٔ تأییدها را گسترش نمی‌دهد. فهرست کامل در [دستورهایی که مجازسازی خودکار همچنان ممکن است درباره‌شان بپرسد](https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about) آمده است.
+>
+> **مجازسازی خودکار و حالت خودکار (v2.1.345)**: مجازسازی خودکار (auto-allow) یک حالت سندباکس است و حالت خودکار (auto mode) یک حالت مجوز. از v2.1.345، مجازسازی خودکار در حالت خودکار دستورها را تأیید نمی‌کند: طبقه‌بند دستورهای Bash سندباکس‌شده را مانند هر دستور دیگری بررسی می‌کند، و یک قاعدهٔ ask سادهٔ `Bash` بر همهٔ دستورهای Bash اعمال می‌شود. اگر در حالت خودکار برای هر دستوری از شما پرسیده می‌شود، آن قاعده را حذف کنید یا آن را به دستورهای مشخصی، مانند `Bash(git push *)`، محدود کنید. در نسخه‌های قبلی، دستورهایی که مجازسازی خودکار تأییدشان می‌کرد می‌توانستند طبقه‌بند را دور بزنند ([نحوهٔ تعامل مجوزها با سندباکس](https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing)).
 
 ### تنظیمات پیکربندی
 
@@ -2209,7 +2213,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 |---------|-------------|
 | `sandbox.enabled` | فعال یا غیرفعال‌کردن سندباکس |
 | `sandbox.failIfUnavailable` | اگر سندباکس نتواند راه‌اندازی شود، به‌جای اجرای بدون سندباکس از شروع خودداری می‌کند — به‌جز در محیطی که Anthropic میزبانی می‌کند، که نشست در آن به‌هرحال می‌تواند شروع شود (settings reference). Claude Code در وب، وظایف زمان‌بندی‌شدهٔ ابری و نشست‌های ابری Cowork با وجود آن شروع می‌شوند (v2.1.325): کانتینر میزبانی‌شده سندباکس دستور ندارد |
-| `sandbox.autoAllowBashIfSandboxed` | دستورهای Bash سندباکس‌شده را بدون درخواست مجوز اجرا می‌کند (حالت auto-allow). پیش‌فرض `false` از v2.1.324 طبق settings reference (changelog آن را در v2.1.325 فهرست می‌کند)، بنابراین دستورهای سندباکس‌شده از قواعد allow و حالت مجوز شما عبور می‌کنند؛ برای آنچه با `true` همچنان درخواست مجوز می‌کند، یادداشت بالا را ببینید |
+| `sandbox.autoAllowBashIfSandboxed` | دستورهای Bash سندباکس‌شده را بدون درخواست مجوز اجرا می‌کند (حالت auto-allow). پیش‌فرض `false` از v2.1.324 طبق settings reference (changelog آن را در v2.1.325 فهرست می‌کند)، بنابراین دستورهای سندباکس‌شده از قواعد allow و حالت مجوز شما عبور می‌کنند؛ برای آنچه با `true` همچنان درخواست مجوز می‌کند، یادداشت بالا را ببینید. از v2.1.345 در حالت خودکار دستورها را تأیید نمی‌کند |
 | `sandbox.filesystem.allowWrite` | مسیرهای مجاز برای دسترسی نوشتن |
 | `sandbox.filesystem.allowRead` | مسیرهای مجاز برای دسترسی خواندن |
 | `sandbox.filesystem.denyRead` | مسیرهای ممنوع برای دسترسی خواندن |
@@ -2217,15 +2221,17 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.network.deniedDomains` | دامنه‌هایی که باید مسدود شوند، حتی وقتی wildcard مربوط به `allowedDomains` در غیر این صورت آن‌ها را مجاز می‌کرد (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) رد میزبان‌های غیرمجاز برای دستورهای سندباکس‌شده بدون پرسیدن |
 | `sandbox.enableWeakerNetworkIsolation` | فعال‌کردن جداسازی شبکهٔ ضعیف‌تر در macOS |
-| `sandbox.bwrapPath` | (v2.1.133+، Linux/WSL) مسیر باینری `bubblewrap`. پیش‌فرض: جستجو در `$PATH`. |
-| `sandbox.socatPath` | (v2.1.133+، Linux/WSL) مسیر باینری `socat`. پیش‌فرض: جستجو در `$PATH`. |
+| `sandbox.bwrapPath` | (v2.1.133+، Linux/WSL) مسیر باینری `bubblewrap`. فقط در تنظیمات مدیریت‌شده؛ از مسیر مطلق استفاده کنید، چون Claude Code مسیر نسبی را کنار می‌گذارد. پیش‌فرض: جستجو در `$PATH`. |
+| `sandbox.socatPath` | (v2.1.133+، Linux/WSL) مسیر باینری `socat`. فقط در تنظیمات مدیریت‌شده؛ از مسیر مطلق استفاده کنید، چون Claude Code مسیر نسبی را کنار می‌گذارد. پیش‌فرض: جستجو در `$PATH`. |
 | `sandbox.credentials` | (v2.1.187+) مسدودکردن دستورهای سندباکس‌شده از خواندن فایل‌های اعتبارنامه و متغیرهای محیطی محرمانه. از v2.1.341، Claude Code همچنین محل‌های رایج اعتبارنامه را به‌طور پیش‌فرض پنهان می‌کند؛ کلید `preset` آن فهرست را کنترل می‌کند ([اعتبارنامه‌های پنهان به‌طور پیش‌فرض](#اعتبارنامه‌های-پنهان-به‌طور-پیش‌فرض-v21341) را ببینید). |
 | `sandbox.allowAppleEvents` | (v2.1.181+، macOS) فعال‌کردن اجازه به دستورهای سندباکس‌شده برای ارسال Apple Events. |
 | `sandbox.filesystem.disabled` | (v2.1.216+) نادیده‌گرفتن کامل جداسازی فایل‌سیستم در حالی که جداسازی شبکه اعمال می‌شود — زمانی مفید است که سندباکس فایل ابزارها را مختل می‌کند اما کنترل خروج شبکه باید فعال بماند. فقط از تنظیمات کاربر، تنظیمات مدیریت‌شده یا `--settings` پذیرفته می‌شود؛ تنظیمات پروژه نمی‌تواند آن را تعیین کند. |
 | `sandbox.excludedCommands` | الگوهای دستور با نحو قواعد `Bash(...)`، مثل `"docker compose *"`، که بیرون از سندباکس اجرا می‌شوند و از جریان مجوز عادی می‌گذرند — اما فقط وقتی مدخل‌های شما همهٔ دستورهای آن فراخوانی Bash را پوشش دهند (یک مدخل `docker compose *` به‌تنهایی `npm ci && docker compose build` را در سندباکس نگه می‌دارد)، و برخی شکل‌ها مانند `sudo`، `cd`، تغییرمسیر یا heredoc حتی در آن صورت در سندباکس می‌مانند (v2.1.314 توضیح این تنظیم را اصلاح کرد). از v2.1.309، وقتی سندباکس فعال است اما نمی‌تواند اجرا شود، پیش از نوشتن در مسیرهای فهرست نوشتن سندباکس می‌پرسند |
 | `sandbox.allowNestedUserNamespaces` | (v2.1.305+، Linux/WSL2) اجازهٔ ساخت user namespace به دستورهای سندباکس‌شده (سندباکس‌های Chromium/Electron، bubblewrap تودرتو، `unshare`). این یک مرز امنیتی را خاموش می‌کند؛ فقط از تنظیمات کاربر یا مدیریت‌شده یا `--settings` پذیرفته می‌شود. برای Podman بدون root به‌جایش از `excludedCommands` استفاده کنید |
+| `sandbox.allowManagedExcludedCommandsOnly` | (v2.1.345، تنظیمات مدیریت‌شده) با این تنظیم، فقط مدیران می‌توانند دستورها را از سندباکس مستثنا کنند (برگرفته از changelog؛ settings reference هنوز آن را فهرست نکرده است) |
+| `sandbox.allowNewRepositories` | (v2.1.346+، macOS؛ تنظیمات کاربر یا مدیریت‌شده) به دستورهای سندباکس‌شده اجازه می‌دهد یک مخزن Git را در پوشه‌ای جدید تا دو سطح درون دایرکتوری کاری شما، مانند `lib` یا `vendor/lib`، clone یا ایجاد کنند؛ مسیری که با نقطه شروع شود، مانند `.build/lib`، همچنان مسدود می‌ماند. روشن کردن آن سندباکس را تضعیف می‌کند. پیش‌فرض `false` است، که در آن یک `git clone` سندباکس‌شده به پوشه‌ای جدید در دایرکتوری کاری شما ممکن است با `Operation not permitted` شکست بخورد |
 
-**مسیرهای باینری Linux/WSL** (v2.1.133+) — Claude Code را به محل‌های نصب غیراستاندارد اشاره دهید:
+**مسیرهای باینری Linux/WSL** (v2.1.133+) — در تنظیمات مدیریت‌شده، Claude Code را به محل‌های نصب غیراستاندارد اشاره دهید:
 
 ```json
 {
@@ -2237,6 +2243,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 ```
 
 > **وقتی سندباکس نمی‌تواند شروع شود (Linux و WSL، v2.1.341)**: Claude Code اکنون دلیلش را می‌گوید (changelog). `/status` را تایپ کنید تا یک خط **Sandbox not running** را همراه با دلیل ببینید (v2.1.327+). وقتی برنامه‌ای که سندباکس به آن نیاز دارد موجود نیست، `/sandbox` فقط زبانهٔ **Dependencies** خود را نشان می‌دهد، که برنامه‌های ناموجود را علامت می‌زند و می‌تواند محدودیت AppArmor در Ubuntu روی bubblewrap را نیز گزارش کند؛ آن‌ها را نصب کنید یا محدودیت را رفع کنید، سپس Claude Code را دوباره راه‌اندازی کنید.
+
+> **تغییرات سندباکس در v2.1.345 و v2.1.346 (changelog)**: در macOS و Linux، سندباکس برنامهٔ خود Claude Code را فقط‌خواندنی نگه می‌دارد، بنابراین اگر پروژهٔ شما Claude Code یا Agent SDK را نصب می‌کند، `npm ci` یا به‌روزرسانی آن بسته را بیرون از سندباکس اجرا کنید (v2.1.346). سندباکس همچنین `@anthropic-ai/sandbox-runtime` را در `PATH` شما جستجو می‌کند؛ اگر ابزارهای Java دسترسی به شبکه را از دست دادند، آن را با `--prefix ~/.npm-global` دوباره نصب کنید (v2.1.345).
 
 نمونه‌ای از اولویت `deniedDomains` بر یک wildcard گسترده (v2.1.113+):
 
@@ -2260,8 +2268,10 @@ wildcard به همه‌چیز روی `example.com` اجازهٔ عبور می‌
 در macOS، Linux و WSL2، سندباکس اکنون به‌طور پیش‌فرض محل‌های رایج اعتبارنامه را از دستورهای سندباکس‌شده پنهان می‌کند: `~/.ssh` (به‌جز `known_hosts`، `allowed_signers` و حداکثر ۱۰۰ فایل `*.pub`)، `~/.aws`، `~/.config/gcloud`، `~/.azure`، `~/.okta`، `~/.vault-token`، فایل‌های `~/.terraform.d/credentials.tfrc.json` و `~/.terraformrc` مربوط به Terraform، `~/.gnupg`، و فایل‌های توکن ورود خود Claude Code. اعتبارنامه‌های npm، GitHub CLI، Git روی HTTPS، Docker و Kubernetes قابل خواندن می‌مانند، و این فهرست متغیرهای محیطی را در بر نمی‌گیرد.
 
 - این فهرست فقط بر دستورهای سندباکس‌شده اعمال می‌شود. ابزار Read در Claude و تلاش‌های مجدد بدون سندباکس همچنان می‌توانند این محل‌ها را بخوانند؛ برای مسدود کردن ابزار Read، یک قاعدهٔ deny مانند `Read(~/.aws/**)` اضافه کنید.
+- اگر جداسازی فایل‌سیستم را با `sandbox.filesystem.disabled` غیرفعال کنید، یا در Linux و WSL2 اگر `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` را تنظیم کنید، این فهرست اعمال نمی‌شود. یک محل همچنین وقتی قابل خواندن است که Claude Code را درون آن شروع کنید یا به آن دسترسی نوشتن بدهید، مثلاً با `filesystem.allowWrite` یا `--add-dir`. در Linux و WSL2، یک دستور می‌تواند محلی را بخواند که پس از شروع آن دستور ایجاد یا جایگزین شده باشد.
+- در Linux، از v2.1.346، بیشتر نوشتن‌هایی که یک دستور سندباکس‌شده در `~/.ssh`، `~/.aws` یا `~/.okta` پنهان انجام می‌دهد با خطا شکست می‌خورند؛ پیش‌تر بی‌صدا از دست می‌رفتند (changelog).
 - برای اینکه دستورهای سندباکس‌شده دوباره بتوانند یک محل را بخوانند، مسیر دقیق آن را در تنظیمات کاربر خود به `sandbox.filesystem.allowRead` اضافه کنید. برای خاموش کردن کل فهرست، `sandbox.credentials.preset` را روی `"none"` بگذارید (پیش‌فرض `"standard"` است؛ فقط در تنظیمات کاربر یا مدیریت‌شده).
-- برخی نشست‌های Claude Desktop این محل‌ها را حتی با `"standard"` قابل خواندن باقی می‌گذارند.
+- برخی نشست‌ها در زبانهٔ **Code** در Claude Desktop این محل‌ها را حتی با `"standard"` قابل خواندن باقی می‌گذارند. برای مثال، از v2.1.345، وقتی فقط `allowedWorkspaceFolders` در Claude Desktop سندباکس را روشن می‌کند، دستورهای سندباکس‌شده در آنجا دوباره می‌توانند اطلاعات ورود ذخیره‌شدهٔ SSH و سرویس‌های ابری را بخوانند (changelog). اینکه کدام نشست‌های Desktop این محل‌ها را پنهان می‌کنند ممکن است تغییر کند، پس در `~/.claude/settings.json` برای هر محلی که باید پنهان بماند یک مدخل `deny` به `sandbox.credentials.files` اضافه کنید، و هر محلی را که باید قابل خواندن باشد به `sandbox.filesystem.allowRead` اضافه کنید ([اعتبارنامه‌های پنهان در Claude Desktop](https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop)).
 
 ### پوشاندن اعتبارنامه‌ها (v2.1.221، v2.1.224)
 
@@ -2368,7 +2378,10 @@ wildcard به همه‌چیز روی `example.com` اجازهٔ عبور می‌
 | `workflowSizeGuideline` | (v2.1.219) تعیین [راهنمای اندازهٔ گردش‌کار پویا](#گردش‌کارهای-پویا) به‌صورت توصیه‌ای. از هر فایل تنظیماتی قابل خواندن است، نه فقط تنظیمات مدیریت‌شده؛ تا زمانی که یکی آن را تعیین کند، ردیف **Dynamic workflow size** از `/config` پنهان می‌شود |
 | `wslInheritsWindowsSettings` | فقط Windows/WSL (v2.1.118+): وقتی `true` باشد، Claude Code در حال اجرا داخل WSL تنظیمات مدیریت‌شده را از میزبان ویندوز به ارث می‌برد تا سیاست‌های سازمانی مستقرشده از طریق Registry/MDM به‌طور یکنواخت در پوسته‌های Windows و WSL اعمال شوند |
 | `parentSettingsBehavior` | (v2.1.133+، سطح مدیر) کنترل نحوهٔ ادغام `managedSettings` در SDK با تنظیمات فرایند والد. `"first-wins"` اولویت موجود را حفظ می‌کند (تنظیم قبلی در تعارض برنده می‌شود)؛ `"merge"` مقادیر را عمیقاً ادغام می‌کند. |
+| `permissions.webFetchAllowRulesSkipAsk` | (v2.1.345) Claude سایت‌هایی را که مجاز می‌کنید بدون پرسیدن واکشی می‌کند، حتی اگر یک قاعده باعث شود دربارهٔ همهٔ سایت‌های دیگر بپرسد (برگرفته از changelog؛ settings reference هنوز آن را فهرست نکرده است) |
 | سیاست‌های سفارشی | سیاست‌های مجوز و ابزار مخصوص سازمان |
+
+> **مقادیر نامعتبر در یک بلوک `sandbox` مدیریت‌شده (تغییر شکننده از v2.1.283، اعلام‌شده در v2.1.345)**: Claude Code دیگر آن‌ها را نادیده نمی‌گیرد، بنابراین ممکن است دستورها را محدود کنند یا جلوی راه‌اندازی را بگیرند؛ `claude doctor` بیشتر این مقادیر را فهرست می‌کند (changelog). Claude Code هر فیلد را جداگانه بررسی می‌کند: یک `"true"` یا `"false"` داخل گیومه همان مقدار Boolean حساب می‌شود و `/status` از شما می‌خواهد گیومه‌ها را بردارید؛ هر مقدار Boolean نامعتبر دیگری که سندباکس یا یکی از محدودیت‌هایش را روشن می‌کند، مانند `enabled`، `true` حساب می‌شود، و مقداری که آن را سست‌تر می‌کند، مانند `allowUnsandboxedCommands`، `false` حساب می‌شود؛ یک `failIfUnavailable` نامعتبر کنار گذاشته می‌شود؛ در فهرستی بیرون از `credentials`، مانند `excludedCommands`، مدخل نامعتبر کنار گذاشته می‌شود و بقیهٔ فهرست حفظ می‌شود. تا وقتی `network.deniedDomains` یا هر مدخلی در آن نامعتبر باشد، `network.allowedDomains` مدیریت‌شده هیچ اجازه‌ای نمی‌دهد، و تا وقتی `filesystem.denyRead`، `filesystem.denyWrite` یا هر مدخلی در یکی از آن‌ها نامعتبر باشد، هر دو `filesystem.allowRead` و `filesystem.allowWrite` تا اصلاح فهرست منع کنار نگه داشته می‌شوند ([مقادیر نامعتبر درون `sandbox`](https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox)).
 
 ### نمونه: plist در macOS
 
@@ -2391,6 +2404,8 @@ wildcard به همه‌چیز روی `example.com` اجازهٔ عبور می‌
 </dict>
 </plist>
 ```
+
+> **کلیدها در پروفایل کجا قرار می‌گیرند**: در دامنهٔ `com.anthropic.claudecode` از همان کلیدهای سطح بالای `managed-settings.json` استفاده کنید ([مستندات](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy)). از v2.1.341، Claude Code تنظیماتی را که زیر یک کلید `Settings` تودرتو شده‌اند نیز می‌خواند، اما از v2.1.345 دوباره `cleanupPeriodDays` و `desktopSessionCleanupPeriodDays` را در آنجا نادیده می‌گیرد، همانند پیش از v2.1.341؛ این دو را بیرون از `Settings` تنظیم کنید (changelog).
 
 ---
 
@@ -2819,7 +2834,7 @@ claude --teammate-mode in-process
 ---
 
 **آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.341
+**نسخه Claude Code**: 2.1.346
 **منابع**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2918,7 +2933,7 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed
-- https://code.claude.com/docs/en/sandboxing#auto-allow-mode
+- https://code.claude.com/docs/en/sandbox-setup#choose-a-sandbox-mode
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/interactive-mode#prompt-suggestions
 - https://code.claude.com/docs/en/vs-code#use-or-turn-off-suggested-prompts
@@ -2945,4 +2960,15 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/settings-reference#sandbox-credentials-preset
 - https://code.claude.com/docs/en/sandbox-setup
 - https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
+- https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop
+- https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about
+- https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing
+- https://code.claude.com/docs/en/settings-reference#sandbox-allownewrepositories
+- https://code.claude.com/docs/en/settings-reference#sandbox-bwrappath
+- https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox
+- https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy
+- https://code.claude.com/docs/en/remote-control#limitations
+- https://code.claude.com/docs/en/fast-mode#use-fast-mode-in-cloud-sessions
+- https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-346
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

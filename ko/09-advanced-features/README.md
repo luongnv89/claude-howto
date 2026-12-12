@@ -1834,6 +1834,8 @@ claude remote-control --name "Auth Refactor"
 2. **QR 코드** — 시작 후 `spacebar`를 눌러 스캔 가능한 QR 코드를 표시합니다.
 3. **이름으로 찾기** — claude.ai/code 또는 Claude 모바일 앱 (iOS/Android)에서 세션을 검색합니다.
 
+claude.ai/code에서 (v2.1.345): 대부분의 새 클라우드 세션과 원격 제어 세션에서는 실행 중인 서브에이전트의 패널에 자체 메시지 상자가 있습니다. 원격 제어에서는 Claude Code v2.1.339 이상이 필요합니다 (변경 로그 기준). 빠른 모드를 사용할 수 있는 세션에서는 모델 메뉴에 **Fast mode** 스위치가 있으며, 이 스위치를 쓰려면 세션이 v2.1.340 이상에서 실행되어야 합니다. 서버 모드나 데스크톱 앱에서는 `/fast on` 대신 이 스위치를 사용하고, 바로 적용되므로 먼저 비용을 확인하십시오 ([원격 제어 제한 사항](https://code.claude.com/docs/en/remote-control#limitations)).
+
 ### 보안
 
 - 컴퓨터에 **인바운드 포트**가 열리지 않습니다.
@@ -2178,7 +2180,9 @@ claude --settings '{"sandbox": {"enabled": true}}'
 
 > **샌드박스를 켜도 더 이상 프롬프트를 건너뛰지 않습니다 (설정 참조 기준 v2.1.324부터; 변경 로그는 v2.1.325에 기재)**: `sandbox.autoAllowBashIfSandboxed`의 기본값이 이제 `false`이므로, 샌드박스 처리된 Bash 명령어는 일반 권한 흐름을 거치며 허용 규칙과 권한 모드가 결정합니다. `/sandbox`의 **Mode** 탭은 이를 일반 권한(regular permissions) 모드라고 부르며, 위의 설정 파일 및 세션별 예시는 이 모드로 시작합니다. 권한 프롬프트 없이 샌드박스 처리된 명령어를 실행하려면(자동 허용 모드), `sandbox` 블록에 `"autoAllowBashIfSandboxed": true`도 설정하십시오. 예: `claude --settings '{"sandbox": {"enabled": true, "autoAllowBashIfSandboxed": true}}'`. 관리형 설정에서는 가장 높은 순위의 관리형 소스의 `sandbox` 블록에 추가하십시오.
 >
-> 자동 허용에도 여전히 제한이 있습니다. 샌드박스에서 실행할 수 없는 명령어는 일반 권한 흐름을 거칩니다. `deny` 규칙과 `Bash(git push *)` 같은 내용 범위 `ask` 규칙은 계속 적용되지만, 단독 `Bash` ask 규칙은 샌드박스 처리된 명령어에 대해 건너뜁니다(계획 모드에서는 예외). 중요 경로(critical path)를 대상으로 하는 `rm` 또는 `rmdir`은 일반 권한 흐름을 거칩니다. Monitor 도구 명령어는 자동으로 승인되지 않습니다. 그리고 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`는 자동 허용을 끕니다. `FOO=bar npm test`, `make CC=clang`, `eval "ls"` 같은 일부 샌드박스 처리된 명령어도 일반 권한 흐름을 거치며, 이때 허용 규칙과 권한 모드가 결정합니다. 계획 모드에서는 자동 허용이 승인 범위를 넓히지 않습니다. 전체 목록은 [Auto-allow mode](https://code.claude.com/docs/en/sandboxing#auto-allow-mode)를 참고하십시오.
+> 자동 허용에도 여전히 제한이 있습니다. 샌드박스에서 실행할 수 없는 명령어는 일반 권한 흐름을 거칩니다. `deny` 규칙과 `Bash(git push *)` 같은 내용 범위 `ask` 규칙은 계속 적용되지만, 단독 `Bash` ask 규칙은 샌드박스 처리된 명령어에 대해 건너뜁니다(계획 모드와, v2.1.345부터는 자동 모드에서는 예외). v2.1.345부터는 `Read` 또는 `Edit` 거부 규칙이 적용되는 경로를 지정하는 일부 명령어가, 그 경로가 `allowRead` 목록에 있더라도 여전히 확인을 요청하거나 차단될 수 있습니다. 중요 경로(critical path)를 대상으로 하는 `rm` 또는 `rmdir`은 일반 권한 흐름을 거칩니다. Monitor 도구 명령어는 자동으로 승인되지 않습니다. 그리고 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`는 자동 허용을 끕니다. `FOO=bar npm test`, `make CC=clang`, `eval "ls"` 같은 일부 샌드박스 처리된 명령어도 일반 권한 흐름을 거치며, 이때 허용 규칙과 권한 모드가 결정합니다. 계획 모드에서는 자동 허용이 승인 범위를 넓히지 않습니다. 전체 목록은 [자동 허용이 여전히 확인을 요청할 수 있는 명령어](https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about)를 참고하십시오.
+>
+> **자동 허용과 자동 모드 (v2.1.345)**: 자동 허용은 샌드박스 모드이고, 자동 모드는 권한 모드입니다. v2.1.345부터 자동 허용은 자동 모드에서 명령어를 승인하지 않습니다. 분류기는 샌드박스 처리된 Bash 명령어도 다른 명령어와 똑같이 검사하며, 단독 `Bash` ask 규칙은 모든 Bash 명령어에 적용됩니다. 자동 모드에서 모든 명령어마다 확인을 요청받는다면 그 규칙을 제거하거나 `Bash(git push *)`처럼 특정 명령어로 범위를 좁히십시오. 이전 버전에서는 자동 허용이 승인한 명령어가 분류기를 건너뛸 수 있었습니다 ([권한과 샌드박싱의 상호 작용](https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing)).
 
 ### 구성 설정
 
@@ -2186,7 +2190,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 |---------|-------------|
 | `sandbox.enabled` | 샌드박싱 활성화 또는 비활성화 |
 | `sandbox.failIfUnavailable` | 샌드박스를 시작할 수 없을 때 샌드박스 없이 실행하는 대신 시작을 거부합니다. 단, Anthropic이 호스팅하는 환경에서는 세션이 그래도 시작될 수 있습니다(설정 참조). 웹의 Claude Code, 클라우드 예약 작업, Cowork 클라우드 세션은 이 설정이 있어도 시작됩니다(v2.1.325). 호스팅된 컨테이너에는 명령어 샌드박스가 없기 때문입니다 |
-| `sandbox.autoAllowBashIfSandboxed` | 권한 프롬프트 없이 샌드박스 처리된 Bash 명령어를 실행합니다(자동 허용 모드). 설정 참조 기준 v2.1.324부터 기본값 `false`(변경 로그는 v2.1.325에 기재)이므로, 샌드박스 처리된 명령어는 허용 규칙과 권한 모드를 거칩니다. `true`일 때도 여전히 확인을 요청하는 경우는 위의 참고를 확인하십시오 |
+| `sandbox.autoAllowBashIfSandboxed` | 권한 프롬프트 없이 샌드박스 처리된 Bash 명령어를 실행합니다(자동 허용 모드). 설정 참조 기준 v2.1.324부터 기본값 `false`(변경 로그는 v2.1.325에 기재)이므로, 샌드박스 처리된 명령어는 허용 규칙과 권한 모드를 거칩니다. `true`일 때도 여전히 확인을 요청하는 경우는 위의 참고를 확인하십시오. v2.1.345부터는 자동 모드에서 명령어를 승인하지 않습니다 |
 | `sandbox.filesystem.allowWrite` | 쓰기 액세스 허용 경로 |
 | `sandbox.filesystem.allowRead` | 읽기 액세스 허용 경로 |
 | `sandbox.filesystem.denyRead` | 읽기 액세스 거부 경로 |
@@ -2194,15 +2198,17 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.network.deniedDomains` | `allowedDomains` 와일드카드가 허용하더라도 차단할 도메인 (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) 샌드박스 명령어에 대해 허용 목록에 없는 호스트를 프롬프트 없이 거부 |
 | `sandbox.enableWeakerNetworkIsolation` | macOS에서 약한 네트워크 격리 활성화 |
-| `sandbox.bwrapPath` | (v2.1.133+, Linux/WSL) `bubblewrap` 바이너리 경로. 기본값: `$PATH` 조회. |
-| `sandbox.socatPath` | (v2.1.133+, Linux/WSL) `socat` 바이너리 경로. 기본값: `$PATH` 조회. |
+| `sandbox.bwrapPath` | (v2.1.133+, Linux/WSL) `bubblewrap` 바이너리 경로. 관리형 설정 전용이며, Claude Code는 상대 경로를 버리므로 절대 경로를 사용하십시오. 기본값: `$PATH` 조회. |
+| `sandbox.socatPath` | (v2.1.133+, Linux/WSL) `socat` 바이너리 경로. 관리형 설정 전용이며, Claude Code는 상대 경로를 버리므로 절대 경로를 사용하십시오. 기본값: `$PATH` 조회. |
 | `sandbox.credentials` | (v2.1.187+) 샌드박스 명령어가 자격 증명 파일 및 비밀 환경 변수를 읽는 것을 차단합니다. v2.1.341부터 Claude Code는 일반적인 자격 증명 위치도 기본적으로 숨기며, `preset` 키가 그 목록을 제어합니다([기본적으로 숨겨지는 자격 증명](#기본적으로-숨겨지는-자격-증명-v21341) 참조). |
 | `sandbox.allowAppleEvents` | (v2.1.181+, macOS) 샌드박스 명령어가 Apple Event를 보내도록 옵트인합니다. |
 | `sandbox.filesystem.disabled` | (v2.1.216+) 네트워크 격리는 유지하면서 파일 시스템 격리를 완전히 건너뜁니다. 파일 샌드박싱이 도구를 망가뜨리지만 네트워크 이그레스 제어는 계속 활성화해야 할 때 유용합니다. 사용자 설정, 관리형 설정 또는 `--settings`에서만 적용되며, 프로젝트 설정으로는 설정할 수 없습니다. |
 | `sandbox.excludedCommands` | `"docker compose *"`처럼 `Bash(...)` 규칙 구문으로 쓴 명령어 패턴으로, 샌드박스 밖에서 실행되며 일반 권한 흐름을 거칩니다. v2.1.309부터 샌드박스가 활성화되어 있지만 실행할 수 없는 동안에는 샌드박스 쓰기 목록 경로에 쓰기 전에 묻습니다 |
 | `sandbox.allowNestedUserNamespaces` | (v2.1.305+, Linux/WSL2) 샌드박스 명령어가 사용자 네임스페이스(Chromium/Electron 샌드박스, 중첩 bubblewrap, `unshare`)를 만들 수 있게 합니다. 이는 보안 경계를 끄는 것이며, 사용자 또는 관리형 설정이나 `--settings`에서만 적용됩니다. rootless Podman에는 대신 `excludedCommands`를 사용하십시오 |
+| `sandbox.allowManagedExcludedCommandsOnly` | (v2.1.345, 관리형 설정) 이 설정을 사용하면 관리자만 명령어를 샌드박스에서 제외할 수 있습니다 (변경 로그 기준이며 설정 참조 문서에는 아직 나와 있지 않음) |
+| `sandbox.allowNewRepositories` | (v2.1.346+, macOS; 사용자 또는 관리형 설정) 샌드박스 명령어가 작업 디렉터리 안으로 최대 두 단계 깊이에 있는 새 폴더(예: `lib` 또는 `vendor/lib`)에 Git 저장소를 클론하거나 만들 수 있게 합니다. `.build/lib`처럼 점으로 시작하는 경로는 계속 차단됩니다. 이 설정을 켜면 샌드박스가 약해집니다. 기본값은 `false`이며, 이때 작업 디렉터리의 새 폴더로 샌드박스 처리된 `git clone`을 실행하면 `Operation not permitted`로 실패할 수 있습니다 |
 
-**Linux/WSL 바이너리 경로** (v2.1.133+) — 비표준 설치 위치에서 Claude Code를 가리킵니다:
+**Linux/WSL 바이너리 경로** (v2.1.133+) — 관리형 설정에서 Claude Code가 비표준 설치 위치를 가리키도록 합니다:
 
 ```json
 {
@@ -2214,6 +2220,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 ```
 
 > **샌드박스를 시작할 수 없을 때 (Linux 및 WSL, v2.1.341)**: 이제 Claude Code가 그 이유를 알려 줍니다(변경 로그 기준). `/status`를 입력하면 이유가 담긴 **Sandbox not running** 행을 볼 수 있습니다(v2.1.327+). 샌드박스에 필요한 프로그램이 없으면 `/sandbox`는 **Dependencies** 탭만 표시합니다. 이 탭은 누락된 프로그램을 표시하며, bubblewrap에 대한 Ubuntu의 AppArmor 제한도 보고할 수 있습니다. 해당 프로그램을 설치하거나 제한을 해결한 다음 Claude Code를 다시 시작하십시오.
+
+> **v2.1.345 및 v2.1.346의 샌드박스 변경 사항 (변경 로그 기준)**: macOS와 Linux에서 샌드박스는 Claude Code 자체 프로그램을 읽기 전용으로 유지하므로, 프로젝트가 Claude Code나 Agent SDK를 설치한다면 `npm ci` 실행이나 해당 패키지 업데이트는 샌드박스 밖에서 하십시오 (v2.1.346). 또한 샌드박스는 `PATH`에서 `@anthropic-ai/sandbox-runtime`을 찾습니다. Java 도구의 네트워크 연결이 끊기면 이 패키지를 `--prefix ~/.npm-global`로 다시 설치하십시오 (v2.1.345).
 
 광범위한 와일드카드를 재정의하는 `deniedDomains`의 예시 (v2.1.113+):
 
@@ -2237,8 +2245,10 @@ claude --settings '{"sandbox": {"enabled": true}}'
 macOS, Linux, WSL2에서 샌드박스는 이제 일반적인 자격 증명 위치를 기본적으로 샌드박스 명령어로부터 숨깁니다: `~/.ssh`(`known_hosts`, `allowed_signers`, 최대 100개의 `*.pub` 파일 제외), `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.okta`, `~/.vault-token`, Terraform의 `~/.terraform.d/credentials.tfrc.json` 및 `~/.terraformrc`, `~/.gnupg`, 그리고 Claude Code 자체의 로그인 토큰 파일입니다. npm, GitHub CLI, HTTPS를 통한 Git, Docker, Kubernetes의 자격 증명은 계속 읽을 수 있으며, 환경 변수는 대상에 포함되지 않습니다.
 
 - 이 목록은 샌드박스 명령어에만 적용됩니다. Claude의 Read 도구와 샌드박스 없이 다시 시도한 명령어는 여전히 이 위치를 읽을 수 있습니다. Read 도구를 차단하려면 `Read(~/.aws/**)` 같은 거부 규칙을 추가하십시오.
+- `sandbox.filesystem.disabled`로 파일 시스템 격리를 끄거나, Linux 및 WSL2에서 `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`를 설정하면 이 목록이 적용되지 않습니다. 또한 Claude Code를 어떤 위치 안에서 시작하거나 `filesystem.allowWrite` 또는 `--add-dir` 등으로 그 위치에 쓰기 권한을 부여하면, 그 위치도 읽을 수 있습니다. Linux 및 WSL2에서는 명령어가 시작된 뒤에 생성되거나 교체된 위치를 그 명령어가 읽을 수 있습니다.
+- Linux에서는 v2.1.346부터 샌드박스 명령어가 숨겨진 `~/.ssh`, `~/.aws` 또는 `~/.okta`에 하는 쓰기 대부분이 오류와 함께 실패합니다. 이전에는 이러한 쓰기가 아무 표시 없이 사라졌습니다 (변경 로그 기준).
 - 샌드박스 명령어가 특정 위치 하나를 다시 읽을 수 있게 하려면 사용자 설정의 `sandbox.filesystem.allowRead`에 그 정확한 경로를 추가하십시오. 목록 전체를 끄려면 `sandbox.credentials.preset`을 `"none"`으로 설정하십시오(기본값은 `"standard"`이며, 사용자 또는 관리형 설정에서만 가능).
-- 일부 Claude Desktop 세션은 `"standard"`인 경우에도 이 위치를 읽을 수 있는 상태로 둡니다.
+- Claude Desktop의 **Code** 탭에 있는 일부 세션은 `"standard"`인 경우에도 이 위치를 읽을 수 있는 상태로 둡니다. 예를 들어 v2.1.345부터는 Claude Desktop의 `allowedWorkspaceFolders`만으로 샌드박스가 켜진 경우, 그 세션의 샌드박스 명령어가 저장된 SSH 및 클라우드 로그인 정보를 다시 읽을 수 있습니다 (변경 로그 기준). 어떤 데스크톱 세션이 이 위치를 숨기는지는 바뀔 수 있으므로, `~/.claude/settings.json`에서 숨겨야 하는 위치마다 `sandbox.credentials.files`에 `deny` 항목을 추가하고, 읽을 수 있어야 하는 위치는 각각 `sandbox.filesystem.allowRead`에 추가하십시오 ([Claude Desktop에서 숨겨지는 자격 증명](https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop)).
 
 ### 자격 증명 마스킹 (v2.1.221, v2.1.224)
 
@@ -2345,7 +2355,10 @@ v2.1.83부터 관리자는 `managed-settings.d/` 디렉터리에 여러 관리�
 | `workflowSizeGuideline` | (v2.1.219) 권고용 [동적 워크플로 크기 지침](#동적-워크플로)을 설정합니다. 관리형 설정뿐 아니라 모든 설정 파일에서 읽을 수 있으며, 설정 파일에서 이를 지정하면 `/config`에서 **Dynamic workflow size** 행이 숨겨집니다 |
 | `wslInheritsWindowsSettings` | Windows/WSL 전용 (v2.1.118+): `true`인 경우, WSL 내에서 실행되는 Claude Code는 Windows 호스트의 관리형 설정을 상속하므로 레지스트리/MDM을 통해 배포된 엔터프라이즈 정책이 Windows 및 WSL 셸 전체에 균일하게 적용됩니다 |
 | `parentSettingsBehavior` | (v2.1.133+, 관리자 계층) SDK의 `managedSettings`가 부모 프로세스 설정과 병합되는 방식을 제어합니다. `"first-wins"`는 기존 우선순위를 유지하고 (충돌 시 먼저 설정된 것이 우선), `"merge"`는 값을 깊이 병합합니다. |
+| `permissions.webFetchAllowRulesSkipAsk` | (v2.1.345) 다른 모든 사이트에 대해 확인을 요청하게 하는 규칙이 있더라도, 사용자가 허용한 사이트는 Claude가 묻지 않고 가져옵니다 (변경 로그 기준이며 설정 참조 문서에는 아직 나와 있지 않음) |
 | 사용자 지정 정책 | 조직별 권한 및 도구 정책 |
+
+> **관리형 `sandbox` 블록의 잘못된 값 (v2.1.283부터 호환성을 깨는 변경, v2.1.345에서 발표)**: Claude Code는 더 이상 이런 값을 무시하지 않으므로, 잘못된 값이 명령어를 제한하거나 시작을 막을 수 있습니다. `claude doctor`는 이러한 값 대부분을 나열합니다 (변경 로그 기준). Claude Code는 각 필드를 따로 검사합니다. 따옴표로 감싼 `"true"`나 `"false"`는 해당 부울 값으로 간주되며, `/status`가 따옴표를 제거하라고 안내합니다. 그 밖의 잘못된 부울 값 중 `enabled`처럼 샌드박스나 그 제한 중 하나를 켜는 값은 `true`로, `allowUnsandboxedCommands`처럼 샌드박스를 완화하는 값은 `false`로 간주됩니다. 잘못된 `failIfUnavailable`은 버려지며, `excludedCommands`처럼 `credentials` 밖에 있는 목록에서는 잘못된 항목만 버려지고 목록의 나머지는 유지됩니다. `network.deniedDomains`나 그 안의 항목이 하나라도 잘못되어 있는 동안에는 관리형 `network.allowedDomains`가 아무것도 허용하지 않으며, `filesystem.denyRead`, `filesystem.denyWrite`, 또는 둘 중 어느 쪽의 항목이라도 잘못되어 있는 동안에는 거부 목록을 고칠 때까지 `filesystem.allowRead`와 `filesystem.allowWrite`가 모두 보류됩니다 ([`sandbox` 안의 잘못된 값](https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox)).
 
 ### 예시: macOS Plist
 
@@ -2368,6 +2381,8 @@ v2.1.83부터 관리자는 `managed-settings.d/` 디렉터리에 여러 관리�
 </dict>
 </plist>
 ```
+
+> **프로필에서 키를 두는 위치**: `com.anthropic.claudecode` 도메인에서 `managed-settings.json`과 같은 최상위 키를 사용하십시오 ([문서](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy)). v2.1.341부터 Claude Code는 `Settings` 키 아래에 중첩된 설정도 읽지만, v2.1.345부터는 v2.1.341 이전처럼 그 안의 `cleanupPeriodDays`와 `desktopSessionCleanupPeriodDays`를 다시 무시합니다. 이 두 설정은 `Settings` 밖에 지정하십시오 (변경 로그 기준).
 
 ---
 
@@ -2787,7 +2802,7 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 ---
 
 **최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.341
+**Claude Code 버전**: 2.1.346
 **출처**:
 - https://code.claude.com/docs/en/output-styles
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
@@ -2875,7 +2890,7 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed
-- https://code.claude.com/docs/en/sandboxing#auto-allow-mode
+- https://code.claude.com/docs/en/sandbox-setup#choose-a-sandbox-mode
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/interactive-mode#prompt-suggestions
 - https://code.claude.com/docs/en/vs-code#use-or-turn-off-suggested-prompts
@@ -2902,4 +2917,15 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 - https://code.claude.com/docs/en/settings-reference#sandbox-credentials-preset
 - https://code.claude.com/docs/en/sandbox-setup
 - https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
+- https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop
+- https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about
+- https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing
+- https://code.claude.com/docs/en/settings-reference#sandbox-allownewrepositories
+- https://code.claude.com/docs/en/settings-reference#sandbox-bwrappath
+- https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox
+- https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy
+- https://code.claude.com/docs/en/remote-control#limitations
+- https://code.claude.com/docs/en/fast-mode#use-fast-mode-in-cloud-sessions
+- https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-346
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

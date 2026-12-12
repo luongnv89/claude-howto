@@ -281,7 +281,7 @@ Claude Code には常に利用可能な組み込みサブエージェントが�
 |-----------|-----|
 | **モデル** | 親から継承 |
 | **ツール** | Read、Glob、Grep、Bash |
-| **目的** | プランモードでコードベースを調査するために自動で使われる |
+| **目的** | 実装計画の設計。Claude はプランモード中にこれを使える。v2.1.345 以降、プランモードで Explore と Plan のエージェントを使うかどうかは Claude が判断する（changelog） |
 
 **使用場面**：Claude がプランを提示する前にコードベースを理解する必要があるとき。
 
@@ -1275,8 +1275,8 @@ graph TD
 
 ---
 
-**最終更新**：2026 年 11 月 21 日
-**Claude Code バージョン**：2.1.330
+**最終更新**：2026 年 12 月 12 日
+**Claude Code バージョン**：2.1.346
 **ソース**：
 
 - https://code.claude.com/docs/en/sub-agents
@@ -1299,5 +1299,7 @@ graph TD
 - https://code.claude.com/docs/en/changelog#2-1-317
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/sub-agents#built-in-subagents
+- https://code.claude.com/docs/en/changelog#2-1-345
 
 **互換モデル**：Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5
