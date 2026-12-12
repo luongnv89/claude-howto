@@ -189,7 +189,7 @@ claude --model opusplan "design and implement the caching layer"
 
 > **서드파티 제공자에서 기본 1M 컨텍스트 (v2.1.287)**: Opus 4.7+와 Fable은 이제 Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude apps 게이트웨이에서 `[1m]` 접미사 없이 기본적으로 1M 컨텍스트 창을 사용합니다. 200K로 유지하려면 `CLAUDE_CODE_DISABLE_1M_CONTEXT=1`을 설정하십시오.
 
-> **1M 모델에서 400K 근처 자동 압축 (v2.1.334, 단계적 배포 중)**: Anthropic이 모델별로 조정하는 자동 압축 창인 `auto`가 이제 네이티브 1M 창을 가진 대부분의 현재 모델에서 400K 근처이며, `-p` 및 SDK 실행에서도 마찬가지입니다. 이 변경은 단계적으로 배포 중이며, 서드파티 제공자를 사용하거나 원격 측정이 꺼져 있으면 지금 바로 적용됩니다. 이 변경이 적용된 세션은 1M 한도 근처가 아니라 400K 토큰 근처에서 압축합니다. 현재 모델에서 1M 전체를 사용하려면 `/autocompact 1M`을 실행하고, `/autocompact auto`로 조정된 창으로 돌아갑니다. v2.1.334는 `/autocompact`가 설정하는 크기를 확인하고 변경할 수 있는 **Auto-compact window** 행도 `/config`에 추가합니다.
+> **1M 모델에서 400K 근처 자동 압축 (v2.1.334, 단계적 배포 중)**: Anthropic이 모델별로 조정하는 자동 압축 창인 `auto`가 이제 네이티브 1M 창을 가진 대부분의 현재 모델에서 400K 근처이며, `-p` 및 SDK 실행에서도 마찬가지입니다. 이 변경은 단계적으로 배포 중이며, 서드파티 제공자를 사용하거나 원격 측정이 꺼져 있으면 지금 바로 적용됩니다(변경 로그 기준. 모델 구성 문서는 이제 이러한 단서 없이 "On current models with a native 1M context window, `auto` is 400K"라고 적고 있습니다). 이 변경이 적용된 세션은 1M 한도 근처가 아니라 400K 토큰 근처에서 압축합니다. 현재 모델에서 1M 전체를 사용하려면 `/autocompact 1M`을 실행하고, `/autocompact auto`로 조정된 창으로 돌아갑니다. v2.1.334는 `/autocompact`가 설정하는 크기를 확인하고 변경할 수 있는 **Auto-compact window** 행도 `/config`에 추가합니다.
 
 > **조직 기본 모델 (v2.1.196)**: 조직 관리자가 기본 모델을 설정하면 `/model`에 "Org default"(또는 "Role default")로 표시됩니다.
 

@@ -751,7 +751,7 @@ v2.1.219부터 동적 워크플로의 기본값은 **중간 크기 지침(에이
 
 예약된 작업을 사용하면 반복적인 일정 또는 일회성 알림으로 프롬프트를 자동으로 실행할 수 있습니다. 작업은 세션 범위이며, Claude Code가 실행 중일 때만 실행됩니다. `--resume` 또는 `--continue`로 재개하면 Claude Code는 만료되지 않은 작업을 복원하며, 예정 시각이 지난 일회성 작업과 자체 페이스 `/loop`는 예외입니다(다시 시작하려면 `/loop`를 다시 실행하십시오). v2.1.72+부터 사용할 수 있습니다.
 
-> **"Routines"는 이제 "클라우드 예약 작업"입니다 (2026년 10월)**: Anthropic 문서는 `/schedule`(별칭 `/routines`, 아래 참조)로 만드는 클라우드 작업인 Routines의 이름을 **클라우드 예약 작업(이전 명칭 routines)**으로 바꾸었고, 이 페이지의 `/loop` 및 크론 작업은 **세션 범위 예약 작업**이라고 부릅니다. 이전 이름은 `claude.ai/code/routines` URL, `/fire` API, 관리자 토글 **Scheduled tasks (Was Routines)**에 남아 있습니다. Claude Code 자체의 문구도 v2.1.332에서 이를 따랐습니다. `/schedule`, 권한 프롬프트, `/loop`의 클라우드 제안은 "routine"이나 "cloud schedule" 대신 "cloud scheduled task"라고 표시하며, `/routines`는 여전히 작동합니다.
+> **"Routines"는 이제 "클라우드 예약 작업"입니다 (2026년 10월)**: Anthropic 문서는 `/schedule`(별칭 `/routines`, 아래 참조)로 만드는 클라우드 작업인 Routines의 이름을 **클라우드 예약 작업(이전 명칭 routines)**으로 바꾸었고, 이 페이지의 `/loop` 및 크론 작업은 **세션 범위 예약 작업**이라고 부릅니다. 이전 이름은 `claude.ai/code/routines` URL, `/fire` API, 관리자 토글 **Scheduled tasks (Was Routines)**에 남아 있습니다. Claude Code 자체의 문구도 v2.1.332에서 이를 따랐습니다(변경 로그 기준). `/schedule`, 권한 프롬프트, `/loop`의 클라우드 제안은 "routine"이나 "cloud schedule" 대신 "cloud scheduled task"라고 표시하며, `/routines`는 여전히 작동합니다.
 
 ### `/loop` 명령어
 

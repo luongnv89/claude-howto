@@ -381,7 +381,7 @@ $ my-tool --help
 
 모드를 만들려면 Claude Code 세션에서 원하는 내용을 설명하십시오. Claude가 내장 `plugin-authoring` 스킬을 바탕으로(또는 직접 `/plugin-authoring` 실행) 모드를 작성하고 턴이 끝날 때 로드합니다. `auto` 및 `bypassPermissions` 모드에서는 묻지 않고 로드하며(v2.1.321+, 관리 설정의 `allowUnsandboxedCommands: false` 또는 `allowManagedDomainsOnly` 아래에서도), 그 밖의 경우에는 세션의 핫 리로드를 승인한 뒤에 로드합니다. 이후 모드를 변경한 각 턴이 끝날 때마다 다시 로드합니다. 아무도 승인할 수 없는 곳, 즉 `dontAsk` 모드나 `auto` 및 `bypassPermissions` 이외 모드의 `claude -p` 실행에서는 로드되지 않습니다. `claude plugin validate`는 모드를 실행하지 않고 검사합니다. 관리자는 관리 설정을 통해 모드의 실행 여부와 실행할 모드를 결정합니다. 예를 들어 `allowManagedModsOnly`는 조직의 모드와 Claude Code에 내장된 모드만 훅을 실행하도록 합니다. 관리 설정이 있거나 Team 또는 Enterprise `/login`이 세션의 자격 증명인 경우, 내장 보호 장치가 `deny` 또는 `ask` 규칙이나 `PreToolUse` 훅이 막을 호출을 사용자의 모드가 승인하지 못하도록 막습니다. 둘 다 없으면 모드가 그러한 호출을 승인할 수 있습니다.
 
-> **참고**: v2.1.299–2.1.300에서는 `Text` 속성 `size`, `weight`, `mono`, `tabular`, `dir`(RTL)이 추가되었고(`bold`는 지원 중단(deprecated)되어 `weight`로 대체), `Box` 간격 단계 `xs`–`xl`, 프롬프트 `virtualText`, `$.ui.view({ agentId })`, `prompt.change` 훅이 추가되었습니다. v2.1.301에서는 여러 줄 입력을 위한 `Input` `rows`가 추가되었습니다(Enter로 제출, Shift+Enter로 줄 추가). v2.1.304에서는 `tool.check`의 `e.isReadOnly`(및 `isReadOnly: true` 매처), Claude Code 자체의 설정 읽기에서 각 설정 계층(`e.layers`)을 볼 수 있는 `settings.read` 훅(관리 모드가 조직 설정의 상한을 정할 수 있음), `$.settings.read()`의 `key` 인수가 추가되었습니다. v2.1.305에서는 고정된 패널이 터미널 너비의 45% 이내로 유지되고 iTerm2 3.5+에서 `Image`를 그립니다(전체 화면 렌더링). v2.1.310에서는 `allow-passthrough`와 `focus-events`가 켜진 tmux 3.3+ 안에서 `Image`를 그립니다.
+> **참고**: v2.1.299–2.1.300에서는 `Text` 속성 `size`, `weight`, `mono`, `tabular`, `dir`(RTL)이 추가되었고(`bold`는 지원 중단(deprecated)되어 `weight`로 대체), `Box` 간격 단계 `xs`–`xl`, 프롬프트 `virtualText`, `$.ui.view({ agentId })`, `prompt.change` 훅이 추가되었습니다. v2.1.301에서는 여러 줄 입력을 위한 `Input` `rows`가 추가되었습니다(Enter로 제출, Shift+Enter로 줄 추가). v2.1.304에서는 `tool.check`의 `e.isReadOnly`(및 `isReadOnly: true` 매처), Claude Code 자체의 설정 읽기에서 각 설정 계층(`e.layers`)을 볼 수 있는 `settings.read` 훅(관리 모드가 조직 설정의 상한을 정할 수 있음), `$.settings.read()`의 `key` 인수가 추가되었습니다. v2.1.305에서는 고정된 패널이 터미널 너비의 45% 이내로 유지되고 iTerm2 3.5+에서 `Image`를 그립니다(전체 화면 렌더링). v2.1.310에서는 `allow-passthrough`와 `focus-events`가 켜진 tmux 3.3+ 안에서 `Image`를 그립니다. v2.1.335부터 모드는 `session.start` 훅 안에서 `on()`을 호출해 fetch나 MCP 호출 결과에 따라 훅을 등록할 수 있으며, `session.stop` 이벤트에 Stop을 보낸 주체와 전달 경로를 알려 주는 `source`와 `via`가 추가되었습니다(변경 로그 기준).
 
 > **참고**: 공식 [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview), [Create a mod](https://code.claude.com/docs/en/plugins/mods/create), [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference)를 참고하십시오.
 
@@ -1151,7 +1151,7 @@ claude --plugin-url https://example.com/releases/my-plugin-0.3.0.zip
 |---------|-------------|
 | `enabledPlugins` | 기본적으로 활성화할 플러그인 허용 목록 |
 | `enabledPlugins`(`false`로 설정) | 플러그인 차단: 관리 설정의 `"enabledPlugins": { "<plugin>@<marketplace>": false }`는 모든 범위에서 설치를 차단하고 마켓플레이스에서 숨김 |
-| `extraKnownMarketplaces` | 기본값 외에 추가 마켓플레이스 소스를 등록 |
+| `extraKnownMarketplaces` | 기본값 외에 추가 마켓플레이스 소스를 등록. v2.1.331은 2026년 11월 30일 또는 그 이후에 나올 향후 릴리스부터 관리형 `extraKnownMarketplaces`의 마켓플레이스가 기본적으로 자동 업데이트된다고 예고했습니다. 제외하려면 해당 항목에 `"autoUpdate": false`를 설정하세요(변경 로그 기준). |
 | `strictKnownMarketplaces` | 사용자가 추가할 수 있는 마켓플레이스를 제한(관리 설정 전용, v2.1.117부터 모든 플러그인 수명 주기 이벤트에서 적용) |
 | `blockedMarketplaces` | 마켓플레이스 차단 목록(v2.1.117부터 모든 플러그인 수명 주기 이벤트에서 적용, v2.1.119부터 `hostPattern` / `pathPattern` 정규식 필드 지원) |
 | `allowedChannelPlugins` | 세션에 메시지를 보낼 수 있는 [채널](https://code.claude.com/docs/en/channels) 플러그인 허용 목록(각 항목은 `marketplace`와 `plugin`을 지정) |

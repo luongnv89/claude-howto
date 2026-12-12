@@ -265,7 +265,7 @@ Gõ `/mcp` trong phiên để liệt kê các server đã kết nối, kích ho�
 
 - Từ **v2.1.121**, MCP thử lại kết nối ban đầu tối đa 3 lần khi gặp lỗi tạm thời.
 - Từ **v2.1.128**, `/mcp` hiển thị **số lượng công cụ** của mỗi server đã kết nối và đánh dấu trực quan các server báo **0 công cụ** để server cấu hình sai dễ nhận ra ngay.
-- `/mcp reconnect`, `/mcp enable` và `/mcp disable` nhận tên một server hoặc `all` để thay đổi trạng thái kết nối mà không cần mở bảng `/mcp`. Từ **v2.1.335**, `/mcp enable` hoặc `/mcp disable` không kèm tên server sẽ mở màn hình MCP trong terminal; gõ `all` tại đó để thay đổi mọi server.
+- `/mcp reconnect`, `/mcp enable` và `/mcp disable` nhận tên một server hoặc `all` để thay đổi trạng thái kết nối mà không cần mở bảng `/mcp`. Từ **v2.1.335**, `/mcp enable` hoặc `/mcp disable` không kèm tên server sẽ mở màn hình MCP trong terminal; gõ `all` tại đó để thay đổi mọi server (theo changelog; tài liệu tham chiếu lệnh chưa mô tả dạng không kèm tên).
 
 ## Tìm Kiếm Công Cụ MCP
 

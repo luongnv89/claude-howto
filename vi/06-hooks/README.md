@@ -1693,4 +1693,7 @@ Chỉnh sửa `~/.claude/settings.json` hoặc `.claude/settings.json` với c�
 - https://code.claude.com/docs/en/hooks#json-output
 - https://code.claude.com/docs/en/env-vars#variables
 - https://code.claude.com/docs/en/model-config#extended-context
+- https://code.claude.com/docs/en/hooks#preskillshellcommand
+- https://code.claude.com/docs/en/hooks#interrupt
+- https://code.claude.com/docs/en/changelog
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

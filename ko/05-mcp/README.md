@@ -268,7 +268,7 @@ sequenceDiagram
 
 - **v2.1.121부터**, MCP는 일시적인 오류 발생 시 초기 연결을 최대 3번 재시도합니다.
 - **v2.1.128부터**, `/mcp`는 연결된 각 서버의 **도구 개수**를 표시하고 **0개 도구**를 보고하는 서버를 시각적으로 표시하여 잘못 구성된 서버를 한눈에 알아볼 수 있도록 합니다.
-- `/mcp reconnect`, `/mcp enable`, `/mcp disable`은 서버 이름이나 `all`을 받아 패널을 열지 않고 연결 상태를 바꿉니다. **v2.1.335부터**, 서버 이름 없이 `/mcp enable` 또는 `/mcp disable`을 실행하면 터미널에 MCP 화면이 열리며, 거기서 `all`을 입력하면 모든 서버를 바꿉니다.
+- `/mcp reconnect`, `/mcp enable`, `/mcp disable`은 서버 이름이나 `all`을 받아 패널을 열지 않고 연결 상태를 바꿉니다. **v2.1.335부터**, 서버 이름 없이 `/mcp enable` 또는 `/mcp disable`을 실행하면 터미널에 MCP 화면이 열리며, 거기서 `all`을 입력하면 모든 서버를 바꿉니다(변경 로그 기준이며 명령어 레퍼런스에는 이름 없는 형식이 아직 설명되어 있지 않음).
 
 ## MCP 도구 검색
 
@@ -1401,4 +1401,9 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#time-limits-on-mcp-tool-calls
 - https://code.claude.com/docs/en/changelog#2-1-307
 - https://code.claude.com/docs/en/mcp#mark-tools-that-are-safe-to-call-twice
+- https://code.claude.com/docs/en/mcp#requirements-for-mcp-tasks
+- https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-desktop
+- https://code.claude.com/docs/en/mcp#add-a-connector-from-your-terminal
+- https://code.claude.com/docs/en/commands
+- https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

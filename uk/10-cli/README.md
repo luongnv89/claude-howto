@@ -738,6 +738,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh або max (з
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | Бюджет символів для інструментів слеш-команд |
 | `ENABLE_TOOL_SEARCH` | Увімкнути пошук інструментів |
 | `MAX_MCP_OUTPUT_TOKENS` | Максимум токенів для виводу MCP-інструмента |
+| `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | Встановіть `1`, щоб запитувати нестиснені відповіді моделі, якщо ваш проксі залишає стиснені незавершеними. Не рекомендовано для self-hosted runner або Remote Control; ігнорується в налаштуваннях проєкту та локальних налаштуваннях (v2.1.331) |
 
 ---
 
