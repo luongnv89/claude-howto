@@ -392,6 +392,8 @@ export CLAUDE_CODE_EFFORT_LEVEL=high
 - **제공자**: Anthropic API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, Google Cloud's Agent Platform(Vertex AI), Microsoft Foundry 및 로그인된 Claude apps gateway 세션에서 기본적으로 사용할 수 있습니다. v2.1.158부터 v2.1.206까지는 Anthropic API와 Claude Platform on AWS를 제외한 모든 제공자에서 `CLAUDE_CODE_ENABLE_AUTO_MODE=1`을 설정하기 전까지 자동 모드가 꺼져 있었으며, v2.1.207에서 이 요구 사항이 제거되었습니다. 이 변수는 호환성을 위해 여전히 허용되지만 v2.1.207부터는 효과가 없습니다.
 - **분류기**: 추가 토큰 비용이 발생합니다. 단, Enterprise 플랜과 Claude API 계정에서는 v2.1.278+부터 검사를 서버 측에서 무료로 실행합니다
 
+> **내장 검사 종료 예정 (v2.1.339, 변경 로그 기준)**: Anthropic에 직접 또는 게이트웨이를 통해 연결하면서 이를 대체하는 서버 측 검사를 받지 않는 세션에서는, 이제 Claude Code가 자동 모드의 내장 안전 검사가 종료될 예정이라고 경고합니다. Anthropic에 직접 또는 게이트웨이를 통해 연결하는 세션에서는 종료된 뒤 도구 입력을 수정하는 훅에 무엇이 달라지는지도 경고합니다. 권한 모드 문서에는 서버가 세션을 검토하지 않을 때 Claude Code가 자체 분류기 요청으로 대체할 수 있다고 여전히 나와 있습니다.
+
 ### 자동 모드 활성화
 
 ```bash
@@ -1605,6 +1607,8 @@ Claude의 소통 방식은 바꾸되 코딩 방식은 그대로 유지하려면 
 | 저장소 | `pr.number`, `pr.review_state`, `workspace.project_dir`, `workspace.added_dirs`, `workspace.git_worktree`, `workspace.repo.host` |
 | 워크트리 | `worktree.name`, `.branch`, `.path`, `.original_branch`, `.original_cwd` |
 
+> **`used_percentage`는 자동 압축 창을 기준으로 계산됩니다 (v2.1.336)**: 로컬 세션에서 `context_window.used_percentage`는 `total_input_tokens`를 자동 압축 창(자동 압축이 꺼져 있으면 `context_window_size`)에 대한 백분율로 나타낸 값이며, `remaining_percentage`는 `100`에서 이 값을 뺀 값입니다. 변경 로그는 이것이 `/context`와 일치한다고 덧붙입니다. 모델의 전체 컨텍스트 창을 추적하려면 `total_input_tokens * 100 / context_window_size`를 계산하십시오. v2.1.336 이전에는 `used_percentage`가 `context_window_size`에 대한 백분율이었습니다.
+
 ### 예시
 
 ```bash
@@ -1877,7 +1881,9 @@ Team 또는 Enterprise 플랜의 관리자는 `disableRemoteControl` 설정을 �
 }
 ```
 
-이 설정은 **관리/정책** 범위 (예: macOS의 `/Library/Application Support/ClaudeCode/managed-settings.json`)에서 적용되므로 개별 사용자가 재정의할 수 없습니다. 조직 전체에서 로컬 전용 실행을 강제해야 할 때 유용합니다.
+기기별로 강제하려면 **관리/정책** 설정 (예: macOS의 `/Library/Application Support/ClaudeCode/managed-settings.json`)에 넣으십시오. v2.1.339부터는 어느 설정 범위에서든 `true`이면 더 높은 범위에서 `false`로 설정해도 적용되므로, 지금 꺼져 있는 곳에서 원격 제어를 다시 사용하려면 설정 파일에서 `disableRemoteControl: true`를 제거하십시오(설정 참조 및 변경 로그 기준). 조직 전체에서 로컬 전용 실행을 강제해야 할 때 유용합니다.
+
+> **자동 연결 전에 먼저 묻습니다 (v2.1.339)**: 사용자에게 적용되는 자동 연결 기본값이 켜져 있으면, Claude Code는 원격 제어를 켜기 전에 터미널 세션에서 먼저 묻습니다. 관리자가 MDM 정책이나 `managed-settings.json` 파일에서 `remoteControlAtStartup`을 `true`로 설정하면 끄기를 선택한 개발자에게도 여전히 원격 제어가 켜집니다. 서버 관리형 설정에서만 설정하면 끄기를 선택한 개발자에게는 자동 연결이 꺼진 상태로 유지되고, 아직 선택하지 않은 개발자에게는 묻습니다(원격 제어 문서 기준).
 
 > **API 키 티어에 의해 원격 제어가 자동 비활성화되는 경우 (v2.1.139)**: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `apiKeyHelper` 중 하나라도 설정되어 있으면 원격 제어가 **자동으로 비활성화됩니다**. claude.ai로 동시에 로그인되어 있는 경우에도 마찬가지입니다.
 >
@@ -2190,7 +2196,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.enableWeakerNetworkIsolation` | macOS에서 약한 네트워크 격리 활성화 |
 | `sandbox.bwrapPath` | (v2.1.133+, Linux/WSL) `bubblewrap` 바이너리 경로. 기본값: `$PATH` 조회. |
 | `sandbox.socatPath` | (v2.1.133+, Linux/WSL) `socat` 바이너리 경로. 기본값: `$PATH` 조회. |
-| `sandbox.credentials` | (v2.1.187+) 샌드박스 명령어가 자격 증명 파일 및 비밀 환경 변수를 읽는 것을 차단합니다. |
+| `sandbox.credentials` | (v2.1.187+) 샌드박스 명령어가 자격 증명 파일 및 비밀 환경 변수를 읽는 것을 차단합니다. v2.1.341부터 Claude Code는 일반적인 자격 증명 위치도 기본적으로 숨기며, `preset` 키가 그 목록을 제어합니다([기본적으로 숨겨지는 자격 증명](#기본적으로-숨겨지는-자격-증명-v21341) 참조). |
 | `sandbox.allowAppleEvents` | (v2.1.181+, macOS) 샌드박스 명령어가 Apple Event를 보내도록 옵트인합니다. |
 | `sandbox.filesystem.disabled` | (v2.1.216+) 네트워크 격리는 유지하면서 파일 시스템 격리를 완전히 건너뜁니다. 파일 샌드박싱이 도구를 망가뜨리지만 네트워크 이그레스 제어는 계속 활성화해야 할 때 유용합니다. 사용자 설정, 관리형 설정 또는 `--settings`에서만 적용되며, 프로젝트 설정으로는 설정할 수 없습니다. |
 | `sandbox.excludedCommands` | `"docker compose *"`처럼 `Bash(...)` 규칙 구문으로 쓴 명령어 패턴으로, 샌드박스 밖에서 실행되며 일반 권한 흐름을 거칩니다. v2.1.309부터 샌드박스가 활성화되어 있지만 실행할 수 없는 동안에는 샌드박스 쓰기 목록 경로에 쓰기 전에 묻습니다 |
@@ -2206,6 +2212,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
   }
 }
 ```
+
+> **샌드박스를 시작할 수 없을 때 (Linux 및 WSL, v2.1.341)**: 이제 Claude Code가 그 이유를 알려 줍니다(변경 로그 기준). `/status`를 입력하면 이유가 담긴 **Sandbox not running** 행을 볼 수 있습니다(v2.1.327+). 샌드박스에 필요한 프로그램이 없으면 `/sandbox`는 **Dependencies** 탭만 표시합니다. 이 탭은 누락된 프로그램을 표시하며, bubblewrap에 대한 Ubuntu의 AppArmor 제한도 보고할 수 있습니다. 해당 프로그램을 설치하거나 제한을 해결한 다음 Claude Code를 다시 시작하십시오.
 
 광범위한 와일드카드를 재정의하는 `deniedDomains`의 예시 (v2.1.113+):
 
@@ -2223,6 +2231,14 @@ claude --settings '{"sandbox": {"enabled": true}}'
 와일드카드는 `example.com`의 모든 것을 허용하지만, `deniedDomains`는 특정 이름의 호스트를 여전히 차단합니다.
 
 > **참고** (v2.1.243): 샌드박스 Bash 도구의 권한 프롬프트는 **더 이상 허용된 네트워크 호스트를 나열하지 않습니다**. Claude는 그냥 요청을 시도하고, 새 호스트가 나타날 때마다 사용자가 승인합니다. 따라서 프롬프트가 허용 목록을 미리 보여 줄 것이라고 기대하지 마십시오. 같은 릴리스에서 차단된 명령어가 `0`으로 종료되는 경우에도 네트워크 위반 세부 정보가 더 이상 누락되지 않으므로, 조용해 보이는 성공도 무엇이 차단되었는지 보고합니다.
+
+### 기본적으로 숨겨지는 자격 증명 (v2.1.341)
+
+macOS, Linux, WSL2에서 샌드박스는 이제 일반적인 자격 증명 위치를 기본적으로 샌드박스 명령어로부터 숨깁니다: `~/.ssh`(`known_hosts`, `allowed_signers`, 최대 100개의 `*.pub` 파일 제외), `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.okta`, `~/.vault-token`, Terraform의 `~/.terraform.d/credentials.tfrc.json` 및 `~/.terraformrc`, `~/.gnupg`, 그리고 Claude Code 자체의 로그인 토큰 파일입니다. npm, GitHub CLI, HTTPS를 통한 Git, Docker, Kubernetes의 자격 증명은 계속 읽을 수 있으며, 환경 변수는 대상에 포함되지 않습니다.
+
+- 이 목록은 샌드박스 명령어에만 적용됩니다. Claude의 Read 도구와 샌드박스 없이 다시 시도한 명령어는 여전히 이 위치를 읽을 수 있습니다. Read 도구를 차단하려면 `Read(~/.aws/**)` 같은 거부 규칙을 추가하십시오.
+- 샌드박스 명령어가 특정 위치 하나를 다시 읽을 수 있게 하려면 사용자 설정의 `sandbox.filesystem.allowRead`에 그 정확한 경로를 추가하십시오. 목록 전체를 끄려면 `sandbox.credentials.preset`을 `"none"`으로 설정하십시오(기본값은 `"standard"`이며, 사용자 또는 관리형 설정에서만 가능).
+- 일부 Claude Desktop 세션은 `"standard"`인 경우에도 이 위치를 읽을 수 있는 상태로 둡니다.
 
 ### 자격 증명 마스킹 (v2.1.221, v2.1.224)
 
@@ -2564,6 +2580,9 @@ export CLAUDE_CODE_WARN_DISK_FREE_GIB=10                    # (v2.1.304) 작업 
 export CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1            # (v2.1.304) 대화형 세션에서 Claude가 MCP 작업의 결과를 기다리게 함
 export CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS=600000  # (v2.1.305) CLAUDE_CODE_RETRY_WATCHDOG과 함께, 이 주기(60000-10800000 ms)로 사용 한도를 재확인하여 한도가 풀리면 일찍 재개
 export CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK=1        # (v2.1.309) 물어볼 수 없는 신뢰되지 않은 폴더(CI)에서 `claude ultrareview` 실행 허용; 체크아웃을 신뢰하는 경우에만 사용
+
+# 새 변수 (v2.1.333+)
+export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) 데이터가 도착하지 않은 채 이 시간이 지나면 WebFetch 실패 처리. v2.1.336부터 기본값 30000, 0이면 한도 비활성화(0이거나 60000 초과로 설정해도 데이터 없이 60초가 지나면 가져오기가 시간 초과될 수 있음)
 ```
 
 > **v2.1.223 — `CLAUDE_CODE_DISABLE_1M_CONTEXT` 범위 확대**: 이 변수는 이제 고정된 모델 ID 목록만이
@@ -2768,7 +2787,7 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 ---
 
 **최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.335
+**Claude Code 버전**: 2.1.341
 **출처**:
 - https://code.claude.com/docs/en/output-styles
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
@@ -2873,4 +2892,14 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/desktop-linux
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/permission-modes#server-side-classifier-review
+- https://code.claude.com/docs/en/statusline#context-window-fields
+- https://code.claude.com/docs/en/settings-reference#disableremotecontrol
+- https://code.claude.com/docs/en/remote-control#enable-remote-control-for-all-sessions
+- https://code.claude.com/docs/en/sandbox-reference#credentials-hidden-by-default
+- https://code.claude.com/docs/en/settings-reference#sandbox-credentials-preset
+- https://code.claude.com/docs/en/sandbox-setup
+- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

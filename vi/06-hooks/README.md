@@ -167,7 +167,7 @@ Thay vì dạng shell `"command": "..."`, một command hook có thể khởi ch
 
 > Thêm vào v2.1.63.
 
-Các endpoints webhook từ xa nhận cùng đầu vào JSON như command hooks. HTTP hooks POST JSON đến URL và nhận phản hồi JSON. HTTP hooks được định tuyến qua sandbox khi sandboxing được bật. Nội suy biến môi trường vào giá trị header yêu cầu danh sách `allowedEnvVars` rõ ràng để bảo mật.
+Các endpoints webhook từ xa nhận cùng đầu vào JSON như command hooks. HTTP hooks POST JSON đến URL và nhận phản hồi JSON. HTTP hooks được định tuyến qua sandbox khi sandboxing được bật. Nếu sandbox Bash đang bật, hãy thêm host trong URL của từng hook vào `sandbox.network.allowedDomains`; v2.1.339 đã thay đổi cách gửi HTTP hooks phía sau proxy của công ty khi sandbox bật, và trong trường hợp đó chúng cũng cần mục này (changelog). Nội suy biến môi trường vào giá trị header yêu cầu danh sách `allowedEnvVars` rõ ràng để bảo mật.
 
 ```json
 {
@@ -1696,4 +1696,6 @@ Chỉnh sửa `~/.claude/settings.json` hoặc `.claude/settings.json` với c�
 - https://code.claude.com/docs/en/hooks#preskillshellcommand
 - https://code.claude.com/docs/en/hooks#interrupt
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/hooks#http-hook-fields
+- https://code.claude.com/docs/en/changelog#2-1-339
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -167,7 +167,7 @@ claude -p "list todos" | grep "URGENT"
 # Sử dụng Opus 5.5 cho các tác vụ phức tạp
 claude --model opus "design a caching strategy"
 
-# Sử dụng Haiku cho các tác vụ nhanh (Haiku 5.5 trên Anthropic API từ v2.1.293; Haiku 4.5 trên Bedrock, Vertex và Foundry)
+# Sử dụng Haiku cho các tác vụ nhanh (Haiku 5.5 trên Anthropic API từ v2.1.293; Haiku 4.5 trên Bedrock, Vertex, Foundry, Claude Platform on AWS và Claude Models on Google Cloud)
 claude --model haiku -p "format this JSON"
 
 # Tên mô hình đầy đủ
@@ -187,6 +187,8 @@ claude --model opusplan "design and implement the caching layer"
 > **Ngữ cảnh 1M mặc định trên nhà cung cấp bên thứ ba (v2.1.287)**: Opus 4.7+ và Fable giờ dùng cửa sổ ngữ cảnh 1M theo mặc định trên Amazon Bedrock, Google Vertex AI, Microsoft Foundry, và Claude apps gateway, không cần hậu tố `[1m]`. Đặt `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` để giữ chúng ở 200K.
 
 > **Tự động compact gần 400K trên các mô hình 1M (v2.1.334, đang triển khai dần)**: `auto`, cửa sổ tự động compact mà Anthropic tinh chỉnh theo từng mô hình, giờ ở gần 400K trên hầu hết các mô hình hiện tại có cửa sổ 1M native, kể cả trong các lần chạy `-p` và SDK. Thay đổi này đang được triển khai dần; nó đã bật ngay bây giờ với các nhà cung cấp bên thứ ba hoặc khi tắt telemetry (theo changelog; tài liệu cấu hình mô hình giờ ghi điều này mà không kèm các giới hạn trên: "On current models with a native 1M context window, `auto` is 400K"). Một phiên đã nhận thay đổi này sẽ compact ở gần 400K token thay vì gần giới hạn 1M. Để dùng trọn 1M trên mô hình hiện tại, hãy chạy `/autocompact 1M`; `/autocompact auto` quay lại cửa sổ đã được tinh chỉnh. v2.1.334 cũng thêm dòng **Auto-compact window** vào `/config` để xem và thay đổi kích thước mà `/autocompact` đặt.
+
+> **Prompt 400K chỉ hiện một lần**: nếu bạn thấy một prompt có tiêu đề **Autocompact now defaults to 400k tokens**, hãy chọn những mô hình 1M native nào của bạn dùng `auto` ở mức 400K. **Apply (all models)** chuyển chúng sang `auto` và bỏ các kích thước bạn đã lưu cho chúng; **Apply** cho mô hình hiện tại chỉ chuyển mô hình đó, còn các mô hình khác giữ kích thước đã lưu hoặc được lưu 1M nếu chúng đang ở `auto`; **Keep** giữ các kích thước bạn đã lưu và lưu 1M cho các mô hình trong bộ chọn `/model` của bạn đang ở `auto`. Đóng prompt không thay đổi cài đặt nào; hãy chạy `/autocompact 1M` hoặc `/autocompact auto` sau đó để thay đổi câu trả lời (tài liệu cấu hình mô hình). v2.1.336 đã chấm dứt việc prompt xuất hiện lại ở mỗi lần khởi chạy khi `~/.claude.json` ở chế độ chỉ đọc hoặc bị đặt lại giữa các lần chạy, cũng như việc phải trả lời trong từng terminal khi nhiều terminal khởi động cùng lúc (changelog).
 
 > **Mô hình mặc định của tổ chức (v2.1.196)**: Khi quản trị viên tổ chức đặt mô hình mặc định, `/model` gắn nhãn nó là "Org default" (hoặc "Role default").
 
@@ -343,6 +345,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|-------------|---------|
 | `--session-id` | Dùng session ID cụ thể (UUID) | `claude --session-id "550e8400-..."` |
 | `--fork-session` | Tạo phiên mới khi resume | `claude --resume abc123 --fork-session` |
+| `--allow-account-switch` | Nếu `claude -p` với `--resume` hoặc `--continue` dừng lại với thông báo `This session was started with`, tiếp tục phiên trên tài khoản claude.ai hiện tại của bạn (v2.1.341+). Việc dừng này, đối với phiên của một tài khoản hoặc API key khác, đang được triển khai dần; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` cũng cho phép lần chạy tiếp tục, và từ v2.1.339 tắt hộp thoại tương tác "This session belongs to another account" (changelog) | `claude -p --continue --allow-account-switch "query"` |
 
 ### Ví Dụ Phiên / Session Examples
 
@@ -816,12 +819,12 @@ Claude Code hỗ trợ nhiều mô hình với các khả năng khác nhau:
 |-------|-----|----------------|-------|
 | Opus 5.5 | `claude-opus-5-5` | 1M tokens | Mô hình mặc định và mô hình Opus mặc định từ v2.1.280 trên Pro, Max, Ultra, Team, Enterprise, Anthropic API, Claude Platform on AWS, Amazon Bedrock, và Agent Platform của Google Cloud (Pro và Team Standard trước đây mặc định là Sonnet 5); trên Microsoft Foundry, `opus` phân giải thành Opus 5.5 và `default` thành Sonnet 5.5 từ v2.1.332 (trước đó là Opus 4.6 và Sonnet 4.5). Mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.280+ |
 | Sonnet 5.5 | `claude-sonnet-5-5` | 1M tokens | Mô hình Sonnet mặc định trên Anthropic API từ v2.1.284 (bí danh `sonnet` phân giải thành nó ở đó), và trên Agent Platform của Google Cloud và Microsoft Foundry từ v2.1.332, nơi nó cũng là mô hình mặc định của Foundry; `sonnet` vẫn là Sonnet 4.5 trên Amazon Bedrock và có nghĩa là Sonnet 5 khi chỉ dùng Mantle; mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking; không có ở fast mode. Yêu cầu v2.1.284+ |
-| Haiku 5.5 | `claude-haiku-5-5` | 1M tokens | Mô hình Haiku mặc định trên Anthropic API từ v2.1.293 (bí danh `haiku` phân giải thành nó ở đó; Bedrock, Vertex, Foundry, và Claude Platform on AWS vẫn phân giải `haiku` thành Haiku 4.5); mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.293+ |
+| Haiku 5.5 | `claude-haiku-5-5` | 1M tokens | Mô hình Haiku mặc định trên Anthropic API từ v2.1.293 (bí danh `haiku` phân giải thành nó ở đó; Bedrock, Vertex, Foundry, Claude Platform on AWS, và Claude Models on Google Cloud vẫn phân giải `haiku` thành Haiku 4.5, dù từ v2.1.339 `/model` liệt kê Haiku 5.5 trên Bedrock, Vertex và Foundry (changelog)); mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.293+ |
 | Sonnet 5 | `claude-sonnet-5` | 1M tokens | Mặc định trên các ghế Pro / Team Standard từ v2.1.197 đến v2.1.280, khi các gói đó chuyển sang Opus 5.5; cửa sổ ngữ cảnh 1M token native |
 | Opus 5 | `claude-opus-5` | 1M tokens | Mô hình Opus mặc định từ v2.1.219 đến v2.1.280 (nay là Opus 5.5); vẫn có thể chọn; mức effort thích ứng `low → max`, effort mặc định `high` |
 | Opus 4.8 | `claude-opus-4-8` | 1M tokens | Mô hình Opus chủ lực trước đây, vẫn có thể chọn; mức effort thích ứng `low → max`; effort mặc định `high` (v2.1.154) |
 | Sonnet 4.6 | `claude-sonnet-4-6` | 1M tokens | Cân bằng giữa tốc độ và khả năng; effort mặc định cho người dùng Pro/Max được nâng từ `medium` lên `high` ở v2.1.117 |
-| Haiku 4.5 | `claude-haiku-4-5` | 200K tokens | Haiku thế hệ trước, vẫn là bí danh `haiku` trên Bedrock, Vertex, Foundry, và Claude Platform on AWS; không có mức effort |
+| Haiku 4.5 | `claude-haiku-4-5` | 200K tokens | Haiku thế hệ trước, vẫn là bí danh `haiku` trên Bedrock, Vertex, Foundry, Claude Platform on AWS, và Claude Models on Google Cloud; không có mức effort |
 | Fable 5.2 | `claude-fable-5-2` | 1M tokens | Mô hình Fable hiện tại từ v2.1.321; bí danh `fable` phân giải thành nó, trừ trong các phiên Claude apps gateway (ở đó là Fable 5); effort mặc định `medium`; hỗ trợ fast mode. Yêu cầu v2.1.321+ |
 | Fable 5.1 | `claude-fable-5-1` | — | Mô hình Fable trước đây (bí danh `fable` trỏ tới nó từ v2.1.257 cho đến trước v2.1.321); chọn nó bằng `/model claude-fable-5-1`. Yêu cầu v2.1.257+ |
 | Fable 5 | `claude-fable-5` | — | Mô hình lớp Mythos, đã được làm an toàn để dùng phổ thông (v2.1.170) |
@@ -943,6 +946,7 @@ Từ khóa "ultrathink" trong prompt kích hoạt suy luận sâu; từ v2.1.311
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` | Thời gian tối đa tính bằng mili giây mà mỗi request API dành để chờ qua các lỗi `429` và `529` khi `CLAUDE_CODE_RETRY_WATCHDOG` được đặt; khi dùng hết, lỗi tương tự tiếp theo sẽ kết thúc request. Số nguyên dương viết bằng chữ số thuần (ví dụ `1800000` cho 30 phút); không đặt nghĩa là không giới hạn (v2.1.295) |
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` | Thời gian reset giới hạn sử dụng dài nhất mà chế độ thử lại không giám sát (`CLAUDE_CODE_RETRY_WATCHDOG`) chờ; một request chạm giới hạn có thời điểm reset muộn hơn sẽ kết thúc thay vì chờ (v2.1.301) |
 | `CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS` | Khoảng thời gian tối thiểu giữa các lần kiểm tra xem giới hạn sử dụng claude.ai đã được gỡ sớm chưa trong khi `CLAUDE_CODE_RETRY_WATCHDOG` chờ reset; chữ số thuần từ `60000` đến `10800000`. Không đặt nghĩa là không kiểm tra (v2.1.305) |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | Cho phép chế độ thử lại không giám sát (`CLAUDE_CODE_RETRY_WATCHDOG`) kết thúc việc chờ của một subagent ở một số giới hạn sử dụng thay vì ngủ cho đến khi chúng được reset (v2.1.336; lấy từ changelog, trang tài liệu env-vars chưa liệt kê biến này) |
 | `CLAUDE_CODE_OVERLOADED_RETRY_BASE_DELAY_MS` | Độ trễ khởi đầu tính bằng mili giây, thay cho mặc định 500, của exponential backoff giữa các lần tự động thử lại một request bị từ chối với lỗi quá tải `529`. Số mili giây nguyên từ 500 đến 32000 viết bằng chữ số thuần; không có tác dụng khi `CLAUDE_CODE_RETRY_WATCHDOG=1` hoặc ở fast mode (v2.1.292) |
 | `CLAUDE_ENABLE_STREAM_WATCHDOG` | Watchdog khi stream rảnh (hủy/thử lại sau 5 phút không có sự kiện stream) bật mặc định cho mọi nhà cung cấp; đặt `0` để tắt (v2.1.196). |
 | `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` | Ghi đè mức hủy sau 5 phút rảnh cho các lần gọi công cụ MCP từ xa bị treo không phản hồi (v2.1.187+). |
@@ -955,6 +959,7 @@ Từ khóa "ultrathink" trong prompt kích hoạt suy luận sâu; từ v2.1.311
 | `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` | Nâng giới hạn số agent chạy đồng thời mỗi lần chạy của công cụ Workflow. Nhận 1–256 (v2.1.269) |
 | `CLAUDE_CODE_AUTO_MODE_SERVER` | Đặt `0` để dùng các request bộ phân loại chế độ auto của chính Claude Code thay vì review phía server — trên Bedrock, Vertex, Foundry, và gateway từ v2.1.278, và trên kết nối Anthropic API trực tiếp từ v2.1.281 (ở đó bộ phân loại cục bộ khi ấy được tính vào mức sử dụng, và `1` để opt-in) |
 | `CLAUDE_CODE_AUTO_MODE_MODEL` | ID mô hình đầy đủ, ví dụ `claude-sonnet-4-6`, cho bộ phân loại chế độ auto phía client, vốn mặc định dùng Sonnet 5; không đổi mô hình của chế độ auto phía server. Bị bỏ qua với Opus 5, Sonnet 5.5, Opus 5.5 hoặc mô hình mà chính sách tổ chức của bạn loại trừ (v2.1.302). Từ v2.1.323, biến này còn hoạt động trong cài đặt được quản lý cho các phiên Claude Desktop trên nhà cung cấp bên thứ ba, có hiệu lực khi Claude Desktop có phiên bản đó |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | Từ v2.1.337, một lần chạy `claude -p` hoặc Agent SDK hoàn tất sau khi chế độ auto không thể kiểm tra một hành động sẽ kết thúc với `is_error: true` và mã thoát 1 (changelog). Đặt `1` để giữ `is_error` của một kết quả `success` là false; với đầu ra text hoặc JSON, `claude -p` vẫn có thể thoát với mã 1 nếu kiểm tra an toàn của chế độ auto không chạy cho phiên đó. Chỉ được đọc từ môi trường khởi chạy (v2.1.337+) |
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | Đặt `1` trong môi trường khởi chạy để thay đổi lời hỏi về lệnh `rm` trên đường dẫn quan trọng: ở chế độ `--dangerously-skip-permissions` (bypassPermissions), lời hỏi trên terminal không có giới hạn thời gian và khung chat VS Code sẽ hỏi bạn; ở chế độ auto, bộ phân loại quyết định thay, trong terminal, khung VS Code, các lần chạy `-p` và các phiên Agent SDK. Nếu không đặt, lời hỏi trên terminal sẽ từ chối lệnh sau 2 phút kèm gợi ý viết lại để các phiên không giám sát tiếp tục chạy (v2.1.281) |
 | `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT` | Đặt `1` trong môi trường khởi chạy (bị bỏ qua trong khối `env` của settings) để tắt lời hỏi khi `rm` đệ quy một đường dẫn ổ đĩa được mount như `/Volumes/USB` hoặc `/mnt/c` của WSL (v2.1.304) |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Đặt `1` trong môi trường khởi chạy để `claude ultrareview` không thoát với `Error: Workspace not trusted` trong thư mục mà nó không thể hỏi, chẳng hạn trong CI; chỉ dùng khi mọi lần chạy đều bắt đầu trong thư mục bạn tin cậy (v2.1.309) |
@@ -1015,6 +1020,7 @@ Các key này nằm trong file `settings.json` (`~/.claude/settings.json` cho ph
 | `bashOutputMaxChars` | (v2.1.261) Số ký tự đầu ra của một lệnh Bash hoặc PowerShell **thành công** mà Claude nhận trực tiếp, tối đa 128K. Vượt quá giới hạn, Claude Code lưu đầu ra vào file và Claude nhận một bản xem trước ngắn kèm đường dẫn. Đặt key này khiến Claude Code bỏ qua `BASH_MAX_OUTPUT_LENGTH`. |
 | `taskOutputMaxChars` | (v2.1.261) **Bị thay thế ở v2.1.278 và không còn tác dụng.** Trước đây nó giới hạn số ký tự đầu ra của một **task nền** mà Claude nhận trực tiếp khi đọc bằng công cụ `TaskOutput`. v2.1.278 đã gỡ công cụ `TaskOutput` — Claude giờ đọc file đầu ra của task nền bằng `Read` — nên key này và `TASK_MAX_OUTPUT_LENGTH` đều không còn tác dụng. Claude Code vẫn chấp nhận key này, nên file settings có đặt nó vẫn hợp lệ. |
 | `maxEffortLevel` | (v2.1.267) Giới hạn mức effort mà Claude Code có thể dùng, trên mọi nhà cung cấp kể cả Bedrock, Vertex, và Foundry. Đặt ở cấp cao nhất hoặc theo từng mô hình trong `modelSettings`. Người dùng vẫn có thể chọn mức thấp hơn. |
+| `lockedEffortLevel` | (v2.1.340) **Managed setting.** Khóa mức effort cho tổ chức của bạn (lấy từ changelog; tài liệu tham chiếu settings chưa liệt kê nó). |
 | `bashEditDiffEnabled` | (v2.1.269) Kết quả của công cụ Bash bao gồm diff của các file mà lệnh đã thay đổi. |
 | `syncClaudeAiSkills` / `syncClaudeAiPlugins` | (v2.1.275) Đặt một trong hai thành `false` để không đồng bộ các skills hoặc plugins bạn đã bật trên tài khoản claude.ai vào các phiên terminal. |
 | `attribution` | (v2.1.281) Đặt `"attribution": false` để ẩn mọi attribution trong commit và PR. Các phiên bản CLI cũ hơn bỏ qua file settings có chứa nó, nên hãy giữ dạng object trong các file dùng chung giữa nhiều phiên bản. |
@@ -1135,7 +1141,7 @@ claude -p --output-format json "query"
 ---
 
 **Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.335
+**Phiên Bản Claude Code**: 2.1.341
 **Nguồn**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1230,4 +1236,10 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/permission-modes#critical-paths
 - https://code.claude.com/docs/en/authentication
 - https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model
+- https://code.claude.com/docs/en/model-config#answer-the-one-time-400k-prompt
+- https://code.claude.com/docs/en/changelog#2-1-336
+- https://code.claude.com/docs/en/changelog#2-1-337
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/changelog#2-1-341
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

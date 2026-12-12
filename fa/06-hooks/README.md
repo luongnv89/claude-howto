@@ -167,7 +167,7 @@ Claude Code از پنج نوع هوک پشتیبانی می‌کند:
 
 > در نسخه 2.1.63 اضافه شد.
 
-نقاط پایانی webhook از راه دور که همان ورودی JSON هوک‌های command را دریافت می‌کنند. هوک‌های HTTP یک JSON را با POST به URL می‌فرستند و پاسخ JSON دریافت می‌کنند. هوک‌های HTTP وقتی سندباکس فعال باشد از طریق سندباکس مسیریابی می‌شوند. جایگذاری متغیر محیطی در مقادیر هدر برای امنیت نیازمند فهرست صریح `allowedEnvVars` است.
+نقاط پایانی webhook از راه دور که همان ورودی JSON هوک‌های command را دریافت می‌کنند. هوک‌های HTTP یک JSON را با POST به URL می‌فرستند و پاسخ JSON دریافت می‌کنند. هوک‌های HTTP وقتی سندباکس فعال باشد از طریق سندباکس مسیریابی می‌شوند. اگر سندباکس Bash روشن است، میزبان URL هر هوک را به `sandbox.network.allowedDomains` اضافه کنید؛ نسخه 2.1.339 نحوهٔ ارسال هوک‌های HTTP را پشت پروکسی شرکت با سندباکس روشن تغییر داد، و در آن حالت هم به همین ورودی نیاز دارند (changelog). جایگذاری متغیر محیطی در مقادیر هدر برای امنیت نیازمند فهرست صریح `allowedEnvVars` است.
 
 ```json
 {
@@ -1696,4 +1696,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/hooks#preskillshellcommand
 - https://code.claude.com/docs/en/hooks#interrupt
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/hooks#http-hook-fields
+- https://code.claude.com/docs/en/changelog#2-1-339
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

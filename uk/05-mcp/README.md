@@ -158,7 +158,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 |---------|------|
 | **Інтерактивний OAuth** | Використовуйте `/mcp` для запуску OAuth-потоку через браузер |
 | **Попередньо налаштовані OAuth-клієнти** | Вбудовані OAuth-клієнти для популярних сервісів: Notion, Stripe та інших (v2.1.30+) |
-| **Попередньо налаштовані облікові дані** | Прапорці `--client-id`, `--client-secret`, `--callback-port` для автоматизованого встановлення |
+| **Попередньо налаштовані облікові дані** | Прапорці `--client-id`, `--client-secret`, `--callback-port` для автоматизованого встановлення. Без `--callback-port` Claude Code вибирає випадковий вільний порт для зворотного виклику OAuth; задайте його, коли сервер потребує попередньо зареєстрованого URI перенаправлення `http://localhost:PORT/callback`. v2.1.341 змінила те, як вхід у MCP вибирає свій локальний порт, тож задайте його також, якщо ваш провайдер приймає лише один порт (changelog) |
 | **Зберігання токенів** | Токени зберігаються безпечно у системному keychain |
 | **Step-up auth** | Підтримка step-up автентифікації для привілейованих операцій |
 | **Кешування виявлення** | Метадані OAuth discovery кешуються для швидших перепідключень |
@@ -1205,4 +1205,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/changelog#2-1-304
 - https://code.claude.com/docs/en/changelog#2-1-305
 - https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
+- https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
+- https://code.claude.com/docs/en/changelog#2-1-341
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

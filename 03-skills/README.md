@@ -143,7 +143,7 @@ Show concrete examples of using this Skill.
 - **description** (recommended): what the Skill does AND when to use it. If omitted, Claude Code uses the first non-empty line of markdown content. The combined `description` + `when_to_use` text is truncated at **1,536 characters** in the skill listing (configurable via `skillListingMaxDescChars`). This is what Claude matches on to decide when to activate the skill.
 - **name** (optional): defaults to the skill's **directory name**. When supplied, it sets the display name — lowercase letters, numbers, hyphens only (max 64 characters) is the recommended, portable form (required for claude.ai and the Skills API). Claude Code itself (v2.1.299+) skips a skill or command whose name contains hidden, direction-changing or blank-like characters, `<` or `>`, or exceeds 256 characters, until you rename it. In Claude Code, `anthropic-skills` and `synced` are reserved and don't load outside a plugin, and on Macs with computer use on, `computer-use` is reserved too (v2.1.332, changelog): your own skill or command of that name stops loading, and a start-up notice says to rename it; the stricter ban on "anthropic" or "claude" applies to skills uploaded to claude.ai or the Skills API. For plugin skills, `name` also sets the last segment of the command.
 
-All SKILL.md frontmatter fields are optional; `description` is the only one that is recommended.
+All SKILL.md frontmatter fields are optional; `description` is the only one that is recommended. Since v2.1.340, a skill, command, or agent from a project or plugin doesn't load if the frontmatter at the top of its file is over 64 KB; `/status` names the file (changelog-sourced; the skills docs don't list this limit yet).
 
 ### Optional Frontmatter Fields
 
@@ -907,7 +907,7 @@ Once you start building skills seriously, two things become essential: a library
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.335
+**Claude Code Version**: 2.1.341
 **Sources**:
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/slash-commands
@@ -944,4 +944,5 @@ Once you start building skills seriously, two things become essential: a library
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-330
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/changelog#2-1-340
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -107,7 +107,7 @@ Claude Code підтримує чотири типи хуків:
 
 > Додано у v2.1.63.
 
-Віддалені вебхук-ендпоінти, які отримують той самий JSON-вхід, що й command-хуки. HTTP-хуки надсилають POST JSON на URL і отримують JSON-відповідь. HTTP-хуки маршрутизуються через пісочницю (sandbox), коли вона увімкнена. Інтерполяція змінних оточення у значення заголовків вимагає явного списку `allowedEnvVars` з міркувань безпеки.
+Віддалені вебхук-ендпоінти, які отримують той самий JSON-вхід, що й command-хуки. HTTP-хуки надсилають POST JSON на URL і отримують JSON-відповідь. HTTP-хуки маршрутизуються через пісочницю (sandbox), коли вона увімкнена. Якщо пісочницю Bash увімкнено, додайте хост URL кожного хука до `sandbox.network.allowedDomains`; v2.1.339 змінила те, як HTTP-хуки надсилаються за корпоративним проксі з увімкненою пісочницею, і там їм теж потрібен цей запис (changelog). Інтерполяція змінних оточення у значення заголовків вимагає явного списку `allowedEnvVars` з міркувань безпеки.
 
 ```json
 {
@@ -1243,4 +1243,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-300
 - https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later
 - https://code.claude.com/docs/en/changelog#2-1-312
+- https://code.claude.com/docs/en/hooks#http-hook-fields
+- https://code.claude.com/docs/en/changelog#2-1-339
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

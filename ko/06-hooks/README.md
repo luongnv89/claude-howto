@@ -169,7 +169,7 @@ Claude Code는 다섯 가지 훅 유형을 지원합니다.
 
 > v2.1.63에서 추가되었습니다.
 
-명령어 훅과 같은 JSON 입력을 받는 원격 웹훅 엔드포인트입니다. HTTP 훅은 URL로 JSON을 POST하고 JSON 응답을 받습니다. 샌드박스가 활성화되어 있으면 HTTP 훅은 샌드박스를 거쳐 라우팅됩니다. 보안을 위해 헤더 값에 환경 변수를 보간하려면 명시적인 `allowedEnvVars` 목록이 필요합니다.
+명령어 훅과 같은 JSON 입력을 받는 원격 웹훅 엔드포인트입니다. HTTP 훅은 URL로 JSON을 POST하고 JSON 응답을 받습니다. 샌드박스가 활성화되어 있으면 HTTP 훅은 샌드박스를 거쳐 라우팅됩니다. Bash 샌드박스가 켜져 있으면 각 훅 URL의 호스트를 `sandbox.network.allowedDomains`에 추가하십시오. v2.1.339에서 샌드박스가 켜진 상태로 회사 프록시 뒤에서 HTTP 훅을 보내는 방식이 바뀌었으며, 그 환경에서도 HTTP 훅에 이 항목이 필요합니다(changelog). 보안을 위해 헤더 값에 환경 변수를 보간하려면 명시적인 `allowedEnvVars` 목록이 필요합니다.
 
 ```json
 {
@@ -1689,4 +1689,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/hooks#preskillshellcommand
 - https://code.claude.com/docs/en/hooks#interrupt
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/hooks#http-hook-fields
+- https://code.claude.com/docs/en/changelog#2-1-339
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

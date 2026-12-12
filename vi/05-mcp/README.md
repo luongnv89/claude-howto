@@ -183,7 +183,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 |---------|-------------|
 | **OAuth tương tác** | Sử dụng `/mcp` để kích hoạt flow OAuth dựa trên trình duyệt |
 | **OAuth client cấu hình sẵn** | OAuth client tích hợp sẵn cho các dịch vụ phổ biến như Notion, Stripe, v.v. (v2.1.30+) |
-| **Credentials cấu hình trước** | Các cờ `--client-id`, `--client-secret`, `--callback-port` cho thiết lập tự động |
+| **Credentials cấu hình trước** | Các cờ `--client-id`, `--client-secret`, `--callback-port` cho thiết lập tự động. Khi không có `--callback-port`, Claude Code chọn một cổng ngẫu nhiên còn trống cho OAuth callback; hãy đặt cờ này khi server cần một redirect URI `http://localhost:PORT/callback` đã đăng ký trước. v2.1.341 đã thay đổi cách đăng nhập MCP chọn cổng cục bộ của nó, nên cũng hãy đặt cờ này nếu nhà cung cấp của bạn chỉ chấp nhận một cổng (changelog) |
 | **Lưu trữ token** | Token được lưu trữ an toàn trong system keychain của bạn |
 | **Xác thực step-up** | Hỗ trợ xác thực step-up cho các thao tác đặc quyền |
 | **Cache discovery** | Metadata discovery OAuth được cache để kết nối lại nhanh hơn |
@@ -1381,7 +1381,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 ---
 
 **Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.335
+**Phiên Bản Claude Code**: 2.1.341
 **Nguồn**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1420,4 +1420,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#add-a-connector-from-your-terminal
 - https://code.claude.com/docs/en/commands
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
+- https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
+- https://code.claude.com/docs/en/changelog#2-1-341
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

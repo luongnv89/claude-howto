@@ -167,7 +167,7 @@ Instead of the shell-form `"command": "..."`, a command hook can spawn a binary 
 
 > Added in v2.1.63.
 
-Remote webhook endpoints that receive the same JSON input as command hooks. HTTP hooks POST JSON to the URL and receive a JSON response. HTTP hooks are routed through the sandbox when sandboxing is enabled. Environment variable interpolation into header values requires an explicit `allowedEnvVars` list for security.
+Remote webhook endpoints that receive the same JSON input as command hooks. HTTP hooks POST JSON to the URL and receive a JSON response. HTTP hooks are routed through the sandbox when sandboxing is enabled. If the Bash sandbox is on, add each hook URL's host to `sandbox.network.allowedDomains`; v2.1.339 changed how HTTP hooks are sent behind a company proxy with the sandbox on, and they need that entry there too (changelog). Environment variable interpolation into header values requires an explicit `allowedEnvVars` list for security.
 
 ```json
 {
@@ -1662,7 +1662,7 @@ Edit `~/.claude/settings.json` or `.claude/settings.json` with the hook configur
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.335
+**Claude Code Version**: 2.1.341
 **Sources**:
 - https://code.claude.com/docs/en/hooks
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1707,4 +1707,6 @@ Edit `~/.claude/settings.json` or `.claude/settings.json` with the hook configur
 - https://code.claude.com/docs/en/hooks#preskillshellcommand
 - https://code.claude.com/docs/en/hooks#interrupt
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/hooks#http-hook-fields
+- https://code.claude.com/docs/en/changelog#2-1-339
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

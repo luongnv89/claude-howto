@@ -140,7 +140,7 @@ claude -p "list todos" | grep "URGENT"
 # 複雑なタスクには Opus 5.5
 claude --model opus "design a caching strategy"
 
-# 速いタスクには Haiku（Anthropic API では v2.1.293 以降 Haiku 5.5、Bedrock・Vertex・Foundry では Haiku 4.5）
+# 速いタスクには Haiku（Anthropic API では v2.1.293 以降 Haiku 5.5、Bedrock・Vertex・Foundry・Claude Platform on AWS・Claude Models on Google Cloud では Haiku 4.5）
 claude --model haiku -p "format this JSON"
 
 # モデル名のフルネーム指定
@@ -288,6 +288,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|------|-----|
 | `--session-id` | 特定セッション ID（UUID）を使用 | `claude --session-id "550e8400-..."` |
 | `--fork-session` | 再開時に新しいセッションを作成 | `claude --resume abc123 --fork-session` |
+| `--allow-account-switch` | `--resume` または `--continue` を付けた `claude -p` が `This session was started with` メッセージで停止した場合に、現在の claude.ai アカウントでセッションを続行する（v2.1.341+）。別のアカウントや API キーのセッションに対するこの停止は段階的にロールアウト中である。`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` でも実行を続行でき、v2.1.339 以降は対話型の "This session belongs to another account" ダイアログもオフになる（changelog） | `claude -p --continue --allow-account-switch "query"` |
 
 ### セッションの例
 
@@ -918,4 +919,6 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/scheduled-tasks
 - https://code.claude.com/docs/en/model-config#adjust-effort-level
 - https://code.claude.com/docs/en/changelog#2-1-323
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341
 **対応モデル**: Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

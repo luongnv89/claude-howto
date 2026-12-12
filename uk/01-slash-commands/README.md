@@ -61,7 +61,7 @@
 | `/mcp` | Управління MCP-серверами та OAuth |
 | `/memory` | Редагувати `CLAUDE.md`, перемкнути автопам'ять |
 | `/mobile` | QR-код для мобільного (аліаси: `/ios`, `/android`) |
-| `/model [model]` | Вибір моделі зі стрілками вліво/вправо для рівня зусиль |
+| `/model [model]` | Вибір моделі зі стрілками вліво/вправо для рівня зусиль. З v2.1.336 він не показує виведені з експлуатації моделі, окрім тієї, що використовується, а з v2.1.339 показує Haiku 5.5 у Bedrock, Vertex і Foundry (обидві зміни — за changelog; аліас `haiku` там і далі вказує на Haiku 4.5, згідно з документацією з конфігурації моделей) |
 | `/output-style [name]` | Перегляд списку та перемикання стилів виводу (повернена у v2.1.269 після видалення у v2.1.91). Без аргументу виводить список стилів і позначає поточний. Працює в headless- та Remote Control-сесіях; вибір зберігається у `.claude/settings.local.json` |
 | `/passes` | Поділитися безкоштовним тижнем Claude Code |
 | `/permissions` | Переглянути/оновити дозволи (аліас: `/allowed-tools`) |
@@ -134,6 +134,7 @@
 - `/desktop` і `claude --desktop` працюють на комп'ютерах з Windows Arm64 (v2.1.334) і на десктопах Linux (v2.1.335)
 - Tab доповнює аргументи `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` і `/color`; у них, а також у меню `/plugin` і `/config`, Enter виконує введене, якщо ви не перейшли стрілками до рядка (v2.1.335)
 - `/mcp enable` і `/mcp disable` без назви сервера відкривають екран MCP у терміналі; введіть `all`, щоб змінити всі сервери (v2.1.335)
+- `/plugin install` у термінальній сесії приймає git-адресу — GitHub `owner/repo`, URL `https://` для клонування без імені користувача або адресу `git@` — і встановлює без кроку підтвердження, тож спершу прочитайте вихідний код плагіна (v2.1.337); якщо ввести `/plugin install <plugin>@<marketplace>` або вибрати плагін зі списку підказок команди, він встановлюється в області користувача (user scope) без кроку підтвердження (v2.1.339)
 
 ## Кастомні команди (тепер навички)
 
@@ -598,6 +599,11 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/hooks#hook-lifecycle
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
+- https://code.claude.com/docs/en/changelog#2-1-336
+- https://code.claude.com/docs/en/changelog#2-1-337
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Частина серії посібників [Claude How To](../)*

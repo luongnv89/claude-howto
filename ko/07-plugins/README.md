@@ -984,6 +984,18 @@ claude plugin install my-plugin@my-marketplace --accept-command <sha256>
 claude plugin install code-review --marketplace anthropics/claude-code   # 셸에서 동일하게 실행(v2.1.292+)
 ```
 
+### git 주소에서 바로 설치 (v2.1.337+)
+
+터미널 세션에서 `/plugin install`은 저장소 주소도 받습니다. GitHub `owner/repo`, 사용자 이름이 없는 `https://` 클론 URL 또는 `git@` 주소를 사용할 수 있습니다. Claude Code는 확인 단계 없이 설치하므로, 먼저 저장소를 클론해 플러그인의 소스를 읽어 보십시오.
+
+```text
+/plugin install your-org/deploy-helper
+```
+
+저장소에 플러그인이 하나만 있으면 Claude Code는 그 플러그인을 사용자 범위에 설치하고 `/reload-plugins`를 실행합니다. 플러그인이 여러 개이면 그 이름이 표시되며, `/plugin install <plugin>@<marketplace>`로 그중 하나를 설치하십시오.
+
+v2.1.339부터는 `/plugin install <plugin>@<marketplace>`를 입력하거나 명령어의 제안 목록에서 플러그인을 고르는 경우에도 확인 단계 없이 사용자 범위에 설치됩니다.
+
 ## 설치 방법
 
 ### 마켓플레이스에서 설치
@@ -1436,7 +1448,7 @@ git 소스 플러그인에 대해 `claude plugin list`가 `Version: unknown`을 
 ---
 
 **최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.335
+**Claude Code 버전**: 2.1.341
 **출처**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference
@@ -1506,4 +1518,5 @@ git 소스 플러그인에 대해 `claude plugin list`가 `Version: unknown`을 
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

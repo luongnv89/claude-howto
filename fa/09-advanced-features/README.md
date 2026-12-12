@@ -388,6 +388,8 @@ export CLAUDE_CODE_EFFORT_LEVEL=high
 - **ارائه‌دهنده**: به‌صورت پیش‌فرض روی Anthropic API، Claude Platform on AWS، Claude Models on Google Cloud (Anthropic managed)، Amazon Bedrock، Agent Platform گوگل Claude (Vertex AI)، Microsoft Foundry و نشست‌های gateway برنامه‌های Claude که وارد شده‌اند در دسترس است. در v2.1.158 تا v2.1.206، حالت خودکار روی همه این‌ها به‌جز Anthropic API و Claude Platform on AWS خاموش بود تا زمانی که `CLAUDE_CODE_ENABLE_AUTO_MODE=1` را تنظیم می‌کردید؛ v2.1.207 آن الزام را حذف کرد. این متغیر هنوز برای سازگاری پذیرفته می‌شود و از v2.1.207 به بعد اثری ندارد.
 - **طبقه‌بند**: هزینه توکن اضافی دارد، به‌جز در پلن‌های Enterprise و حساب‌های Claude API که v2.1.278+ بررسی را سمت سرور و بدون هزینه اجرا می‌کند
 
+> **پایان بررسی داخلی (v2.1.339، changelog)**: در نشست‌هایی که مستقیماً یا از طریق یک gateway به Anthropic متصل می‌شوند و بررسی سمت سروری را که جایگزین آن می‌شود دریافت نمی‌کنند، Claude Code اکنون هشدار می‌دهد که بررسی ایمنی داخلی حالت خودکار در حال پایان است؛ در نشست‌هایی که مستقیماً یا از طریق یک gateway به Anthropic متصل می‌شوند، همچنین هشدار می‌دهد که پس از پایان آن چه چیزی برای هوک‌هایی که ورودی ابزار را ویرایش می‌کنند تغییر خواهد کرد. مستندات حالت‌های مجوز هنوز می‌گویند Claude Code وقتی سرور نشست را بازبینی نمی‌کند می‌تواند به درخواست‌های طبقه‌بند خودش بازگردد.
+
 ### فعال‌سازی حالت خودکار
 
 ```bash
@@ -1620,6 +1622,8 @@ showing the structure, then explain in prose.
 | Repo | `pr.number`، `pr.review_state`، `workspace.project_dir`، `workspace.added_dirs`، `workspace.git_worktree`، `workspace.repo.host` |
 | Worktree | `worktree.name`، `.branch`، `.path`، `.original_branch`، `.original_cwd` |
 
+> **`used_percentage` نسبت به پنجرهٔ فشرده‌سازی خودکار حساب می‌شود (v2.1.336)**: در یک نشست محلی، `context_window.used_percentage` برابر `total_input_tokens` به‌صورت درصدی از پنجرهٔ فشرده‌سازی خودکار شما است، یا از `context_window_size` وقتی فشرده‌سازی خودکار خاموش است، و `remaining_percentage` برابر `100` منهای آن است. changelog اضافه می‌کند که این با `/context` هم‌خوان است. برای دنبال کردن کل پنجرهٔ زمینهٔ مدل، `total_input_tokens * 100 / context_window_size` را محاسبه کنید. پیش از v2.1.336، `used_percentage` درصدی از `context_window_size` بود.
+
 ### مثال
 
 ```bash
@@ -1892,7 +1896,9 @@ claude remote-control --name "Auth Refactor"
 }
 ```
 
-این تنظیم در دامنه‌ی **مدیریت‌شده/سیاست** رعایت می‌شود (مثلاً `/Library/Application Support/ClaudeCode/managed-settings.json` در macOS) تا کاربران منفرد نتوانند آن را بازنویسی کنند. زمانی مفید است که اجرای فقط-محلی باید در سراسر سازمان اعمال شود.
+آن را در تنظیمات **مدیریت‌شده/سیاست** بگذارید (مثلاً `/Library/Application Support/ClaudeCode/managed-settings.json` در macOS) تا به‌ازای هر دستگاه اعمال شود. از v2.1.339، یک `true` از هر دامنهٔ تنظیمات اعمال می‌شود، حتی وقتی یک دامنهٔ بالاتر `false` تنظیم کند، پس برای برگرداندن کنترل از راه دور در جایی که اکنون خاموش است، `disableRemoteControl: true` را از فایل‌های تنظیمات خود حذف کنید (settings reference؛ changelog). زمانی مفید است که اجرای فقط-محلی باید در سراسر سازمان اعمال شود.
+
+> **اتصال خودکار ابتدا می‌پرسد (v2.1.339)**: وقتی پیش‌فرض اتصال خودکاری که برای شما اعمال می‌شود روشن است، Claude Code در یک نشست ترمینال پیش از روشن کردن کنترل از راه دور می‌پرسد. مدیری که `remoteControlAtStartup` را در یک سیاست MDM یا یک فایل `managed-settings.json` روی `true` تنظیم کند همچنان آن را روشن می‌کند، حتی برای توسعه‌دهندگانی که خاموش را انتخاب کرده‌اند. اگر فقط در تنظیمات مدیریت‌شده توسط سرور تنظیم شود، اتصال خودکار را برای توسعه‌دهندگانی که خاموش را انتخاب کرده‌اند خاموش نگه می‌دارد و از کسانی که هنوز انتخابی نکرده‌اند می‌پرسد (مستندات کنترل از راه دور).
 
 > **وقتی کنترل از راه دور به‌صورت خودکار توسط سطوح کلید API غیرفعال می‌شود (v2.1.139)**: کنترل از راه دور هر زمان که یکی از موارد زیر تنظیم شده باشد **بی‌صدا غیرفعال می‌شود**، حتی اگر همزمان با claude.ai وارد شده باشید:
 >
@@ -2213,7 +2219,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.enableWeakerNetworkIsolation` | فعال‌کردن جداسازی شبکهٔ ضعیف‌تر در macOS |
 | `sandbox.bwrapPath` | (v2.1.133+، Linux/WSL) مسیر باینری `bubblewrap`. پیش‌فرض: جستجو در `$PATH`. |
 | `sandbox.socatPath` | (v2.1.133+، Linux/WSL) مسیر باینری `socat`. پیش‌فرض: جستجو در `$PATH`. |
-| `sandbox.credentials` | (v2.1.187+) مسدودکردن دستورهای سندباکس‌شده از خواندن فایل‌های اعتبارنامه و متغیرهای محیطی محرمانه. |
+| `sandbox.credentials` | (v2.1.187+) مسدودکردن دستورهای سندباکس‌شده از خواندن فایل‌های اعتبارنامه و متغیرهای محیطی محرمانه. از v2.1.341، Claude Code همچنین محل‌های رایج اعتبارنامه را به‌طور پیش‌فرض پنهان می‌کند؛ کلید `preset` آن فهرست را کنترل می‌کند ([اعتبارنامه‌های پنهان به‌طور پیش‌فرض](#اعتبارنامه‌های-پنهان-به‌طور-پیش‌فرض-v21341) را ببینید). |
 | `sandbox.allowAppleEvents` | (v2.1.181+، macOS) فعال‌کردن اجازه به دستورهای سندباکس‌شده برای ارسال Apple Events. |
 | `sandbox.filesystem.disabled` | (v2.1.216+) نادیده‌گرفتن کامل جداسازی فایل‌سیستم در حالی که جداسازی شبکه اعمال می‌شود — زمانی مفید است که سندباکس فایل ابزارها را مختل می‌کند اما کنترل خروج شبکه باید فعال بماند. فقط از تنظیمات کاربر، تنظیمات مدیریت‌شده یا `--settings` پذیرفته می‌شود؛ تنظیمات پروژه نمی‌تواند آن را تعیین کند. |
 | `sandbox.excludedCommands` | الگوهای دستور با نحو قواعد `Bash(...)`، مثل `"docker compose *"`، که بیرون از سندباکس اجرا می‌شوند و از جریان مجوز عادی می‌گذرند — اما فقط وقتی مدخل‌های شما همهٔ دستورهای آن فراخوانی Bash را پوشش دهند (یک مدخل `docker compose *` به‌تنهایی `npm ci && docker compose build` را در سندباکس نگه می‌دارد)، و برخی شکل‌ها مانند `sudo`، `cd`، تغییرمسیر یا heredoc حتی در آن صورت در سندباکس می‌مانند (v2.1.314 توضیح این تنظیم را اصلاح کرد). از v2.1.309، وقتی سندباکس فعال است اما نمی‌تواند اجرا شود، پیش از نوشتن در مسیرهای فهرست نوشتن سندباکس می‌پرسند |
@@ -2229,6 +2235,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
   }
 }
 ```
+
+> **وقتی سندباکس نمی‌تواند شروع شود (Linux و WSL، v2.1.341)**: Claude Code اکنون دلیلش را می‌گوید (changelog). `/status` را تایپ کنید تا یک خط **Sandbox not running** را همراه با دلیل ببینید (v2.1.327+). وقتی برنامه‌ای که سندباکس به آن نیاز دارد موجود نیست، `/sandbox` فقط زبانهٔ **Dependencies** خود را نشان می‌دهد، که برنامه‌های ناموجود را علامت می‌زند و می‌تواند محدودیت AppArmor در Ubuntu روی bubblewrap را نیز گزارش کند؛ آن‌ها را نصب کنید یا محدودیت را رفع کنید، سپس Claude Code را دوباره راه‌اندازی کنید.
 
 نمونه‌ای از اولویت `deniedDomains` بر یک wildcard گسترده (v2.1.113+):
 
@@ -2246,6 +2254,14 @@ claude --settings '{"sandbox": {"enabled": true}}'
 wildcard به همه‌چیز روی `example.com` اجازهٔ عبور می‌دهد، اما `deniedDomains` همچنان میزبان مشخص‌شده را مسدود می‌کند.
 
 > **توجه** (v2.1.243): پرامپت مجوز ابزار Bash سندباکس‌شده **دیگر میزبان‌های شبکهٔ مجاز را فهرست نمی‌کند**. Claude صرفاً درخواست را امتحان می‌کند و شما هر میزبان جدید را هنگام ظاهر شدن تأیید می‌کنید — پس انتظار نداشته باشید که پرامپت فهرست مجاز را از قبل نشان دهد. همین نسخه همچنین دیگر جزئیات نقض شبکه را حذف نمی‌کند وقتی دستور مسدودشده با کد `0` خارج می‌شود؛ بنابراین یک موفقیت به‌ظاهر بی‌صدا اکنون همچنان گزارش می‌دهد چه چیزی مسدود شده است.
+
+### اعتبارنامه‌های پنهان به‌طور پیش‌فرض (v2.1.341)
+
+در macOS، Linux و WSL2، سندباکس اکنون به‌طور پیش‌فرض محل‌های رایج اعتبارنامه را از دستورهای سندباکس‌شده پنهان می‌کند: `~/.ssh` (به‌جز `known_hosts`، `allowed_signers` و حداکثر ۱۰۰ فایل `*.pub`)، `~/.aws`، `~/.config/gcloud`، `~/.azure`، `~/.okta`، `~/.vault-token`، فایل‌های `~/.terraform.d/credentials.tfrc.json` و `~/.terraformrc` مربوط به Terraform، `~/.gnupg`، و فایل‌های توکن ورود خود Claude Code. اعتبارنامه‌های npm، GitHub CLI، Git روی HTTPS، Docker و Kubernetes قابل خواندن می‌مانند، و این فهرست متغیرهای محیطی را در بر نمی‌گیرد.
+
+- این فهرست فقط بر دستورهای سندباکس‌شده اعمال می‌شود. ابزار Read در Claude و تلاش‌های مجدد بدون سندباکس همچنان می‌توانند این محل‌ها را بخوانند؛ برای مسدود کردن ابزار Read، یک قاعدهٔ deny مانند `Read(~/.aws/**)` اضافه کنید.
+- برای اینکه دستورهای سندباکس‌شده دوباره بتوانند یک محل را بخوانند، مسیر دقیق آن را در تنظیمات کاربر خود به `sandbox.filesystem.allowRead` اضافه کنید. برای خاموش کردن کل فهرست، `sandbox.credentials.preset` را روی `"none"` بگذارید (پیش‌فرض `"standard"` است؛ فقط در تنظیمات کاربر یا مدیریت‌شده).
+- برخی نشست‌های Claude Desktop این محل‌ها را حتی با `"standard"` قابل خواندن باقی می‌گذارند.
 
 ### پوشاندن اعتبارنامه‌ها (v2.1.221، v2.1.224)
 
@@ -2587,6 +2603,9 @@ export CLAUDE_CODE_WARN_DISK_FREE_GIB=10                    # (v2.1.304) هشد�
 export CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1            # (v2.1.304) منتظرماندن Claude برای نتیجهٔ یک MCP task در یک نشست تعاملی
 export CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS=600000  # (v2.1.305) همراه با CLAUDE_CODE_RETRY_WATCHDOG، محدودیت مصرف را به این فاصله دوباره بررسی کن (60000-10800000 ms) تا محدودیت برداشته‌شده زودتر ادامه یابد
 export CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK=1        # (v2.1.309) اجازهٔ اجرای `claude ultrareview` در پوشه غیرقابل‌اعتمادی که نمی‌تواند دربارهٔ آن بپرسد (CI)؛ فقط جایی که checkout را قابل‌اعتماد می‌دانید
+
+# متغیرهای جدیدتر (v2.1.333+)
+export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) یک WebFetch را پس از این مدت بدون رسیدن هیچ داده‌ای ناموفق می‌کند؛ پیش‌فرض 30000 از v2.1.336، مقدار 0 این محدودیت را خاموش می‌کند (با 0 یا بیش از 60000، یک واکشی همچنان می‌تواند پس از ۶۰ ثانیه بدون داده دچار timeout شود)
 ```
 
 > **v2.1.223 — گسترش `CLAUDE_CODE_DISABLE_1M_CONTEXT`**: این متغیر اکنون **همه** مدل‌های
@@ -2800,7 +2819,7 @@ claude --teammate-mode in-process
 ---
 
 **آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.335
+**نسخه Claude Code**: 2.1.341
 **منابع**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2916,4 +2935,14 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/desktop-linux
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/permission-modes#server-side-classifier-review
+- https://code.claude.com/docs/en/statusline#context-window-fields
+- https://code.claude.com/docs/en/settings-reference#disableremotecontrol
+- https://code.claude.com/docs/en/remote-control#enable-remote-control-for-all-sessions
+- https://code.claude.com/docs/en/sandbox-reference#credentials-hidden-by-default
+- https://code.claude.com/docs/en/settings-reference#sandbox-credentials-preset
+- https://code.claude.com/docs/en/sandbox-setup
+- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

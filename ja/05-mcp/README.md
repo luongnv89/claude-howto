@@ -158,7 +158,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 |------|------|
 | **対話型 OAuth** | `/mcp` を使ってブラウザベースの OAuth フローをトリガー |
 | **事前設定済み OAuth クライアント** | Notion、Stripe など一般的なサービス向けの組み込み OAuth クライアント（v2.1.30 以降） |
-| **事前設定済み認証情報** | 自動セットアップ用の `--client-id`、`--client-secret`、`--callback-port` フラグ |
+| **事前設定済み認証情報** | 自動セットアップ用の `--client-id`、`--client-secret`、`--callback-port` フラグ。`--callback-port` を指定しない場合、Claude Code は OAuth コールバック用に空いているポートをランダムに選ぶ。サーバーが事前登録済みの `http://localhost:PORT/callback` リダイレクト URI を必要とする場合は指定する。v2.1.341 で MCP サインインがローカルポートを選ぶ方法が変わったため、プロバイダーが 1 つのポートしか受け付けない場合も指定する（changelog） |
 | **トークンの保存** | トークンはシステムキーチェーンに安全に保存される |
 | **ステップアップ認証** | 特権操作に対するステップアップ認証をサポート |
 | **ディスカバリのキャッシュ** | OAuth ディスカバリメタデータがキャッシュされ、再接続が高速化される |
@@ -1234,4 +1234,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/changelog#2-1-304
 - https://code.claude.com/docs/en/changelog#2-1-305
 - https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
+- https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
+- https://code.claude.com/docs/en/changelog#2-1-341
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

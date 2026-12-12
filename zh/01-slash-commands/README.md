@@ -59,7 +59,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | `/mcp` | 管理 MCP servers 和 OAuth |
 | `/memory` | 编辑 `CLAUDE.md`，切换自动记忆 |
 | `/mobile` | 生成移动端扫码二维码（别名：`/ios`、`/android`） |
-| `/model [model]` | 选择模型，并可用左右箭头调整 effort |
+| `/model [model]` | 选择模型，并可用左右箭头调整 effort。自 v2.1.336 起，它不再列出已退役的模型（正在使用的那个除外）；自 v2.1.339 起，它在 Bedrock、Vertex 和 Foundry 上列出 Haiku 5.5（两者均来自 changelog；根据模型配置文档，在这些平台上 `haiku` 别名仍解析为 Haiku 4.5） |
 | `/output-style [name]` | 列出并切换 output style（v2.1.91 移除后，于 v2.1.269 重新加回）。不带参数时列出所有 style 并标记当前使用的那个。在 headless 和 Remote Control 会话中均可使用；选择结果保存到 `.claude/settings.local.json` |
 | `/passes` | 分享一周免费 Claude Code 使用权 |
 | `/permissions` | 查看或更新权限（别名：`/allowed-tools`） |
@@ -122,6 +122,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 - `/desktop` 和 `claude --desktop` 可在 Windows Arm64 电脑（v2.1.334）和 Linux 桌面（v2.1.335）上使用
 - Tab 可补全 `/model`、`/effort`、`/mcp`、`/advisor`、`/tui` 和 `/color` 的参数；在这些命令以及 `/plugin` 和 `/config` 菜单中，除非你用方向键移到某一行，否则按 Enter 会运行你输入的内容（v2.1.335）
 - 不带 server 名称的 `/mcp enable` 和 `/mcp disable` 会在终端中打开 MCP 界面；输入 `all` 可更改所有 server（v2.1.335）
+- 在终端会话中，`/plugin install` 可以接受 git 地址 —— GitHub 的 `owner/repo`、不含用户名的 `https://` 克隆 URL，或 `git@` 地址 —— 并且安装时没有确认步骤，因此请先阅读插件的源码（v2.1.337）；输入 `/plugin install <plugin>@<marketplace>`，或从该命令的建议列表中选择插件，会在用户范围（user scope）内安装，且没有确认步骤（v2.1.339）
 
 ## 自定义命令（现已归入 Skills）
 
@@ -570,6 +571,11 @@ allowed-tools: Bash(npm *), Bash(git *)
 - https://code.claude.com/docs/en/hooks#hook-lifecycle
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
+- https://code.claude.com/docs/en/changelog#2-1-336
+- https://code.claude.com/docs/en/changelog#2-1-337
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **兼容模型**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 ---

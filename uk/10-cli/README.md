@@ -124,7 +124,7 @@ claude -p "list todos" | grep "URGENT"
 # Opus 5.5 для складних завдань
 claude --model opus "design a caching strategy"
 
-# Haiku для швидких завдань (Haiku 5.5 в Anthropic API з v2.1.293; Haiku 4.5 у Bedrock, Vertex і Foundry)
+# Haiku для швидких завдань (Haiku 5.5 в Anthropic API з v2.1.293; Haiku 4.5 у Bedrock, Vertex, Foundry, Claude Platform on AWS і Claude Models on Google Cloud)
 claude --model haiku -p "format this JSON"
 
 # Повна назва моделі
@@ -267,6 +267,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |-----------|------|---------|
 | `--session-id` | Використовувати конкретний ID сесії (UUID) | `claude --session-id "550e8400-..."` |
 | `--fork-session` | Створити нову сесію при відновленні | `claude --resume abc123 --fork-session` |
+| `--allow-account-switch` | Якщо `claude -p` з `--resume` або `--continue` зупиняється з повідомленням `This session was started with`, продовжити сесію у вашому поточному обліковому записі claude.ai (v2.1.341+). Така зупинка для сесії іншого облікового запису чи API-ключа поступово впроваджується; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` також дає змогу продовжити запуск, а з v2.1.339 вимикає інтерактивний діалог "This session belongs to another account" (changelog) | `claude -p --continue --allow-account-switch "query"` |
 
 ### Приклади сесій
 
@@ -861,4 +862,6 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/env-vars#variables
 - https://code.claude.com/docs/en/scheduled-tasks
 - https://code.claude.com/docs/en/model-config#adjust-effort-level
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

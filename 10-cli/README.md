@@ -167,7 +167,7 @@ claude -p "list todos" | grep "URGENT"
 # Use Opus 5.5 for complex tasks
 claude --model opus "design a caching strategy"
 
-# Use Haiku for quick tasks (Haiku 5.5 on the Anthropic API since v2.1.293; Haiku 4.5 on Bedrock, Vertex, and Foundry)
+# Use Haiku for quick tasks (Haiku 5.5 on the Anthropic API since v2.1.293; Haiku 4.5 on Bedrock, Vertex, Foundry, Claude Platform on AWS, and Claude Models on Google Cloud)
 claude --model haiku -p "format this JSON"
 
 # Full model name
@@ -187,6 +187,8 @@ claude --model opusplan "design and implement the caching layer"
 > **1M context by default on third-party providers (v2.1.287)**: Opus 4.7+ and Fable now use the 1M context window by default on Amazon Bedrock, Google Vertex AI, Microsoft Foundry, and the Claude apps gateway, with no `[1m]` suffix. Set `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` to keep them at 200K.
 
 > **Auto-compact near 400K on 1M models (v2.1.334, rolling out)**: `auto`, the auto-compact window Anthropic tunes per model, is now near 400K on most current models with a native 1M window, in `-p` and SDK runs too. The change is rolling out; it is on now with third-party providers or with telemetry off (changelog; the model configuration docs now state it without these qualifiers: "On current models with a native 1M context window, `auto` is 400K"). A session on it compacts near 400K tokens instead of near the 1M limit. To use the full 1M on the current model, run `/autocompact 1M`; `/autocompact auto` goes back to the tuned window. v2.1.334 also adds an **Auto-compact window** row to `/config` to see and change the size `/autocompact` sets.
+
+> **The one-time 400K prompt**: if you see a prompt titled **Autocompact now defaults to 400k tokens**, choose which of your native 1M models use `auto` at 400K. **Apply (all models)** moves them to `auto` and drops the sizes you saved for them; **Apply** for the current model only moves that model, and the others keep their saved size or get 1M saved if they were on `auto`; **Keep** keeps your saved sizes and saves 1M for models in your `/model` picker that were on `auto`. Closing the prompt changes no setting; run `/autocompact 1M` or `/autocompact auto` later to change your answer (model configuration docs). v2.1.336 stopped the prompt coming back at each launch when `~/.claude.json` is read-only or reset between runs, and needing an answer in every terminal when several start together (changelog).
 
 > **Org default model (v2.1.196)**: When an org admin sets a default model, `/model` labels it as "Org default" (or "Role default").
 
@@ -345,6 +347,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|-------------|---------|
 | `--session-id` | Use specific session ID (UUID) | `claude --session-id "550e8400-..."` |
 | `--fork-session` | Create new session when resuming | `claude --resume abc123 --fork-session` |
+| `--allow-account-switch` | If `claude -p` with `--resume` or `--continue` stops with a `This session was started with` message, continue the session on your current claude.ai account (v2.1.341+). That stop, for another account's or API key's session, is rolling out; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` also lets the run continue, and since v2.1.339 turns off the interactive "This session belongs to another account" dialog (changelog) | `claude -p --continue --allow-account-switch "query"` |
 
 ### Session Examples
 
@@ -823,12 +826,12 @@ Claude Code supports multiple models with different capabilities:
 |-------|-----|----------------|-------|
 | Opus 5.5 | `claude-opus-5-5` | 1M tokens | Default model and default Opus model since v2.1.280 on Pro, Max, Ultra, Team, Enterprise, the Anthropic API, Claude Platform on AWS, Amazon Bedrock, and Google Cloud's Agent Platform (Pro and Team Standard previously defaulted to Sonnet 5); on Microsoft Foundry, `opus` resolves to Opus 5.5 and `default` to Sonnet 5.5 since v2.1.332 (before, Opus 4.6 and Sonnet 4.5). Adaptive effort levels `low → max`, default effort `medium`; thinking can't be turned off. Requires v2.1.280+ |
 | Sonnet 5.5 | `claude-sonnet-5-5` | 1M tokens | Default Sonnet model on the Anthropic API since v2.1.284 (the `sonnet` alias resolves to it there), and on Google Cloud's Agent Platform and Microsoft Foundry since v2.1.332, where it is also Foundry's default model; `sonnet` stays at Sonnet 4.5 on Amazon Bedrock and means Sonnet 5 on Mantle alone; adaptive effort levels `low → max`, default effort `medium`; thinking can't be turned off; not available in fast mode. Requires v2.1.284+ |
-| Haiku 5.5 | `claude-haiku-5-5` | 1M tokens | Default Haiku model on the Anthropic API since v2.1.293 (the `haiku` alias resolves to it there; Bedrock, Vertex, Foundry, and Claude Platform on AWS still resolve `haiku` to Haiku 4.5); adaptive effort levels `low → max`, default effort `medium`; thinking can't be turned off. Requires v2.1.293+ |
+| Haiku 5.5 | `claude-haiku-5-5` | 1M tokens | Default Haiku model on the Anthropic API since v2.1.293 (the `haiku` alias resolves to it there; Bedrock, Vertex, Foundry, Claude Platform on AWS, and Claude Models on Google Cloud still resolve `haiku` to Haiku 4.5, though since v2.1.339 `/model` lists Haiku 5.5 on Bedrock, Vertex and Foundry (changelog)); adaptive effort levels `low → max`, default effort `medium`; thinking can't be turned off. Requires v2.1.293+ |
 | Sonnet 5 | `claude-sonnet-5` | 1M tokens | Default on Pro / Team Standard seats from v2.1.197 until v2.1.280, when those plans moved to Opus 5.5; native 1M-token context window |
 | Opus 5 | `claude-opus-5` | 1M tokens | Default Opus model from v2.1.219 until v2.1.280 (now Opus 5.5); still selectable; adaptive effort levels `low → max`, default effort `high` |
 | Opus 4.8 | `claude-opus-4-8` | 1M tokens | Previous flagship Opus, still selectable; adaptive effort levels `low → max`; default effort `high` (v2.1.154) |
 | Sonnet 4.6 | `claude-sonnet-4-6` | 1M tokens | Balanced speed and capability; default effort for Pro/Max subscribers raised from `medium` to `high` in v2.1.117 |
-| Haiku 4.5 | `claude-haiku-4-5` | 200K tokens | Previous Haiku, still the `haiku` alias on Bedrock, Vertex, Foundry, and Claude Platform on AWS; no effort levels |
+| Haiku 4.5 | `claude-haiku-4-5` | 200K tokens | Previous Haiku, still the `haiku` alias on Bedrock, Vertex, Foundry, Claude Platform on AWS, and Claude Models on Google Cloud; no effort levels |
 | Fable 5.2 | `claude-fable-5-2` | 1M tokens | Current Fable model since v2.1.321; the `fable` alias resolves to it except in Claude apps gateway sessions (Fable 5 there); default effort `medium`; supports fast mode. Requires v2.1.321+ |
 | Fable 5.1 | `claude-fable-5-1` | — | Previous Fable model (the `fable` alias pointed to it from v2.1.257 until v2.1.321); select it with `/model claude-fable-5-1`. Requires v2.1.257+ |
 | Fable 5 | `claude-fable-5` | — | Mythos-class model, made safe for general use (v2.1.170) |
@@ -954,6 +957,7 @@ The "ultrathink" keyword in prompts activates deep reasoning; since v2.1.311, ty
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` | Maximum time in milliseconds that each API request spends waiting out `429` and `529` errors when `CLAUDE_CODE_RETRY_WATCHDOG` is set; once it's spent, the next such error ends the request. Positive whole number in plain digits (e.g. `1800000` for 30 minutes); unset means no limit (v2.1.295) |
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` | Longest usage-limit reset that unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) waits for; a request at a limit that resets later ends instead of waiting (v2.1.301) |
 | `CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS` | Minimum interval between checks of whether a claude.ai usage limit was lifted early while `CLAUDE_CODE_RETRY_WATCHDOG` waits for its reset; plain digits from `60000` to `10800000`. Unset means no checks (v2.1.305) |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | Lets unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) end a subagent's wait at some usage limits instead of sleeping until they reset (v2.1.336; changelog-sourced, the env-vars docs don't list it yet) |
 | `CLAUDE_CODE_OVERLOADED_RETRY_BASE_DELAY_MS` | Starting delay in milliseconds, in place of the default 500, of the exponential backoff between automatic retries of a request rejected with a `529` overloaded error. Whole milliseconds from 500 to 32000 in plain digits; no effect when `CLAUDE_CODE_RETRY_WATCHDOG=1` or in fast mode (v2.1.292) |
 | `CLAUDE_ENABLE_STREAM_WATCHDOG` | Streaming idle watchdog (aborts/retries after 5 min with no stream events) is on by default for all providers; set to `0` to disable (v2.1.196). |
 | `CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT` | Override the 5-minute idle abort for remote MCP tool calls that hang with no response (v2.1.187+). |
@@ -966,6 +970,7 @@ The "ultrathink" keyword in prompts activates deep reasoning; since v2.1.311, ty
 | `CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS` | Raises the Workflow tool's per-run concurrent agent limit. Accepts 1–256 (v2.1.269) |
 | `CLAUDE_CODE_AUTO_MODE_SERVER` | Set to `0` to use Claude Code's own auto-mode classifier requests instead of server-side review — on Bedrock, Vertex, Foundry, and gateways since v2.1.278, and on a direct Anthropic API connection since v2.1.281 (there the local classifier then counts toward usage, and `1` opts in) |
 | `CLAUDE_CODE_AUTO_MODE_MODEL` | Full model ID, such as `claude-sonnet-4-6`, for the client-side auto mode classifier, which otherwise uses Sonnet 5; does not change server-side auto mode's model. Ignored for Opus 5, Sonnet 5.5, Opus 5.5 or a model your organization's policy excludes (v2.1.302). Since v2.1.323 it also works in managed settings for Claude Desktop sessions on third-party providers, taking effect once Claude Desktop includes that version |
+| `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR` | Since v2.1.337, a `claude -p` or Agent SDK run that finishes after auto mode couldn't check an action ends with `is_error: true` and exit code 1 (changelog). Set to `1` to keep a `success` result's `is_error` false; with text or JSON output, `claude -p` can still exit with code 1 if auto mode's safety check doesn't run for the session. Read from the launch environment only (v2.1.337+) |
 | `CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT` | Set to `1` in the launching environment to change the critical-path `rm` prompt: in `--dangerously-skip-permissions` (bypassPermissions) mode the terminal prompt has no time limit and the VS Code chat panel asks you; in auto mode the classifier decides instead, in the terminal, the VS Code panel, `-p` runs and Agent SDK sessions. Without it, the terminal prompt denies the command after 2 minutes with a rewrite hint so unattended sessions keep going (v2.1.281) |
 | `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT` | Set to `1` in the launching environment (ignored in a settings `env` block) to turn off the prompt for a recursive `rm` of a mounted drive path such as `/Volumes/USB` or WSL's `/mnt/c` (v2.1.304) |
 | `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK` | Set to `1` in the launching environment so `claude ultrareview` doesn't exit with `Error: Workspace not trusted` in a folder it can't ask about, such as in CI; use only where every run starts in a folder you trust (v2.1.309) |
@@ -1026,12 +1031,14 @@ These keys live in a `settings.json` file (`~/.claude/settings.json` for user sc
 | `bashOutputMaxChars` | (v2.1.261) How many characters of a **successful** Bash or PowerShell command's output Claude receives inline, up to 128K. Past the limit Claude Code saves the output to a file and Claude gets a short preview plus the path. Setting it makes Claude Code ignore `BASH_MAX_OUTPUT_LENGTH`. |
 | `taskOutputMaxChars` | (v2.1.261) **Superseded in v2.1.278 and has no effect.** It used to cap how many characters of a **background task's** output Claude received inline when reading it with the `TaskOutput` tool. v2.1.278 removed the `TaskOutput` tool — Claude now reads a background task's output file with `Read` — so this key and `TASK_MAX_OUTPUT_LENGTH` are both inert. Claude Code still accepts the key, so a settings file that sets it stays valid. |
 | `maxEffortLevel` | (v2.1.267) Caps the effort level Claude Code may use, on every provider including Bedrock, Vertex, and Foundry. Set it top-level or per-model under `modelSettings`. Users can still pick a lower level. |
+| `lockedEffortLevel` | (v2.1.340) **Managed setting.** Locks the effort level for your organization (changelog-sourced; the settings reference doesn't list it yet). |
 | `bashEditDiffEnabled` | (v2.1.269) Bash tool results include a diff of the files the command changed. |
 | `syncClaudeAiSkills` / `syncClaudeAiPlugins` | (v2.1.275) Set either to `false` to opt out of syncing the skills or plugins you have enabled on your claude.ai account into terminal sessions. |
 | `attribution` | (v2.1.281) Set `"attribution": false` to hide all commit and PR attribution. Older CLI versions skip a settings file that holds it, so keep the object form in files shared across versions. |
 | `maxProseWidth` | (v2.1.282) Caps the width of Claude's prose in wide terminals; tables and code blocks keep the full width. |
 | `idleCompaction` | (v2.1.290) Compacts a long conversation you've stepped away from shortly before its prompt cache expires, so your next message sends a summary instead of the whole conversation. On by default in interactive terminal sessions on the one-hour cache TTL once context reaches 200K tokens (`CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS`) and about an hour has passed. Since v2.1.314 it also runs in the VS Code chat panel and the Desktop app's Code tab (local or SSH sessions), for subscribers with telemetry off, and on Bedrock, Vertex, Foundry, and LLM gateways once the one-hour prompt cache is on. Set `false` to turn it off, or turn it off from the `Idle compaction` row in `/config` (v2.1.302); `DISABLE_AUTO_COMPACT` also turns it off. |
 | `permissions.denyInsteadOfPrompting` | (v2.1.319) `true` denies a tool call that would otherwise wait on a permission prompt, and the turn continues; calls an allow rule, your permission mode or auto mode approves still run. User or managed settings, or `--settings` — a repository can't set it |
+| `customHeadersHelper` | (v2.1.341) A command that prints a JSON object of string values, such as `{"X-Workspace-Token": "abc123"}`, for a gateway that needs a short-lived token in an extra header. Claude Code adds the headers to model requests, including ones that don't go to your gateway, but not to MCP, WebFetch, plugin marketplace, or telemetry requests, and requests that carry them don't follow redirects. User or managed settings; ignored in sessions that get their provider from Claude Desktop's configuration or the Enterprise Admin Console. The command reruns when the headers are older than five minutes (or `CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS`), when a JWT in them is about to expire, or after a `401`/`403` |
 
 ```json
 {
@@ -1147,7 +1154,7 @@ claude -p --output-format json "query"
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.335
+**Claude Code Version**: 2.1.341
 **Sources**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1252,4 +1259,14 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/permission-modes#critical-paths
 - https://code.claude.com/docs/en/authentication
 - https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model
+- https://code.claude.com/docs/en/model-config#answer-the-one-time-400k-prompt
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/cli-reference#cli-flags
+- https://code.claude.com/docs/en/env-vars
+- https://code.claude.com/docs/en/settings-reference#customheadershelper
+- https://code.claude.com/docs/en/changelog#2-1-336
+- https://code.claude.com/docs/en/changelog#2-1-337
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/changelog#2-1-341
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -980,6 +980,18 @@ In a session, `/plugin install <plugin> --marketplace <source>` names the market
 claude plugin install deploy-helper --marketplace your-org/plugins   # same, from your shell (v2.1.292+)
 ```
 
+### Installing straight from a git address (v2.1.337+)
+
+In a terminal session, `/plugin install` also takes a repository address: a GitHub `owner/repo`, an `https://` clone URL without a username, or a `git@` address. Claude Code installs without a confirmation step, so clone the repository and read the plugin's source first.
+
+```text
+/plugin install your-org/deploy-helper
+```
+
+When the repository holds one plugin, Claude Code installs it at user scope and runs `/reload-plugins`. With several plugins, you see their names; install one with `/plugin install <plugin>@<marketplace>`.
+
+Since v2.1.339, typing `/plugin install <plugin>@<marketplace>`, or picking the plugin from the command's suggestion list, also installs at user scope without a confirmation step.
+
 ## Installation Methods
 
 ### From Marketplace
@@ -1418,7 +1430,7 @@ If `claude plugin list` shows `Version: unknown` for a git-sourced plugin, updat
 ---
 
 **Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.335
+**Claude Code Version**: 2.1.341
 **Sources**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference
@@ -1495,4 +1507,5 @@ If `claude plugin list` shows `Version: unknown` for a git-sourced plugin, updat
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -366,6 +366,8 @@ export CLAUDE_CODE_EFFORT_LEVEL=xhigh
 - **プロバイダ：** Anthropic API、Claude Platform on AWS、Claude Models on Google Cloud (Anthropic managed)、Amazon Bedrock、Google Cloud の Agent Platform（Vertex AI）、Microsoft Foundry、サインイン済みの Claude apps gateway セッションでデフォルトで利用可能。v2.1.158 から v2.1.206 までは、Anthropic API と Claude Platform on AWS 以外では `CLAUDE_CODE_ENABLE_AUTO_MODE=1` を設定するまでオートモードはオフだったが、v2.1.207 でこの要件は削除された。この変数は互換性のために引き続き受け付けられるが、v2.1.207 以降は効果がない
 - **分類器：** 追加のトークンコストが発生する。ただし Enterprise プランと Claude API アカウントでは、v2.1.278 以降サーバー側でチェックが実行され、課金されない
 
+> **組み込みチェックの終了（v2.1.339、changelog）：** Anthropic に直接またはゲートウェイ経由で接続し、それに代わるサーバー側のチェックを受けないセッションでは、Claude Code はオートモードの組み込み安全チェックが終了することを警告するようになった。Anthropic に直接またはゲートウェイ経由で接続するセッションでは、終了後にツール入力を編集するフックで何が変わるかも警告する。権限モードのドキュメントには、サーバーがセッションをレビューしない場合、Claude Code は自身の分類器リクエストにフォールバックできると引き続き書かれている。
+
 ### オートモードの有効化
 
 ```bash
@@ -1421,6 +1423,8 @@ claude remote-control --name "Auth Refactor"
 
 > **終了ステータスと共有リンク（v2.1.325）：** changelog によると、`claude remote-control` は自ら停止したときにステータス 4 で終了し（単一セッションの実行は引き続き 0 で終了）、登録できないときは 69 で終了するようになったため、サービスマネージャーが再起動できる。Remote Control のドキュメントにはこれらのコードはまだ記載されていない。接続中のセッションに共有リンクがある場合、または Claude Code がその有無を確認できない場合、`/resume` と `/teleport` は別の会話を開くときに Remote Control を切断する。そうしないと、リンクを持つ人にその会話が見えてしまうためだ。新しい会話を接続するには `/remote-control` を実行する。Remote Control のドキュメントは共有リンクのチェックを v2.1.324 としているが、changelog は v2.1.325 に記載している。
 
+> **自動接続は先に確認する（v2.1.339）：** 自分に適用される自動接続のデフォルトがオンの場合、Claude Code はターミナルセッションで Remote Control をオンにする前に確認する。管理者が MDM ポリシーまたは `managed-settings.json` ファイルで `remoteControlAtStartup` を `true` に設定すると、オフを選んだ開発者でも引き続きオンになる。サーバー管理設定だけで設定した場合は、オフを選んだ開発者では自動接続はオフのままで、まだ選んでいない開発者には確認する（Remote Control のドキュメント）。
+
 ### セッションへの接続
 
 別デバイスから接続する 3 つの方法：
@@ -1737,6 +1741,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.network.deniedDomains` | `allowedDomains` のワイルドカードで許可されてもブロックするドメイン（v2.1.113 以降） |
 | `sandbox.enableWeakerNetworkIsolation` | macOS で弱いネットワーク隔離を有効化 |
 
+> **サンドボックスを起動できない場合（Linux と WSL、v2.1.341）：** Claude Code はその理由を示すようになった（changelog）。`/status` と入力すると、理由を添えた **Sandbox not running** 行が表示される（v2.1.327+）。サンドボックスに必要なプログラムがない場合、`/sandbox` は **Dependencies** タブだけを表示する。このタブは不足しているプログラムを示し、Ubuntu の AppArmor による bubblewrap の制限も報告できる。それらをインストールするか制限を解除してから、Claude Code を再起動する。
+
 `deniedDomains` が広いワイルドカードを上書きする例（v2.1.113 以降）：
 
 ```json
@@ -1751,6 +1757,14 @@ claude --settings '{"sandbox": {"enabled": true}}'
 ```
 
 ワイルドカードによって `example.com` 上のすべてが通過するが、`deniedDomains` で個別指定したホストはブロックされる。
+
+### デフォルトで隠される認証情報（v2.1.341）
+
+macOS、Linux、WSL2 では、サンドボックスはサンドボックス内のコマンドから一般的な認証情報の場所をデフォルトで隠すようになった：`~/.ssh`（`known_hosts`、`allowed_signers`、最大 100 個の `*.pub` ファイルを除く）、`~/.aws`、`~/.config/gcloud`、`~/.azure`、`~/.okta`、`~/.vault-token`、Terraform の `~/.terraform.d/credentials.tfrc.json` と `~/.terraformrc`、`~/.gnupg`、そして Claude Code 自身のサインイントークンファイル。npm、GitHub CLI、HTTPS 経由の Git、Docker、Kubernetes の認証情報は読み取り可能なままで、環境変数は対象外。
+
+- このリストはサンドボックス内のコマンドにだけ適用される。Claude の Read ツールとサンドボックス外での再試行は引き続きこれらの場所を読める。Read ツールをブロックするには `Read(~/.aws/**)` のような拒否ルールを追加する。
+- サンドボックス内のコマンドに 1 つの場所の読み取りを再び許可するには、その正確なパスをユーザー設定の `sandbox.filesystem.allowRead` に追加する。リスト全体を無効にするには `sandbox.credentials.preset` を `"none"` に設定する（デフォルトは `"standard"`、ユーザー設定または管理設定のみ）。
+- 一部の Claude Desktop セッションでは、`"standard"` でもこれらの場所が読み取り可能なままになる。
 
 ### 設定例
 
@@ -2129,7 +2143,7 @@ Claude Code および関連機能の詳細：
 ---
 
 **最終更新：** 2026 年 12 月 12 日
-**Claude Code バージョン：** 2.1.335
+**Claude Code バージョン：** 2.1.341
 **情報源：**
 - https://code.claude.com/docs/en/desktop#run-a-session-in-its-own-worktree
 - https://code.claude.com/docs/en/settings-reference#worktree-sparsepaths
@@ -2189,5 +2203,12 @@ Claude Code および関連機能の詳細：
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/desktop-linux
 - https://code.claude.com/docs/en/changelog
+- https://code.claude.com/docs/en/changelog#2-1-339
+- https://code.claude.com/docs/en/changelog#2-1-341
+- https://code.claude.com/docs/en/permission-modes#server-side-classifier-review
+- https://code.claude.com/docs/en/sandbox-setup
+- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
+- https://code.claude.com/docs/en/remote-control#enable-remote-control-for-all-sessions
+- https://code.claude.com/docs/en/sandbox-reference#credentials-hidden-by-default
 
 **互換モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

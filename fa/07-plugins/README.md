@@ -980,6 +980,18 @@ claude plugin install my-plugin@my-marketplace --accept-command <sha256>
 claude plugin install deploy-helper --marketplace your-org/plugins   # همین کار، از پوسته شما (v2.1.292+)
 ```
 
+### نصب مستقیم از یک نشانی git (v2.1.337+)
+
+در یک نشست ترمینال، `/plugin install` یک نشانی مخزن را نیز می‌پذیرد: یک `owner/repo` در GitHub، یک URL کلون `https://` بدون نام کاربری، یا یک نشانی `git@`. Claude Code بدون مرحله تأیید نصب می‌کند، پس ابتدا مخزن را کلون کنید و کد منبع پلاگین را بخوانید.
+
+```text
+/plugin install your-org/deploy-helper
+```
+
+وقتی مخزن یک پلاگین دارد، Claude Code آن را در دامنه کاربر نصب می‌کند و `/reload-plugins` را اجرا می‌کند. با چند پلاگین، نام‌های آن‌ها را می‌بینید؛ یکی را با `/plugin install <plugin>@<marketplace>` نصب کنید.
+
+از v2.1.339، تایپ `/plugin install <plugin>@<marketplace>`، یا انتخاب پلاگین از فهرست پیشنهادهای دستور، نیز بدون مرحله تأیید در دامنه کاربر نصب می‌کند.
+
 ## روش‌های نصب
 
 ### از مارکت‌پلیس
@@ -1418,7 +1430,7 @@ claude plugin update plugin-name
 ---
 
 **آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.335
+**نسخه Claude Code**: 2.1.341
 **منابع**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference
@@ -1492,4 +1504,5 @@ claude plugin update plugin-name
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
+- https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5
