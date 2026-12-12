@@ -241,7 +241,7 @@ graph TD
 | **Extended Thinking** | 通过 `Alt+T` / `Option+T` 切换深度推理；Opus 4.7+、Sonnet 5+、Haiku 5.5 和 Fable 始终使用自适应推理，因此 `MAX_THINKING_TOKENS` 固定预算不适用（用 `/effort` 控制深度） | [高级功能](09-advanced-features/README.md) |
 | **Permission Modes** | 精细权限控制：default、acceptEdits、plan、auto、dontAsk、bypassPermissions | [高级功能](09-advanced-features/README.md) |
 | **7-Tier Memory** | Managed Policy、Project、Project Rules、User、User Rules、Local、Auto Memory | [记忆指南](02-memory/README.md) |
-| **Hook Events** | 33 个事件：PreToolUse、PostToolUse、PostToolUseFailure、Stop、StopFailure、SubagentStart、SubagentStop、Notification、Elicitation 等 | [Hooks 指南](06-hooks/README.md) |
+| **Hook Events** | 35 个事件：PreToolUse、PostToolUse、PostToolUseFailure、Stop、StopFailure、SubagentStart、SubagentStop、Notification、Elicitation 等 | [Hooks 指南](06-hooks/README.md) |
 | **Agent Teams** | 协调多个 agent 共同处理复杂任务 | [Subagents 指南](04-subagents/README.md) |
 | **Scheduled Tasks** | 用 `/loop` 和 cron 工具设置周期性任务 | [高级功能](09-advanced-features/README.md) |
 | **Chrome Integration** | 通过 Claude in Chrome 扩展在你自己的 Chrome 中做浏览器自动化 | [高级功能](09-advanced-features/README.md) |

@@ -53,7 +53,7 @@ Advanced features in Claude Code extend the core capabilities with planning, rea
 - **Extended Thinking**: Deep reasoning for complex problems
 - **Auto Mode**: Background safety classifier reviews each action before execution
 - **Background Tasks**: Run long operations without blocking the conversation
-- **Code Mode** (experimental, off by default): Claude writes JavaScript that makes several tool calls in one step. Turn it on with `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in your shell or user settings (project settings can't); it needs v2.1.323+, an interactive terminal session, a Claude subscription or Console account (not a gateway or cloud provider), and Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.2 — see [Code Mode](https://code.claude.com/docs/en/code-mode)
+- **Code Mode** (experimental, off by default): Claude writes JavaScript that makes several tool calls in one step. Turn it on with `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in your shell or user settings (project settings can't); it needs v2.1.323+, an interactive terminal session, a Claude subscription, a Console account or, from v2.1.331, a cloud provider such as Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry (not a gateway), and Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.2. With OpenTelemetry tracing on, it needs v2.1.333+, and some settings keep it from starting, such as an API key helper on a direct connection to Anthropic — see [Code Mode](https://code.claude.com/docs/en/code-mode)
 - **Permission Modes**: Control what Claude can do (`manual` — formerly `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **Print Mode**: Run Claude Code non-interactively for automation and CI/CD (`claude -p`)
 - **Session Management**: Manage multiple work sessions
@@ -751,7 +751,7 @@ Workflows build on the subagent model — see [Subagents](../04-subagents/README
 
 Scheduled Tasks let you run prompts automatically on a recurring schedule or as one-time reminders. Tasks are session-scoped — they fire only while Claude Code is running. When you resume with `--resume` or `--continue`, Claude Code restores tasks that haven't expired, except one-shot tasks whose time has passed and a self-paced `/loop` (run `/loop` again to restart it). Available since v2.1.72+.
 
-> **"Routines" are now "cloud scheduled tasks" (October 2026)**: Anthropic's docs renamed Routines, the cloud tasks you create with `/schedule` (alias `/routines`; see below), to **cloud scheduled tasks (formerly routines)**, and call the `/loop` and cron tasks on this page **session-scoped scheduled tasks**. The old name survives in the `claude.ai/code/routines` URL, the `/fire` API and the admin toggle **Scheduled tasks (Was Routines)**.
+> **"Routines" are now "cloud scheduled tasks" (October 2026)**: Anthropic's docs renamed Routines, the cloud tasks you create with `/schedule` (alias `/routines`; see below), to **cloud scheduled tasks (formerly routines)**, and call the `/loop` and cron tasks on this page **session-scoped scheduled tasks**. The old name survives in the `claude.ai/code/routines` URL, the `/fire` API and the admin toggle **Scheduled tasks (Was Routines)**. Claude Code's own wording followed in v2.1.332: `/schedule`, permission prompts and `/loop`'s cloud offer say "cloud scheduled task" instead of "routine" or "cloud schedule", and `/routines` still works.
 
 ### The `/loop` command
 
@@ -1958,13 +1958,14 @@ show a `/teleport` hint explaining how to continue locally (v2.1.223). If the cl
 
 ## Desktop App
 
-The Claude Code Desktop App provides a standalone application with visual diff review, parallel sessions, and integrated connectors. Available for macOS and Windows (Pro, Max, Ultra, Team, and Enterprise plans).
+The Claude Code Desktop App provides a standalone application with visual diff review, parallel sessions, and integrated connectors. Available for macOS and Windows, with a Linux beta (Pro, Max, Ultra, Team, and Enterprise plans).
 
 ### Installation
 
 Download from [claude.ai](https://claude.ai) for your platform:
 - **macOS**: Universal build (Apple Silicon and Intel)
 - **Windows**: x64 and ARM64 installers available
+- **Linux** (beta): install with apt; see [Claude Desktop on Linux](https://code.claude.com/docs/en/desktop-linux)
 
 See the [Desktop Quickstart](https://code.claude.com/docs/en/desktop-quickstart) for setup instructions.
 
@@ -1975,6 +1976,8 @@ Transfer your current CLI session to the Desktop App:
 ```
 /desktop
 ```
+
+`/desktop`, and `claude --desktop` from your shell, need a Claude subscription and work on macOS, Windows, and Linux outside WSL. Windows on Arm64 needs v2.1.334+, and Linux needs v2.1.335+ and a graphical desktop; on Linux they aren't available in Docker, over SSH, or in a background session. Neither works with API key authentication or on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry.
 
 ### Core features
 
@@ -2816,8 +2819,8 @@ For more information about Claude Code and related features:
 
 ---
 
-**Last Updated**: November 21, 2026
-**Claude Code Version**: 2.1.330
+**Last Updated**: December 12, 2026
+**Claude Code Version**: 2.1.335
 **Sources**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2936,4 +2939,8 @@ For more information about Claude Code and related features:
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/claude-code-on-the-web
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/code-mode#requirements
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/desktop-linux
+- https://code.claude.com/docs/en/changelog
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

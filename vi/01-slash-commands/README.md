@@ -22,6 +22,7 @@ Lệnh tích hợp sẵn là các lối tắt cho các hành động phổ biế
 
 | Lệnh | Mục Đích |
 |---------|---------|
+| `/access` | Mở danh sách chỉ đọc gồm các chương trình xác minh mà tài khoản claude.ai của bạn tham gia, chẳng hạn như Cyber Verification Program. Cần gói đăng ký Claude |
 | `/add-dir <path>` | Thêm thư mục làm việc |
 | `/agents` | Không còn là lệnh hoạt động: trình hướng dẫn tương tác đã bị gỡ bỏ ở v2.1.198, và từ v2.1.281 `/agents` không còn xuất hiện trong menu `/` hay `/help` — gõ lệnh này chỉ giải thích trình hướng dẫn đã được chuyển đi đâu. Hãy yêu cầu Claude tạo hoặc quản lý subagent, hoặc chỉnh sửa trực tiếp các tệp trong `.claude/agents/` |
 | `/branch [name]` | Chuyển sang một bản sao của cuộc hội thoại tại thời điểm này, giữ nguyên bản gốc (quay lại bằng `/resume`) |
@@ -124,6 +125,11 @@ Những skills này được gửi kèm với Claude Code và được gọi nh�
 - Bộ chọn `/model` hiện hiển thị nhãn dễ đọc cho con người (ví dụ: "Sonnet 4.6") thay vì ID mô hình thô
 - `/resume` hỗ trợ bí danh `/continue`
 - MCP prompts có sẵn dưới dạng các lệnh `/mcp__<server>__<prompt>` (xem [MCP Prompts dưới dạng Lệnh](#mcp-prompts-dưới-dạng-lệnh))
+- `/schedule`, các lời nhắc quyền và đề xuất cloud của `/loop` ghi "cloud scheduled task" thay vì "routine" hay "cloud schedule"; `/routines` vẫn hoạt động (v2.1.332)
+- `/model` có thêm ô tìm kiếm khi danh sách có hơn 25 mô hình, khớp theo tên và ID mô hình; nhấn ↓ để dùng `s` và các phím số (v2.1.334)
+- `/desktop` và `claude --desktop` hoạt động trên máy tính Windows Arm64 (v2.1.334) và trên desktop Linux (v2.1.335)
+- Tab hoàn thành đối số của `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` và `/color`; trong các lệnh này và trong menu `/plugin` và `/config`, Enter chạy nội dung bạn đã gõ trừ khi bạn dùng phím mũi tên để chọn một hàng (v2.1.335)
+- `/mcp enable` và `/mcp disable` khi không có tên server sẽ mở màn hình MCP trong terminal; gõ `all` để thay đổi mọi server (v2.1.335)
 
 ## Lệnh Tùy Chỉnh (Hiện Là Skills)
 

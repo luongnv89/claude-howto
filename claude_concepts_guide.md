@@ -1109,7 +1109,7 @@ Hooks are event-driven shell commands that execute automatically in response to 
 
 ### Hook Events
 
-Claude Code supports **33 hook events** across five hook types (command, http, mcp_tool, prompt, agent):
+Claude Code supports **35 hook events** across five hook types (command, http, mcp_tool, prompt, agent):
 
 | Hook Event | Trigger | Use Cases |
 |------------|---------|-----------|
@@ -1118,6 +1118,7 @@ Claude Code supports **33 hook events** across five hook types (command, http, m
 | **InstructionsLoaded** | CLAUDE.md or rules file loaded | Validation, transformation, augmentation |
 | **UserPromptSubmit** | User submits prompt | Input validation, prompt filtering |
 | **UserPromptExpansion** | Typed slash command (skill, custom command, MCP prompt) expands into a prompt; can block it | Block or log direct `/command` use, add per-skill context |
+| **PreSkillShellCommand** | Before a skill's or command's injected shell command runs as it loads (v2.1.332) | Log or block a skill's inline shell commands |
 | **PreToolUse** | Before any tool runs | Validation, approval gates, logging |
 | **PermissionRequest** | Permission dialog shown | Auto-approve/deny flows |
 | **PermissionDenied** | Auto mode denies a tool call (never on manual denials) | Logging, analytics, policy enforcement |
@@ -1130,6 +1131,7 @@ Claude Code supports **33 hook events** across five hook types (command, http, m
 | **SubagentStop** | Subagent finishes | Result validation, logging |
 | **Stop** | Claude finishes responding | Summary generation, cleanup tasks |
 | **StopFailure** | API error ends turn | Error recovery, logging |
+| **Interrupt** | An interrupt, such as `Esc`, ends the main conversation's turn (v2.1.335) | Log or clean up after an interrupted turn |
 | **TeammateIdle** | Agent team teammate idle | Work distribution, coordination |
 | **TaskCompleted** | Task marked complete. Only fires when the todo tools are enabled — available by default only on Claude 3.x models, Opus 4 through 4.7, Sonnet 4 through 4.6, and Haiku 4.5; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` restores them (v2.1.233) | Post-task processing |
 | **TaskCreated** | Task created via TaskCreate. Only fires when the todo tools are enabled — available by default only on Claude 3.x models, Opus 4 through 4.7, Sonnet 4 through 4.6, and Haiku 4.5; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` restores them (v2.1.233) | Task tracking, logging |

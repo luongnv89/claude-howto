@@ -145,7 +145,7 @@ Show concrete examples of using this Skill.
 ### 권장 필드
 
 -   **description** (권장): 스킬이 무엇을 하는지 그리고 언제 사용해야 하는지. 생략하면 Claude Code는 마크다운 본문의 비어 있지 않은 첫 줄을 사용합니다. `description`과 `when_to_use`를 합친 텍스트는 스킬 목록에서 **1,536자**에서 잘립니다(`skillListingMaxDescChars`로 설정 가능). Claude는 이 내용을 기준으로 스킬 활성화 여부를 결정합니다.
--   **name** (선택): 기본값은 스킬의 **디렉터리 이름**입니다. 지정하면 표시 이름이 됩니다. 소문자, 숫자, 하이픈만 사용(최대 64자)하는 것이 권장되는 이식성 있는 형식입니다(claude.ai 및 Skills API에서는 필수). Claude Code 자체(v2.1.299+)는 이름에 숨겨진 문자, 방향을 바꾸는 문자, 공백처럼 보이는 문자, `<` 또는 `>`가 포함되거나 256자를 넘는 스킬이나 명령어를 이름을 바꿀 때까지 건너뜁니다. Claude Code에서 `anthropic-skills`와 `synced`는 예약어이므로 플러그인 밖에서는 로드되지 않습니다. "anthropic"이나 "claude"를 금지하는 더 엄격한 규칙은 claude.ai 또는 Skills API에 업로드하는 스킬에 적용됩니다. 플러그인 스킬의 경우 `name`은 명령어의 마지막 세그먼트도 결정합니다.
+-   **name** (선택): 기본값은 스킬의 **디렉터리 이름**입니다. 지정하면 표시 이름이 됩니다. 소문자, 숫자, 하이픈만 사용(최대 64자)하는 것이 권장되는 이식성 있는 형식입니다(claude.ai 및 Skills API에서는 필수). Claude Code 자체(v2.1.299+)는 이름에 숨겨진 문자, 방향을 바꾸는 문자, 공백처럼 보이는 문자, `<` 또는 `>`가 포함되거나 256자를 넘는 스킬이나 명령어를 이름을 바꿀 때까지 건너뜁니다. Claude Code에서 `anthropic-skills`와 `synced`는 예약어이므로 플러그인 밖에서는 로드되지 않습니다. computer use가 켜진 Mac에서는 `computer-use`도 예약어입니다(v2.1.332). 이 이름을 가진 자체 스킬이나 명령어는 더 이상 로드되지 않으며, 시작 시 알림이 이름을 바꾸라고 안내합니다. "anthropic"이나 "claude"를 금지하는 더 엄격한 규칙은 claude.ai 또는 Skills API에 업로드하는 스킬에 적용됩니다. 플러그인 스킬의 경우 `name`은 명령어의 마지막 세그먼트도 결정합니다.
 
 SKILL.md의 모든 프런트매터 필드는 선택 사항이며, 권장되는 필드는 `description` 하나뿐입니다.
 
@@ -178,7 +178,7 @@ paths: "src/api/**/*.ts"               # 스킬 활성화 시기를 제한하는
 
 | Field | Description |
 |-------|-------------|
-| `name` | 권장(이식성): 소문자, 숫자, 하이픈만 사용 (최대 64자). Claude Code에서 `anthropic-skills`와 `synced`는 예약어입니다. |
+| `name` | 권장(이식성): 소문자, 숫자, 하이픈만 사용 (최대 64자). Claude Code에서 `anthropic-skills`와 `synced`는 예약어이며, computer use가 켜진 Mac에서는 `computer-use`도 예약어입니다(v2.1.332). |
 | `description` | 스킬이 무엇을 하고 언제 사용해야 하는지. `description`과 `when_to_use`를 합친 텍스트는 스킬 목록에서 1,536자에서 잘립니다(`skillListingMaxDescChars`로 설정 가능). 자동 호출 매칭에 중요합니다. |
 | `when_to_use` | Claude가 스킬을 호출해야 하는 시점에 대한 추가 컨텍스트. 스킬 목록에서 `description` 뒤에 덧붙으며 1,536자 제한에 포함됩니다. |
 | `argument-hint` | `/` 자동 완성 메뉴에 표시되는 힌트 (예: `"[filename] [format]"`). |

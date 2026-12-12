@@ -20,9 +20,9 @@
 | **Skills** | 10 bundled | 5 | 15 | [03-skills/](03-skills/) |
 | **Plugins** | - | 3 | 3 | [07-plugins/](07-plugins/) |
 | **MCP Servers** | - | 4 | 4 | [05-mcp/](05-mcp/) |
-| **Hooks** | 33 sự kiện | 9 | 42 | [06-hooks/](06-hooks/) |
+| **Hooks** | 35 sự kiện | 9 | 44 | [06-hooks/](06-hooks/) |
 | **Bộ Nhớ** | 7 loại | 3 | 10 | [02-memory/](02-memory/) |
-| **Tổng** | **116** | **38** | **154** | |
+| **Tổng** | **118** | **38** | **156** | |
 
 ---
 
@@ -337,6 +337,7 @@ Tự động hóa dựa trên sự kiện thực thi shell commands trên các s
 | `InstructionsLoaded` | Hướng dẫn được tải | CLAUDE.md hoặc file rules được tải | Xử lý hướng dẫn tùy chỉnh |
 | `UserPromptSubmit` | Trước khi xử lý prompt | User gửi tin nhắn | Xác thực input |
 | `UserPromptExpansion` | Một slash command được gõ (skill, custom command, hoặc MCP prompt) mở rộng thành prompt | Sau `UserPromptSubmit`, trước khi prompt đã mở rộng đến Claude | Chặn dùng `/command` trực tiếp, thêm context theo skill, ghi log commands |
+| `PreSkillShellCommand` | Trước khi lệnh shell được tiêm của một skill hoặc command chạy lúc nó được tải (v2.1.332) | Một skill hoặc command có lệnh shell nội tuyến được tải | Ghi log hoặc chặn các lệnh được tiêm |
 | `PreToolUse` | Trước khi thực thi tool | Trước khi bất kỳ tool chạy | Xác thực, logging |
 | `PermissionRequest` | Dialog permission được hiển thị | Trước hành động nhạy cảm | Flows phê duyệt tùy chỉnh |
 | `PermissionDenied` | Người dùng từ chối yêu cầu quyền | Sau khi từ chối quyền | Ghi log, phân tích, thực thi chính sách |
@@ -349,6 +350,7 @@ Tự động hóa dựa trên sự kiện thực thi shell commands trên các s
 | `SubagentStop` | Subagent hoàn thành | Task subagent hoàn tất | Chuỗi hành động |
 | `Stop` | Claude hoàn thành phản hồi | Phản hồi hoàn tất | Dọn dẹp, báo cáo |
 | `StopFailure` | Lỗi API kết thúc turn | Lỗi API xảy ra | Phục hồi lỗi, logging |
+| `Interrupt` | Một lần ngắt, chẳng hạn `Esc`, kết thúc turn của cuộc hội thoại chính (v2.1.335) | Một người, một session khác, hoặc hệ thống dừng turn | Ghi log hoặc dọn dẹp sau một turn bị ngắt |
 | `TeammateIdle` | Agent teammate rảnh | Phối hợp agent team | Phân phối work |
 | `TaskCompleted` | Task được đánh dấu hoàn tất (chỉ phát ra khi bật todo tools — mặc định chỉ có trên Claude 3.x, Opus 4 đến 4.7, Sonnet 4 đến 4.6 và Haiku 4.5; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` khôi phục) | Task xong | Xử lý post-task |
 | `TaskCreated` | Task được tạo qua TaskCreate (chỉ phát ra khi bật todo tools — mặc định chỉ có trên Claude 3.x, Opus 4 đến 4.7, Sonnet 4 đến 4.6 và Haiku 4.5; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` khôi phục) | Task mới được tạo | Theo dõi task, logging |

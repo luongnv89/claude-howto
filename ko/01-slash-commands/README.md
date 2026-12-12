@@ -28,6 +28,7 @@
 
 | Command | 목적 |
 |---------|---------|
+| `/access` | claude.ai 계정이 참여 중인 검증 프로그램(예: Cyber Verification Program)의 읽기 전용 목록을 엽니다. Claude 구독이 필요합니다 |
 | `/add-dir <path>` | 작업 디렉터리 추가 |
 | `/advisor [model\|off]` | 어드바이저를 구성합니다. 대화형 대화 상자로 열리며, 데스크톱 앱, 원격 제어, 헤드리스(`-p` / Agent SDK) 세션에서는 텍스트 형식을 사용합니다 — 인자 없는 `/advisor`, `/advisor <model>`, 또는 `/advisor off` (v2.1.260+) |
 | `/agents` | 더 이상 작동하는 명령어가 아닙니다: 대화형 마법사는 v2.1.198에서 제거되었고, v2.1.281부터 `/agents`는 `/` 메뉴나 `/help`에 나타나지 않습니다 — 입력하면 마법사가 어디로 갔는지만 설명합니다. Claude에게 서브에이전트 생성·관리를 요청하거나 `.claude/agents/` 파일을 직접 편집하십시오 |
@@ -126,7 +127,7 @@
 | `/debug [description]` | 디버그 로깅 활성화 |
 | `/design [description]` | **디자인 캔버스**를 만듭니다 — 아티팩트로 게시되고 코드가 아닌 시각적으로 다듬는 다중 아트보드 비주얼 디자인(UI 목업, 화면 흐름, 랜딩 페이지, 포스터)입니다. 레이아웃 자체를 반복 개선하고 싶을 때 HTML을 직접 작성하는 대신 사용하십시오. v2.1.265+, 아티팩트를 사용할 수 있는 세션, Design 템플릿이 있는 계정이 필요하며, Bedrock, Vertex, Foundry, Claude Platform on AWS에서는 사용할 수 없습니다. 독립형 Claude Design(claude.ai/design)은 2026년 12월 14일까지 종료됩니다. `/design consent`와 `/design revoke`는 Claude Design에 대한 Claude의 접근 권한을 부여하거나 철회합니다. Claude가 `/design consent` 실행을 요청하면 프롬프트에 직접 입력하십시오. |
 | `/loop [interval] [prompt]` | 지정된 간격으로 프롬프트를 반복 실행합니다 |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | 현재 Diff 또는 전달한 PR 번호, 브랜치, 경로에서 정확성 버그를 검토합니다. `--fix`를 전달하면 발견 사항을 적용하고, `--comment`는 GitHub PR 인라인 댓글로 게시하며, `ultra`는 심층 클라우드 리뷰를 실행합니다. `github.com` PR 대상에 `ultra`를 사용할 때 `--post`는 발견 사항을 PR에 게시하도록 미리 선택합니다. 노력 수준을 지정하지 않으면 마지막으로 입력한 수준을 재사용합니다 (v2.1.223). 원래 v2.1.147에서 `/simplify`를 흡수했지만, v2.1.154에서 `/simplify`는 별도 명령어로 돌아왔습니다. `--max-findings <n>\|all`을 전달하면 일반적인 한도보다 많거나 적은 발견 사항을 보고하며, `--max-findings default`를 전달할 때까지 이 선택이 재사용됩니다 (v2.1.288). 대부분의 모델에서는 버그와 CLAUDE.md 위반 사항만 보고하고, 각 발견 사항을 Important, Pre-existing 또는 Nit으로 표시하며, 각 요약을 수정 제안으로 마무리합니다. 재사용, 단순화, 효율성 정리가 필요하면 `/simplify`를 실행하십시오 (v2.1.328, 변경 로그 기준) |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | 현재 Diff 또는 전달한 PR 번호, 브랜치, 경로에서 정확성 버그를 검토합니다. `--fix`를 전달하면 발견 사항을 적용하고, `--comment`는 GitHub PR 인라인 댓글로 게시하며, `ultra`는 심층 클라우드 리뷰를 실행합니다. `github.com` PR 대상에 `ultra`를 사용할 때 `--post`는 발견 사항을 PR에 게시하도록 미리 선택합니다. 노력 수준을 지정하지 않으면 마지막으로 입력한 수준을 재사용합니다 (v2.1.223). 원래 v2.1.147에서 `/simplify`를 흡수했지만, v2.1.154에서 `/simplify`는 별도 명령어로 돌아왔습니다. `--max-findings <n>\|all`을 전달하면 일반적인 한도보다 많거나 적은 발견 사항을 보고하며, `--max-findings default`를 전달할 때까지 이 선택이 재사용됩니다 (v2.1.288). 대부분의 모델에서는 버그와 CLAUDE.md 위반 사항만 보고하고, 각 발견 사항을 Important, Pre-existing 또는 Nit으로 표시하며, 각 요약을 수정 제안으로 마무리합니다. 재사용, 단순화, 효율성 정리가 필요하면 `/simplify`를 실행하십시오 (v2.1.328, 변경 로그 기준). 로컬 리뷰는 `origin` 원격의 기본 브랜치에 있는 루트 `REVIEW.md`를 마지막 fetch 시점 기준으로 따르며 (v2.1.333+), 커밋 범위를 지정하거나 대상을 지정하지 않으면 커밋된 변경 사항이 있는 대부분의 하위 디렉터리에서 기본 브랜치의 `REVIEW.md` 파일도 따릅니다 (v2.1.334+). |
 | `/simplify` | 정리 전용 검토(재사용 / 단순화 / 효율성 / 추상화 수준)를 실행하고 수정 사항을 적용합니다. 버그를 찾지 **않습니다** — 버그를 찾으려면 `/code-review`를 사용하십시오. 잠시 `/code-review --fix`의 별칭이었다가 (v2.1.152), v2.1.154에서 정리 전용이 되었습니다 |
 
 ### 지원 중단된 명령어
@@ -180,6 +181,11 @@
 - 사용자 정의 서브에이전트 생성을 제안하던 시작 팁과 `/powerup` 투어의 해당 안내가 제거되었습니다 (v2.1.232)
 - `/permissions`를 이제 Claude가 작업 중일 때도 열 수 있으며, 규칙 변경은 현재 턴의 나머지 부분에 적용됩니다 (v2.1.234)
 - `/add-dir <path>`를 이제 Claude가 작업 중일 때도 사용할 수 있습니다. `/add-dir`, `/autocompact`, `/theme`, `/help`, `/config`, `/advisor` 대화 상자는 **전체 화면 TUI에서** Claude가 응답을 마칠 때까지 대기하지 않고 턴 도중에 열립니다 (`/bug`는 v2.1.232부터 이미 즉시 열렸음) (v2.1.234)
+- `/schedule`, 권한 프롬프트, `/loop`의 클라우드 제안은 "routine"이나 "cloud schedule" 대신 "cloud scheduled task"라고 표시합니다. `/routines`는 여전히 작동합니다 (v2.1.332)
+- 목록에 모델이 25개를 넘으면 `/model`에 이름과 모델 ID로 찾는 검색 상자가 생깁니다. `s`와 숫자 키를 쓰려면 ↓를 누르세요 (v2.1.334)
+- `/desktop`과 `claude --desktop`이 Windows Arm64 컴퓨터 (v2.1.334)와 Linux 데스크톱 (v2.1.335)에서 작동합니다
+- Tab으로 `/model`, `/effort`, `/mcp`, `/advisor`, `/tui`, `/color`의 인수를 완성합니다. 이 명령어들과 `/plugin`, `/config` 메뉴에서는 화살표 키로 행을 선택하지 않는 한 Enter가 입력한 내용을 실행합니다 (v2.1.335)
+- 서버 이름 없이 `/mcp enable` 또는 `/mcp disable`을 실행하면 터미널에서 MCP 화면이 열립니다. `all`을 입력하면 모든 서버를 변경합니다 (v2.1.335)
 
 ### `/goal` — 세션 수준 완료 조건
 
@@ -658,8 +664,8 @@ Deploy the application to production:
 
 ---
 
-**최종 업데이트**: 2026년 11월 21일
-**Claude Code 버전**: 2.1.330
+**최종 업데이트**: 2026년 12월 12일
+**Claude Code 버전**: 2.1.335
 **출처**:
 - https://code.claude.com/docs/en/output-styles
 - https://code.claude.com/docs/en/skills
@@ -702,6 +708,7 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/code-review-local
 - https://code.claude.com/docs/en/changelog#2-1-328
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *[Claude How To](../) 가이드 시리즈의 일부입니다*

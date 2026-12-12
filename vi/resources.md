@@ -240,7 +240,7 @@ Các bước này capture các core recommendations cho smooth workflows với C
 | **Extended Thinking** | Deep reasoning toggle qua `Alt+T`/`Option+T`; Opus 4.7+, Sonnet 5+, Haiku 5.5 và Fable luôn dùng adaptive reasoning, nên ngân sách cố định `MAX_THINKING_TOKENS` không áp dụng (điều chỉnh độ sâu bằng `/effort`) | [Advanced Features](09-advanced-features/) |
 | **Permission Modes** | Fine-grained control: default, acceptEdits, plan, auto, dontAsk, bypassPermissions | [Advanced Features](09-advanced-features/) |
 | **7-Tier Memory** | Managed Policy, Project, Project Rules, User, User Rules, Local, Auto Memory | [Memory Guide](02-memory/) |
-| **Hook Events** | 33 events: PreToolUse, PostToolUse, PostToolUseFailure, Stop, StopFailure, SubagentStart, SubagentStop, Notification, Elicitation, và nhiều hơn | [Hooks Guide](06-hooks/) |
+| **Hook Events** | 35 events: PreToolUse, PostToolUse, PostToolUseFailure, Stop, StopFailure, SubagentStart, SubagentStop, Notification, Elicitation, và nhiều hơn | [Hooks Guide](06-hooks/) |
 | **Agent Teams** | Phối hợp nhiều agents làm việc cùng nhau trên các complex tasks | [Subagents Guide](04-subagents/) |
 | **Scheduled Tasks** | Thiết lập recurring tasks với `/loop` và cron tools | [Advanced Features](09-advanced-features/) |
 | **Chrome Integration** | Browser automation trong Chrome của bạn qua tiện ích Claude in Chrome | [Advanced Features](09-advanced-features/) |

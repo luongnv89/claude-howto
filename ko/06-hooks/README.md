@@ -64,7 +64,7 @@
 | `timeout` | 선택 사항인 타임아웃(초). 기본값: command/http/mcp_tool은 600, prompt는 30, agent는 60입니다. | `30` |
 | `once` | `true`이면 첫 번째 실행이 성공한 뒤 훅이 제거됩니다(실패/차단/타임아웃된 실행에서는 유지). 스킬 프런트매터에서만 동작하며 설정과 에이전트 프런트매터에서는 무시됩니다 | `true` |
 | `async` | `true`이면 차단하지 않고 백그라운드에서 실행합니다 | `true` |
-| `asyncRewake` | `true`이면 백그라운드에서 실행하고 종료 코드 2일 때 Claude를 깨웁니다. `async`를 포함합니다. | `true` |
+| `asyncRewake` | `true`이면 백그라운드에서 실행하고 종료 코드 2일 때 Claude를 깨웁니다. `async`를 포함합니다. v2.1.333부터 깨우기는 연속 8번 후에 멈추며, `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`으로 이 한도를 바꿀 수 있습니다(changelog). | `true` |
 | `shell` | `"bash"` 또는 `"powershell"`을 받습니다. 기본값은 `"bash"`이며, Git Bash가 설치되지 않은 Windows에서는 `"powershell"`입니다. PowerShell 훅의 종료 코드 2는 v2.1.309부터만 차단하므로, PowerShell 가드 훅에 의존하기 전에 업그레이드하십시오. | `"bash"` |
 | `statusMessage` | 훅이 실행되는 동안 표시할 사용자 정의 스피너 메시지 | `"Formatting…"` |
 | `onFailure` | command, HTTP 또는 `mcp_tool` 훅이 실패했을 때(시작 불가, 타임아웃, 예상하지 못한 종료 코드) 동작을 어떻게 처리할지 지정합니다: `"continue"`(기본값) 또는 `"block"`(v2.1.295+; `mcp_tool` 훅에서는 v2.1.328+) | `"block"` |
@@ -255,7 +255,7 @@ LLM이 프롬프트를 평가하고 구조화된 결정을 반환합니다(자�
 
 ## 훅 이벤트
 
-Claude Code는 **33가지 훅 이벤트**를 지원합니다.
+Claude Code는 **35가지 훅 이벤트**를 지원합니다.
 
 | 이벤트 | 실행 시점 | 매처 입력 | 차단 가능 | 일반적인 용도 |
 |-------|---------------|---------------|-----------|------------|
@@ -264,6 +264,7 @@ Claude Code는 **33가지 훅 이벤트**를 지원합니다.
 | **InstructionsLoaded** | CLAUDE.md 또는 규칙 파일이 로드된 후 | 로드 이유(`session_start`/`nested_traversal`/`path_glob_match`/`include`/`compact`) | 아니요 | 감사/관측성 로깅 |
 | **UserPromptSubmit** | 사용자가 프롬프트를 제출할 때 | (없음) | 예 | 프롬프트 검증 |
 | **UserPromptExpansion** | 사용자가 입력한 슬래시 명령어나 MCP 프롬프트가 프롬프트로 확장될 때 | 명령어 이름 | 예 | 확장된 프롬프트 변환 또는 검사 |
+| **PreSkillShellCommand** | 스킬이나 명령어가 로드될 때 주입된 셸 명령이 실행되기 전(v2.1.332) | 이를 실행하는 도구(`Bash`/`PowerShell`) | 예(차단만) | 스킬의 인라인 셸 명령 기록 또는 차단 |
 | **PreToolUse** | 도구 실행 전 | 도구 이름 | 예(allow/deny/ask/defer) | 입력 검증, 수정 |
 | **PermissionRequest** | 권한 대화상자가 표시될 때 | 도구 이름 | 예 | 자동 승인/거부 |
 | **PermissionDenied** | auto 모드가 도구 호출을 거부할 때 | 도구 이름 | 아니요 | 로깅, 분석, 정책 적용 |
@@ -276,6 +277,7 @@ Claude Code는 **33가지 훅 이벤트**를 지원합니다.
 | **SubagentStop** | 서브에이전트가 끝날 때 | 에이전트 유형 이름 | 예 | 서브에이전트 검증 |
 | **Stop** | Claude가 응답을 마칠 때 | (없음) | 예 | 작업 완료 확인 |
 | **StopFailure** | API 오류로 턴이 끝날 때 | 오류 유형(`rate_limit`, `overloaded`, `server_error`, …) | 아니요 | 오류 복구, 로깅 |
+| **Interrupt** | `Esc` 같은 인터럽트로 주 대화의 턴이 끝날 때(v2.1.335) | 인터럽트 출처(`user`/`session`/`system`) | 아니요 | 인터럽트된 턴 이후 기록 또는 정리 |
 | **TeammateIdle** | 에이전트 팀의 팀원이 유휴 상태일 때 | (없음) | 예 | 팀원 조율 |
 | **TaskCompleted** | 작업이 완료로 표시될 때 | (없음) | 예 | 작업 후 동작 |
 | **TaskCreated** | TaskCreate로 작업이 생성될 때 | (없음) | 예 | 작업 추적, 로깅 |
@@ -294,6 +296,8 @@ Claude Code는 **33가지 훅 이벤트**를 지원합니다.
 | **SessionEnd** | 세션이 종료될 때 | 종료 이유(`clear`/`resume`/`logout`/`prompt_input_exit`/`other`) | 아니요 | 정리, 최종 로깅 |
 
 `PreModelSwitch`와 `PostModelSwitch`는 v2.1.251 이상이 필요합니다. 두 이벤트 모두 `from_model`과 `to_model`을 받으며, 매처는 `to_model`에서 도출한 정식 이름(예: `claude-opus-5`, `.*opus.*`)을 기준으로 평가됩니다. 이 이벤트들의 `command`, `http`, `mcp_tool` 기본 타임아웃은 30초로 낮아집니다.
+
+`PreSkillShellCommand`(v2.1.332 이상)는 스킬이나 명령어가 로드될 때 실행하는 각 [주입된 셸 명령](https://code.claude.com/docs/en/skills#inject-dynamic-context) 전에 실행되며, 이런 명령에는 `PreToolUse`가 실행되지 않습니다. 이 훅은 차단만 할 수 있습니다. 종료 코드 2 또는 `permissionDecision: "deny"`는 해당 명령을 건너뛰고, 스킬은 그 출력 없이 로드됩니다. 이전 버전은 이 훅을 호출하지 않고 주입된 명령을 실행하며, v2.1.331 이하에서는 설정 파일에 이 훅이 지정되어 있으면 시작할 때 경고 대화상자가 열립니다. `Interrupt`(v2.1.335 이상)는 인터럽트로 주 대화의 턴이 끝날 때 실행되며, 입력에는 `source`(`user`, `session`, `system` 중 하나이며 매처가 이 값으로 필터링함)와 `reason`(`stop`, `permission_denied`, `rewind`, `other` 중 하나)이 포함됩니다. Claude Code는 `terminalSequence`를 제외하고 이 훅의 출력과 종료 코드를 무시하며, Claude Code가 종료되는 중이거나 `Ctrl+Enter`로 대기 중인 메시지를 보낼 때는 이 훅이 실행되지 않습니다.
 
 > **`TaskCreated`와 `TaskCompleted`는 todo 도구가 활성화되어 있어야 합니다(v2.1.233).** 이 두
 > 이벤트는 todo/작업 추적 도구(`TaskCreate`/`Get`/`Update`/`List`,

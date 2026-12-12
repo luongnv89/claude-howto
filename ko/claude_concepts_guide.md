@@ -1113,7 +1113,7 @@ graph TD
 
 ### 훅 이벤트
 
-Claude Code는 다섯 가지 훅 타입(command, http, mcp_tool, prompt, agent)에 걸쳐 **33개의 훅 이벤트**를 지원합니다.
+Claude Code는 다섯 가지 훅 타입(command, http, mcp_tool, prompt, agent)에 걸쳐 **35개의 훅 이벤트**를 지원합니다.
 
 | 훅 이벤트 | 트리거 | 사용 사례 |
 |------------|---------|-----------|
@@ -1122,6 +1122,7 @@ Claude Code는 다섯 가지 훅 타입(command, http, mcp_tool, prompt, agent)�
 | **InstructionsLoaded** | CLAUDE.md 또는 규칙 파일 로드 | 검증, 변환, 보강 |
 | **UserPromptSubmit** | 사용자가 프롬프트 제출 | 입력 검증, 프롬프트 필터링 |
 | **UserPromptExpansion** | 입력한 슬래시 명령어(스킬, 사용자 정의 명령어, MCP 프롬프트)가 프롬프트로 확장될 때. 확장을 차단할 수 있음 | 직접 `/command` 사용 차단 또는 기록, 스킬별 컨텍스트 추가 |
+| **PreSkillShellCommand** | 스킬이나 명령어가 로드될 때 주입된 셸 명령이 실행되기 전(v2.1.332) | 스킬의 인라인 셸 명령 로깅 또는 차단 |
 | **PreToolUse** | 도구 실행 전 | 검증, 승인 게이트, 로깅 |
 | **PermissionRequest** | 권한 대화 상자 표시 | 자동 승인/거부 흐름 |
 | **PermissionDenied** | 자동 모드가 도구 호출을 거부(수동 거부 시에는 실행되지 않음) | 로깅, 분석, 정책 적용 |
@@ -1134,6 +1135,7 @@ Claude Code는 다섯 가지 훅 타입(command, http, mcp_tool, prompt, agent)�
 | **SubagentStop** | 서브에이전트 종료 | 결과 검증, 로깅 |
 | **Stop** | Claude가 응답 완료 | 요약 생성, 정리 작업 |
 | **StopFailure** | API 오류로 턴 종료 | 오류 복구, 로깅 |
+| **Interrupt** | `Esc` 같은 인터럽트로 주 대화의 턴이 끝남(v2.1.335) | 중단된 턴 이후 로깅 또는 정리 |
 | **TeammateIdle** | 에이전트 팀의 팀원이 유휴 상태 | 작업 분배, 조율 |
 | **TaskCompleted** | 작업이 완료로 표시됨. todo 도구가 활성화된 경우에만 실행되며, todo 도구는 Claude 3.x 모델, Opus 4~4.7, Sonnet 4~4.6, Haiku 4.5에서만 기본 제공됩니다. `CLAUDE_CODE_ENABLE_TODO_TOOLS=1`로 다시 켤 수 있습니다(v2.1.233) | 작업 후 처리 |
 | **TaskCreated** | TaskCreate로 작업 생성. todo 도구가 활성화된 경우에만 실행되며, todo 도구는 Claude 3.x 모델, Opus 4~4.7, Sonnet 4~4.6, Haiku 4.5에서만 기본 제공됩니다. `CLAUDE_CODE_ENABLE_TODO_TOOLS=1`로 다시 켤 수 있습니다(v2.1.233) | 작업 추적, 로깅 |

@@ -20,9 +20,9 @@
 | **Skills** | 10 个内置 | 6 | 16 | [03-skills/README.md](03-skills/README.md) |
 | **Plugins** | - | 3 | 3 | [07-plugins/README.md](07-plugins/README.md) |
 | **MCP Servers** | - | 0 | 0 | [05-mcp/README.md](05-mcp/README.md) |
-| **Hooks** | 33 个事件 | 0 | 33 | [06-hooks/README.md](06-hooks/README.md) |
+| **Hooks** | 35 个事件 | 0 | 35 | [06-hooks/README.md](06-hooks/README.md) |
 | **Memory** | 7 种类型 | 3 | 10 | [02-memory/README.md](02-memory/README.md) |
-| **总计** | **116** | **28** | **144** | |
+| **总计** | **118** | **28** | **146** | |
 
 ---
 
@@ -341,6 +341,7 @@ export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontex
 | `InstructionsLoaded` | 指令已加载 | `CLAUDE.md` 或规则文件加载 | 自定义指令处理 |
 | `UserPromptSubmit` | 提示词提交前 | 用户发送消息 | 输入校验 |
 | `UserPromptExpansion` | 输入的斜杠命令（skill、自定义命令或 MCP prompt）展开为提示词 | `UserPromptSubmit` 之后、展开后的提示词到达 Claude 之前 | 阻止直接使用 `/command`、添加按 skill 的上下文、记录命令 |
+| `PreSkillShellCommand` | skill 或命令加载时，其注入的 shell 命令运行之前（v2.1.332） | 带内联 shell 命令的 skill 或命令加载时 | 记录或阻止注入的命令 |
 | `PreToolUse` | 工具执行前 | 任意工具运行之前 | 校验、日志 |
 | `PermissionRequest` | 显示权限对话框 | 敏感操作前 | 自定义审批流程 |
 | `PermissionDenied` | 用户拒绝权限请求 | 权限被拒绝后 | 日志、分析、策略执行 |
@@ -353,6 +354,7 @@ export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontex
 | `SubagentStop` | subagent 完成 | subagent 任务结束 | 链式动作 |
 | `Stop` | Claude 完成响应 | 响应完成 | 清理、汇报 |
 | `StopFailure` | API 错误导致结束 | API 错误发生 | 错误恢复、日志 |
+| `Interrupt` | 中断（例如 `Esc`）结束主会话的回合（v2.1.335） | 有人、另一个会话或系统停止该回合 | 回合被中断后记录日志或清理 |
 | `TeammateIdle` | 队友 agent 空闲 | agent team 协调 | 分配工作 |
 | `TaskCompleted` | 任务标记完成（仅在启用 todo 工具时触发 —— 默认仅在 Claude 3.x、Opus 4 至 4.7、Sonnet 4 至 4.6、Haiku 4.5 上可用；`CLAUDE_CODE_ENABLE_TODO_TOOLS=1` 可恢复） | 任务完成 | 任务后处理 |
 | `TaskCreated` | 通过 TaskCreate 创建任务（仅在启用 todo 工具时触发 —— 默认仅在 Claude 3.x、Opus 4 至 4.7、Sonnet 4 至 4.6、Haiku 4.5 上可用；`CLAUDE_CODE_ENABLE_TODO_TOOLS=1` 可恢复） | 新任务创建 | 任务追踪、日志 |

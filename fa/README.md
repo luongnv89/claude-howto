@@ -483,9 +483,9 @@ chmod +x ~/.claude/hooks/*.sh
 
 **انواع هوک** (۵): `command`، `http`، `prompt`، `mcp_tool`، `agent` — نحوه اجرای هوک.
 
-**رویدادهای هوک** (۳۳ مورد، در ۴ دسته) — زمان اجرا:
-- **هوک‌های ابزار**: `PreToolUse`، `PostToolUse`، `PostToolUseFailure`، `PostToolBatch`، `PermissionRequest`، `PermissionDenied`
-- **هوک‌های جلسه**: `SessionStart`، `Setup`، `SessionEnd`، `Stop`، `StopFailure`، `SubagentStart`، `SubagentStop`
+**رویدادهای هوک** (۳۵ مورد، در ۴ دسته) — زمان اجرا:
+- **هوک‌های ابزار**: `PreToolUse`، `PostToolUse`، `PostToolUseFailure`، `PostToolBatch`، `PermissionRequest`، `PermissionDenied`، `PreSkillShellCommand`
+- **هوک‌های جلسه**: `SessionStart`، `Setup`، `SessionEnd`، `Stop`، `StopFailure`، `Interrupt`، `SubagentStart`، `SubagentStop`
 - **هوک‌های وظیفه**: `UserPromptSubmit`، `UserPromptExpansion`، `MessageDisplay`، `TaskCompleted`، `TaskCreated`، `TeammateIdle` — `TaskCompleted` و `TaskCreated` فقط وقتی ابزارهای todo فعال باشند فعال می‌شوند، که به‌طور پیش‌فرض فقط روی مدل‌های Claude 3.x، Opus 4 تا 4.7، Sonnet 4 تا 4.6 و Haiku 4.5 در دسترس است (`CLAUDE_CODE_ENABLE_TODO_TOOLS=1` آن‌ها را بازمی‌گرداند)
 - **هوک‌های چرخه حیات**: `ConfigChange`، `CwdChanged`، `DirectoryAdded`، `FileChanged`، `PreCompact`، `PostCompact`، `PreModelSwitch`، `PostModelSwitch`، `WorktreeCreate`، `WorktreeRemove`، `Notification`، `InstructionsLoaded`، `Elicitation`، `ElicitationResult`
 

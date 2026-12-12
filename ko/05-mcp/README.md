@@ -226,6 +226,12 @@ Claude.ai 계정에서 구성된 MCP 서버는 Claude Code에서 자동으로 �
 
 Claude.ai MCP 커넥터는 `--print` 모드에서도 사용할 수 있습니다 (v2.1.83 이상). 이를 통해 비대화형 및 스크립트 기반 사용이 가능합니다.
 
+터미널에서 원격 MCP 서버를 claude.ai 계정에 커넥터로 추가하려면, 직접 정한 이름과 서버의 `https://` 주소를 지정해 `claude mcp add --web`을 실행하세요. 이 명령에는 유료 플랜의 claude.ai 로그인과 기능 플래그 가져오기가 필요하므로 서드파티 제공자에서는 사용할 수 없습니다. 커넥터는 claude.ai 계정에 저장되므로 Claude Code 구성은 바뀌지 않습니다. Claude Code는 보통 브라우저에서 claude.ai를 열어 마무리하며, SSH를 통해 접속한 경우에는 Claude Code가 출력하는 링크로 직접 이동합니다. 대신 서버를 Claude Code 구성에 추가하려면 `claude mcp add --transport http`를 사용하세요.
+
+```bash
+claude mcp add --web notion https://mcp.notion.com/mcp
+```
+
 > **시작 참고 사항 (v2.1.117 이상):** 로컬 및 claude.ai MCP 서버가 모두 구성된 경우 동시 연결이 기본값입니다 (이전에는 순차적). 이는 여러 서버를 사용할 때 시작 대기 시간을 줄여줍니다.
 
 Claude Code에서 Claude.ai MCP 서버를 비활성화하려면 `ENABLE_CLAUDEAI_MCP_SERVERS` 환경 변수를 `false`로 설정하세요.
@@ -262,6 +268,7 @@ sequenceDiagram
 
 - **v2.1.121부터**, MCP는 일시적인 오류 발생 시 초기 연결을 최대 3번 재시도합니다.
 - **v2.1.128부터**, `/mcp`는 연결된 각 서버의 **도구 개수**를 표시하고 **0개 도구**를 보고하는 서버를 시각적으로 표시하여 잘못 구성된 서버를 한눈에 알아볼 수 있도록 합니다.
+- `/mcp reconnect`, `/mcp enable`, `/mcp disable`은 서버 이름이나 `all`을 받아 패널을 열지 않고 연결 상태를 바꿉니다. **v2.1.335부터**, 서버 이름 없이 `/mcp enable` 또는 `/mcp disable`을 실행하면 터미널에 MCP 화면이 열리며, 거기서 `all`을 입력하면 모든 서버를 바꿉니다.
 
 ## MCP 도구 검색
 
@@ -936,7 +943,11 @@ export CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=300000
 
 ### MCP 작업 (공개 베타, v2.1.304 이상)
 
-MCP tasks 확장을 지원하는 서버는 긴 작업을 직접 실행할 수 있습니다. 서버가 작업을 수락하는 즉시 Claude의 도구 호출이 반환되고, 하단에 `1 MCP task` 같은 개수가 표시되며, 작업이 끝나면 Claude가 결과를 받습니다. `/tasks`에서 `x`로 작업을 중지할 수 있습니다. 원격 서버의 작업은 종료한 뒤에도 계속 실행되며, 같은 세션을 재개하면 다시 추적할 수 있습니다. 작업을 사용하려면 프로토콜 리비전 2026-07-28, 기능 플래그 가져오기(따라서 Bedrock, Vertex, Foundry 또는 텔레메트리를 끈 환경은 불가), 그리고 터미널 CLI, Agent SDK 또는 GitHub Actions 세션이 필요합니다. 비대화형 실행에서는 Agent SDK 또는 `claude -p --input-format stream-json`에서만 사용할 수 있으며, 둘 다 `CLAUDE_AUTO_BACKGROUND_TASKS=1`이 필요합니다(일반 `claude -p "<prompt>"`에서는 사용할 수 없음). VS Code와 데스크톱 앱에서는 사용할 수 없으며, 서브에이전트의 호출은 작업이 되지 않습니다. Claude가 작업 결과를 기다리게 하려면 `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1`을 설정하십시오(모든 MCP 호출을 기다리게 하려면 `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0`).
+MCP tasks 확장을 지원하는 서버는 긴 작업을 직접 실행할 수 있습니다. 서버가 작업을 수락하는 즉시 Claude의 도구 호출이 반환되고, 하단에 `1 MCP task` 같은 개수가 표시되며, 작업이 끝나면 Claude가 결과를 받습니다. `/tasks`에서 `x`로 작업을 중지할 수 있습니다. 원격 서버의 작업은 종료한 뒤에도 계속 실행되며, 같은 세션을 재개하면 다시 추적할 수 있습니다. 작업을 사용하려면 프로토콜 리비전 2026-07-28과 터미널 CLI, Agent SDK 또는 GitHub Actions 세션이 필요하며, 기능 플래그 가져오기가 꺼져 있으면(예: Bedrock 또는 텔레메트리를 끈 환경) 대화형 터미널 세션에서만 사용할 수 있습니다. 비대화형 실행에서는 Agent SDK 또는 `claude -p --input-format stream-json`에서만 사용할 수 있으며, 둘 다 `CLAUDE_AUTO_BACKGROUND_TASKS=1`이 필요합니다(일반 `claude -p "<prompt>"`에서는 사용할 수 없음). v2.1.331부터는 기능 플래그를 가져오는 VS Code 세션과 로컬 데스크톱 앱 세션에서도 사용할 수 있으며, 기능 플래그를 가져오는 대화형 터미널 세션에서 주 대화가 시작한 포크가 아닌 서브에이전트의 호출도 작업이 될 수 있습니다. 단, 서버가 서브에이전트 자체 파일에 정의된 경우는 예외입니다. Claude가 작업 결과를 기다리게 하려면 `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1`을 설정하십시오(모든 MCP 호출을 기다리게 하려면 `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0`).
+
+## MCP 서버의 스킬 (공개 베타)
+
+MCP 서버는 claude.ai 커넥터든, 직접 추가한 서버든, 플러그인의 서버든 도구와 함께 [스킬](../03-skills/README.md)을 제공할 수 있습니다. `/`를 입력하거나 `/skills`를 실행하면 찾을 수 있습니다. 스킬 이름은 `<server>:<skill>`이므로 `docs`라는 서버의 `pdf` 스킬은 `/docs:pdf report.pdf`로 실행하며, 커넥터 서버와 플러그인 서버는 `claude_ai_Docs:pdf`처럼 접두사를 붙입니다. 자동 모드에서는 분류기가 권한 프롬프트 없이 Claude가 MCP 스킬을 로드할지 결정하고, Manual 또는 `acceptEdits` 모드에서는 권한 프롬프트가 표시되며 여기서 **Allow this version**을 선택하면 서버가 스킬을 변경할 때까지 프롬프트를 건너뜁니다. `deny` 또는 `ask` 규칙에서 `Skill(mcp__docs__*)`는 `docs` 서버의 모든 스킬을, `Skill(docs:pdf)`는 스킬 하나를 대상으로 합니다.
 
 ## 코드 실행으로 컨텍스트 비대화 해결
 

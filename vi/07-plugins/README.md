@@ -58,7 +58,7 @@ sequenceDiagram
     Tools-->>Claude: Plugin installed ✅
 ```
 
-> **Không cần marketplace (v2.1.157+)**: Các plugin đặt trong thư mục `.claude/skills` giờ tự động được tải mà không cần marketplace. Tạo khung một plugin mới bằng `claude plugin init <name>`, lệnh này tạo plugin tại `~/.claude/skills/<name>/` (toàn cục cho người dùng) và tự tải nó ở phiên tiếp theo dưới tên `<name>@skills-dir`. Managed settings có thể chặn các plugin trong thư mục skills: `strictPluginOnlyCustomization` chặn chúng ngay cả khi allowlist có mục `{ "source": "skills-dir" }`, và một allowlist marketplace không có mục đó cũng chặn chúng. Một thư mục bị chặn sẽ không hiện plugin nào và cũng không báo lỗi trong `/plugin` hay `claude plugin list`.
+> **Không cần marketplace (v2.1.157+)**: Các plugin đặt trong thư mục `.claude/skills` giờ tự động được tải mà không cần marketplace. Tạo khung một plugin mới bằng `claude plugin init <name>`, lệnh này tạo plugin tại `~/.claude/skills/<name>/` (toàn cục cho người dùng) và tự tải nó ở phiên tiếp theo dưới tên `<name>@skills-dir`. Managed settings có thể chặn các plugin trong thư mục skills: `strictPluginOnlyCustomization` chặn chúng ngay cả khi allowlist có mục `{ "source": "skills-dir" }`, và một allowlist marketplace không có mục đó cũng chặn chúng. Một thư mục bị chặn sẽ không hiện plugin nào và cũng không báo lỗi trong `/plugin` hay `claude plugin list`. Từ v2.1.335, các phiên cloud cũng tải các plugin và mod trong `.claude/skills` của một repository; một hook vươn ra ngoài thư mục plugin của nó bằng `../` sẽ thất bại ở đó và có thể chặn các lệnh shell (lấy từ changelog).
 
 ## Các Loại Plugin & Phân Phối / Plugin Types & Distribution
 
@@ -96,6 +96,7 @@ Ngoài các trường định danh đó, manifest còn có thể chỉ cho Claud
 | `lspServers` | string \| array \| object | LSP servers cho code intelligence — đi đến định nghĩa, tìm tham chiếu, chẩn đoán. Thường là `"./.lsp.json"`. Xem [Cấu hình LSP server](#cấu-hình-lsp-server--lsp-server-configuration) |
 | `channels` | array | Khai báo channel để chèn tin nhắn (kiểu Telegram, Slack, Discord) |
 | `dependencies` | array | Các plugin khác mà plugin này cần, có thể kèm ràng buộc phiên bản semver |
+| `optionalDependencies` | array | Các plugin được cài cùng plugin liệt kê chúng và có thể được tắt hoặc gỡ cài đặt riêng lẻ (v2.1.331; lấy từ changelog, manifest reference chưa liệt kê field này) |
 | `engines` | object | `engines["claude-code"]` nêu khoảng phiên bản Claude Code mà plugin hỗ trợ. Claude Code không cài đặt, cập nhật hay tải một plugin nằm ngoài khoảng đó, và lệnh cài đặt và cập nhật chọn phiên bản plugin mới nhất phù hợp (v2.1.323; lấy từ changelog, manifest reference chưa liệt kê field này) |
 | `keywords` | array | Các tag khám phá dùng khi duyệt và tìm kiếm marketplace |
 | `metadata` | object | Object tự do cho dữ liệu riêng của bạn, ví dụ các trường entitlement hoặc catalog |
@@ -955,7 +956,7 @@ claude plugin eval --help     # Danh sách tùy chọn đầy đủ
 
 ### Output dạng máy đọc với `--json` / Machine-readable output with `--json` (v2.1.268+)
 
-`--json` được chấp nhận trên `install`, `uninstall`, `update`, `enable`, và `disable`, giúp việc quản lý plugin có thể viết script trong CI. Mỗi dòng của `claude plugin list --json` cũng mang `errorDetails` và `noteDetails`, nên một plugin bị lỗi tự giải thích mà không cần lệnh thứ hai. Từ v2.1.323, kết quả của `claude plugin install --json` còn mang `unsetOptionCount`: số tùy chọn `userConfig` chưa được đặt (lấy từ changelog; phần JSON result format của CLI reference chưa liệt kê field này). Với plugin có mục marketplace dùng nguồn `command`, kết quả còn mang `commandPrinted` (`true` khi cài đặt thành công và lệnh đã ghi ra stderr) và `commandFailed` (`true` khi lệnh thoát với lỗi, bị kết thúc bởi một signal, hoặc bị timeout), từ v2.1.330.
+`--json` được chấp nhận trên `install`, `uninstall`, `update`, `enable`, và `disable`, giúp việc quản lý plugin có thể viết script trong CI. Mỗi dòng của `claude plugin list --json` cũng mang `errorDetails` và `noteDetails`, nên một plugin bị lỗi tự giải thích mà không cần lệnh thứ hai. Từ v2.1.323, kết quả của `claude plugin install --json` còn mang `unsetOptionCount`: số tùy chọn `userConfig` chưa được đặt (lấy từ changelog; phần JSON result format của CLI reference chưa liệt kê field này). Với plugin có mục marketplace dùng nguồn `command`, kết quả còn mang `commandPrinted` (`true` khi cài đặt thành công và lệnh đã ghi ra stderr) và `commandFailed` (`true` khi lệnh thoát với lỗi, bị kết thúc bởi một signal, hoặc bị timeout), từ v2.1.330. Từ v2.1.335, một dòng của `claude plugin list --json` còn mang `requiredByOrganization: true` cho một plugin đồng bộ mà tổ chức của bạn yêu cầu.
 
 ```bash
 claude plugin install my-plugin@my-marketplace --json
@@ -1416,8 +1417,8 @@ Nếu `claude plugin list` hiển thị `Version: unknown` cho một plugin lấ
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 21 tháng 11 năm 2026
-**Phiên Bản Claude Code**: 2.1.330
+**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.335
 **Nguồn**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference

@@ -24,9 +24,9 @@
 | **Skills** | 기본 제공 20개 | 6 | 26 | [03-skills/](03-skills/) |
 | **Plugins** | - | 3 | 3 | [07-plugins/](07-plugins/) |
 | **MCP Servers** | - | 4 | 4 | [05-mcp/](05-mcp/) |
-| **Hooks** | 이벤트 33개 | 11 | 44 | [06-hooks/](06-hooks/) |
+| **Hooks** | 이벤트 35개 | 11 | 46 | [06-hooks/](06-hooks/) |
 | **Memory** | 유형 7개 | 3 | 10 | [02-memory/](02-memory/) |
-| **합계** | **126** | **44** | **170** | |
+| **합계** | **128** | **44** | **172** | |
 
 ---
 
@@ -373,6 +373,7 @@ Claude Code 이벤트 발생 시 셸 명령을 실행하는 이벤트 기반 자
 | `InstructionsLoaded` | 지침 로드 완료 | CLAUDE.md 또는 규칙 파일 로드 | 사용자 정의 지침 처리 |
 | `UserPromptSubmit` | 프롬프트 처리 전(v2.1.299부터는 스킬이나 사용자 정의 명령어가 확장되기 전에도) | 사용자가 메시지를 전송할 때 | 입력 검증 |
 | `UserPromptExpansion` | 입력한 슬래시 명령어(스킬, 사용자 정의 명령어, MCP 프롬프트)가 프롬프트로 확장됨 | `UserPromptSubmit` 이후, 확장된 프롬프트가 Claude에 전달되기 전 | `/command` 직접 사용 차단, 스킬별 컨텍스트 추가, 명령어 로깅 |
+| `PreSkillShellCommand` | 스킬이나 명령어가 로드될 때 주입된 셸 명령이 실행되기 전(v2.1.332) | 인라인 셸 명령이 있는 스킬이나 명령어가 로드될 때 | 주입된 명령 로깅 또는 차단 |
 | `PreToolUse` | 도구 실행 전 | 모든 도구 실행 전 | 검증, 로깅 |
 | `PermissionRequest` | 권한 요청 대화상자 표시 | 민감한 작업 전 | 사용자 정의 승인 절차 |
 | `PermissionDenied` | 사용자가 권한 요청을 거부 | 권한 거부 후 | 로깅, 분석, 정책 적용 |
@@ -385,6 +386,7 @@ Claude Code 이벤트 발생 시 셸 명령을 실행하는 이벤트 기반 자
 | `SubagentStop` | 서브에이전트 종료 | 서브에이전트 작업 완료 | 후속 작업 실행 |
 | `Stop` | Claude 응답 완료 | 응답 종료 | 정리 작업, 보고 |
 | `StopFailure` | API 오류로 턴 종료 | API 오류 발생 | 오류 복구, 로깅 |
+| `Interrupt` | `Esc` 같은 인터럽트로 주 대화의 턴이 끝남(v2.1.335) | 사람, 다른 세션 또는 시스템이 턴을 중지할 때 | 중단된 턴 이후 로깅 또는 정리 |
 | `TeammateIdle` | 팀원 에이전트 대기 상태 | 에이전트 팀 협업 중 | 작업 분배 |
 | `TaskCompleted` | 작업 완료 표시(todo 도구가 활성화된 경우에만 실행 — [Hooks](06-hooks/README.md#훅-이벤트) 참고) | 작업 완료 시 | 작업 후 처리 |
 | `TaskCreated` | TaskCreate를 통해 작업 생성(todo 도구가 활성화된 경우에만 실행 — [Hooks](06-hooks/README.md#훅-이벤트) 참고) | 새 작업 생성 시 | 작업 추적, 로깅 |
@@ -595,8 +597,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**최종 업데이트**: 2026년 11월 21일
-**Claude Code 버전**: 2.1.330
+**최종 업데이트**: 2026년 12월 12일
+**Claude Code 버전**: 2.1.335
 **출처**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md

@@ -46,7 +46,7 @@
 - **Розширене мислення**: Глибоке міркування для складних проблем
 - **Auto Mode**: Фоновий класифікатор безпеки перевіряє кожну дію перед виконанням
 - **Фонові завдання**: Виконання тривалих операцій без блокування розмови
-- **Code Mode** (експериментальний, за замовчуванням вимкнений): Claude пише JavaScript, який робить кілька викликів інструментів за один крок. Увімкніть його через `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` у вашій оболонці або користувацьких налаштуваннях (налаштування проєкту цього не можуть); потрібні v2.1.323+, інтерактивна сесія в терміналі, підписка Claude або акаунт Console (не шлюз і не хмарний провайдер), а також Opus 5.5, Sonnet 5.5, Haiku 5.5 чи Fable 5.2 — див. [Code Mode](https://code.claude.com/docs/en/code-mode)
+- **Code Mode** (експериментальний, за замовчуванням вимкнений): Claude пише JavaScript, який робить кілька викликів інструментів за один крок. Увімкніть його через `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` у вашій оболонці або користувацьких налаштуваннях (налаштування проєкту цього не можуть); потрібні v2.1.323+, інтерактивна сесія в терміналі, підписка Claude, акаунт Console або, з v2.1.331, хмарний провайдер, як-от Amazon Bedrock, Agent Platform від Google Cloud чи Microsoft Foundry (не шлюз), а також Opus 5.5, Sonnet 5.5, Haiku 5.5 чи Fable 5.2. З увімкненим трасуванням OpenTelemetry потрібна v2.1.333+, а деякі налаштування не дають йому запуститися, як-от `apiKeyHelper` за прямого зʼєднання з Anthropic — див. [Code Mode](https://code.claude.com/docs/en/code-mode)
 - **Режими дозволів**: Контроль дій Claude (`default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **Режим друку**: Неінтерактивний запуск Claude Code для автоматизації та CI/CD (`claude -p`)
 - **Управління сесіями**: Управління кількома робочими сесіями
@@ -1353,13 +1353,14 @@ claude --teleport
 
 ## Десктопний додаток
 
-Десктопний додаток Claude Code надає автономний додаток з візуальним переглядом diff, паралельними сесіями та інтегрованими конекторами. Доступний для macOS та Windows (плани Pro, Max, Ultra, Team та Enterprise).
+Десктопний додаток Claude Code надає автономний додаток з візуальним переглядом diff, паралельними сесіями та інтегрованими конекторами. Доступний для macOS та Windows, а також у бета-версії для Linux (плани Pro, Max, Ultra, Team та Enterprise).
 
 ### Встановлення
 
 Завантажте з [claude.ai](https://claude.ai) для вашої платформи:
 - **macOS**: Універсальна збірка (Apple Silicon та Intel)
 - **Windows**: Інсталятори для x64 та ARM64
+- **Linux** (бета): встановлення через apt; див. [Claude Desktop on Linux](https://code.claude.com/docs/en/desktop-linux)
 
 Дивіться [Desktop Quickstart](https://code.claude.com/docs/en/desktop-quickstart) для інструкцій з налаштування.
 
@@ -1370,6 +1371,8 @@ claude --teleport
 ```
 /desktop
 ```
+
+`/desktop`, а також `claude --desktop` з вашої оболонки, потребують підписки Claude і працюють на macOS, Windows та Linux поза WSL. Windows на Arm64 потребує v2.1.334+, а Linux — v2.1.335+ і графічного робочого столу; на Linux вони недоступні в Docker, через SSH або у фоновій сесії. Жодна з цих команд не працює з автентифікацією через API-ключ або в Amazon Bedrock, Agent Platform від Google Cloud чи Microsoft Foundry.
 
 ### Основні функції
 
@@ -1949,8 +1952,8 @@ claude --teammate-mode in-process
 - [Офіційна документація Agent Teams](https://code.claude.com/docs/en/agent-teams)
 
 ---
-**Останнє оновлення**: 21 листопада 2026
-**Версія Claude Code**: 2.1.330
+**Останнє оновлення**: 12 грудня 2026
+**Версія Claude Code**: 2.1.335
 **Джерела**:
 - https://code.claude.com/docs/en/desktop#run-a-session-in-its-own-worktree
 - https://code.claude.com/docs/en/settings-reference#worktree-sparsepaths
@@ -2000,4 +2003,8 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/changelog#2-1-327
 - https://code.claude.com/docs/en/scheduled-tasks#stop-a-loop
 - https://code.claude.com/docs/en/changelog#2-1-329
+- https://code.claude.com/docs/en/code-mode#requirements
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/desktop-linux
+- https://code.claude.com/docs/en/changelog
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

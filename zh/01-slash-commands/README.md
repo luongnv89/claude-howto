@@ -22,6 +22,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 
 | 命令 | 作用 |
 |---------|---------|
+| `/access` | 打开一个只读列表，列出你的 claude.ai 账号所在的验证计划，例如 Cyber Verification Program。需要 Claude 订阅 |
 | `/add-dir <path>` | 添加工作目录 |
 | `/agents` | 已不再是可用命令：交互式向导已在 v2.1.198 中移除，且从 v2.1.281 起 `/agents` 不再出现在 `/` 菜单或 `/help` 中 — 输入它只会说明向导的去向。请让 Claude 创建或管理 subagent，或直接编辑 `.claude/agents/` 中的文件 |
 | `/branch [name]` | 切换到当前对话的一个副本，原对话保持不变 |
@@ -116,6 +117,11 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 - `/model` 选择器现在显示人类可读标签，例如 “Sonnet 4.6”
 - `/resume` 支持 `/continue` 别名
 - MCP prompts 可作为 `/mcp__<server>__<prompt>` 命令使用，见 [MCP Prompts as Commands](#mcp-prompts-作为命令)
+- `/schedule`、权限提示和 `/loop` 的云端提议改用 “cloud scheduled task” 的说法，不再用 “routine” 或 “cloud schedule”；`/routines` 仍然可用（v2.1.332）
+- 当列表中的模型超过 25 个时，`/model` 会提供搜索框，可按名称和模型 ID 匹配；按 ↓ 即可使用 `s` 和数字键（v2.1.334）
+- `/desktop` 和 `claude --desktop` 可在 Windows Arm64 电脑（v2.1.334）和 Linux 桌面（v2.1.335）上使用
+- Tab 可补全 `/model`、`/effort`、`/mcp`、`/advisor`、`/tui` 和 `/color` 的参数；在这些命令以及 `/plugin` 和 `/config` 菜单中，除非你用方向键移到某一行，否则按 Enter 会运行你输入的内容（v2.1.335）
+- 不带 server 名称的 `/mcp enable` 和 `/mcp disable` 会在终端中打开 MCP 界面；输入 `all` 可更改所有 server（v2.1.335）
 
 ## 自定义命令（现已归入 Skills）
 

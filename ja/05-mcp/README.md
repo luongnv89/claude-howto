@@ -190,6 +190,12 @@ Claude.ai アカウントで設定された MCP サーバーは、Claude Code �
 
 Claude.ai MCP コネクタは `--print` モード（v2.1.83 以降）でも利用可能で、非対話・スクリプト実行を可能にする。
 
+ターミナルからリモート MCP サーバーをコネクタとして claude.ai アカウントに追加するには、任意の名前とサーバーの `https://` アドレスを指定して `claude mcp add --web` を実行する。有料プランでの claude.ai ログインとフィーチャーフラグの取得が必要なため、サードパーティプロバイダーでは利用できない。コネクタは claude.ai アカウント上に作られるので Claude Code の設定は変わらない。完了するために Claude Code は通常ブラウザで claude.ai を開き、SSH 経由の場合は Claude Code が表示するリンクにアクセスする。代わりにサーバーを Claude Code の設定に追加するには、`claude mcp add --transport http` を使う。
+
+```bash
+claude mcp add --web notion https://mcp.notion.com/mcp
+```
+
 > **起動時の注意（v2.1.117 以降）：** ローカルと claude.ai の MCP サーバーの両方が設定されている場合、並行接続がデフォルトとなる（以前は逐次接続）。複数サーバー使用時の起動レイテンシが削減される。
 
 Claude Code 内で Claude.ai MCP サーバーを無効化するには、`ENABLE_CLAUDEAI_MCP_SERVERS` 環境変数を `false` に設定する。

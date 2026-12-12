@@ -24,6 +24,7 @@ Built-in commands are shortcuts for common actions. There are **60+ built-in com
 
 | Command | Purpose |
 |---------|---------|
+| `/access` | Open a read-only list of the verification programs your claude.ai account is in, such as the Cyber Verification Program. Requires a Claude subscription |
 | `/add-dir <path>` | Add working directory |
 | `/advisor [model\|off]` | Configure the advisor. Opens as an interactive dialog; in the desktop app, Remote Control, and headless (`-p` / Agent SDK) sessions it takes a text form instead — bare `/advisor`, `/advisor <model>`, or `/advisor off` (v2.1.260+) |
 | `/agents` | No longer a working command: the interactive wizard was removed in v2.1.198, and since v2.1.281 `/agents` no longer appears in the `/` menu or `/help` — typing it only explains where the wizard went. Ask Claude to create or manage subagents, or edit `.claude/agents/` files directly |
@@ -123,7 +124,7 @@ These skills ship with Claude Code and are invoked like slash commands:
 | `/debug [description]` | Enable debug logging |
 | `/design [description]` | Create a **design canvas** — a multi-artboard visual design (UI mockups, screen flows, landing pages, posters) published as an artifact and refined visually rather than in code. Use it instead of hand-writing HTML when the layout is what you want to iterate on. Requires v2.1.265+, a session where artifacts are available, and an account with the Design template; not available on Bedrock, Vertex, Foundry, or Claude Platform on AWS. Standalone Claude Design (claude.ai/design) closes by December 14, 2026. `/design consent` and `/design revoke` grant or withdraw Claude's access to Claude Design; when Claude asks you to run `/design consent`, type it at the prompt yourself. |
 | `/loop [interval] [prompt]` | Run prompt repeatedly on interval |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Review the current diff — or a PR number, branch, or path you pass — for correctness bugs. Pass `--fix` to apply findings, `--comment` to post them as inline GitHub PR comments, or `ultra` to run a deep cloud review; with `ultra` on a `github.com` PR target, `--post` preselects posting the findings to the PR. With no effort level given, the review reuses the last level you typed (v2.1.223). Originally absorbed `/simplify` in v2.1.147, but `/simplify` returned as a distinct command in v2.1.154. Pass `--max-findings <n>\|all` to report more or fewer findings than the usual limit; the choice is reused until you pass `--max-findings default` (v2.1.288). On most models it reports only bugs and CLAUDE.md violations, marks each finding Important, Pre-existing or Nit, and ends each summary with a suggested fix; run `/simplify` for reuse, simplification and efficiency cleanups (v2.1.328, changelog) |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Review the current diff — or a PR number, branch, or path you pass — for correctness bugs. Pass `--fix` to apply findings, `--comment` to post them as inline GitHub PR comments, or `ultra` to run a deep cloud review; with `ultra` on a `github.com` PR target, `--post` preselects posting the findings to the PR. With no effort level given, the review reuses the last level you typed (v2.1.223). Originally absorbed `/simplify` in v2.1.147, but `/simplify` returned as a distinct command in v2.1.154. Pass `--max-findings <n>\|all` to report more or fewer findings than the usual limit; the choice is reused until you pass `--max-findings default` (v2.1.288). On most models it reports only bugs and CLAUDE.md violations, marks each finding Important, Pre-existing or Nit, and ends each summary with a suggested fix; run `/simplify` for reuse, simplification and efficiency cleanups (v2.1.328, changelog). Local reviews follow the root `REVIEW.md` from your `origin` remote's default branch, as of your last fetch (v2.1.333+), and, with a commit range or no target, the default branch's `REVIEW.md` files in most subdirectories with committed changes (v2.1.334+). |
 | `/simplify` | Run a cleanup-only review (reuse / simplification / efficiency / altitude) and apply the fixes; does **not** hunt for bugs — use `/code-review` for that. Briefly an alias of `/code-review --fix` (v2.1.152), it became cleanup-only in v2.1.154 |
 
 ### Deprecated Commands
@@ -177,6 +178,11 @@ These skills ship with Claude Code and are invoked like slash commands:
 - The startup tip suggesting you create custom subagents, and the matching nudge in the `/powerup` tour, were removed (v2.1.232)
 - `/permissions` can now be opened while Claude is working — rule changes apply to the rest of the current turn (v2.1.234)
 - `/add-dir <path>` can now be used while Claude is working; the `/add-dir`, `/autocompact`, `/theme`, `/help`, `/config`, and `/advisor` dialogs open mid-turn **in the fullscreen TUI**, instead of queuing until Claude finishes responding (`/bug` already opened immediately, since v2.1.232) (v2.1.234)
+- `/schedule`, permission prompts and `/loop`'s cloud offer say "cloud scheduled task" instead of "routine" or "cloud schedule"; `/routines` still works (v2.1.332)
+- `/model` gains a search box when the list has more than 25 models, matching names and model IDs; press ↓ for `s` and the number keys (v2.1.334)
+- `/desktop` and `claude --desktop` work on Windows Arm64 computers (v2.1.334) and on Linux desktops (v2.1.335)
+- Tab completes the arguments of `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color`; in these and the `/plugin` and `/config` menus, Enter runs what you typed unless you arrow to a row (v2.1.335)
+- `/mcp enable` and `/mcp disable` with no server name open the MCP screen in the terminal; type `all` to change every server (v2.1.335)
 
 ### `/goal` — Session-Level Completion Condition
 
@@ -655,8 +661,8 @@ If both exist with the same name, the **skill takes precedence**. Remove one or 
 
 ---
 
-**Last Updated**: November 21, 2026
-**Claude Code Version**: 2.1.330
+**Last Updated**: December 12, 2026
+**Claude Code Version**: 2.1.335
 **Sources**:
 - https://code.claude.com/docs/en/output-styles
 - https://code.claude.com/docs/en/skills
@@ -705,6 +711,7 @@ If both exist with the same name, the **skill takes precedence**. Remove one or 
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/code-review-local
 - https://code.claude.com/docs/en/changelog#2-1-328
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Part of the [Claude How To](../) guide series*

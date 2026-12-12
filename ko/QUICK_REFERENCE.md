@@ -124,7 +124,7 @@ claude -r "session"    # 이름 또는 ID로 세션 재개
 | **Skills** | `.claude/skills/*/SKILL.md` | 자동 호출 |
 | **Subagents** | `.claude/agents/*.md` | 자동 위임 |
 | **MCP** | `.mcp.json`(프로젝트) 또는 `~/.claude.json`(사용자) | `/mcp__server__action` |
-| **Hooks (33개 이벤트)** | `~/.claude/hooks/*.sh` | 이벤트 기반 실행(5가지 유형) |
+| **Hooks (35개 이벤트)** | `~/.claude/hooks/*.sh` | 이벤트 기반 실행(5가지 유형) |
 | **Plugins** | `/plugin install` 사용 | 모든 기능을 번들로 제공 |
 | **Checkpoints** | 내장 | `Esc+Esc` 또는 `/rewind` |
 | **Planning Mode** | 내장 | `/plan <task>` |
@@ -195,7 +195,7 @@ vim CLAUDE.md
 
 ### 자동화 및 Hooks
 ```bash
-# Hook 설치(33개 이벤트, 5가지 유형: command, http, mcp_tool, prompt, agent)
+# Hook 설치(35개 이벤트, 5가지 유형: command, http, mcp_tool, prompt, agent)
 mkdir -p ~/.claude/hooks
 cp 06-hooks/*.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/*.sh
@@ -403,7 +403,7 @@ claude --plugin-dir ./07-plugins/pr-review
 | **Voice Dictation** | 음성으로 명령과 컨텍스트 입력 | `/voice` 명령 |
 | **Output Styles** | Claude의 역할, 어조, 기본 응답 형식 변경 | `/config` → Output style 또는 `outputStyle` 설정. 기본 제공: Default, Proactive, Explanatory, Learning, Concise |
 | **Status Line** | 명령어로 만드는 세션 하단 사용자 지정 상태 표시줄 | `/statusline` 또는 `statusLine` 설정. stdin으로 세션/모델/비용/컨텍스트 JSON을 받음 |
-| **Hooks (33개 이벤트)** | 5가지 유형으로 확장된 Hook 시스템 | command, http, mcp_tool, prompt, agent Hook 유형 |
+| **Hooks (35개 이벤트)** | 5가지 유형으로 확장된 Hook 시스템 | command, http, mcp_tool, prompt, agent Hook 유형 |
 | **MCP Elicitation** | MCP 서버가 실행 중 사용자 입력을 요청 가능 | 서버가 추가 정보가 필요하면 자동으로 프롬프트 표시 |
 | **Plugin LSP** | Plugin용 Language Server Protocol 지원 | `userConfig`, `${CLAUDE_PLUGIN_DATA}` 변수 |
 | **Remote Control** | claude.ai 또는 Claude 앱에서 로컬 세션 조작 | `claude --remote-control`(또는 세션 안에서 `/remote-control`) |
@@ -471,7 +471,7 @@ echo $GITHUB_PERSONAL_ACCESS_TOKEN
 | 자동 워크플로 | Skill | `03-skills/code-review-specialist/` |
 | 전문 작업 | Subagent | `04-subagents/code-reviewer.md` |
 | 외부 데이터 | MCP (+ Elicitation) | `05-mcp/github-mcp.json` |
-| 이벤트 자동화 | Hook (33개 이벤트, 5가지 유형) | `06-hooks/pre-commit.sh` |
+| 이벤트 자동화 | Hook (35개 이벤트, 5가지 유형) | `06-hooks/pre-commit.sh` |
 | 완전한 솔루션 | Plugin (+ LSP 지원) | `07-plugins/pr-review/` |
 | 안전한 실험 | Checkpoint | `08-checkpoints/checkpoint-examples.md` |
 | 완전 자율 실행 | Auto Mode | `--permission-mode auto` 또는 `Shift+Tab` |

@@ -62,7 +62,7 @@ sequenceDiagram
     Tools-->>Claude: Plugin installed ✅
 ```
 
-> **마켓플레이스 불필요(v2.1.157+)**: 이제 `.claude/skills` 디렉터리에 배치된 플러그인은 마켓플레이스 없이 자동으로 로드됩니다. `claude plugin init <name>` 명령으로 새 플러그인을 생성하면 `~/.claude/skills/<name>/`(사용자 전역)에 만들어지고, 다음 세션에서 `<name>@skills-dir`로 자동 로드됩니다. 관리 설정으로 skills 디렉터리 플러그인을 차단할 수 있습니다. `strictPluginOnlyCustomization`은 허용 목록에 `{ "source": "skills-dir" }` 항목이 있어도 이를 차단하며, 해당 항목이 없는 마켓플레이스 허용 목록도 이를 차단합니다. 차단된 폴더는 `/plugin`이나 `claude plugin list`에 플러그인도 오류도 표시되지 않습니다.
+> **마켓플레이스 불필요(v2.1.157+)**: 이제 `.claude/skills` 디렉터리에 배치된 플러그인은 마켓플레이스 없이 자동으로 로드됩니다. `claude plugin init <name>` 명령으로 새 플러그인을 생성하면 `~/.claude/skills/<name>/`(사용자 전역)에 만들어지고, 다음 세션에서 `<name>@skills-dir`로 자동 로드됩니다. 관리 설정으로 skills 디렉터리 플러그인을 차단할 수 있습니다. `strictPluginOnlyCustomization`은 허용 목록에 `{ "source": "skills-dir" }` 항목이 있어도 이를 차단하며, 해당 항목이 없는 마켓플레이스 허용 목록도 이를 차단합니다. 차단된 폴더는 `/plugin`이나 `claude plugin list`에 플러그인도 오류도 표시되지 않습니다. v2.1.335부터 클라우드 세션도 저장소의 `.claude/skills`에 있는 플러그인과 모드를 로드합니다. `../`로 자기 플러그인 폴더 밖에 접근하는 훅은 그곳에서 실패하며 셸 명령을 막을 수 있습니다(변경 로그 기준).
 
 ## 플러그인 유형 및 배포
 
@@ -100,6 +100,7 @@ sequenceDiagram
 | `lspServers` | string \| array \| object | 코드 인텔리전스(정의로 이동, 참조 찾기, 진단)를 위한 LSP 서버. 보통 `"./.lsp.json"`입니다. [LSP 서버 구성](#lsp-서버-구성) 참고 |
 | `channels` | array | 메시지 주입을 위한 채널 선언(Telegram, Slack, Discord 방식) |
 | `dependencies` | array | 이 플러그인이 필요로 하는 다른 플러그인. 선택적으로 semver 버전 제약 지정 가능 |
+| `optionalDependencies` | array | 이를 나열한 플러그인과 함께 설치되며 개별적으로 비활성화하거나 제거할 수 있는 플러그인(v2.1.331, 변경 로그 기준이며 매니페스트 레퍼런스에는 아직 나와 있지 않음) |
 | `engines` | object | `engines["claude-code"]`는 플러그인이 지원하는 Claude Code 버전 범위를 지정합니다. Claude Code는 이 범위를 벗어난 플러그인을 설치, 업데이트, 로드하지 않으며, 설치와 업데이트 시 범위에 맞는 최신 플러그인 버전을 선택합니다(v2.1.323, 변경 로그 기준이며 매니페스트 레퍼런스에는 아직 나와 있지 않음) |
 | `keywords` | array | 마켓플레이스를 탐색·검색할 때 사용하는 검색 태그 |
 | `metadata` | object | 사용 권한(entitlement)이나 카탈로그 필드 등 자체 데이터를 위한 자유 형식 객체 |
@@ -959,7 +960,7 @@ claude plugin eval --help     # 전체 옵션 목록
 
 ### `--json`으로 기계가 읽을 수 있는 출력 (v2.1.268+)
 
-`--json`은 `install`, `uninstall`, `update`, `enable`, `disable`에서 사용할 수 있어 CI에서 플러그인 관리를 스크립트로 처리할 수 있습니다. `claude plugin list --json`의 각 행에는 `errorDetails`와 `noteDetails`도 포함되므로, 실패한 플러그인의 원인을 별도 명령어 없이 확인할 수 있습니다. v2.1.323부터 `claude plugin install --json` 결과에는 아직 설정되지 않은 `userConfig` 옵션의 개수인 `unsetOptionCount`도 포함됩니다(변경 로그 기준이며 CLI 레퍼런스의 JSON 결과 형식에는 아직 나와 있지 않음). 마켓플레이스 항목이 `command` 소스를 사용하는 플러그인의 경우, v2.1.330부터 결과에 `commandPrinted`(설치에 성공했고 명령어가 stderr에 출력했을 때 `true`)와 `commandFailed`(명령어가 오류로 종료되었거나, 시그널로 강제 종료되었거나, 타임아웃되었을 때 `true`)도 포함됩니다.
+`--json`은 `install`, `uninstall`, `update`, `enable`, `disable`에서 사용할 수 있어 CI에서 플러그인 관리를 스크립트로 처리할 수 있습니다. `claude plugin list --json`의 각 행에는 `errorDetails`와 `noteDetails`도 포함되므로, 실패한 플러그인의 원인을 별도 명령어 없이 확인할 수 있습니다. v2.1.323부터 `claude plugin install --json` 결과에는 아직 설정되지 않은 `userConfig` 옵션의 개수인 `unsetOptionCount`도 포함됩니다(변경 로그 기준이며 CLI 레퍼런스의 JSON 결과 형식에는 아직 나와 있지 않음). 마켓플레이스 항목이 `command` 소스를 사용하는 플러그인의 경우, v2.1.330부터 결과에 `commandPrinted`(설치에 성공했고 명령어가 stderr에 출력했을 때 `true`)와 `commandFailed`(명령어가 오류로 종료되었거나, 시그널로 강제 종료되었거나, 타임아웃되었을 때 `true`)도 포함됩니다. v2.1.335부터는 조직이 요구하는 동기화된 플러그인의 경우 `claude plugin list --json` 행에 `requiredByOrganization: true`도 포함됩니다.
 
 ```bash
 claude plugin install my-plugin@my-marketplace --json
@@ -1434,8 +1435,8 @@ git 소스 플러그인에 대해 `claude plugin list`가 `Version: unknown`을 
 
 ---
 
-**최종 업데이트**: 2026년 11월 21일
-**Claude Code 버전**: 2.1.330
+**최종 업데이트**: 2026년 12월 12일
+**Claude Code 버전**: 2.1.335
 **출처**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference

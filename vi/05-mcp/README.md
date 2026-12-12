@@ -223,6 +223,12 @@ Các MCP server được cấu hình trong tài khoản Claude.ai của bạn t�
 
 MCP connector của Claude.ai cũng có sẵn trong chế độ `--print` (v2.1.83+), cho phép sử dụng không tương tác và theo script.
 
+Để thêm một MCP server từ xa vào tài khoản claude.ai của bạn dưới dạng connector ngay từ terminal, hãy chạy `claude mcp add --web` với một tên do bạn chọn và địa chỉ `https://` của server. Lệnh này cần đăng nhập claude.ai bằng gói trả phí và khả năng lấy feature flag, nên không dùng được trên nhà cung cấp bên thứ ba. Connector nằm trên tài khoản claude.ai của bạn, nên cấu hình Claude Code của bạn không thay đổi; Claude Code thường mở claude.ai trong trình duyệt của bạn để hoàn tất, còn qua SSH thì bạn truy cập liên kết mà nó in ra. Để thêm server vào cấu hình Claude Code của bạn thay vào đó, hãy dùng `claude mcp add --transport http`.
+
+```bash
+claude mcp add --web notion https://mcp.notion.com/mcp
+```
+
 > **Lưu ý khi khởi động (v2.1.117+):** Kết nối đồng thời là mặc định khi cấu hình cả MCP server cục bộ lẫn của claude.ai (trước đây kết nối tuần tự), giúp giảm độ trễ khởi động khi dùng nhiều server.
 
 Để tắt MCP server của Claude.ai trong Claude Code, đặt biến môi trường `ENABLE_CLAUDEAI_MCP_SERVERS` thành `false`:
@@ -259,6 +265,7 @@ Gõ `/mcp` trong phiên để liệt kê các server đã kết nối, kích ho�
 
 - Từ **v2.1.121**, MCP thử lại kết nối ban đầu tối đa 3 lần khi gặp lỗi tạm thời.
 - Từ **v2.1.128**, `/mcp` hiển thị **số lượng công cụ** của mỗi server đã kết nối và đánh dấu trực quan các server báo **0 công cụ** để server cấu hình sai dễ nhận ra ngay.
+- `/mcp reconnect`, `/mcp enable` và `/mcp disable` nhận tên một server hoặc `all` để thay đổi trạng thái kết nối mà không cần mở bảng `/mcp`. Từ **v2.1.335**, `/mcp enable` hoặc `/mcp disable` không kèm tên server sẽ mở màn hình MCP trong terminal; gõ `all` tại đó để thay đổi mọi server.
 
 ## Tìm Kiếm Công Cụ MCP
 
@@ -943,7 +950,11 @@ export CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=300000
 
 ### MCP Task (public beta, v2.1.304+)
 
-Một server hỗ trợ extension MCP tasks có thể tự chạy một công việc dài: lời gọi công cụ của Claude trả về ngay khi server chấp nhận công việc, footer hiển thị số đếm như `1 MCP task`, và Claude nhận kết quả khi công việc kết thúc. Dừng một task trong `/tasks` bằng `x`. Task trên server từ xa vẫn tiếp tục chạy sau khi bạn thoát; hãy tiếp tục lại cùng phiên để theo dõi nó. Task cần protocol revision 2026-07-28, khả năng lấy feature flag (nên không dùng được với Bedrock, Vertex, Foundry hoặc khi tắt telemetry) và một phiên CLI terminal, Agent SDK hoặc GitHub Actions. Một lần chạy không tương tác chỉ có task từ Agent SDK hoặc `claude -p --input-format stream-json`, và cả hai đều cần `CLAUDE_AUTO_BACKGROUND_TASKS=1` (một lệnh `claude -p "<prompt>"` thông thường không có). VS Code và ứng dụng desktop không có task, và lời gọi từ tác nhân con không bao giờ trở thành task. Để Claude chờ kết quả của task, đặt `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (hoặc `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` để chờ mọi lời gọi MCP).
+Một server hỗ trợ extension MCP tasks có thể tự chạy một công việc dài: lời gọi công cụ của Claude trả về ngay khi server chấp nhận công việc, footer hiển thị số đếm như `1 MCP task`, và Claude nhận kết quả khi công việc kết thúc. Dừng một task trong `/tasks` bằng `x`. Task trên server từ xa vẫn tiếp tục chạy sau khi bạn thoát; hãy tiếp tục lại cùng phiên để theo dõi nó. Task cần protocol revision 2026-07-28 và một phiên CLI terminal, Agent SDK hoặc GitHub Actions; khi việc lấy feature flag bị tắt (ví dụ trên Bedrock hoặc khi tắt telemetry), chỉ phiên terminal tương tác mới có task. Một lần chạy không tương tác chỉ có task từ Agent SDK hoặc `claude -p --input-format stream-json`, và cả hai đều cần `CLAUDE_AUTO_BACKGROUND_TASKS=1` (một lệnh `claude -p "<prompt>"` thông thường không có). Từ v2.1.331, các phiên VS Code và ứng dụng desktop cục bộ có lấy feature flag cũng có thể có task, và lời gọi từ một tác nhân con không phải fork do cuộc hội thoại chính khởi chạy trong một phiên terminal tương tác có lấy feature flag cũng có thể trở thành task, trừ khi server được định nghĩa trong chính file của tác nhân con đó. Để Claude chờ kết quả của task, đặt `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (hoặc `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` để chờ mọi lời gọi MCP).
+
+## Skill Từ Các MCP Server (public beta)
+
+Một MCP server có thể cung cấp [skill](../03-skills/README.md) bên cạnh các công cụ của nó, dù đó là một connector của claude.ai, một server bạn tự thêm, hay server của một plugin. Gõ `/` (hoặc chạy `/skills`) để tìm chúng. Tên của một skill là `<server>:<skill>`, nên một skill `pdf` từ server tên `docs` được chạy bằng `/docs:pdf report.pdf`; server của connector và của plugin thêm một tiền tố, chẳng hạn `claude_ai_Docs:pdf`. Ở chế độ auto, bộ phân loại quyết định Claude có tải một MCP skill hay không mà không có lời nhắc quyền; ở chế độ Manual hoặc `acceptEdits`, bạn sẽ thấy một lời nhắc quyền, trong đó **Allow this version** bỏ qua lời nhắc này cho đến khi server thay đổi skill đó. Trong các quy tắc `deny` hoặc `ask`, `Skill(mcp__docs__*)` bao gồm mọi skill của server `docs`, còn `Skill(docs:pdf)` chỉ bao gồm một skill.
 
 ## Giải Quyết Phình Ngữ Cảnh Bằng Thực Thi Code
 
@@ -1369,8 +1380,8 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 21 tháng 11 năm 2026
-**Phiên Bản Claude Code**: 2.1.330
+**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.335
 **Nguồn**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1404,4 +1415,9 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#elicitation-modes-claude-code-declares
 - https://code.claude.com/docs/en/mcp#use-oauth-with-a-server-behind-an-authenticating-proxy
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/mcp#requirements-for-mcp-tasks
+- https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-desktop
+- https://code.claude.com/docs/en/mcp#add-a-connector-from-your-terminal
+- https://code.claude.com/docs/en/commands
+- https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

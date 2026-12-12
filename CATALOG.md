@@ -20,9 +20,9 @@
 | **Skills** | 20 bundled | 6 | 26 | [03-skills/](03-skills/) |
 | **Plugins** | - | 3 | 3 | [07-plugins/](07-plugins/) |
 | **MCP Servers** | - | 4 | 4 | [05-mcp/](05-mcp/) |
-| **Hooks** | 33 events | 11 | 44 | [06-hooks/](06-hooks/) |
+| **Hooks** | 35 events | 11 | 46 | [06-hooks/](06-hooks/) |
 | **Memory** | 7 types | 3 | 10 | [02-memory/](02-memory/) |
-| **Total** | **126** | **44** | **170** | |
+| **Total** | **128** | **44** | **172** | |
 
 ---
 
@@ -370,6 +370,7 @@ Event-driven automation that executes shell commands on Claude Code events.
 | `InstructionsLoaded` | Instructions loaded | CLAUDE.md or rules file loaded | Custom instruction handling |
 | `UserPromptSubmit` | Before prompt processing (and, since v2.1.299, before a skill or custom command expands) | User sends message | Input validation |
 | `UserPromptExpansion` | A typed slash command (skill, custom command, or MCP prompt) expands into a prompt | After `UserPromptSubmit`, before the expanded prompt reaches Claude | Block direct `/command` use, add per-skill context, log commands |
+| `PreSkillShellCommand` | Before a skill's or command's injected shell command runs as it loads (v2.1.332) | A skill or command with an inline shell command loads | Log or block injected commands |
 | `PreToolUse` | Before tool execution | Before any tool runs | Validation, logging |
 | `PermissionRequest` | Permission dialog shown | Before sensitive actions | Custom approval flows |
 | `PermissionDenied` | User denies a permission prompt | After permission decline | Logging, analytics, policy enforcement |
@@ -382,6 +383,7 @@ Event-driven automation that executes shell commands on Claude Code events.
 | `SubagentStop` | Subagent finishes | Subagent task complete | Chain actions |
 | `Stop` | Claude finishes responding | Response complete | Cleanup, reporting |
 | `StopFailure` | API error ends turn | API error occurs | Error recovery, logging |
+| `Interrupt` | An interrupt, such as `Esc`, ends the main conversation's turn (v2.1.335) | A person, another session, or the system stops the turn | Log or clean up after an interrupted turn |
 | `TeammateIdle` | Teammate agent idle | Agent team coordination | Distribute work |
 | `TaskCompleted` | Task marked complete (only fires when the todo tools are enabled — see [Hooks](06-hooks/README.md#hook-events)) | Task done | Post-task processing |
 | `TaskCreated` | Task created via TaskCreate (only fires when the todo tools are enabled — see [Hooks](06-hooks/README.md#hook-events)) | New task created | Task tracking, logging |
@@ -592,8 +594,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**Last Updated**: November 21, 2026
-**Claude Code Version**: 2.1.330
+**Last Updated**: December 12, 2026
+**Claude Code Version**: 2.1.335
 **Sources**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
