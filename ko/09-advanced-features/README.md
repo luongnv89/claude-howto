@@ -2358,7 +2358,7 @@ v2.1.83부터 관리자는 `managed-settings.d/` 디렉터리에 여러 관리�
 | `permissions.webFetchAllowRulesSkipAsk` | (v2.1.345) 다른 모든 사이트에 대해 확인을 요청하게 하는 규칙이 있더라도, 사용자가 허용한 사이트는 Claude가 묻지 않고 가져옵니다 (변경 로그 기준이며 설정 참조 문서에는 아직 나와 있지 않음) |
 | 사용자 지정 정책 | 조직별 권한 및 도구 정책 |
 
-> **관리형 `sandbox` 블록의 잘못된 값 (v2.1.283부터 호환성을 깨는 변경, v2.1.345에서 발표)**: Claude Code는 더 이상 이런 값을 무시하지 않으므로, 잘못된 값이 명령어를 제한하거나 시작을 막을 수 있습니다. `claude doctor`는 이러한 값 대부분을 나열합니다 (변경 로그 기준). Claude Code는 각 필드를 따로 검사합니다. `enabled`처럼 샌드박스나 그 제한 중 하나를 켜는 부울 값이 잘못되면 `true`로, `allowUnsandboxedCommands`처럼 샌드박스를 완화하는 부울 값이 잘못되면 `false`로 간주됩니다. 잘못된 `failIfUnavailable`은 버려지며, `excludedCommands`처럼 `credentials` 밖에 있는 목록에서는 잘못된 항목만 버려지고 목록의 나머지는 유지됩니다 ([`sandbox` 안의 잘못된 값](https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox)).
+> **관리형 `sandbox` 블록의 잘못된 값 (v2.1.283부터 호환성을 깨는 변경, v2.1.345에서 발표)**: Claude Code는 더 이상 이런 값을 무시하지 않으므로, 잘못된 값이 명령어를 제한하거나 시작을 막을 수 있습니다. `claude doctor`는 이러한 값 대부분을 나열합니다 (변경 로그 기준). Claude Code는 각 필드를 따로 검사합니다. 따옴표로 감싼 `"true"`나 `"false"`는 해당 부울 값으로 간주되며, `/status`가 따옴표를 제거하라고 안내합니다. 그 밖의 잘못된 부울 값 중 `enabled`처럼 샌드박스나 그 제한 중 하나를 켜는 값은 `true`로, `allowUnsandboxedCommands`처럼 샌드박스를 완화하는 값은 `false`로 간주됩니다. 잘못된 `failIfUnavailable`은 버려지며, `excludedCommands`처럼 `credentials` 밖에 있는 목록에서는 잘못된 항목만 버려지고 목록의 나머지는 유지됩니다. `network.deniedDomains`나 그 안의 항목이 하나라도 잘못되어 있는 동안에는 관리형 `network.allowedDomains`가 아무것도 허용하지 않으며, `filesystem.denyRead`, `filesystem.denyWrite`, 또는 둘 중 어느 쪽의 항목이라도 잘못되어 있는 동안에는 거부 목록을 고칠 때까지 `filesystem.allowRead`와 `filesystem.allowWrite`가 모두 보류됩니다 ([`sandbox` 안의 잘못된 값](https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox)).
 
 ### 예시: macOS Plist
 

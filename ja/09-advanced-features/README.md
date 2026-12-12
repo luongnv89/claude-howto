@@ -1844,7 +1844,7 @@ v2.1.83 以降、管理者は複数のマネージド設定ファイルを `mana
 | `permissions.webFetchAllowRulesSkipAsk` | （v2.1.345）他のすべてのサイトについて確認を求めるルールがあっても、許可したサイトは Claude が確認なしで取得する（changelog による情報で、設定リファレンスにはまだ載っていない） |
 | カスタムポリシー | 組織固有の権限とツールポリシー |
 
-> **マネージド `sandbox` ブロック内の無効な値（v2.1.283 以降の破壊的変更、v2.1.345 で告知）：** Claude Code はこれらの値を無視しなくなったため、コマンドが制限されたり、起動が止まったりすることがある。`claude doctor` はそうした値のほとんどを一覧表示する（changelog）。チェックはフィールドごとに個別に行われる。サンドボックスまたはその制限のいずれかをオンにする Boolean（`enabled` など）の無効な値は `true` として扱われ、制限を緩める Boolean（`allowUnsandboxedCommands` など）の無効な値は `false` として扱われる。無効な `failIfUnavailable` は破棄される。`credentials` 以外のリスト（`excludedCommands` など）では、無効なエントリは破棄され、リストの残りは維持される（[Invalid values inside `sandbox`](https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox)）。
+> **マネージド `sandbox` ブロック内の無効な値（v2.1.283 以降の破壊的変更、v2.1.345 で告知）：** Claude Code はこれらの値を無視しなくなったため、コマンドが制限されたり、起動が止まったりすることがある。`claude doctor` はそうした値のほとんどを一覧表示する（changelog）。チェックはフィールドごとに個別に行われる。引用符で囲んだ `"true"` や `"false"` はその Boolean として扱われ、`/status` が引用符を外すよう求める。それ以外の無効な値のうち、サンドボックスまたはその制限のいずれかをオンにする Boolean（`enabled` など）の値は `true` として扱われ、制限を緩める Boolean（`allowUnsandboxedCommands` など）の値は `false` として扱われる。無効な `failIfUnavailable` は破棄される。`credentials` 以外のリスト（`excludedCommands` など）では、無効なエントリは破棄され、リストの残りは維持される。`network.deniedDomains` またはそのいずれかのエントリが無効な間は、マネージドの `network.allowedDomains` は何も許可しない。`filesystem.denyRead`、`filesystem.denyWrite`、またはそのいずれかのエントリが無効な間は、拒否リストを修正するまで `filesystem.allowRead` と `filesystem.allowWrite` の両方が保留される（[Invalid values inside `sandbox`](https://code.claude.com/docs/en/managed-settings#invalid-values-inside-sandbox)）。
 
 ### 例：macOS Plist
 
