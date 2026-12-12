@@ -317,7 +317,7 @@ Summarize this pull request...
 
 ## 서브에이전트에서 스킬 실행
 
-스킬을 격리된 서브에이전트 컨텍스트에서 실행하려면 `context: fork`를 추가합니다. 스킬 콘텐츠는 전용 서브에이전트의 작업이 되며, 자체 컨텍스트 창을 가져 메인 대화를 깔끔하게 유지합니다. v2.1.218부터 `context: fork` 스킬의 `background` 기본값이 `true`이므로 백그라운드에서 실행됩니다. 포크 스킬을 포그라운드에서 실행하려면 프런트매터에 `background: false`를 설정하세요. [스킬 문서](https://code.claude.com/docs/en/skills#frontmatter-reference)에 따르면 `background`는 `context: fork`와 함께일 때만 적용됩니다. 변경 로그 v2.1.337은 실행 중인 스킬을 백그라운드로 보낼 수 있는 Desktop, 클라우드 및 Remote Control 세션에서 `background: false`가 스킬을 대화 안에 유지한다고 기재합니다.
+스킬을 격리된 서브에이전트 컨텍스트에서 실행하려면 `context: fork`를 추가합니다. 스킬 콘텐츠는 전용 서브에이전트의 작업이 되며, 자체 컨텍스트 창을 가져 메인 대화를 깔끔하게 유지합니다. v2.1.218부터 `context: fork` 스킬의 `background` 기본값이 `true`이므로 백그라운드에서 실행됩니다. 포크 스킬을 포그라운드에서 실행하려면 프런트매터에 `background: false`를 설정하세요. [스킬 문서](https://code.claude.com/docs/en/skills#frontmatter-reference)에 따르면 `background`는 `context: fork`와 함께일 때만 적용됩니다. 변경 로그 v2.1.337은 실행 중인 스킬을 백그라운드로 보낼 수 있는 Desktop, 클라우드 및 Remote Control 세션(서드파티 공급자 제외)에서 `background: false`가 스킬을 대화 안에 유지한다고 기재합니다.
 
 > **v2.1.145 수정**: `context: fork`를 사용하는 스킬은 이전에 드문 경우에 무한 재호출 루프를 유발할 수 있었습니다. 포킹 스킬을 작성하거나 의존하는 경우 v2.1.145 이상으로 업그레이드하십시오.
 

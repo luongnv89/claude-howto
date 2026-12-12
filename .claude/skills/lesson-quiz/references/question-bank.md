@@ -805,7 +805,7 @@
 ### Q6
 - **Category**: practical
 - **Question**: How do you restrict Claude to only use read-only tools for a security audit?
-- **Options**: A) `claude --read-only "audit code"` | B) `claude --permission-mode plan --tools "Read,Grep,Glob" "audit code"` | C) `claude --safe-mode "audit code"` | D) `claude --no-write "audit code"`
+- **Options**: A) `claude --read-only "audit code"` | B) `claude --permission-mode plan "audit code" --tools "Read,Grep,Glob"` | C) `claude --safe-mode "audit code"` | D) `claude --no-write "audit code"`
 - **Correct**: B
 - **Explanation**: Combine `--permission-mode plan` (read-only analysis) with `--tools` (allowlist of specific tools) to restrict Claude to only read operations.
 - **Review**: Tool & Permission Management

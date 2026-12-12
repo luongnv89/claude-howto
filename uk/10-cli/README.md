@@ -172,7 +172,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 
 | Прапорець | Опис | Приклад |
 |-----------|------|---------|
-| `--tools` | Обмежити доступні вбудовані інструменти | `claude -p --tools "Bash,Edit,Read" "query"` |
+| `--tools` | Обмежити доступні вбудовані інструменти | `claude -p "query" --tools "Bash,Edit,Read"` |
 | `--allowedTools` | Інструменти, що виконуються без запиту дозволу | `"Bash(git log:*)"` |
 | `--disallowedTools` | Інструменти, видалені з контексту | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | Пропустити всі запити дозволів | `claude --dangerously-skip-permissions` |
@@ -180,7 +180,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--permission-prompt-tool` | MCP-інструмент для обробки дозволів | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--enable-auto-mode` | Розблокувати auto permission mode | `claude --enable-auto-mode` |
 
-> **Одне значення на список**: передавайте кілька назв інструментів у `--allowedTools` або `--tools` одним значенням через кому, як показує [документація headless-режиму](https://code.claude.com/docs/en/headless#auto-approve-tools) з `--allowedTools "Read,Edit,Bash"` (changelog 2.1.333: деякі списки, передані кількома значеннями, зупиняють запуск; передавайте список одним значенням. Власний приклад у [довіднику CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) досі передає кілька значень.)
+> **Одне значення на список**: передавайте кілька назв інструментів у `--allowedTools` або `--tools` одним значенням через кому, як показує [документація headless-режиму](https://code.claude.com/docs/en/headless#auto-approve-tools) з `--allowedTools "Read,Edit,Bash"` (changelog 2.1.333: деякі списки, передані кількома значеннями, зупиняють запуск; передавайте список одним значенням. Власний приклад `--allowedTools` у [довіднику CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) досі передає кілька значень.) Ставте промпт перед цими прапорцями, як це робить документація headless-режиму: промпт, набраний після опції-списку, міг загубитися (виправлено у 2.1.326), а у 2.1.333 списки, передані кількома значеннями, можуть зупинити запуск.
 
 ### Приклади дозволів
 
@@ -189,9 +189,9 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 claude --permission-mode plan "review this codebase"
 
 # Обмеження до безпечних інструментів
-claude --tools "Read,Grep,Glob" -p "find all TODO comments"
+claude -p "find all TODO comments" --tools "Read,Grep,Glob"
 
-# Дозволити конкретну git-команду без запитів (одне правило на значення; кілька перелічіть у permissions.allow у налаштуваннях)
+# Дозволити конкретну git-команду без запитів (щоб дозволити кілька обмежених правил, перелічіть їх у permissions.allow у налаштуваннях)
 claude --allowedTools "Bash(git log:*)"
 
 # Заблокувати небезпечні операції
@@ -239,7 +239,7 @@ claude -p --json-schema '{"type":"object","properties":{"bugs":{"type":"array"}}
 
 ```bash
 # Робота в кількох каталогах проєкту одночасно
-claude --add-dir ../frontend ../backend ../shared "find all API endpoints"
+claude "find all API endpoints" --add-dir ../frontend ../backend ../shared
 
 # Завантаження кастомних налаштувань
 claude --settings '{"model":"opus","verbose":true}' "complex task"
@@ -594,17 +594,17 @@ done
 ```bash
 # Аудит безпеки тільки для читання
 claude --permission-mode plan \
-  --tools "Read,Grep,Glob" \
-  "audit this codebase for security vulnerabilities"
+  "audit this codebase for security vulnerabilities" \
+  --tools "Read,Grep,Glob"
 
 # Блокування небезпечних команд
-claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
-  "help me clean up this project"
+claude "help me clean up this project" \
+  --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)"
 
 # Обмежена автоматизація
-claude -p --max-turns 2 \
-  --allowedTools "Read,Glob" \
-  "find all hardcoded credentials"
+claude -p "find all hardcoded credentials" \
+  --max-turns 2 \
+  --allowedTools "Read,Glob"
 ```
 
 ### 7. JSON API інтеграція

@@ -3,7 +3,7 @@ name: lesson-quiz
 description: "Test a learner on a single Claude Code tutorial lesson (01-10) with 10 questions, scoring answers and flagging weak spots. Use before, during, or after a lesson. Don't use for whole-tutorial assessment or explaining a topic instead of testing it."
 effort: high
 metadata:
-  version: 1.6.10
+  version: 1.6.11
   author: Luong NGUYEN
 ---
 

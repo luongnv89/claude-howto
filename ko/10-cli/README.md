@@ -118,7 +118,7 @@ graph TD
 claude --restricted -p "summarize the architecture of this repo"
 
 # 같은 잠금 상태에서 도구 하나만 의도적으로 다시 활성화
-claude --restricted --tools WebFetch -p "check the linked RFC"
+claude --restricted -p "check the linked RFC" --tools WebFetch
 ```
 
 > **참고**: `--restricted`는 `--permission-mode`보다 더 거친 잠금입니다. 도구에 대해 프롬프트를 띄우는 대신 도구를 아예 제거하므로, 제한된 세션은 세션 내부에서 넓힐 수 없습니다.
@@ -234,7 +234,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 
 | Flag | Description | Example |
 |------|-------------|---------|
-| `--tools` | 사용 가능한 내장 도구를 제한합니다 | `claude -p --tools "Bash,Edit,Read" "query"` |
+| `--tools` | 사용 가능한 내장 도구를 제한합니다 | `claude -p "query" --tools "Bash,Edit,Read"` |
 | `--allowedTools` | 프롬프트 없이 실행되는 도구 | `"Bash(git log:*)"` |
 | `--disallowedTools` | 컨텍스트에서 제거된 도구 | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | 모든 권한 프롬프트를 건너뜁니다 | `claude --dangerously-skip-permissions` |
@@ -242,7 +242,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--permission-prompt-tool` | 인쇄 모드에서 권한 프롬프트에 응답하는 MCP 도구. 실행에서 로드하는 서버의 전체 `mcp__<server>__<tool>` 이름을 전달합니다 | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--permission-prompts` | (v2.1.259) 인쇄 모드에서 권한 프롬프트에 누가 응답할지 지정합니다. 기본값 `host`는 Agent SDK 호스트 또는 `--permission-prompt-tool` 도구로 보냅니다. 응답할 주체가 없으면 `none`을 전달하며, 이 경우 Claude Code가 프롬프트를 거부합니다 | `claude -p --permission-prompts none "query"` |
 
-> **목록은 값 하나로**: `--allowedTools` 또는 `--tools`에 여러 도구 이름을 전달할 때는 [헤드리스 문서](https://code.claude.com/docs/en/headless#auto-approve-tools)가 `--allowedTools "Read,Edit,Bash"`로 보여 주는 것처럼 쉼표로 구분한 값 하나로 전달하십시오(변경 로그 2.1.333: 여러 값으로 전달한 일부 목록은 실행을 중단시키므로 목록을 값 하나에 넣으십시오. [CLI 참조](https://code.claude.com/docs/en/cli-reference#cli-flags)의 자체 예시는 여전히 여러 값을 전달합니다.)
+> **목록은 값 하나로**: `--allowedTools` 또는 `--tools`에 여러 도구 이름을 전달할 때는 [헤드리스 문서](https://code.claude.com/docs/en/headless#auto-approve-tools)가 `--allowedTools "Read,Edit,Bash"`로 보여 주는 것처럼 쉼표로 구분한 값 하나로 전달하십시오(변경 로그 2.1.333: 여러 값으로 전달한 일부 목록은 실행을 중단시키므로 목록을 값 하나에 넣으십시오. [CLI 참조](https://code.claude.com/docs/en/cli-reference#cli-flags)의 자체 `--allowedTools` 예시는 여전히 여러 값을 전달합니다.) 헤드리스 문서처럼 프롬프트는 이 플래그들보다 앞에 두십시오. 목록 옵션 뒤에 입력한 프롬프트는 사라질 수 있었고(2.1.326에서 수정), 2.1.333에서는 여러 값으로 전달한 목록이 실행을 중단시킬 수 있습니다.
 
 > **v2.1.111 업데이트**: `--enable-auto-mode`는 제거되었습니다. 이제 자동 모드는 기본적으로 `Shift+Tab` 순환에 포함되며, 바로 자동 모드로 시작하려면 `--permission-mode auto`를 사용하십시오.
 
@@ -267,9 +267,9 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 claude --permission-mode plan "review this codebase"
 
 # 안전한 도구로만 제한
-claude --tools "Read,Grep,Glob" -p "find all TODO comments"
+claude -p "find all TODO comments" --tools "Read,Grep,Glob"
 
-# 프롬프트 없이 특정 git 명령 하나 허용 (값 하나당 규칙 하나; 여러 개는 설정의 permissions.allow에 나열)
+# 프롬프트 없이 특정 git 명령 하나 허용 (범위를 지정한 규칙 여러 개를 허용하려면 설정의 permissions.allow에 나열)
 claude --allowedTools "Bash(git log:*)"
 
 # 위험한 작업 차단
@@ -322,7 +322,7 @@ claude -p --json-schema '{"type":"object","properties":{"bugs":{"type":"array"}}
 
 ```bash
 # 여러 프로젝트 디렉터리에서 작업합니다
-claude --add-dir ../frontend ../backend ../shared "find all API endpoints"
+claude "find all API endpoints" --add-dir ../frontend ../backend ../shared
 
 # 사용자 정의 설정 로드
 claude --settings '{"model":"opus","verbose":true}' "complex task"
@@ -748,17 +748,17 @@ done
 ```bash
 # 읽기 전용 보안 감사
 claude --permission-mode plan \
-  --tools "Read,Grep,Glob" \
-  "audit this codebase for security vulnerabilities"
+  "audit this codebase for security vulnerabilities" \
+  --tools "Read,Grep,Glob"
 
 # 위험한 명령 차단
-claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
-  "help me clean up this project"
+claude "help me clean up this project" \
+  --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)"
 
 # 제한된 자동화
-claude -p --max-turns 2 \
-  --allowedTools "Read,Glob" \
-  "find all hardcoded credentials"
+claude -p "find all hardcoded credentials" \
+  --max-turns 2 \
+  --allowedTools "Read,Glob"
 ```
 
 ### 7. JSON API 통합

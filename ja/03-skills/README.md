@@ -294,7 +294,7 @@ Summarize this pull request...
 
 ## サブエージェント内でのスキル実行
 
-スキルに `context: fork` を追加すると、隔離されたサブエージェントコンテキストで実行される。スキルのコンテンツが、独自のコンテキストウィンドウを持つ専用サブエージェントへのタスクとなり、メインの会話を散らかさない。[スキルのドキュメント](https://code.claude.com/docs/en/skills#frontmatter-reference)によれば、`background` は `context: fork` と併用した場合にのみ適用される。一方 changelog v2.1.337 では、実行中のスキルをバックグラウンドに送れる Desktop、クラウド、Remote Control のセッションでは、`background: false` を指定するとスキルが会話内にとどまるとしている。
+スキルに `context: fork` を追加すると、隔離されたサブエージェントコンテキストで実行される。スキルのコンテンツが、独自のコンテキストウィンドウを持つ専用サブエージェントへのタスクとなり、メインの会話を散らかさない。[スキルのドキュメント](https://code.claude.com/docs/en/skills#frontmatter-reference)によれば、`background` は `context: fork` と併用した場合にのみ適用される。一方 changelog v2.1.337 では、実行中のスキルをバックグラウンドに送れる Desktop、クラウド、Remote Control のセッション（サードパーティのプロバイダーを除く）では、`background: false` を指定するとスキルが会話内にとどまるとしている。
 
 `agent` フィールドはどのエージェントタイプを使うかを指定する。
 

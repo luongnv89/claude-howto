@@ -115,7 +115,7 @@ graph TD
 claude --restricted -p "summarize the architecture of this repo"
 
 # همان قفل‌شدگی، اما با فعال‌سازی عمدی یک ابزار
-claude --restricted --tools WebFetch -p "check the linked RFC"
+claude --restricted -p "check the linked RFC" --tools WebFetch
 ```
 
 > **توجه**: `--restricted` قفلی درشت‌تر از `--permission-mode` است. ابزارها را یکسره حذف می‌کند به‌جای اینکه برایشان سؤال بپرسد، بنابراین یک نشست محدود نمی‌تواند از درون خودش گسترش یابد.
@@ -231,7 +231,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 
 | پرچم | توضیح | مثال |
 |------|-------------|---------|
-| `--tools` | محدود کردن ابزارهای داخلی موجود | `claude -p --tools "Bash,Edit,Read" "query"` |
+| `--tools` | محدود کردن ابزارهای داخلی موجود | `claude -p "query" --tools "Bash,Edit,Read"` |
 | `--allowedTools` | ابزارهایی که بدون پرسش اجرا می‌شوند | `"Bash(git log:*)"` |
 | `--disallowedTools` | ابزارهای حذف‌شده از زمینه | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | رد کردن همه پرامپت‌های مجوز | `claude --dangerously-skip-permissions` |
@@ -239,7 +239,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--permission-prompt-tool` | ابزار MCPی که در حالت چاپ به پرامپت‌های مجوز پاسخ می‌دهد؛ نام کامل `mcp__<server>__<tool>` آن را بدهید، از سروری که اجرا آن را بارگذاری می‌کند | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--permission-prompts` | (نسخه 2.1.259) چه کسی در حالت چاپ به پرامپت‌های مجوز پاسخ می‌دهد. پیش‌فرض `host` آن‌ها را به میزبان Agent SDK یا ابزار `--permission-prompt-tool` می‌فرستد؛ وقتی هیچ‌کس نمی‌تواند پاسخ دهد `none` بدهید تا Claude Code خودش آن‌ها را رد کند | `claude -p --permission-prompts none "query"` |
 
-> **یک مقدار برای هر فهرست**: چند نام ابزار را به‌صورت یک مقدار جداشده با کاما به `--allowedTools` یا `--tools` بدهید، همان‌طور که [مستندات headless](https://code.claude.com/docs/en/headless#auto-approve-tools) با `--allowedTools "Read,Edit,Bash"` نشان می‌دهند (changelog 2.1.333: برخی فهرست‌هایی که به‌صورت چند مقدار داده شوند جلوی اجرا را می‌گیرند؛ فهرست را در یک مقدار بگذارید. مثال خود [مرجع CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) هنوز چند مقدار می‌دهد.)
+> **یک مقدار برای هر فهرست**: چند نام ابزار را به‌صورت یک مقدار جداشده با کاما به `--allowedTools` یا `--tools` بدهید، همان‌طور که [مستندات headless](https://code.claude.com/docs/en/headless#auto-approve-tools) با `--allowedTools "Read,Edit,Bash"` نشان می‌دهند (changelog 2.1.333: برخی فهرست‌هایی که به‌صورت چند مقدار داده شوند جلوی اجرا را می‌گیرند؛ فهرست را در یک مقدار بگذارید. مثال `--allowedTools` خود [مرجع CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) هنوز چند مقدار می‌دهد.) مانند مستندات headless، پرامپت را پیش از این فلگ‌ها بگذارید؛ پرامپتی که بعد از یک گزینهٔ فهرستی نوشته شود ممکن بود از دست برود (در 2.1.326 رفع شد) و در 2.1.333 فهرست‌هایی که به‌صورت چند مقدار داده شوند می‌توانند جلوی اجرا را بگیرند.
 
 > **به‌روزرسانی نسخه 2.1.111**: `--enable-auto-mode` حذف شد؛ حالت auto اکنون به‌طور پیش‌فرض در چرخه `Shift+Tab` است — برای شروع مستقیم در آن از `--permission-mode auto` استفاده کنید.
 
@@ -264,9 +264,9 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 claude --permission-mode plan "review this codebase"
 
 # محدود کردن به ابزارهای ایمن
-claude --tools "Read,Grep,Glob" -p "find all TODO comments"
+claude -p "find all TODO comments" --tools "Read,Grep,Glob"
 
-# اجازه دادن به یک دستور مشخص git بدون پرسش (یک قاعده برای هر مقدار؛ چند قاعده را در permissions.allow در تنظیمات فهرست کنید)
+# اجازه دادن به یک دستور مشخص git بدون پرسش (برای اجازه دادن به چند قاعدهٔ محدودشده، آن‌ها را در permissions.allow در تنظیمات فهرست کنید)
 claude --allowedTools "Bash(git log:*)"
 
 # مسدود کردن عملیات خطرناک
@@ -319,7 +319,7 @@ claude -p --json-schema '{"type":"object","properties":{"bugs":{"type":"array"}}
 
 ```bash
 # کار روی چند پوشه پروژه
-claude --add-dir ../frontend ../backend ../shared "find all API endpoints"
+claude "find all API endpoints" --add-dir ../frontend ../backend ../shared
 
 # بارگذاری تنظیمات سفارشی
 claude --settings '{"model":"opus","verbose":true}' "complex task"
@@ -745,17 +745,17 @@ done
 ```bash
 # ممیزی امنیتی فقط‌خواندنی
 claude --permission-mode plan \
-  --tools "Read,Grep,Glob" \
-  "audit this codebase for security vulnerabilities"
+  "audit this codebase for security vulnerabilities" \
+  --tools "Read,Grep,Glob"
 
 # مسدود کردن دستورهای خطرناک
-claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
-  "help me clean up this project"
+claude "help me clean up this project" \
+  --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)"
 
 # خودکارسازی محدود
-claude -p --max-turns 2 \
-  --allowedTools "Read,Glob" \
-  "find all hardcoded credentials"
+claude -p "find all hardcoded credentials" \
+  --max-turns 2 \
+  --allowedTools "Read,Glob"
 ```
 
 ### ۷. یکپارچه‌سازی API با JSON

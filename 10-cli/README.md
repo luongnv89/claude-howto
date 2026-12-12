@@ -115,7 +115,7 @@ The older JavaScript bundle is still produced for Windows and for environments t
 claude --restricted -p "summarize the architecture of this repo"
 
 # Same lockdown, but deliberately re-enable one tool
-claude --restricted --tools WebFetch -p "check the linked RFC"
+claude --restricted -p "check the linked RFC" --tools WebFetch
 ```
 
 > **Note**: `--restricted` is a coarser lock than `--permission-mode`. It removes tools outright rather than prompting for them, so a restricted session cannot be widened from inside the session.
@@ -231,7 +231,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 
 | Flag | Description | Example |
 |------|-------------|---------|
-| `--tools` | Restrict available built-in tools | `claude -p --tools "Bash,Edit,Read" "query"` |
+| `--tools` | Restrict available built-in tools | `claude -p "query" --tools "Bash,Edit,Read"` |
 | `--allowedTools` | Tools that execute without prompting | `"Bash(git log:*)"` |
 | `--disallowedTools` | Tools removed from context | `"Bash(rm:*)" "Edit"` |
 | `--dangerously-skip-permissions` | Skip all permission prompts | `claude --dangerously-skip-permissions` |
@@ -239,7 +239,7 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--permission-prompt-tool` | MCP tool that answers permission prompts in print mode; pass its full `mcp__<server>__<tool>` name, from a server the run loads | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
 | `--permission-prompts` | (v2.1.259) Who answers permission prompts in print mode. Default `host` sends them to the Agent SDK host or the `--permission-prompt-tool` tool; pass `none` when nobody can answer and Claude Code denies them instead | `claude -p --permission-prompts none "query"` |
 
-> **One value per list**: pass several tool names to `--allowedTools` or `--tools` as one comma-separated value, as the [headless docs](https://code.claude.com/docs/en/headless#auto-approve-tools) show with `--allowedTools "Read,Edit,Bash"` (changelog 2.1.333: some lists given as several values stop the launch; put the list in one value. The [CLI reference](https://code.claude.com/docs/en/cli-reference#cli-flags)'s own example still passes several values.)
+> **One value per list**: pass several tool names to `--allowedTools` or `--tools` as one comma-separated value, as the [headless docs](https://code.claude.com/docs/en/headless#auto-approve-tools) show with `--allowedTools "Read,Edit,Bash"` (changelog 2.1.333: some lists given as several values stop the launch; put the list in one value. The [CLI reference](https://code.claude.com/docs/en/cli-reference#cli-flags)'s own `--allowedTools` example still passes several values.) Put the prompt before these flags, as the headless docs do; a prompt typed after a list option could be dropped (fixed in 2.1.326), and 2.1.333 can stop the launch on lists given as several values.
 
 > **v2.1.111 update**: `--enable-auto-mode` was removed; auto mode is now in the `Shift+Tab` cycle by default — use `--permission-mode auto` to start in it directly.
 
@@ -266,9 +266,9 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 claude --permission-mode plan "review this codebase"
 
 # Restrict to safe tools only
-claude --tools "Read,Grep,Glob" -p "find all TODO comments"
+claude -p "find all TODO comments" --tools "Read,Grep,Glob"
 
-# Allow a specific git command without prompts (one rule per value; list several in permissions.allow in settings)
+# Allow a specific git command without prompts (to allow several scoped rules, list them in permissions.allow in settings)
 claude --allowedTools "Bash(git log:*)"
 
 # Block dangerous operations
@@ -321,7 +321,7 @@ claude -p --json-schema '{"type":"object","properties":{"bugs":{"type":"array"}}
 
 ```bash
 # Work across multiple project directories
-claude --add-dir ../frontend ../backend ../shared "find all API endpoints"
+claude "find all API endpoints" --add-dir ../frontend ../backend ../shared
 
 # Load custom settings
 claude --settings '{"model":"opus","verbose":true}' "complex task"
@@ -750,17 +750,17 @@ Use permission controls for safe operation.
 ```bash
 # Read-only security audit
 claude --permission-mode plan \
-  --tools "Read,Grep,Glob" \
-  "audit this codebase for security vulnerabilities"
+  "audit this codebase for security vulnerabilities" \
+  --tools "Read,Grep,Glob"
 
 # Block dangerous commands
-claude --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)" \
-  "help me clean up this project"
+claude "help me clean up this project" \
+  --disallowedTools "Bash(rm:*)" "Bash(curl:*)" "Bash(wget:*)"
 
 # Restricted automation
-claude -p --max-turns 2 \
-  --allowedTools "Read,Glob" \
-  "find all hardcoded credentials"
+claude -p "find all hardcoded credentials" \
+  --max-turns 2 \
+  --allowedTools "Read,Glob"
 ```
 
 ### 7. JSON API Integration
