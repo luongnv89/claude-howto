@@ -186,6 +186,8 @@ claude --model opusplan "design and implement the caching layer"
 
 > **Ngữ cảnh 1M mặc định trên nhà cung cấp bên thứ ba (v2.1.287)**: Opus 4.7+ và Fable giờ dùng cửa sổ ngữ cảnh 1M theo mặc định trên Amazon Bedrock, Google Vertex AI, Microsoft Foundry, và Claude apps gateway, không cần hậu tố `[1m]`. Đặt `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` để giữ chúng ở 200K.
 
+> **Tự động compact gần 400K trên các mô hình 1M (v2.1.334, đang triển khai dần)**: `auto`, cửa sổ tự động compact mà Anthropic tinh chỉnh theo từng mô hình, giờ ở gần 400K trên hầu hết các mô hình hiện tại có cửa sổ 1M native, kể cả trong các lần chạy `-p` và SDK. Thay đổi này đang được triển khai dần; nó đã bật ngay bây giờ với các nhà cung cấp bên thứ ba hoặc khi tắt telemetry (theo changelog; tài liệu cấu hình mô hình giờ ghi điều này mà không kèm các giới hạn trên: "On current models with a native 1M context window, `auto` is 400K"). Một phiên đã nhận thay đổi này sẽ compact ở gần 400K token thay vì gần giới hạn 1M. Để dùng trọn 1M trên mô hình hiện tại, hãy chạy `/autocompact 1M`; `/autocompact auto` quay lại cửa sổ đã được tinh chỉnh. v2.1.334 cũng thêm dòng **Auto-compact window** vào `/config` để xem và thay đổi kích thước mà `/autocompact` đặt.
+
 > **Mô hình mặc định của tổ chức (v2.1.196)**: Khi quản trị viên tổ chức đặt mô hình mặc định, `/model` gắn nhãn nó là "Org default" (hoặc "Role default").
 
 ## Tùy Chỉnh System Prompt / System Prompt Customization
@@ -812,8 +814,8 @@ Claude Code hỗ trợ nhiều mô hình với các khả năng khác nhau:
 
 | Mô Hình | ID | Cửa Sổ Ngữ Cảnh | Ghi Chú |
 |-------|-----|----------------|-------|
-| Opus 5.5 | `claude-opus-5-5` | 1M tokens | Mô hình mặc định và mô hình Opus mặc định từ v2.1.280 trên Pro, Max, Ultra, Team, Enterprise, Anthropic API, Claude Platform on AWS, Amazon Bedrock, và Agent Platform của Google Cloud (Pro và Team Standard trước đây mặc định là Sonnet 5); Microsoft Foundry vẫn phân giải `opus` thành Opus 4.6 và `default` thành Sonnet 4.5. Mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.280+ |
-| Sonnet 5.5 | `claude-sonnet-5-5` | 1M tokens | Mô hình Sonnet mặc định trên Anthropic API từ v2.1.284 (bí danh `sonnet` phân giải thành nó ở đó); mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking; không có ở fast mode. Yêu cầu v2.1.284+ |
+| Opus 5.5 | `claude-opus-5-5` | 1M tokens | Mô hình mặc định và mô hình Opus mặc định từ v2.1.280 trên Pro, Max, Ultra, Team, Enterprise, Anthropic API, Claude Platform on AWS, Amazon Bedrock, và Agent Platform của Google Cloud (Pro và Team Standard trước đây mặc định là Sonnet 5); trên Microsoft Foundry, `opus` phân giải thành Opus 5.5 và `default` thành Sonnet 5.5 từ v2.1.332 (trước đó là Opus 4.6 và Sonnet 4.5). Mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.280+ |
+| Sonnet 5.5 | `claude-sonnet-5-5` | 1M tokens | Mô hình Sonnet mặc định trên Anthropic API từ v2.1.284 (bí danh `sonnet` phân giải thành nó ở đó), và trên Agent Platform của Google Cloud và Microsoft Foundry từ v2.1.332, nơi nó cũng là mô hình mặc định của Foundry; `sonnet` vẫn là Sonnet 4.5 trên Amazon Bedrock và có nghĩa là Sonnet 5 khi chỉ dùng Mantle; mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking; không có ở fast mode. Yêu cầu v2.1.284+ |
 | Haiku 5.5 | `claude-haiku-5-5` | 1M tokens | Mô hình Haiku mặc định trên Anthropic API từ v2.1.293 (bí danh `haiku` phân giải thành nó ở đó; Bedrock, Vertex, Foundry, và Claude Platform on AWS vẫn phân giải `haiku` thành Haiku 4.5); mức effort thích ứng `low → max`, effort mặc định `medium`; không thể tắt thinking. Yêu cầu v2.1.293+ |
 | Sonnet 5 | `claude-sonnet-5` | 1M tokens | Mặc định trên các ghế Pro / Team Standard từ v2.1.197 đến v2.1.280, khi các gói đó chuyển sang Opus 5.5; cửa sổ ngữ cảnh 1M token native |
 | Opus 5 | `claude-opus-5` | 1M tokens | Mô hình Opus mặc định từ v2.1.219 đến v2.1.280 (nay là Opus 5.5); vẫn có thể chọn; mức effort thích ứng `low → max`, effort mặc định `high` |
@@ -824,7 +826,7 @@ Claude Code hỗ trợ nhiều mô hình với các khả năng khác nhau:
 | Fable 5.1 | `claude-fable-5-1` | — | Mô hình Fable trước đây (bí danh `fable` trỏ tới nó từ v2.1.257 cho đến trước v2.1.321); chọn nó bằng `/model claude-fable-5-1`. Yêu cầu v2.1.257+ |
 | Fable 5 | `claude-fable-5` | — | Mô hình lớp Mythos, đã được làm an toàn để dùng phổ thông (v2.1.170) |
 
-> **Lưu ý**: Sonnet 4.5 ngừng hoạt động vào ngày 30 tháng 11 năm 2026 trên Claude API, Claude Platform on AWS, Claude Models on Google Cloud (do Anthropic quản lý) và Microsoft Foundry; Amazon Bedrock và Agent Platform của Google Cloud tự đặt ngày riêng. Trên Foundry, nơi `default` và `sonnet` vẫn phân giải thành Sonnet 4.5, hãy chỉ định tường minh một mô hình mới hơn.
+> **Lưu ý**: Sonnet 4.5 ngừng hoạt động vào ngày 30 tháng 11 năm 2026 trên Claude API, Claude Platform on AWS, Claude Models on Google Cloud (do Anthropic quản lý) và Microsoft Foundry; Amazon Bedrock và Agent Platform của Google Cloud tự đặt ngày riêng. Trước v2.1.332, `sonnet` trên Agent Platform của Google Cloud và Microsoft Foundry, cùng `default` trên Foundry, phân giải thành Sonnet 4.5, nên trên phiên bản cũ hơn hãy chỉ định tường minh một mô hình mới hơn ở đó; trên Amazon Bedrock, `sonnet` vẫn phân giải thành Sonnet 4.5.
 
 ### Chọn Mô Hình / Model Selection
 
@@ -959,6 +961,7 @@ Từ khóa "ultrathink" trong prompt kích hoạt suy luận sâu; từ v2.1.311
 | `CLAUDE_CODE_DISABLE_FILE_MENTIONS` | Đặt `1` để ngừng mở rộng các mention `@` tới file và thư mục; Claude nhận các đường dẫn được mention kèm ghi chú để đọc chúng bằng công cụ file. Bị bỏ qua trong project và local settings (v2.1.299) |
 | `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` | Kích thước ngữ cảnh, tính bằng token, mà tại đó idle compaction được áp dụng (mặc định `200000`; giá trị dưới `100000` được nâng lên `100000`). Tắt idle compaction bằng `"idleCompaction": false`, hoặc tắt từ dòng `Idle compaction` trong `/config` (v2.1.302). Thêm ở v2.1.299; yêu cầu v2.1.290+ |
 | `CLAUDE_CODE_GZIP_REQUEST_BODIES` | Đặt `0` để tắt nén gzip các request body lớn của API, telemetry, và artifact-publish gửi tới `api.anthropic.com`. Việc nén tự động bị bỏ qua khi đứng sau proxy, khi dùng client certificate, hoặc khi có `NODE_EXTRA_CA_CERTS`; dùng `0` nếu một proxy kiểm tra TLS mà Claude Code không phát hiện được xử lý sai các request đã nén. Từ v2.1.300, việc nén áp dụng ngay cả khi telemetry bị tắt (v2.1.300) |
+| `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | Đặt `1` để yêu cầu phản hồi mô hình không nén nếu proxy của bạn để các phản hồi đã nén không hoàn tất. Không khuyến nghị cho self-hosted runner hoặc Remote Control; bị bỏ qua trong project và local settings (v2.1.331) |
 | `CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS` | Đặt `0` để Claude ngừng áp dụng các thay đổi nhỏ vào file của artifact như một phần của việc publish; khi đó Claude chỉnh sửa file bằng công cụ file và publish thành một bước riêng (v2.1.300) |
 | `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS` | Đặt `1` trong môi trường khởi chạy (bị bỏ qua trong khối `env` của settings) để cho phép các lệnh `rm`/`rmdir` trên đường dẫn quan trọng chạy mà không cần hỏi ở chế độ `bypassPermissions`; không có tác dụng ở plan mode, khung VS Code, Desktop, hoặc khi có một hook `PermissionRequest` hay một quy tắc ask hoặc deny cho Bash/Edit/Read được áp dụng (v2.1.311) |
 | `CLAUDE_CODE_MODEL_CATALOG` | Đặt `off` để Claude Code trên Bedrock, Mantle, Vertex, và Foundry ngừng tải cài đặt mô hình từ một file đã ký trên `downloads.claude.ai` (v2.1.311) |
@@ -1131,8 +1134,8 @@ claude -p --output-format json "query"
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 21 tháng 11 năm 2026
-**Phiên Bản Claude Code**: 2.1.330
+**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.335
 **Nguồn**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1226,4 +1229,5 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id
 - https://code.claude.com/docs/en/permission-modes#critical-paths
 - https://code.claude.com/docs/en/authentication
+- https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

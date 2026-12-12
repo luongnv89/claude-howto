@@ -230,9 +230,9 @@ blog-draft/
 
 **훅 유형** (5가지): `command`, `http`, `prompt`, `mcp_tool`, `agent` — 훅이 실행되는 방식입니다.
 
-**훅 이벤트** (33가지, 4개 범주) — 훅이 실행되는 시점입니다.
-- 도구 훅: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, PermissionRequest, PermissionDenied
-- 세션 훅: SessionStart, Setup, SessionEnd, Stop, StopFailure, SubagentStart, SubagentStop
+**훅 이벤트** (35가지, 4개 범주) — 훅이 실행되는 시점입니다.
+- 도구 훅: PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, PermissionRequest, PermissionDenied, PreSkillShellCommand
+- 세션 훅: SessionStart, Setup, SessionEnd, Stop, StopFailure, Interrupt, SubagentStart, SubagentStop
 - 태스크 훅: UserPromptSubmit, UserPromptExpansion, MessageDisplay, TaskCompleted, TaskCreated, TeammateIdle (TaskCompleted/TaskCreated는 todo 도구가 활성화된 경우에만 실행되며, 이 도구는 Claude 3.x 모델, Opus 4~4.7, Sonnet 4~4.6, Haiku 4.5에서만 기본으로 제공됩니다)
 - 수명 주기 훅: ConfigChange, CwdChanged, DirectoryAdded, FileChanged, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, WorktreeCreate, WorktreeRemove, Notification, InstructionsLoaded, Elicitation, ElicitationResult
 

@@ -60,7 +60,7 @@ Hooks được cấu hình trong các file settings với cấu trúc cụ thể
 | `timeout` | Timeout tùy chọn tính bằng giây. Mặc định: 600 cho command/http/mcp_tool, 30 cho prompt, 60 cho agent. Với prompt hook và agent hook, giá trị dưới 1 được tính là 1 giây (v2.1.312+). | `30` |
 | `once` | Nếu `true`, hook bị gỡ bỏ sau lần chạy thành công đầu tiên (lần chạy thất bại/bị chặn/hết thời gian vẫn giữ hook). Chỉ dùng trong frontmatter của skill; bị bỏ qua trong settings và frontmatter của agent | `true` |
 | `async` | Nếu `true`, chạy nền mà không chặn | `true` |
-| `asyncRewake` | Nếu `true`, chạy nền và đánh thức Claude khi mã thoát là 2. Ngầm bật `async`. | `true` |
+| `asyncRewake` | Nếu `true`, chạy nền và đánh thức Claude khi mã thoát là 2. Ngầm bật `async`. Từ v2.1.333, việc đánh thức dừng lại sau 8 lần liên tiếp; `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` thay đổi giới hạn này (changelog). | `true` |
 | `shell` | Chấp nhận `"bash"` hoặc `"powershell"`. Mặc định `"bash"`, hoặc `"powershell"` trên Windows khi chưa cài Git Bash. Mã thoát 2 của hook PowerShell chỉ chặn được từ v2.1.309; hãy nâng cấp trước khi dựa vào một hook PowerShell làm lớp bảo vệ. | `"bash"` |
 | `statusMessage` | Thông điệp spinner tùy chỉnh hiển thị khi hook đang chạy | `"Đang định dạng…"` |
 | `onFailure` | Điều gì xảy ra với hành động khi một command hook, HTTP hook hoặc `mcp_tool` hook thất bại (không khởi động được, hết thời gian, thoát với mã không mong đợi): `"continue"` (mặc định) hoặc `"block"` (v2.1.295+; với `mcp_tool` hook là v2.1.328+) | `"block"` |
@@ -253,7 +253,7 @@ Hooks xác thực dựa trên subagent mà spawn một agent chuyên dụng đ�
 
 ## Các Sự Kiện Hook / Hook Events
 
-Claude Code hỗ trợ **33 sự kiện hook**:
+Claude Code hỗ trợ **35 sự kiện hook**:
 
 | Sự Kiện | Khi Được Kích Hoạt | Matcher Input | Có Chặn | Sử Dụng Phổ Biến |
 |-------|---------------|---------------|-----------|------------|
@@ -262,6 +262,7 @@ Claude Code hỗ trợ **33 sự kiện hook**:
 | **InstructionsLoaded** | Sau khi CLAUDE.md hoặc file rules được tải | Lý do tải (`session_start`/`nested_traversal`/`path_glob_match`/`include`/`compact`) | Không | Ghi log kiểm tra/quan sát |
 | **UserPromptSubmit** | Người dùng gửi prompt | (none) | Có | Xác thực prompts |
 | **UserPromptExpansion** | Slash command do người dùng nhập hoặc MCP prompt được mở rộng thành prompt | Tên lệnh | Có | Biến đổi hoặc kiểm tra prompt đã mở rộng |
+| **PreSkillShellCommand** | Trước khi lệnh shell được tiêm của một skill hoặc lệnh tùy chỉnh chạy lúc nó được tải (v2.1.332) | Công cụ chạy lệnh đó (`Bash`/`PowerShell`) | Có (chỉ chặn) | Ghi log hoặc chặn các lệnh shell inline của skill |
 | **PreToolUse** | Trước khi thực thi công cụ | Tên công cụ | Có (allow/deny/ask/defer) | Xác thực, sửa đổi đầu vào |
 | **PermissionRequest** | Hộp thoại quyền được hiển thị | Tên công cụ | Có | Tự động phê duyệt/từ chối |
 | **PermissionDenied** | Auto mode từ chối một lệnh gọi công cụ | Tên công cụ | Không | Logging, phân tích, thực thi chính sách |
@@ -274,6 +275,7 @@ Claude Code hỗ trợ **33 sự kiện hook**:
 | **SubagentStop** | Subagent hoàn thành | Tên loại agent | Có | Xác thực subagent |
 | **Stop** | Claude hoàn thành phản hồi | (none) | Có | Kiểm tra hoàn thành tác vụ |
 | **StopFailure** | Lỗi API kết thúc turn | Loại lỗi (`rate_limit`, `overloaded`, `server_error`, …) | Không | Phục hồi lỗi, logging |
+| **Interrupt** | Một thao tác ngắt, chẳng hạn `Esc`, kết thúc turn của cuộc hội thoại chính (v2.1.335) | Nguồn ngắt (`user`/`session`/`system`) | Không | Ghi log hoặc dọn dẹp sau một turn bị ngắt |
 | **TeammateIdle** | Đồng nghiệp nhóm agent rảnh | (none) | Có | Phối hợp đồng nghiệp |
 | **TaskCompleted** | Nhiệm vụ được đánh dấu hoàn thành | (none) | Có | Hành động sau tác vụ |
 | **TaskCreated** | Nhiệm vụ được tạo qua TaskCreate | (none) | Có | Theo dõi nhiệm vụ, logging |
@@ -292,6 +294,8 @@ Claude Code hỗ trợ **33 sự kiện hook**:
 | **SessionEnd** | Phiên kết thúc | Lý do kết thúc (`clear`/`resume`/`logout`/`prompt_input_exit`/`other`) | Không | Dọn dẹp, logging cuối |
 
 `PreModelSwitch` và `PostModelSwitch` yêu cầu v2.1.251 trở lên. Cả hai nhận `from_model` và `to_model`; matcher được đánh giá dựa trên tên chuẩn suy ra từ `to_model` (ví dụ `claude-opus-5`, `.*opus.*`). Timeout mặc định cho `command`, `http` và `mcp_tool` của chúng được hạ xuống 30 giây.
+
+`PreSkillShellCommand` (v2.1.332+) chạy trước mỗi [lệnh shell được tiêm](https://code.claude.com/docs/en/skills#inject-dynamic-context) mà một skill hoặc lệnh tùy chỉnh chạy lúc được tải; `PreToolUse` không kích hoạt cho các lệnh đó. Hook này chỉ có thể chặn: mã thoát 2 hoặc `permissionDecision: "deny"` sẽ bỏ qua lệnh đó, và skill được tải mà không có đầu ra của lệnh. Các phiên bản trước đó chạy lệnh được tiêm mà không gọi hook này, và v2.1.331 trở về trước sẽ mở một hộp thoại cảnh báo khi khởi động nếu một file settings có nêu tên hook này. `Interrupt` (v2.1.335+) chạy khi một thao tác ngắt kết thúc turn của cuộc hội thoại chính; đầu vào của nó có `source` (`user`, `session` hoặc `system`, là giá trị mà matcher dùng để lọc) và `reason` (`stop`, `permission_denied`, `rewind` hoặc `other`). Claude Code bỏ qua đầu ra và mã thoát của nó, ngoại trừ `terminalSequence`, và hook này không chạy khi Claude Code đang thoát hoặc khi `Ctrl+Enter` gửi các tin nhắn đang xếp hàng.
 
 > **`TaskCreated` và `TaskCompleted` cần bật todo tools (v2.1.233).** Hai
 > sự kiện này phát ra từ các todo/task-tracking tools (`TaskCreate`/`Get`/`Update`/`List`,
@@ -1689,4 +1693,7 @@ Chỉnh sửa `~/.claude/settings.json` hoặc `.claude/settings.json` với c�
 - https://code.claude.com/docs/en/hooks#json-output
 - https://code.claude.com/docs/en/env-vars#variables
 - https://code.claude.com/docs/en/model-config#extended-context
+- https://code.claude.com/docs/en/hooks#preskillshellcommand
+- https://code.claude.com/docs/en/hooks#interrupt
+- https://code.claude.com/docs/en/changelog
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

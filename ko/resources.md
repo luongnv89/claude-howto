@@ -247,7 +247,7 @@ graph TD
 | **Extended Thinking** | `Alt+T`/`Option+T`로 심층 추론 전환. Opus 4.7+, Sonnet 5+, Haiku 5.5, Fable은 항상 적응형 추론을 사용하므로 고정 `MAX_THINKING_TOKENS` 예산이 적용되지 않음(`/effort`로 깊이 조절) | [Advanced Features](09-advanced-features/) |
 | **Permission Modes** | manual(설정 값 `default`), acceptEdits, plan, auto, dontAsk, bypassPermissions 등 세밀한 권한 제어 | [Advanced Features](09-advanced-features/) |
 | **7-Tier Memory** | Managed Policy, Project, Project Rules, User, User Rules, Local, Auto Memory로 구성된 7단계 메모리 구조 | [Memory Guide](02-memory/) |
-| **Hook Events** | PreToolUse, PostToolUse, PostToolUseFailure, Stop, StopFailure, SubagentStart, SubagentStop, Notification, Elicitation 등 33개 이벤트 지원 | [Hooks Guide](06-hooks/) |
+| **Hook Events** | PreToolUse, PostToolUse, PostToolUseFailure, Stop, StopFailure, SubagentStart, SubagentStop, Notification, Elicitation 등 35개 이벤트 지원 | [Hooks Guide](06-hooks/) |
 | **Agent Teams** | 복잡한 작업을 위해 여러 에이전트를 조정하고 협업 | [Subagents Guide](04-subagents/) |
 | **Scheduled Tasks** | `/loop` 및 cron 도구를 사용한 세션 범위 반복 작업 설정 | [Advanced Features](09-advanced-features/) |
 | **Chrome Integration** | Claude in Chrome 확장 프로그램을 통해 사용자의 Chrome에서 브라우저 자동화 | [Advanced Features](09-advanced-features/) |

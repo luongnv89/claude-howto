@@ -223,6 +223,12 @@ URL باید از `https://` استفاده کند. این گزینه به Claud
 
 کانکتورهای MCP در Claude.ai در حالت `--print` نیز در دسترس هستند (v2.1.83+)، که استفادهٔ غیرتعاملی و اسکریپتی را ممکن می‌کند.
 
+برای افزودن یک سرور MCP دوردست به‌عنوان کانکتور به حساب claude.ai خود از ترمینال، `claude mcp add --web` را با نامی که خودتان انتخاب می‌کنید و نشانی `https://` سرور اجرا کنید. این کار به ورود با claude.ai روی یک طرح پولی و واکشی feature-flag نیاز دارد، بنابراین روی ارائه‌دهندهٔ شخص ثالث در دسترس نیست. کانکتور روی حساب claude.ai شما قرار دارد، پس پیکربندی Claude Code شما تغییر نمی‌کند؛ Claude Code معمولاً برای تکمیل کار claude.ai را در مرورگر شما باز می‌کند و روی SSH، شما به پیوندی که چاپ می‌کند می‌روید. برای اینکه به‌جای آن سرور را به پیکربندی Claude Code خود اضافه کنید، از `claude mcp add --transport http` استفاده کنید.
+
+```bash
+claude mcp add --web notion https://mcp.notion.com/mcp
+```
+
 > **نکتهٔ شروع (v2.1.117+):** وقتی هم سرورهای MCP محلی و هم claude.ai پیکربندی شده باشند، اتصال هم‌زمان حالت پیش‌فرض است (پیش‌تر سریالی بود) و تأخیر شروع را هنگام استفاده از چندین سرور کاهش می‌دهد.
 
 برای غیرفعال‌کردن سرورهای MCP در Claude.ai در Claude Code، متغیر محیطی `ENABLE_CLAUDEAI_MCP_SERVERS` را روی `false` تنظیم کنید:
@@ -259,6 +265,7 @@ sequenceDiagram
 
 - از **v2.1.121**، MCP اتصال اولیه را در صورت خطاهای گذرا تا ۳ بار دوباره تلاش می‌کند.
 - از **v2.1.128**، دستور `/mcp` **تعداد ابزار** هر سرور متصل را نمایش می‌دهد و سرورهایی را که **۰ ابزار** گزارش می‌کنند به‌صورت بصری علامت می‌زند تا سرورهای بدپیکربندی در یک نگاه مشخص شوند.
+- دستورهای `/mcp reconnect`، `/mcp enable` و `/mcp disable` نام یک سرور یا `all` را می‌گیرند تا بدون باز کردن پنل، وضعیت اتصال را تغییر دهند. از **v2.1.335**، اجرای `/mcp enable` یا `/mcp disable` بدون نام سرور، صفحهٔ MCP را در ترمینال باز می‌کند؛ برای تغییر همهٔ سرورها، همان‌جا `all` را تایپ کنید (برگرفته از changelog؛ مرجع دستورها هنوز حالت بدون نام را شرح نمی‌دهد).
 
 ## جست‌وجوی ابزار MCP
 
@@ -944,7 +951,11 @@ export CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=300000
 
 ### MCP Tasks (بتای عمومی، v2.1.304+)
 
-سروری که افزونهٔ tasks در MCP را پشتیبانی می‌کند می‌تواند یک کار طولانی را خودش اجرا کند: فراخوانی ابزار Claude به‌محض پذیرش کار توسط سرور برمی‌گردد، پانوشت شمارشی مثل `1 MCP task` نشان می‌دهد و Claude با پایان کار نتیجه را می‌گیرد. با `x` در `/tasks` یکی را متوقف کنید. یک task روی سرور دوردست پس از خروج شما هم ادامه می‌یابد؛ همان نشست را ازسرگیری کنید تا دوباره آن را دنبال کنید. Tasks به بازبینی پروتکل 2026-07-28، واکشی با feature-flag (پس نه Bedrock، Vertex، Foundry یا تلمتری خاموش) و یک نشست ترمینال CLI، Agent SDK یا GitHub Actions نیاز دارند. یک اجرای غیرتعاملی آن‌ها را فقط از Agent SDK یا `claude -p --input-format stream-json` می‌گیرد، و هر کدام `CLAUDE_AUTO_BACKGROUND_TASKS=1` لازم دارند (یک `claude -p \"<prompt>\"` ساده آن‌ها را نمی‌گیرد). VS Code و اپ دسکتاپ آن‌ها را نمی‌گیرند، و فراخوانی‌های زیرایجنت‌ها هرگز task نمی‌شوند. برای اینکه Claude منتظر نتیجهٔ یک task بماند، `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` را تنظیم کنید (یا `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` برای منتظرماندن روی هر فراخوانی MCP).
+سروری که افزونهٔ tasks در MCP را پشتیبانی می‌کند می‌تواند یک کار طولانی را خودش اجرا کند: فراخوانی ابزار Claude به‌محض پذیرش کار توسط سرور برمی‌گردد، پانوشت شمارشی مثل `1 MCP task` نشان می‌دهد و Claude با پایان کار نتیجه را می‌گیرد. با `x` در `/tasks` یکی را متوقف کنید. یک task روی سرور دوردست پس از خروج شما هم ادامه می‌یابد؛ همان نشست را ازسرگیری کنید تا دوباره آن را دنبال کنید. Tasks به بازبینی پروتکل 2026-07-28 و یک نشست ترمینال CLI، Agent SDK یا GitHub Actions نیاز دارند؛ وقتی واکشی feature-flag خاموش است (برای نمونه روی Bedrock یا با تلمتری خاموش)، فقط یک نشست ترمینال تعاملی آن‌ها را می‌گیرد. یک اجرای غیرتعاملی آن‌ها را فقط از Agent SDK یا `claude -p --input-format stream-json` می‌گیرد، و هر کدام `CLAUDE_AUTO_BACKGROUND_TASKS=1` لازم دارند (یک `claude -p "<prompt>"` ساده آن‌ها را نمی‌گیرد). از v2.1.331، نشست‌های VS Code و نشست‌های محلی اپ دسکتاپ که feature flagها را واکشی می‌کنند نیز می‌توانند آن‌ها را بگیرند، و فراخوانی‌های یک زیرایجنت غیرفورک که گفت‌وگوی اصلی آن را در یک نشست ترمینال تعاملی که feature flagها را واکشی می‌کند شروع کرده است نیز می‌توانند task شوند، مگر اینکه سرور در فایل خودِ زیرایجنت تعریف شده باشد. برای اینکه Claude منتظر نتیجهٔ یک task بماند، `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` را تنظیم کنید (یا `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` برای منتظرماندن روی هر فراخوانی MCP).
+
+## مهارت‌ها از سرورهای MCP (بتای عمومی)
+
+یک سرور MCP می‌تواند در کنار ابزارهایش [مهارت‌ها](../03-skills/README.md) را نیز فراهم کند، چه یک کانکتور claude.ai باشد، چه سروری که خودتان اضافه می‌کنید و چه سرور یک پلاگین. برای یافتن آن‌ها `/` را تایپ کنید (یا `/skills` را اجرا کنید). نام یک مهارت `<server>:<skill>` است، پس مهارت `pdf` از سروری به نام `docs` به‌صورت `/docs:pdf report.pdf` اجرا می‌شود؛ سرورهای کانکتور و پلاگین یک پیشوند اضافه می‌کنند، مانند `claude_ai_Docs:pdf`. در حالت خودکار، طبقه‌بند بدون درخواست مجوز تصمیم می‌گیرد که Claude یک مهارت MCP را بارگذاری کند یا نه؛ در حالت Manual یا `acceptEdits` یک درخواست مجوز می‌بینید که در آن **Allow this version** باعث می‌شود این درخواست تا زمانی که سرور مهارت را تغییر دهد دیگر نمایش داده نشود. در قواعد `deny` یا `ask`، `Skill(mcp__docs__*)` همهٔ مهارت‌های سرور `docs` را پوشش می‌دهد و `Skill(docs:pdf)` یک مهارت را.
 
 ## حل تورم زمینه با اجرای کد
 
@@ -1370,8 +1381,8 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 
 ---
 
-**آخرین به‌روزرسانی**: ۲۱ نوامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.330
+**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.335
 **منابع**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1405,4 +1416,9 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#elicitation-modes-claude-code-declares
 - https://code.claude.com/docs/en/mcp#use-oauth-with-a-server-behind-an-authenticating-proxy
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/mcp#requirements-for-mcp-tasks
+- https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-desktop
+- https://code.claude.com/docs/en/mcp#add-a-connector-from-your-terminal
+- https://code.claude.com/docs/en/commands
+- https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

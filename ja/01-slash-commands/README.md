@@ -26,6 +26,7 @@
 
 | コマンド | 用途 |
 |---------|------|
+| `/access` | claude.ai アカウントが参加している検証プログラム（Cyber Verification Program など）の読み取り専用リストを開く。Claude サブスクリプションが必要 |
 | `/add-dir <path>` | 作業ディレクトリを追加 |
 | `/agents` | 現在は動作するコマンドではない。対話型ウィザードは v2.1.198 で削除され、v2.1.281 以降 `/agents` は `/` メニューにも `/help` にも表示されない — 入力してもウィザードの移動先が説明されるだけ。サブエージェントの作成や管理は Claude に依頼するか、`.claude/agents/` のファイルを直接編集する |
 | `/branch [name]` | 会話を分岐させて新しいセッションにする（エイリアス: `/fork`）。注: `/fork` は v2.1.77 で `/branch` に改名 |
@@ -145,6 +146,11 @@
 - 包括的なクラウドベースのマルチエージェントコードレビュー用に `/ultrareview` を追加（v2.1.111）。v2.1.223 で `/code-review ultra` が推奨の呼び出しとなり、`/ultrareview` はエイリアスとして残った
 - Bash／MCP ツール呼び出しを分析し、`.claude/settings.json` の許可リストで権限プロンプトを減らす `/fewer-permission-prompts` を追加（v2.1.111）
 - Opus 4.7 を利用する Max サブスクライバについて、Auto モードに `--enable-auto-mode` フラグが不要になった（v2.1.112）
+- `/schedule`、権限プロンプト、`/loop` のクラウド提案の表記が "routine" や "cloud schedule" ではなく "cloud scheduled task" になった。`/routines` は引き続き使える（v2.1.332）
+- リストのモデルが 25 個を超えると、`/model` に名前とモデル ID で絞り込める検索ボックスが付く。`s` と数字キーを使うには ↓ を押す（v2.1.334）
+- `/desktop` と `claude --desktop` が Windows Arm64 のコンピューター（v2.1.334）と Linux デスクトップ（v2.1.335）で動作するようになった
+- Tab で `/model`、`/effort`、`/mcp`、`/advisor`、`/tui`、`/color` の引数を補完できる。これらと `/plugin`、`/config` のメニューでは、矢印キーで行に移動しない限り、Enter は入力した内容を実行する（v2.1.335）
+- サーバー名を指定しない `/mcp enable` と `/mcp disable` は、ターミナルで MCP 画面を開く。`all` と入力するとすべてのサーバーを変更できる（v2.1.335）
 
 ### `/team-onboarding` — チームメイト向けランプアップガイド
 

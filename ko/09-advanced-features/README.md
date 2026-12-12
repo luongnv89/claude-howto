@@ -57,7 +57,7 @@ Claude Code의 고급 기능은 계획, 추론, 자동화 및 제어 메커니�
 - **확장 사고**: 복잡한 문제에 대한 심층적인 추론
 - **자동 모드**: 백그라운드 안전 분류기가 각 작업 실행 전에 검토
 - **백그라운드 작업**: 대화를 차단하지 않고 긴 작업 실행
-- **코드 모드** (실험적 기능, 기본적으로 꺼짐): Claude가 여러 도구 호출을 한 단계에서 수행하는 JavaScript를 작성합니다. 셸 또는 사용자 설정에서 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`로 켭니다(프로젝트 설정으로는 켤 수 없음). v2.1.323+, 대화형 터미널 세션, Claude 구독 또는 Console 계정(게이트웨이나 클라우드 제공자는 불가), 그리고 Opus 5.5, Sonnet 5.5, Haiku 5.5 또는 Fable 5.2가 필요합니다 — [Code Mode](https://code.claude.com/docs/en/code-mode) 참조
+- **코드 모드** (실험적 기능, 기본적으로 꺼짐): Claude가 여러 도구 호출을 한 단계에서 수행하는 JavaScript를 작성합니다. 셸 또는 사용자 설정에서 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`로 켭니다(프로젝트 설정으로는 켤 수 없음). v2.1.323+, 대화형 터미널 세션, Claude 구독, Console 계정 또는 v2.1.331부터는 Amazon Bedrock, Google Cloud's Agent Platform 또는 Microsoft Foundry 같은 클라우드 제공자(게이트웨이는 불가), 그리고 Opus 5.5, Sonnet 5.5, Haiku 5.5 또는 Fable 5.2가 필요합니다. OpenTelemetry 트레이싱이 켜져 있으면 v2.1.333+가 필요하며, Anthropic에 직접 연결할 때의 `apiKeyHelper` 같은 일부 설정은 시작을 막습니다 — [Code Mode](https://code.claude.com/docs/en/code-mode) 참조
 - **권한 모드**: Claude가 수행할 수 있는 작업 제어 (`manual` — 이전 명칭 `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **인쇄 모드**: 자동화 및 CI/CD를 위해 Claude Code를 비대화형으로 실행 (`claude -p`)
 - **세션 관리**: 여러 작업 세션 관리
@@ -751,7 +751,7 @@ v2.1.219부터 동적 워크플로의 기본값은 **중간 크기 지침(에이
 
 예약된 작업을 사용하면 반복적인 일정 또는 일회성 알림으로 프롬프트를 자동으로 실행할 수 있습니다. 작업은 세션 범위이며, Claude Code가 실행 중일 때만 실행됩니다. `--resume` 또는 `--continue`로 재개하면 Claude Code는 만료되지 않은 작업을 복원하며, 예정 시각이 지난 일회성 작업과 자체 페이스 `/loop`는 예외입니다(다시 시작하려면 `/loop`를 다시 실행하십시오). v2.1.72+부터 사용할 수 있습니다.
 
-> **"Routines"는 이제 "클라우드 예약 작업"입니다 (2026년 10월)**: Anthropic 문서는 `/schedule`(별칭 `/routines`, 아래 참조)로 만드는 클라우드 작업인 Routines의 이름을 **클라우드 예약 작업(이전 명칭 routines)**으로 바꾸었고, 이 페이지의 `/loop` 및 크론 작업은 **세션 범위 예약 작업**이라고 부릅니다. 이전 이름은 `claude.ai/code/routines` URL, `/fire` API, 관리자 토글 **Scheduled tasks (Was Routines)**에 남아 있습니다.
+> **"Routines"는 이제 "클라우드 예약 작업"입니다 (2026년 10월)**: Anthropic 문서는 `/schedule`(별칭 `/routines`, 아래 참조)로 만드는 클라우드 작업인 Routines의 이름을 **클라우드 예약 작업(이전 명칭 routines)**으로 바꾸었고, 이 페이지의 `/loop` 및 크론 작업은 **세션 범위 예약 작업**이라고 부릅니다. 이전 이름은 `claude.ai/code/routines` URL, `/fire` API, 관리자 토글 **Scheduled tasks (Was Routines)**에 남아 있습니다. Claude Code 자체의 문구도 v2.1.332에서 이를 따랐습니다(변경 로그 기준). `/schedule`, 권한 프롬프트, `/loop`의 클라우드 제안은 "routine"이나 "cloud schedule" 대신 "cloud scheduled task"라고 표시하며, `/routines`는 여전히 작동합니다.
 
 ### `/loop` 명령어
 
@@ -1929,13 +1929,14 @@ claude --teleport
 
 ## 데스크톱 앱
 
-Claude Code 데스크톱 앱은 시각적 차이 검토, 병렬 세션 및 통합 커넥터를 갖춘 독립형 애플리케이션을 제공합니다. macOS 및 Windows (Pro, Max, Team 및 Enterprise 플랜)에서 사용할 수 있습니다.
+Claude Code 데스크톱 앱은 시각적 차이 검토, 병렬 세션 및 통합 커넥터를 갖춘 독립형 애플리케이션을 제공합니다. macOS 및 Windows와 Linux 베타 (Pro, Max, Team 및 Enterprise 플랜)에서 사용할 수 있습니다.
 
 ### 설치
 
 플랫폼에 맞는 [claude.ai](https://claude.ai)에서 다운로드하십시오:
 - **macOS**: 유니버설 빌드 (Apple Silicon 및 Intel)
 - **Windows**: x64 및 ARM64 설치 프로그램 사용 가능
+- **Linux** (베타): apt로 설치, [Linux용 Claude Desktop](https://code.claude.com/docs/en/desktop-linux) 참조
 
 설정 지침은 [데스크톱 빠른 시작](https://code.claude.com/docs/en/desktop-quickstart)을 참조하십시오.
 
@@ -1946,6 +1947,8 @@ Claude Code 데스크톱 앱은 시각적 차이 검토, 병렬 세션 및 통�
 ```
 /desktop
 ```
+
+`/desktop`과 셸에서 실행하는 `claude --desktop`은 Claude 구독이 필요하며 macOS, Windows, 그리고 WSL 외부의 Linux에서 작동합니다. Arm64 Windows에는 v2.1.334+가, Linux에는 v2.1.335+와 그래픽 데스크톱이 필요하며, Linux에서는 Docker 안, SSH 경유, 백그라운드 세션에서 사용할 수 없습니다. 둘 다 API 키 인증이나 Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry에서는 작동하지 않습니다.
 
 ### 핵심 기능
 
@@ -2764,8 +2767,8 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 
 ---
 
-**최종 업데이트**: 2026년 11월 21일
-**Claude Code 버전**: 2.1.330
+**최종 업데이트**: 2026년 12월 12일
+**Claude Code 버전**: 2.1.335
 **출처**:
 - https://code.claude.com/docs/en/output-styles
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
@@ -2866,4 +2869,8 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/claude-code-on-the-web
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/code-mode#requirements
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/desktop-linux
+- https://code.claude.com/docs/en/changelog
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

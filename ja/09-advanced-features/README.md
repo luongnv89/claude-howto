@@ -52,7 +52,7 @@ Claude Code の高度な機能は、プランニング、推論、自動化、�
 - **拡張思考**：複雑な問題に対する深い推論を行う
 - **オートモード**：バックグラウンドの安全分類器が各アクションを実行前にレビューする
 - **バックグラウンドタスク**：会話をブロックせずに長時間処理を実行する
-- **コードモード**（実験的機能、デフォルトはオフ）：Claude が 1 ステップで複数のツール呼び出しを行う JavaScript を書く。シェルまたはユーザー設定で `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` を設定すると有効になる（プロジェクト設定では有効にできない）。v2.1.323+、対話型のターミナルセッション、Claude サブスクリプションまたは Console アカウント（ゲートウェイやクラウドプロバイダは不可）、および Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2 のいずれかが必要 — [Code Mode](https://code.claude.com/docs/en/code-mode) を参照
+- **コードモード**（実験的機能、デフォルトはオフ）：Claude が 1 ステップで複数のツール呼び出しを行う JavaScript を書く。シェルまたはユーザー設定で `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` を設定すると有効になる（プロジェクト設定では有効にできない）。v2.1.323+、対話型のターミナルセッション、Claude サブスクリプション、Console アカウント、または v2.1.331 以降なら Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry などのクラウドプロバイダ（ゲートウェイは不可）、および Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2 のいずれかが必要。OpenTelemetry のトレースをオンにしている場合は v2.1.333+ が必要で、また Anthropic への直接接続での `apiKeyHelper` など、一部の設定があると起動できない — [Code Mode](https://code.claude.com/docs/en/code-mode) を参照
 - **権限モード**：Claude が実行可能な操作を制御する（`default`、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`）
 - **プリントモード**：自動化や CI/CD のために Claude Code を非対話で実行する（`claude -p`）
 - **セッション管理**：複数の作業セッションを管理する
@@ -1505,13 +1505,14 @@ claude --teleport
 
 ## デスクトップアプリ
 
-Claude Code デスクトップアプリは、視覚的な diff レビュー、並列セッション、統合コネクタを備えたスタンドアロンアプリケーションである。macOS と Windows で利用可能（Pro、Max、Ultra、Team、Enterprise プラン）。
+Claude Code デスクトップアプリは、視覚的な diff レビュー、並列セッション、統合コネクタを備えたスタンドアロンアプリケーションである。macOS と Windows で利用可能で、Linux 版はベータ（Pro、Max、Ultra、Team、Enterprise プラン）。
 
 ### インストール
 
 [claude.ai](https://claude.ai) からプラットフォームに合わせてダウンロードする：
 - **macOS：** ユニバーサルビルド（Apple Silicon と Intel）
 - **Windows：** x64 と ARM64 のインストーラを利用可能
+- **Linux（ベータ）：** apt でインストールする。[Claude Desktop on Linux](https://code.claude.com/docs/en/desktop-linux) を参照
 
 セットアップ手順は [Desktop Quickstart](https://code.claude.com/docs/en/desktop-quickstart) を参照。
 
@@ -1522,6 +1523,8 @@ Claude Code デスクトップアプリは、視覚的な diff レビュー、�
 ```
 /desktop
 ```
+
+`/desktop` と、シェルからの `claude --desktop` には Claude サブスクリプションが必要で、macOS、Windows、および WSL 外の Linux で動作する。Arm64 の Windows では v2.1.334+、Linux では v2.1.335+ とグラフィカルデスクトップが必要で、Linux では Docker 内、SSH 経由、バックグラウンドセッションでは利用できない。どちらも API キー認証や、Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry では動作しない。
 
 ### コア機能
 
@@ -2125,8 +2128,8 @@ Claude Code および関連機能の詳細：
 
 ---
 
-**最終更新：** 2026 年 11 月 21 日
-**Claude Code バージョン：** 2.1.330
+**最終更新：** 2026 年 12 月 12 日
+**Claude Code バージョン：** 2.1.335
 **情報源：**
 - https://code.claude.com/docs/en/desktop#run-a-session-in-its-own-worktree
 - https://code.claude.com/docs/en/settings-reference#worktree-sparsepaths
@@ -2182,5 +2185,9 @@ Claude Code および関連機能の詳細：
 - https://code.claude.com/docs/en/changelog#2-1-327
 - https://code.claude.com/docs/en/scheduled-tasks#stop-a-loop
 - https://code.claude.com/docs/en/changelog#2-1-329
+- https://code.claude.com/docs/en/code-mode#requirements
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/desktop-linux
+- https://code.claude.com/docs/en/changelog
 
 **互換モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

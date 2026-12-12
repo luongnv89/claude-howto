@@ -53,7 +53,7 @@ Các tính năng nâng cao trong Claude Code mở rộng khả năng cốt lõi 
 - **Tư Duy Mở Rộng**: Suy luận sâu cho các vấn đề phức tạp
 - **Chế Độ Auto**: Bộ phân loại an toàn chạy nền review từng hành động trước khi thực thi
 - **Tác Vụ Nền**: Chạy các thao tác dài mà không chặn cuộc hội thoại
-- **Code Mode** (thử nghiệm, tắt mặc định): Claude viết JavaScript thực hiện nhiều lời gọi công cụ trong một bước. Bật nó bằng `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` trong shell hoặc cài đặt người dùng (cài đặt dự án không bật được); nó cần v2.1.323+, một phiên terminal tương tác, gói đăng ký Claude hoặc tài khoản Console (không phải gateway hay nhà cung cấp cloud), và Opus 5.5, Sonnet 5.5, Haiku 5.5 hoặc Fable 5.2 — xem [Code Mode](https://code.claude.com/docs/en/code-mode)
+- **Code Mode** (thử nghiệm, tắt mặc định): Claude viết JavaScript thực hiện nhiều lời gọi công cụ trong một bước. Bật nó bằng `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` trong shell hoặc cài đặt người dùng (cài đặt dự án không bật được); nó cần v2.1.323+, một phiên terminal tương tác, gói đăng ký Claude, tài khoản Console hoặc, từ v2.1.331, một nhà cung cấp cloud chẳng hạn như Amazon Bedrock, Google Cloud's Agent Platform hoặc Microsoft Foundry (không phải gateway), và Opus 5.5, Sonnet 5.5, Haiku 5.5 hoặc Fable 5.2. Khi bật tracing OpenTelemetry, nó cần v2.1.333+, và một số cài đặt khiến nó không khởi động được, chẳng hạn như `apiKeyHelper` trên kết nối trực tiếp tới Anthropic — xem [Code Mode](https://code.claude.com/docs/en/code-mode)
 - **Chế Độ Quyền**: Kiểm soát những gì Claude được làm (`manual` — trước đây là `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **Chế Độ Print**: Chạy Claude Code không tương tác cho tự động hóa và CI/CD (`claude -p`)
 - **Quản Lý Phiên**: Quản lý nhiều phiên làm việc
@@ -749,7 +749,7 @@ Workflow xây dựng trên mô hình tác nhân con — xem [Tác Nhân Con](../
 
 Tác vụ theo lịch cho phép bạn chạy prompt tự động theo lịch lặp lại hoặc dưới dạng nhắc nhở một lần. Các tác vụ gắn với phiên — chúng chỉ kích hoạt khi Claude Code đang chạy. Khi bạn tiếp tục phiên bằng `--resume` hoặc `--continue`, Claude Code khôi phục các tác vụ chưa hết hạn, trừ các tác vụ một lần đã quá giờ và `/loop` tự điều nhịp (chạy lại `/loop` để khởi động lại nó). Có từ v2.1.72+.
 
-> **"Routines" giờ là "cloud scheduled tasks" (tháng 10/2026)**: Tài liệu của Anthropic đã đổi tên Routines — các tác vụ cloud bạn tạo bằng `/schedule` (alias `/routines`; xem bên dưới) — thành **cloud scheduled tasks (formerly routines)**, và gọi các tác vụ `/loop` và cron trên trang này là **session-scoped scheduled tasks**. Tên cũ vẫn còn trong URL `claude.ai/code/routines`, API `/fire` và nút bật/tắt quản trị **Scheduled tasks (Was Routines)**.
+> **"Routines" giờ là "cloud scheduled tasks" (tháng 10/2026)**: Tài liệu của Anthropic đã đổi tên Routines — các tác vụ cloud bạn tạo bằng `/schedule` (alias `/routines`; xem bên dưới) — thành **cloud scheduled tasks (formerly routines)**, và gọi các tác vụ `/loop` và cron trên trang này là **session-scoped scheduled tasks**. Tên cũ vẫn còn trong URL `claude.ai/code/routines`, API `/fire` và nút bật/tắt quản trị **Scheduled tasks (Was Routines)**. Cách diễn đạt của chính Claude Code đã đổi theo ở v2.1.332 (theo changelog): `/schedule`, các lời nhắc quyền và đề xuất cloud của `/loop` ghi "cloud scheduled task" thay vì "routine" hay "cloud schedule", và `/routines` vẫn hoạt động.
 
 ### Lệnh `/loop`
 
@@ -1950,13 +1950,14 @@ hiển thị gợi ý `/teleport` giải thích cách tiếp tục ở cục b�
 
 ## Ứng Dụng Desktop
 
-Ứng dụng Claude Code Desktop cung cấp một ứng dụng độc lập với review diff trực quan, các phiên song song và connector tích hợp. Có trên macOS và Windows (gói Pro, Max, Ultra, Team và Enterprise).
+Ứng dụng Claude Code Desktop cung cấp một ứng dụng độc lập với review diff trực quan, các phiên song song và connector tích hợp. Có trên macOS và Windows, cùng bản beta cho Linux (gói Pro, Max, Ultra, Team và Enterprise).
 
 ### Cài Đặt
 
 Tải về từ [claude.ai](https://claude.ai) cho nền tảng của bạn:
 - **macOS**: Bản build Universal (Apple Silicon và Intel)
 - **Windows**: Có trình cài đặt x64 và ARM64
+- **Linux** (beta): cài đặt bằng apt; xem [Claude Desktop on Linux](https://code.claude.com/docs/en/desktop-linux)
 
 Xem [Desktop Quickstart](https://code.claude.com/docs/en/desktop-quickstart) để biết hướng dẫn thiết lập.
 
@@ -1967,6 +1968,8 @@ Chuyển phiên CLI hiện tại sang Ứng dụng Desktop:
 ```
 /desktop
 ```
+
+`/desktop`, và `claude --desktop` từ shell của bạn, cần gói đăng ký Claude và hoạt động trên macOS, Windows và Linux bên ngoài WSL. Windows trên Arm64 cần v2.1.334+, còn Linux cần v2.1.335+ và một môi trường desktop đồ họa; trên Linux, chúng không khả dụng trong Docker, qua SSH hoặc trong một phiên nền. Cả hai đều không hoạt động với xác thực bằng API key hoặc trên Amazon Bedrock, Google Cloud's Agent Platform hay Microsoft Foundry.
 
 ### Tính năng cốt lõi
 
@@ -2796,8 +2799,8 @@ claude --teammate-mode in-process
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 21 tháng 11 năm 2026
-**Phiên Bản Claude Code**: 2.1.330
+**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.335
 **Nguồn**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2909,4 +2912,8 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/claude-code-on-the-web
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/code-mode#requirements
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/desktop-linux
+- https://code.claude.com/docs/en/changelog
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

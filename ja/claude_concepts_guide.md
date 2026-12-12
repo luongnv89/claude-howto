@@ -2745,7 +2745,7 @@ graph TD
 
 ### フックイベント
 
-Claude Code は 5 種類（command、http、mcp_tool、prompt、agent）にわたる **33 種類のフックイベント** をサポートする：
+Claude Code は 5 種類（command、http、mcp_tool、prompt、agent）にわたる **35 種類のフックイベント** をサポートする：
 
 | フックイベント | トリガー | ユースケース |
 |------------|---------|-----------|
@@ -2754,6 +2754,7 @@ Claude Code は 5 種類（command、http、mcp_tool、prompt、agent）にわ�
 | **InstructionsLoaded** | CLAUDE.md やルールファイル読み込み時 | 検証、変換、補強 |
 | **UserPromptSubmit** | ユーザーがプロンプト送信時 | 入力検証、プロンプトフィルタ |
 | **UserPromptExpansion** | 入力したスラッシュコマンド（スキル、カスタムコマンド、MCP プロンプト）がプロンプトに展開される。展開をブロック可能 | 直接の `/command` 使用のブロック・記録、スキルごとのコンテキスト追加 |
+| **PreSkillShellCommand** | スキルまたはコマンドの読み込み時、注入されたシェルコマンドの実行前（v2.1.332） | スキルのインラインシェルコマンドのログ記録またはブロック |
 | **PreToolUse** | 任意のツール実行前 | 検証、承認ゲート、ログ |
 | **PermissionRequest** | 権限ダイアログ表示時 | 自動承認・拒否フロー |
 | **PermissionDenied** | auto モードがツール呼び出しを拒否したとき（手動での拒否では発火しない） | ログ、分析、ポリシー適用 |
@@ -2766,6 +2767,7 @@ Claude Code は 5 種類（command、http、mcp_tool、prompt、agent）にわ�
 | **SubagentStop** | サブエージェント終了時 | 結果検証、ログ |
 | **Stop** | Claude の応答完了時 | サマリー生成、後処理 |
 | **StopFailure** | API エラーでターン終了時 | エラー回復、ログ |
+| **Interrupt** | `Esc` などの割り込みでメインの会話のターンが終了した時（v2.1.335） | 中断されたターンの後のログ記録またはクリーンアップ |
 | **TeammateIdle** | エージェントチームのメンバーがアイドル時 | 作業分配、調整 |
 | **TaskCompleted** | タスク完了時（todo ツールが有効なときのみ発火 — Claude 3.x、Opus 4〜4.7、Sonnet 4〜4.6、Haiku 4.5 でのみデフォルト有効。`CLAUDE_CODE_ENABLE_TODO_TOOLS=1` で復活） | 後続処理 |
 | **TaskCreated** | TaskCreate でタスク作成時（todo ツールが有効なときのみ発火 — Claude 3.x、Opus 4〜4.7、Sonnet 4〜4.6、Haiku 4.5 でのみデフォルト有効。`CLAUDE_CODE_ENABLE_TODO_TOOLS=1` で復活） | タスク追跡、ログ |

@@ -245,7 +245,7 @@ graph TD
 | **Extended Thinking** | `Alt+T`／`Option+T` による深い推論の切り替え。Opus 4.7 以降、Sonnet 5 以降、Haiku 5.5、Fable は常にアダプティブ推論を使うため、`MAX_THINKING_TOKENS` による固定予算は適用されない（深さは `/effort` で調整） | [高度な機能](09-advanced-features/) |
 | **Permission Modes** | きめ細かい制御：default、acceptEdits、plan、auto、dontAsk、bypassPermissions | [高度な機能](09-advanced-features/) |
 | **7-Tier Memory** | Managed Policy、Project、Project Rules、User、User Rules、Local、Auto Memory | [メモリガイド](02-memory/) |
-| **Hook Events** | 33 イベント：PreToolUse、PostToolUse、PostToolUseFailure、Stop、StopFailure、SubagentStart、SubagentStop、Notification、Elicitation など | [フックガイド](06-hooks/) |
+| **Hook Events** | 35 イベント：PreToolUse、PostToolUse、PostToolUseFailure、Stop、StopFailure、SubagentStart、SubagentStop、Notification、Elicitation など | [フックガイド](06-hooks/) |
 | **Agent Teams** | 複雑なタスクで複数のエージェントを協調させる | [サブエージェントガイド](04-subagents/) |
 | **Scheduled Tasks** | `/loop` と cron ツールで定期タスクをセットアップ | [高度な機能](09-advanced-features/) |
 | **Chrome Integration** | Claude in Chrome 拡張機能による自分の Chrome でのブラウザ自動化 | [高度な機能](09-advanced-features/) |

@@ -60,7 +60,7 @@
 | `timeout` | مهلت زمانی اختیاری به ثانیه. پیش‌فرض‌ها: ۶۰۰ برای command/http/mcp_tool، ۳۰ برای prompt، ۶۰ برای agent. برای هوک‌های prompt و agent، مقدار کمتر از ۱ به‌عنوان ۱ ثانیه حساب می‌شود (نسخه 2.1.312 به بعد). | `30` |
 | `once` | اگر `true` باشد، هوک پس از نخستین اجرای موفق حذف می‌شود (اجراهای شکست‌خورده، مسدود یا مهلت‌گذشته آن را نگه می‌دارند). فقط در frontmatter مهارت؛ در تنظیمات و frontmatter ایجنت نادیده گرفته می‌شود | `true` |
 | `async` | اگر `true` باشد، در پس‌زمینه و بدون بلوکه کردن اجرا می‌شود | `true` |
-| `asyncRewake` | اگر `true` باشد، در پس‌زمینه اجرا می‌شود و در صورت کد خروج ۲، Claude را بیدار می‌کند. مستلزم `async` است. | `true` |
+| `asyncRewake` | اگر `true` باشد، در پس‌زمینه اجرا می‌شود و در صورت کد خروج ۲، Claude را بیدار می‌کند. مستلزم `async` است. از نسخه 2.1.333، بیدارکردن‌ها پس از ۸ بار پیاپی متوقف می‌شوند؛ `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` این حد را تغییر می‌دهد (changelog). | `true` |
 | `shell` | `"bash"` یا `"powershell"` را می‌پذیرد. پیش‌فرض `"bash"` است، یا در Windows وقتی Git Bash نصب نباشد `"powershell"`. کد خروج 2 یک هوک PowerShell فقط از v2.1.309 به بعد جلوی کار را می‌گیرد؛ پیش از تکیه بر یک هوک نگهبان PowerShell ارتقا دهید. | `"bash"` |
 | `statusMessage` | پیام چرخان سفارشی که هنگام اجرای هوک نمایش داده می‌شود | `"Formatting…"` |
 | `onFailure` | آنچه هنگام شکست یک هوک command، HTTP یا `mcp_tool` با اقدام رخ می‌دهد (شروع نشدن، پایان مهلت، خروج با کد غیرمنتظره): `"continue"` (پیش‌فرض) یا `"block"` (نسخه 2.1.295 به بعد؛ برای هوک‌های `mcp_tool` نسخه 2.1.328 به بعد) | `"block"` |
@@ -253,7 +253,7 @@ LLM پرامپت را ارزیابی می‌کند و یک تصمیم ساختا
 
 ## رویدادهای هوک
 
-Claude Code از **۳۳ رویداد هوک** پشتیبانی می‌کند:
+Claude Code از **۳۵ رویداد هوک** پشتیبانی می‌کند:
 
 | رویداد | زمان فعال‌سازی | ورودی matcher | می‌تواند مسدود کند | استفاده رایج |
 |-------|---------------|---------------|-----------|------------|
@@ -262,6 +262,7 @@ Claude Code از **۳۳ رویداد هوک** پشتیبانی می‌کند:
 | **InstructionsLoaded** | پس از بارگذاری CLAUDE.md یا فایل قواعد | دلیل بارگذاری (`session_start`/`nested_traversal`/`path_glob_match`/`include`/`compact`) | خیر | گزارش ممیزی/قابلیت مشاهده |
 | **UserPromptSubmit** | کاربر پرامپت ارسال می‌کند | (هیچ) | بله | اعتبارسنجی پرامپت‌ها |
 | **UserPromptExpansion** | دستور اسلش تایپ‌شده کاربر یا پرامپت MCP به یک پرامپت باز می‌شود | نام دستور | بله | تغییر یا بررسی پرامپت بازشده |
+| **PreSkillShellCommand** | پیش از اجرای دستور شل تزریق‌شدهٔ یک مهارت یا دستور سفارشی هنگام بارگذاری آن (نسخه 2.1.332) | ابزاری که آن را اجرا می‌کند (`Bash`/`PowerShell`) | بله (فقط مسدودسازی) | گزارش یا مسدودسازی دستورهای شل درون‌خطی یک مهارت |
 | **PreToolUse** | پیش از اجرای ابزار | نام ابزار | بله (allow/deny/ask/defer) | اعتبارسنجی، تغییر ورودی‌ها |
 | **PermissionRequest** | نمایش گفتگوی مجوز | نام ابزار | بله | تأیید/رد خودکار |
 | **PermissionDenied** | حالت auto یک فراخوانی ابزار را رد می‌کند | نام ابزار | خیر | گزارش‌گیری، تحلیل، اعمال سیاست |
@@ -274,6 +275,7 @@ Claude Code از **۳۳ رویداد هوک** پشتیبانی می‌کند:
 | **SubagentStop** | پایان زیرایجنت | نام نوع ایجنت | بله | اعتبارسنجی زیرایجنت |
 | **Stop** | Claude پاسخ‌دهی را تمام می‌کند | (هیچ) | بله | بررسی تکمیل وظیفه |
 | **StopFailure** | خطای API نوبت را پایان می‌دهد | نوع خطا (`rate_limit`، `overloaded`، `server_error`، …) | خیر | بازیابی از خطا، گزارش‌گیری |
+| **Interrupt** | یک وقفه، مانند `Esc`، نوبت گفت‌وگوی اصلی را پایان می‌دهد (نسخه 2.1.335) | منبع وقفه (`user`/`session`/`system`) | خیر | گزارش یا پاکسازی پس از یک نوبت قطع‌شده |
 | **TeammateIdle** | هم‌تیمی تیم ایجنت بی‌کار می‌شود | (هیچ) | بله | هماهنگ‌سازی هم‌تیمی |
 | **TaskCompleted** | وظیفه تکمیل‌شده علامت می‌خورد | (هیچ) | بله | اقدامات پس از وظیفه |
 | **TaskCreated** | وظیفه از طریق TaskCreate ایجاد می‌شود | (هیچ) | بله | پیگیری وظایف، گزارش‌گیری |
@@ -292,6 +294,8 @@ Claude Code از **۳۳ رویداد هوک** پشتیبانی می‌کند:
 | **SessionEnd** | خاتمه نشست | دلیل پایان (`clear`/`resume`/`logout`/`prompt_input_exit`/`other`) | خیر | پاکسازی، گزارش‌گیری نهایی |
 
 `PreModelSwitch` و `PostModelSwitch` نیازمند نسخه 2.1.251 یا جدیدتر هستند. هر دو `from_model` و `to_model` را دریافت می‌کنند؛ matcher در برابر نام کانونی مشتق‌شده از `to_model` ارزیابی می‌شود (مثلاً `claude-opus-5`، `.*opus.*`). پیش‌فرض مهلت `command`، `http` و `mcp_tool` آن‌ها به ۳۰ ثانیه کاهش می‌یابد.
+
+`PreSkillShellCommand` (نسخه 2.1.332 به بعد) پیش از هر [دستور شل تزریق‌شده](https://code.claude.com/docs/en/skills#inject-dynamic-context) که یک مهارت یا دستور سفارشی هنگام بارگذاری اجرا می‌کند اجرا می‌شود؛ `PreToolUse` برای این دستورها فعال نمی‌شود. این هوک فقط می‌تواند مسدود کند: کد خروج ۲ یا `permissionDecision: "deny"` از آن دستور صرف‌نظر می‌کند و مهارت بدون خروجی آن بارگذاری می‌شود. نسخه‌های پیشین دستورهای تزریق‌شده را بدون فراخوانی این هوک اجرا می‌کنند، و نسخه 2.1.331 یا قدیمی‌تر، وقتی یک فایل تنظیمات نام آن را آورده باشد، هنگام شروع یک گفتگوی هشدار باز می‌کند. `Interrupt` (نسخه 2.1.335 به بعد) وقتی اجرا می‌شود که یک وقفه نوبت گفت‌وگوی اصلی را پایان دهد؛ ورودی آن `source` (`user`، `session` یا `system` که matcher بر اساس آن فیلتر می‌کند) و `reason` (`stop`، `permission_denied`، `rewind` یا `other`) را دارد. Claude Code خروجی و کد خروج آن را به‌جز `terminalSequence` نادیده می‌گیرد، و این هوک هنگام خروج Claude Code یا وقتی `Ctrl+Enter` پیام‌های صف‌شده را ارسال می‌کند اجرا نمی‌شود.
 
 > **`TaskCreated` و `TaskCompleted` نیازمند فعال بودن ابزارهای todo هستند (نسخه 2.1.233).** این دو
 > رویداد از ابزارهای todo/پیگیری وظایف (`TaskCreate`/`Get`/`Update`/`List`،
@@ -1689,4 +1693,7 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/hooks#json-output
 - https://code.claude.com/docs/en/env-vars#variables
 - https://code.claude.com/docs/en/model-config#extended-context
+- https://code.claude.com/docs/en/hooks#preskillshellcommand
+- https://code.claude.com/docs/en/hooks#interrupt
+- https://code.claude.com/docs/en/changelog
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

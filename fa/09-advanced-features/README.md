@@ -53,7 +53,7 @@
 - **تفکر گسترده**: استدلال عمیق برای مسائل پیچیده
 - **حالت خودکار**: طبقه‌بند ایمنی پس‌زمینه هر اقدام را پیش از اجرا بازبینی می‌کند
 - **وظایف پس‌زمینه**: اجرای عملیات طولانی بدون مسدود کردن گفتگو
-- **حالت کد** (آزمایشی، به‌صورت پیش‌فرض خاموش): Claude کد JavaScript می‌نویسد که چند فراخوانی ابزار را در یک گام انجام می‌دهد. آن را با `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` در شل یا تنظیمات کاربر خود روشن کنید (تنظیمات پروژه نمی‌تواند)؛ به v2.1.323+، یک نشست ترمینال تعاملی، اشتراک Claude یا حساب Console (نه gateway یا ارائه‌دهندهٔ ابری) و Opus 5.5، Sonnet 5.5، Haiku 5.5 یا Fable 5.2 نیاز دارد — [Code Mode](https://code.claude.com/docs/en/code-mode) را ببینید
+- **حالت کد** (آزمایشی، به‌صورت پیش‌فرض خاموش): Claude کد JavaScript می‌نویسد که چند فراخوانی ابزار را در یک گام انجام می‌دهد. آن را با `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` در شل یا تنظیمات کاربر خود روشن کنید (تنظیمات پروژه نمی‌تواند)؛ به v2.1.323+، یک نشست ترمینال تعاملی، اشتراک Claude، حساب Console یا، از v2.1.331، یک ارائه‌دهندهٔ ابری مانند Amazon Bedrock، Agent Platform در Google Cloud یا Microsoft Foundry (نه gateway) و Opus 5.5، Sonnet 5.5، Haiku 5.5 یا Fable 5.2 نیاز دارد. با روشن بودن ردیابی (tracing) OpenTelemetry به v2.1.333+ نیاز دارد، و برخی تنظیمات مانع راه‌اندازی آن می‌شوند، مانند `apiKeyHelper` روی اتصال مستقیم به Anthropic — [Code Mode](https://code.claude.com/docs/en/code-mode) را ببینید
 - **حالت‌های مجوز**: کنترل اینکه Claude چه کاری می‌تواند انجام دهد (`manual` — پیش‌تر `default`، `acceptEdits`، `plan`، `auto`، `dontAsk`، `bypassPermissions`)
 - **حالت چاپ**: اجرای غیرتعاملی Claude Code برای خودکارسازی و CI/CD (`claude -p`)
 - **مدیریت نشست**: مدیریت چندین نشست کاری
@@ -749,7 +749,7 @@ done
 
 وظایف زمان‌بندی‌شده به شما امکان می‌دهند پرامپت‌ها را به‌صورت خودکار روی یک زمان‌بندی تکرارشونده یا به‌عنوان یادآورهای یک‌باره اجرا کنید. وظایف محدود به نشست هستند — فقط تا وقتی Claude Code در حال اجراست فعال می‌شوند. وقتی با `--resume` یا `--continue` ادامه می‌دهید، Claude Code وظایفی را که منقضی نشده‌اند بازیابی می‌کند، به‌جز وظایف یک‌باره‌ای که زمانشان گذشته و `/loop` خودگام (برای راه‌اندازی دوباره، `/loop` را دوباره اجرا کنید). از v2.1.72+ در دسترس است.
 
-> **«Routines» اکنون «cloud scheduled tasks» است (اکتبر ۲۰۲۶)**: مستندات Anthropic نام Routines — وظایف ابری‌ای که با `/schedule` می‌سازید (نام مستعار `/routines`؛ پایین را ببینید) — را به **cloud scheduled tasks (سابقاً routines)** تغییر داده و وظایف `/loop` و cron این صفحه را **وظایف زمان‌بندی‌شدهٔ محدود به نشست** می‌نامد. نام قدیمی در نشانی `claude.ai/code/routines`، API ‏`/fire` و کلید مدیریتی **Scheduled tasks (Was Routines)** باقی مانده است.
+> **«Routines» اکنون «cloud scheduled tasks» است (اکتبر ۲۰۲۶)**: مستندات Anthropic نام Routines — وظایف ابری‌ای که با `/schedule` می‌سازید (نام مستعار `/routines`؛ پایین را ببینید) — را به **cloud scheduled tasks (سابقاً routines)** تغییر داده و وظایف `/loop` و cron این صفحه را **وظایف زمان‌بندی‌شدهٔ محدود به نشست** می‌نامد. نام قدیمی در نشانی `claude.ai/code/routines`، API ‏`/fire` و کلید مدیریتی **Scheduled tasks (Was Routines)** باقی مانده است. عبارت‌پردازی خود Claude Code در v2.1.332 (برگرفته از changelog) از این تغییر پیروی کرد: `/schedule`، درخواست‌های مجوز و پیشنهاد ابری `/loop` به‌جای «routine» یا «cloud schedule» می‌گویند «cloud scheduled task»، و `/routines` همچنان کار می‌کند.
 
 ### دستور `/loop`
 
@@ -1950,13 +1950,14 @@ claude --teleport
 
 ## اپلیکیشن دسکتاپ
 
-اپلیکیشن دسکتاپ Claude Code یک برنامه‌ی مستقل با مرور تفاوت‌های بصری، نشست‌های موازی و اتصال‌دهنده‌های یکپارچه ارائه می‌دهد. برای macOS و Windows در دسترس است (پلن‌های Pro، Max، Ultra، Team و Enterprise).
+اپلیکیشن دسکتاپ Claude Code یک برنامه‌ی مستقل با مرور تفاوت‌های بصری، نشست‌های موازی و اتصال‌دهنده‌های یکپارچه ارائه می‌دهد. برای macOS و Windows، به‌همراه نسخهٔ بتای Linux، در دسترس است (پلن‌های Pro، Max، Ultra، Team و Enterprise).
 
 ### نصب
 
 از [claude.ai](https://claude.ai) نسخه‌ی مناسب پلتفرم خود را دانلود کنید:
 - **macOS**: بیلد یونیورسال (Apple Silicon و Intel)
 - **Windows**: نصب‌کننده‌های x64 و ARM64 موجود است
+- **Linux** (بتا): نصب با apt؛ [Claude Desktop روی Linux](https://code.claude.com/docs/en/desktop-linux) را ببینید
 
 برای دستورالعمل‌های راه‌اندازی، [شروع سریع دسکتاپ](https://code.claude.com/docs/en/desktop-quickstart) را ببینید.
 
@@ -1967,6 +1968,8 @@ claude --teleport
 ```
 /desktop
 ```
+
+`/desktop`، و `claude --desktop` از شل شما، به اشتراک Claude نیاز دارند و روی macOS، Windows و Linux بیرون از WSL کار می‌کنند. Windows روی Arm64 به v2.1.334+ نیاز دارد، و Linux به v2.1.335+ و یک دسکتاپ گرافیکی؛ روی Linux این دو در Docker، از طریق SSH یا در یک نشست پس‌زمینه در دسترس نیستند. هیچ‌کدام با احراز هویت کلید API یا روی Amazon Bedrock، Agent Platform در Google Cloud یا Microsoft Foundry کار نمی‌کند.
 
 ### ویژگی‌های اصلی
 
@@ -2796,8 +2799,8 @@ claude --teammate-mode in-process
 
 ---
 
-**آخرین به‌روزرسانی**: ۲۱ نوامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.330
+**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.335
 **منابع**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2909,4 +2912,8 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/claude-code-on-the-web
 - https://code.claude.com/docs/en/changelog#2-1-330
+- https://code.claude.com/docs/en/code-mode#requirements
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/desktop-linux
+- https://code.claude.com/docs/en/changelog
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

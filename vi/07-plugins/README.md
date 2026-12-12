@@ -58,7 +58,7 @@ sequenceDiagram
     Tools-->>Claude: Plugin installed ✅
 ```
 
-> **Không cần marketplace (v2.1.157+)**: Các plugin đặt trong thư mục `.claude/skills` giờ tự động được tải mà không cần marketplace. Tạo khung một plugin mới bằng `claude plugin init <name>`, lệnh này tạo plugin tại `~/.claude/skills/<name>/` (toàn cục cho người dùng) và tự tải nó ở phiên tiếp theo dưới tên `<name>@skills-dir`. Managed settings có thể chặn các plugin trong thư mục skills: `strictPluginOnlyCustomization` chặn chúng ngay cả khi allowlist có mục `{ "source": "skills-dir" }`, và một allowlist marketplace không có mục đó cũng chặn chúng. Một thư mục bị chặn sẽ không hiện plugin nào và cũng không báo lỗi trong `/plugin` hay `claude plugin list`.
+> **Không cần marketplace (v2.1.157+)**: Các plugin đặt trong thư mục `.claude/skills` giờ tự động được tải mà không cần marketplace. Tạo khung một plugin mới bằng `claude plugin init <name>`, lệnh này tạo plugin tại `~/.claude/skills/<name>/` (toàn cục cho người dùng) và tự tải nó ở phiên tiếp theo dưới tên `<name>@skills-dir`. Managed settings có thể chặn các plugin trong thư mục skills: `strictPluginOnlyCustomization` chặn chúng ngay cả khi allowlist có mục `{ "source": "skills-dir" }`, và một allowlist marketplace không có mục đó cũng chặn chúng. Một thư mục bị chặn sẽ không hiện plugin nào và cũng không báo lỗi trong `/plugin` hay `claude plugin list`. Từ v2.1.335, các phiên cloud cũng tải các plugin và mod trong `.claude/skills` của một repository; một hook vươn ra ngoài thư mục plugin của nó bằng `../` sẽ thất bại ở đó và có thể chặn các lệnh shell (lấy từ changelog).
 
 ## Các Loại Plugin & Phân Phối / Plugin Types & Distribution
 
@@ -96,6 +96,7 @@ Ngoài các trường định danh đó, manifest còn có thể chỉ cho Claud
 | `lspServers` | string \| array \| object | LSP servers cho code intelligence — đi đến định nghĩa, tìm tham chiếu, chẩn đoán. Thường là `"./.lsp.json"`. Xem [Cấu hình LSP server](#cấu-hình-lsp-server--lsp-server-configuration) |
 | `channels` | array | Khai báo channel để chèn tin nhắn (kiểu Telegram, Slack, Discord) |
 | `dependencies` | array | Các plugin khác mà plugin này cần, có thể kèm ràng buộc phiên bản semver |
+| `optionalDependencies` | array | Các plugin được cài cùng plugin liệt kê chúng và có thể được tắt hoặc gỡ cài đặt riêng lẻ (v2.1.331; lấy từ changelog, manifest reference chưa liệt kê field này) |
 | `engines` | object | `engines["claude-code"]` nêu khoảng phiên bản Claude Code mà plugin hỗ trợ. Claude Code không cài đặt, cập nhật hay tải một plugin nằm ngoài khoảng đó, và lệnh cài đặt và cập nhật chọn phiên bản plugin mới nhất phù hợp (v2.1.323; lấy từ changelog, manifest reference chưa liệt kê field này) |
 | `keywords` | array | Các tag khám phá dùng khi duyệt và tìm kiếm marketplace |
 | `metadata` | object | Object tự do cho dữ liệu riêng của bạn, ví dụ các trường entitlement hoặc catalog |
@@ -374,7 +375,7 @@ Mod là một plugin thay đổi giao diện và hành vi của Claude Code. Cod
 
 Để tạo một mod, hãy mô tả điều bạn muốn trong một phiên Claude Code: Claude làm việc dựa trên skill tích hợp sẵn `plugin-authoring` (hoặc bạn tự chạy `/plugin-authoring`), viết mod và tải nó khi lượt kết thúc — trong chế độ `auto` và `bypassPermissions` thì không cần hỏi (v2.1.321+, kể cả khi managed settings đặt `allowUnsandboxedCommands: false` hoặc `allowManagedDomainsOnly`), còn lại thì sau khi bạn phê duyệt hot reloading cho phiên — rồi reload mod ở cuối mỗi lượt có thay đổi nó. Mod không được tải ở nơi không ai có thể phê duyệt nó: chế độ `dontAsk`, hoặc một lần chạy `claude -p` ngoài chế độ `auto` và `bypassPermissions`; `claude plugin validate` kiểm tra mod mà không chạy nó. Quản trị viên quyết định mod có được chạy hay không, và mod nào, thông qua managed settings — ví dụ, `allowManagedModsOnly` chỉ cho phép các mod của tổ chức bạn và các mod tích hợp sẵn trong Claude Code chạy hooks của chúng. Khi có managed settings, hoặc khi phiên dùng thông tin xác thực `/login` của gói Team hoặc Enterprise, một cơ chế bảo vệ tích hợp sẵn ngăn mod của người dùng phê duyệt một lần gọi mà quy tắc `deny` hoặc `ask` hay bất kỳ hook `PreToolUse` nào sẽ chặn; khi không có cả hai, mod có thể phê duyệt lần gọi như vậy.
 
-> **Lưu ý**: v2.1.299–2.1.300 thêm các prop `Text` là `size`, `weight`, `mono`, `tabular`, `dir` (RTL) — `bold` bị deprecated, thay bằng `weight` — các bước khoảng cách `Box` từ `xs`–`xl`, `virtualText` cho prompt, `$.ui.view({ agentId })`, và hook `prompt.change`; v2.1.301 thêm `Input` `rows` cho ô nhập nhiều dòng (Enter để gửi, Shift+Enter để thêm dòng). v2.1.304 thêm `e.isReadOnly` trên `tool.check` (cùng matcher `isReadOnly: true`), các hook `settings.read` thấy được từng lớp settings (`e.layers`) khi chính Claude Code đọc settings — nhờ đó một managed mod có thể giới hạn một setting của tổ chức — và đối số `key` cho `$.settings.read()`; v2.1.305 giữ pane được neo trong phạm vi 45% chiều rộng terminal và vẽ `Image` trong iTerm2 3.5+ (render toàn màn hình); v2.1.310 vẽ `Image` bên trong tmux 3.3+ khi bật `allow-passthrough` và `focus-events`.
+> **Lưu ý**: v2.1.299–2.1.300 thêm các prop `Text` là `size`, `weight`, `mono`, `tabular`, `dir` (RTL) — `bold` bị deprecated, thay bằng `weight` — các bước khoảng cách `Box` từ `xs`–`xl`, `virtualText` cho prompt, `$.ui.view({ agentId })`, và hook `prompt.change`; v2.1.301 thêm `Input` `rows` cho ô nhập nhiều dòng (Enter để gửi, Shift+Enter để thêm dòng). v2.1.304 thêm `e.isReadOnly` trên `tool.check` (cùng matcher `isReadOnly: true`), các hook `settings.read` thấy được từng lớp settings (`e.layers`) khi chính Claude Code đọc settings — nhờ đó một managed mod có thể giới hạn một setting của tổ chức — và đối số `key` cho `$.settings.read()`; v2.1.305 giữ pane được neo trong phạm vi 45% chiều rộng terminal và vẽ `Image` trong iTerm2 3.5+ (render toàn màn hình); v2.1.310 vẽ `Image` bên trong tmux 3.3+ khi bật `allow-passthrough` và `focus-events`. v2.1.335 cho phép mod gọi `on()` bên trong hook `session.start` để đăng ký hook dựa trên kết quả fetch hoặc lời gọi MCP, và thêm `source` và `via` vào sự kiện `session.stop`, cho biết ai đã gửi lệnh Stop và nó đến bằng cách nào (theo changelog).
 
 > **Lưu ý**: Xem tài liệu chính thức [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview), [Create a mod](https://code.claude.com/docs/en/plugins/mods/create), và [Mods reference](https://code.claude.com/docs/en/plugins/mods/reference).
 
@@ -955,7 +956,7 @@ claude plugin eval --help     # Danh sách tùy chọn đầy đủ
 
 ### Output dạng máy đọc với `--json` / Machine-readable output with `--json` (v2.1.268+)
 
-`--json` được chấp nhận trên `install`, `uninstall`, `update`, `enable`, và `disable`, giúp việc quản lý plugin có thể viết script trong CI. Mỗi dòng của `claude plugin list --json` cũng mang `errorDetails` và `noteDetails`, nên một plugin bị lỗi tự giải thích mà không cần lệnh thứ hai. Từ v2.1.323, kết quả của `claude plugin install --json` còn mang `unsetOptionCount`: số tùy chọn `userConfig` chưa được đặt (lấy từ changelog; phần JSON result format của CLI reference chưa liệt kê field này). Với plugin có mục marketplace dùng nguồn `command`, kết quả còn mang `commandPrinted` (`true` khi cài đặt thành công và lệnh đã ghi ra stderr) và `commandFailed` (`true` khi lệnh thoát với lỗi, bị kết thúc bởi một signal, hoặc bị timeout), từ v2.1.330.
+`--json` được chấp nhận trên `install`, `uninstall`, `update`, `enable`, và `disable`, giúp việc quản lý plugin có thể viết script trong CI. Mỗi dòng của `claude plugin list --json` cũng mang `errorDetails` và `noteDetails`, nên một plugin bị lỗi tự giải thích mà không cần lệnh thứ hai. Từ v2.1.323, kết quả của `claude plugin install --json` còn mang `unsetOptionCount`: số tùy chọn `userConfig` chưa được đặt (lấy từ changelog; phần JSON result format của CLI reference chưa liệt kê field này). Với plugin có mục marketplace dùng nguồn `command`, kết quả còn mang `commandPrinted` (`true` khi cài đặt thành công và lệnh đã ghi ra stderr) và `commandFailed` (`true` khi lệnh thoát với lỗi, bị kết thúc bởi một signal, hoặc bị timeout), từ v2.1.330. Từ v2.1.335, một dòng của `claude plugin list --json` còn mang `requiredByOrganization: true` cho một plugin đồng bộ mà tổ chức của bạn yêu cầu.
 
 ```bash
 claude plugin install my-plugin@my-marketplace --json
@@ -1143,7 +1144,7 @@ Các quản trị viên có thể kiểm soát hành vi plugin trên toàn tổ 
 |---------|-------------|
 | `enabledPlugins` | Allowlist các plugin được bật theo mặc định |
 | `enabledPlugins` (đặt `false`) | Chặn một plugin: `"enabledPlugins": { "<plugin>@<marketplace>": false }` trong managed settings chặn cài đặt ở mọi phạm vi và ẩn plugin khỏi marketplace |
-| `extraKnownMarketplaces` | Thêm các nguồn marketplace bổ sung ngoài mặc định |
+| `extraKnownMarketplaces` | Thêm các nguồn marketplace bổ sung ngoài mặc định. v2.1.331 thông báo rằng một bản phát hành trong tương lai, vào hoặc sau ngày 30 tháng 11 năm 2026, sẽ cho các marketplace trong `extraKnownMarketplaces` được quản lý tự động cập nhật theo mặc định; đặt `"autoUpdate": false` trên mục đó để không tham gia (theo changelog). |
 | `strictKnownMarketplaces` | Hạn chế marketplace nào người dùng được phép thêm (chỉ managed; được thực thi ở mọi sự kiện vòng đời plugin từ v2.1.117) |
 | `blockedMarketplaces` | Blocklist marketplace; được thực thi ở mọi sự kiện vòng đời plugin từ v2.1.117; hỗ trợ các trường regex `hostPattern` / `pathPattern` từ v2.1.119 |
 | `allowedChannelPlugins` | Allowlist các plugin [channel](https://code.claude.com/docs/en/channels) được phép đẩy tin nhắn vào phiên (mỗi mục gồm `marketplace` và `plugin`) |
@@ -1416,8 +1417,8 @@ Nếu `claude plugin list` hiển thị `Version: unknown` cho một plugin lấ
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 21 tháng 11 năm 2026
-**Phiên Bản Claude Code**: 2.1.330
+**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.335
 **Nguồn**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference

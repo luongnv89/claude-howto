@@ -60,7 +60,7 @@ Hooks are configured in settings files with a specific structure:
 | `timeout` | Optional timeout in seconds. Defaults: 600 for command/http/mcp_tool, 30 for prompt, 60 for agent. For prompt and agent hooks, a value under 1 counts as 1 second (v2.1.312+). | `30` |
 | `once` | If `true`, the hook is removed after its first successful run (failed/blocked/timed-out runs keep it). Skill frontmatter only; ignored in settings and agent frontmatter | `true` |
 | `async` | If `true`, runs in the background without blocking | `true` |
-| `asyncRewake` | If `true`, runs in the background and wakes Claude on exit code 2. Implies `async`. | `true` |
+| `asyncRewake` | If `true`, runs in the background and wakes Claude on exit code 2. Implies `async`. Since v2.1.333, wakes stop after 8 in a row; `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes the limit (changelog). | `true` |
 | `shell` | Accepts `"bash"` or `"powershell"`. Defaults to `"bash"`, or to `"powershell"` on Windows when Git Bash isn't installed. A PowerShell hook's exit code 2 blocks only from v2.1.309; upgrade before relying on a PowerShell guard hook. | `"bash"` |
 | `statusMessage` | Custom spinner message displayed while the hook runs | `"Formatting…"` |
 | `onFailure` | What happens to the action when a command, HTTP, or `mcp_tool` hook fails (can't start, times out, exits with an unexpected code): `"continue"` (default) or `"block"` (v2.1.295+; on `mcp_tool` hooks, v2.1.328+). Agent SDK hook callbacks set this on the matcher: `onFailure: "block"` in TypeScript (Agent SDK v0.3.317+) or `on_failure="block"` in Python (v0.2.177+) blocks the action when the callback fails, instead of letting it run. | `"block"` |
@@ -253,7 +253,7 @@ Subagent-based verification hooks that spawn a dedicated agent to evaluate condi
 
 ## Hook Events
 
-Claude Code supports **33 hook events**:
+Claude Code supports **35 hook events**:
 
 | Event | When Triggered | Matcher Input | Can Block | Common Use |
 |-------|---------------|---------------|-----------|------------|
@@ -262,6 +262,7 @@ Claude Code supports **33 hook events**:
 | **InstructionsLoaded** | After CLAUDE.md or rules file loaded | Load reason (`session_start`/`nested_traversal`/`path_glob_match`/`include`/`compact`) | No | Audit/observability logging |
 | **UserPromptSubmit** | User submits prompt | (none) | Yes | Validate prompts |
 | **UserPromptExpansion** | User-typed slash command or MCP prompt expands into a prompt | Command name | Yes | Transform or inspect expanded prompt |
+| **PreSkillShellCommand** | Before a skill's or command's injected shell command runs as it loads (v2.1.332) | Tool that runs it (`Bash`/`PowerShell`) | Yes (block only) | Log or block a skill's inline shell commands |
 | **PreToolUse** | Before tool execution | Tool name | Yes (allow/deny/ask/defer) | Validate, modify inputs |
 | **PermissionRequest** | Permission dialog shown | Tool name | Yes | Auto-approve/deny |
 | **PermissionDenied** | Auto mode denies a tool call | Tool name | No | Logging, analytics, policy enforcement |
@@ -274,6 +275,7 @@ Claude Code supports **33 hook events**:
 | **SubagentStop** | Subagent finishes | Agent type name | Yes | Subagent validation |
 | **Stop** | Claude finishes responding | (none) | Yes | Task completion check |
 | **StopFailure** | API error ends turn | Error type (`rate_limit`, `overloaded`, `server_error`, …) | No | Error recovery, logging |
+| **Interrupt** | An interrupt, such as `Esc`, ends the main conversation's turn (v2.1.335) | Interrupt source (`user`/`session`/`system`) | No | Log or clean up after an interrupted turn |
 | **TeammateIdle** | Agent team teammate idle | (none) | Yes | Teammate coordination |
 | **TaskCompleted** | Task marked complete | (none) | Yes | Post-task actions |
 | **TaskCreated** | Task created via TaskCreate | (none) | Yes | Task tracking, logging |
@@ -292,6 +294,8 @@ Claude Code supports **33 hook events**:
 | **SessionEnd** | Session terminates | End reason (`clear`/`resume`/`logout`/`prompt_input_exit`/`other`) | No | Cleanup, final logging |
 
 `PreModelSwitch` and `PostModelSwitch` require v2.1.251 or later. Both receive `from_model` and `to_model`; the matcher is evaluated against the canonical name derived from `to_model` (e.g. `claude-opus-5`, `.*opus.*`). Their `command`, `http`, and `mcp_tool` timeout default is lowered to 30 seconds.
+
+`PreSkillShellCommand` (v2.1.332+) runs before each [injected shell command](https://code.claude.com/docs/en/skills#inject-dynamic-context) that a skill or command runs as it loads; `PreToolUse` doesn't fire for those commands. It can only block: exit 2 or `permissionDecision: "deny"` skips the command, and the skill loads without its output. Earlier versions run injected commands without calling it, and v2.1.331 or older opens a warning dialog at start when a settings file names it. `Interrupt` (v2.1.335+) runs when an interrupt ends the main conversation's turn; its input has `source` (`user`, `session` or `system`, which the matcher filters on) and `reason` (`stop`, `permission_denied`, `rewind` or `other`). Claude Code ignores its output and exit code, except `terminalSequence`, and it doesn't run while Claude Code is exiting or when `Ctrl+Enter` sends queued messages.
 
 > **`TaskCreated` and `TaskCompleted` need the todo tools enabled (v2.1.233).** These two
 > events fire from the todo/task-tracking tools (`TaskCreate`/`Get`/`Update`/`List`,
@@ -1657,8 +1661,8 @@ Edit `~/.claude/settings.json` or `.claude/settings.json` with the hook configur
 
 ---
 
-**Last Updated**: November 21, 2026
-**Claude Code Version**: 2.1.330
+**Last Updated**: December 12, 2026
+**Claude Code Version**: 2.1.335
 **Sources**:
 - https://code.claude.com/docs/en/hooks
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1700,4 +1704,7 @@ Edit `~/.claude/settings.json` or `.claude/settings.json` with the hook configur
 - https://code.claude.com/docs/en/hooks#stop-input
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/changelog#2-1-326
+- https://code.claude.com/docs/en/hooks#preskillshellcommand
+- https://code.claude.com/docs/en/hooks#interrupt
+- https://code.claude.com/docs/en/changelog
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

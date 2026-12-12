@@ -186,6 +186,8 @@ claude --model opusplan "design and implement the caching layer"
 
 > **زمینه ۱ میلیونی به‌طور پیش‌فرض در ارائه‌دهندگان شخص ثالث (نسخه 2.1.287)**: Opus 4.7 به بعد و Fable اکنون به‌طور پیش‌فرض از پنجره زمینه ۱ میلیون توکنی در Amazon Bedrock، Google Vertex AI، Microsoft Foundry و درگاه اپلیکیشن‌های Claude استفاده می‌کنند، بدون پسوند `[1m]`. برای نگه‌داشتن آن‌ها روی ۲۰۰ هزار، `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` را تعیین کنید.
 
+> **فشرده‌سازی خودکار نزدیک ۴۰۰ هزار در مدل‌های ۱ میلیونی (نسخه 2.1.334، در حال عرضهٔ تدریجی)**: `auto`، پنجرهٔ فشرده‌سازی خودکاری که Anthropic برای هر مدل تنظیم می‌کند، اکنون در بیشتر مدل‌های فعلی که پنجرهٔ بومی ۱ میلیونی دارند نزدیک ۴۰۰ هزار است، در اجراهای `-p` و SDK هم. این تغییر به‌تدریج عرضه می‌شود؛ با ارائه‌دهندگان شخص ثالث یا با تله‌متری خاموش، هم‌اکنون فعال است (برگرفته از changelog؛ مستندات پیکربندی مدل اکنون آن را بدون این قیدها بیان می‌کنند: «On current models with a native 1M context window, `auto` is 400K»). نشستی که این تغییر را دارد نزدیک ۴۰۰ هزار توکن فشرده می‌شود، نه نزدیک سقف ۱ میلیون. برای استفاده از کل ۱ میلیون روی مدل فعلی، `/autocompact 1M` را اجرا کنید؛ `/autocompact auto` به پنجرهٔ تنظیم‌شده برمی‌گردد. نسخه 2.1.334 همچنین ردیف **Auto-compact window** را به `/config` اضافه می‌کند تا اندازه‌ای را که `/autocompact` تعیین می‌کند ببینید و تغییر دهید.
+
 > **مدل پیش‌فرض سازمان (نسخه 2.1.196)**: وقتی یک ادمین سازمان مدل پیش‌فرض تعیین می‌کند، `/model` آن را «Org default» (یا «Role default») برچسب می‌زند.
 
 ## سفارشی‌سازی پرامپت سیستم
@@ -812,8 +814,8 @@ Claude Code از چندین مدل با قابلیت‌های متفاوت پش�
 
 | مدل | شناسه | پنجره زمینه | یادداشت‌ها |
 |-------|-----|----------------|-------|
-| Opus 5.5 | `claude-opus-5-5` | ۱ میلیون توکن | مدل پیش‌فرض و مدل پیش‌فرض Opus از نسخه 2.1.280 در Pro، Max، Ultra، Team، Enterprise، Anthropic API، Claude Platform روی AWS، Amazon Bedrock و Agent Platform گوگل کلاد (Pro و Team Standard پیش‌تر پیش‌فرض Sonnet 5 داشتند)؛ Microsoft Foundry هنوز `opus` را به Opus 4.6 و `default` را به Sonnet 4.5 تبدیل می‌کند. سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.280 به بعد |
-| Sonnet 5.5 | `claude-sonnet-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Sonnet روی Anthropic API از نسخه 2.1.284 (مستعار `sonnet` در آنجا به آن تبدیل می‌شود)؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود؛ در حالت fast در دسترس نیست. نیازمند نسخه 2.1.284 به بعد |
+| Opus 5.5 | `claude-opus-5-5` | ۱ میلیون توکن | مدل پیش‌فرض و مدل پیش‌فرض Opus از نسخه 2.1.280 در Pro، Max، Ultra، Team، Enterprise، Anthropic API، Claude Platform روی AWS، Amazon Bedrock و Agent Platform گوگل کلاد (Pro و Team Standard پیش‌تر پیش‌فرض Sonnet 5 داشتند)؛ روی Microsoft Foundry، از نسخه 2.1.332 `opus` به Opus 5.5 و `default` به Sonnet 5.5 تبدیل می‌شود (پیش‌تر Opus 4.6 و Sonnet 4.5). سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.280 به بعد |
+| Sonnet 5.5 | `claude-sonnet-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Sonnet روی Anthropic API از نسخه 2.1.284 (مستعار `sonnet` در آنجا به آن تبدیل می‌شود)، و روی Agent Platform گوگل کلاد و Microsoft Foundry از نسخه 2.1.332، که در آنجا مدل پیش‌فرض Foundry هم هست؛ `sonnet` روی Amazon Bedrock همان Sonnet 4.5 می‌ماند و روی Mantle به‌تنهایی به معنای Sonnet 5 است؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود؛ در حالت fast در دسترس نیست. نیازمند نسخه 2.1.284 به بعد |
 | Haiku 5.5 | `claude-haiku-5-5` | ۱ میلیون توکن | مدل پیش‌فرض Haiku روی Anthropic API از نسخه 2.1.293 (مستعار `haiku` در آنجا به آن تبدیل می‌شود؛ Bedrock، Vertex، Foundry و Claude Platform روی AWS هنوز `haiku` را به Haiku 4.5 تبدیل می‌کنند)؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `medium`؛ تفکر نمی‌تواند خاموش شود. نیازمند نسخه 2.1.293 به بعد |
 | Sonnet 5 | `claude-sonnet-5` | ۱ میلیون توکن | پیش‌فرض روی صندلی‌های Pro / Team Standard از نسخه 2.1.197 تا نسخه 2.1.280، که آن طرح‌ها به Opus 5.5 منتقل شدند؛ پنجره زمینه بومی ۱ میلیون توکنی |
 | Opus 5 | `claude-opus-5` | ۱ میلیون توکن | مدل پیش‌فرض Opus از نسخه 2.1.219 تا نسخه 2.1.280 (اکنون Opus 5.5)؛ هنوز قابل انتخاب است؛ سطوح تلاش تطبیقی `low → max`، تلاش پیش‌فرض `high` |
@@ -824,7 +826,7 @@ Claude Code از چندین مدل با قابلیت‌های متفاوت پش�
 | Fable 5.1 | `claude-fable-5-1` | — | مدل قبلی Fable (مستعار `fable` از نسخه 2.1.257 تا پیش از 2.1.321 به آن اشاره می‌کرد)؛ با `/model claude-fable-5-1` انتخابش کنید. نیازمند نسخه 2.1.257 به بعد |
 | Fable 5 | `claude-fable-5` | — | مدل کلاس Mythos، ایمن‌شده برای استفاده عمومی (نسخه 2.1.170) |
 
-> **توجه**: Sonnet 4.5 در ۳۰ نوامبر ۲۰۲۶ در Claude API، Claude Platform روی AWS، Claude Models در Google Cloud (مدیریت Anthropic) و Microsoft Foundry بازنشسته می‌شود؛ Amazon Bedrock و Agent Platform گوگل کلاد تاریخ‌های خودشان را تعیین می‌کنند. در Foundry، جایی که `default` و `sonnet` هنوز به Sonnet 4.5 تبدیل می‌شوند، مدل جدیدتری را صریحاً تعیین کنید.
+> **توجه**: Sonnet 4.5 در ۳۰ نوامبر ۲۰۲۶ در Claude API، Claude Platform روی AWS، Claude Models در Google Cloud (مدیریت Anthropic) و Microsoft Foundry بازنشسته می‌شود؛ Amazon Bedrock و Agent Platform گوگل کلاد تاریخ‌های خودشان را تعیین می‌کنند. پیش از نسخه 2.1.332، `sonnet` روی Agent Platform گوگل کلاد و Microsoft Foundry، و `default` روی Foundry، به Sonnet 4.5 تبدیل می‌شدند، پس روی نسخهٔ قدیمی‌تر آنجا مدل جدیدتری را صریحاً تعیین کنید؛ روی Amazon Bedrock، `sonnet` هنوز به Sonnet 4.5 تبدیل می‌شود.
 
 ### انتخاب مدل
 
@@ -959,6 +961,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_DISABLE_FILE_MENTIONS` | برای توقف بازکردن اشاره‌های `@` به فایل‌ها و دایرکتوری‌ها آن را `1` بگذارید؛ Claude مسیرهای اشاره‌شده را با یادداشتی برای خواندنشان با ابزارهای فایل خود دریافت می‌کند. در تنظیمات پروژه و محلی نادیده گرفته می‌شود (نسخه 2.1.299) |
 | `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` | اندازه زمینه، به توکن، که فشرده‌سازی در حالت بی‌کار در آن اعمال می‌شود (پیش‌فرض `200000`؛ مقادیر کمتر از `100000` به `100000` افزایش می‌یابند). فشرده‌سازی در حالت بی‌کار را با `"idleCompaction": false` خاموش کنید، یا از ردیف `Idle compaction` در `/config` خاموش کنید (نسخه 2.1.302). در نسخه 2.1.299 اضافه شد؛ نیازمند نسخه 2.1.290 به بعد |
 | `CLAUDE_CODE_GZIP_REQUEST_BODIES` | برای خاموش کردن فشرده‌سازی gzip بدنه‌های بزرگ درخواست API، تله‌متری و انتشار آرتیفکت که به `api.anthropic.com` فرستاده می‌شوند، آن را `0` بگذارید. فشرده‌سازی به‌طور خودکار پشت پروکسی، با گواهی کلاینت، یا با `NODE_EXTRA_CA_CERTS` رد می‌شود؛ اگر یک پروکسی بازرسی‌کننده TLS که Claude Code نمی‌تواند تشخیص دهد درخواست‌های فشرده را بد مدیریت می‌کند، از `0` استفاده کنید. از نسخه 2.1.300 فشرده‌سازی حتی وقتی تله‌متری غیرفعال است اعمال می‌شود (نسخه 2.1.300) |
+| `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | اگر پروکسی شما پاسخ‌های فشرده را ناتمام رها می‌کند، آن را `1` بگذارید تا پاسخ‌های مدل بدون فشرده‌سازی درخواست شوند. برای runnerهای self-hosted یا کنترل از راه دور توصیه نمی‌شود؛ در تنظیمات پروژه و محلی نادیده گرفته می‌شود (نسخه 2.1.331) |
 | `CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS` | برای توقف اعمال تغییرات کوچک توسط Claude روی فایل یک آرتیفکت به‌عنوان بخشی از انتشار آن، آن را `0` بگذارید؛ Claude سپس فایل را با ابزارهای فایل خود ویرایش می‌کند و در گامی جداگانه منتشر می‌کند (نسخه 2.1.300) |
 | `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS` | آن را در محیط راه‌اندازی `1` بگذارید (در بلوک `env` تنظیمات نادیده گرفته می‌شود) تا دستورهای `rm`/`rmdir` مسیر بحرانی در حالت `bypassPermissions` بدون پرامپت اجرا شوند؛ در حالت برنامه‌ریزی، پنل VS Code، دسکتاپ، یا وقتی یک هوک `PermissionRequest` یا یک قاعدهٔ ask یا deny برای Bash/Edit/Read اعمال می‌شود اثری ندارد (نسخه 2.1.311) |
 | `CLAUDE_CODE_MODEL_CATALOG` | آن را `off` بگذارید تا Claude Code روی Bedrock، Mantle، Vertex و Foundry تنظیمات مدل را از یک فایل امضاشده روی `downloads.claude.ai` بارگذاری نکند (نسخه 2.1.311) |
@@ -1131,8 +1134,8 @@ claude -p --output-format json "query"
 
 ---
 
-**آخرین به‌روزرسانی**: ۲۱ نوامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.330
+**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.335
 **منابع**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1226,4 +1229,5 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/model-config#correct-the-window-for-a-gateway-or-custom-model-id
 - https://code.claude.com/docs/en/permission-modes#critical-paths
 - https://code.claude.com/docs/en/authentication
+- https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

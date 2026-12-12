@@ -64,7 +64,7 @@
 | `timeout` | オプションのタイムアウト（秒）。デフォルトは command/http/mcp_tool が 600、prompt が 30、agent が 60。 | `30` |
 | `once` | `true` の場合、最初に成功した実行の後でフックが削除される（失敗・ブロック・タイムアウトした実行では残る）。スキルのフロントマターのみ有効で、settings やエージェントのフロントマターでは無視される | `true` |
 | `async` | `true` の場合、ブロックせずにバックグラウンドで実行 | `true` |
-| `asyncRewake` | `true` の場合、バックグラウンドで実行し、終了コード 2 で Claude を起こす。`async` を含意する。 | `true` |
+| `asyncRewake` | `true` の場合、バックグラウンドで実行し、終了コード 2 で Claude を起こす。`async` を含意する。v2.1.333 以降、起こすのは連続 8 回で止まり、`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` でこの上限を変更できる（changelog）。 | `true` |
 | `shell` | `"bash"` または `"powershell"` を受け付ける。デフォルトは `"bash"`、Git Bash が未インストールの Windows では `"powershell"`。 | `"bash"` |
 | `statusMessage` | フック実行中に表示されるカスタムスピナーメッセージ | `"フォーマット中…"` |
 
@@ -193,7 +193,7 @@ LLM はプロンプトを評価し、構造化された判定を返す（詳細�
 
 ## フックイベント
 
-Claude Code は **33 種類のフックイベント** をサポートする。
+Claude Code は **35 種類のフックイベント** をサポートする。
 
 | イベント | 発火タイミング | マッチャー入力 | ブロック可否 | 用途例 |
 |----------|---------------|---------------|-------------|--------|
@@ -202,6 +202,7 @@ Claude Code は **33 種類のフックイベント** をサポートする。
 | **InstructionsLoaded** | CLAUDE.md やルールファイルが読み込まれた後 | 読み込み理由（`session_start`/`nested_traversal`/`path_glob_match`/`include`/`compact`） | 不可 | 監査・可観測性のためのロギング |
 | **UserPromptSubmit** | ユーザーがプロンプトを送信 | （なし） | 可 | プロンプト検証 |
 | **UserPromptExpansion** | ユーザーが入力したスラッシュコマンドまたは MCP プロンプトがプロンプトに展開される | コマンド名 | 可 | 展開後のプロンプトを変換/検査 |
+| **PreSkillShellCommand** | スキルやコマンドの読み込み時に、注入されたシェルコマンドが実行される前（v2.1.332） | それを実行するツール（`Bash`/`PowerShell`） | 可（ブロックのみ） | スキルのインラインシェルコマンドのロギングまたはブロック |
 | **MessageDisplay** | アシスタントのメッセージ本文が表示される際 | （なし） | 不可 | 表示テキストの変換・非表示化（v2.1.152） |
 | **PreToolUse** | ツール実行前 | ツール名 | 可（allow/deny/ask） | 入力の検証・修正 |
 | **PermissionRequest** | 権限ダイアログ表示 | ツール名 | 可 | 自動承認/拒否 |
@@ -214,6 +215,7 @@ Claude Code は **33 種類のフックイベント** をサポートする。
 | **SubagentStop** | サブエージェント完了 | エージェントタイプ名 | 可 | サブエージェント検証 |
 | **Stop** | Claude が応答を終えたとき | （なし） | 可 | タスク完了チェック |
 | **StopFailure** | API エラーでターン終了 | エラー種別（`rate_limit`、`overloaded`、`server_error` など） | 不可 | エラー復旧、ロギング |
+| **Interrupt** | `Esc` などの割り込みでメイン会話のターンが終了（v2.1.335） | 割り込み元（`user`/`session`/`system`） | 不可 | 割り込まれたターンの後のロギングやクリーンアップ |
 | **TeammateIdle** | エージェントチームのメイトがアイドル | （なし） | 可 | チームメイト連携 |
 | **TaskCompleted** | タスク完了マーク | （なし） | 可 | タスク後の処理 |
 | **TaskCreated** | TaskCreate でタスク作成 | （なし） | 可 | タスク追跡、ロギング |
@@ -230,6 +232,8 @@ Claude Code は **33 種類のフックイベント** をサポートする。
 | **Elicitation** | MCP サーバーがユーザー入力を要求 | MCP サーバー名 | 可 | 入力検証 |
 | **ElicitationResult** | ユーザーが elicitation に応答 | MCP サーバー名 | 可 | 応答処理 |
 | **SessionEnd** | セッション終了 | 終了理由（`clear`/`resume`/`logout`/`prompt_input_exit`/`other`） | 不可 | クリーンアップ、最終ロギング |
+
+`PreSkillShellCommand`（v2.1.332 以降）は、スキルやコマンドが読み込み時に実行する各[注入されたシェルコマンド](https://code.claude.com/docs/en/skills#inject-dynamic-context)の前に実行される。これらのコマンドでは `PreToolUse` は発火しない。このフックはブロックしかできず、終了コード 2 または `permissionDecision: "deny"` でそのコマンドはスキップされ、スキルはその出力なしで読み込まれる。それより前のバージョンはこのフックを呼ばずに注入されたコマンドを実行し、v2.1.331 以前では設定ファイルがこのフックを指定していると起動時に警告ダイアログが開く。`Interrupt`（v2.1.335 以降）は、割り込みによってメイン会話のターンが終了したときに実行される。入力には `source`（`user`、`session`、`system` のいずれかで、マッチャーはこれでフィルタする）と `reason`（`stop`、`permission_denied`、`rewind`、`other` のいずれか）が含まれる。Claude Code は `terminalSequence` を除いてその出力と終了コードを無視する。また、Claude Code の終了中や、`Ctrl+Enter` でキューに入ったメッセージを送信するときには実行されない。
 
 > **`TaskCreated` と `TaskCompleted` は todo ツールが有効なときのみ発火する（v2.1.233）。** これらのイベントは todo／タスク追跡ツール（`TaskCreate`/`Get`/`Update`/`List`、`TodoWrite`）から発火するが、それらは **Claude 3.x モデル、Opus 4〜4.7、Sonnet 4〜4.6、Haiku 4.5 でのみデフォルトで利用できる**。それ以外のモデルではフックの設定自体は有効なまま、単に発火しない — 出力もエラーも出ない。`CLAUDE_CODE_ENABLE_TODO_TOOLS=1` を設定すると復活する。
 

@@ -242,7 +242,7 @@ graph TD
 | **تفکر گسترش‌یافته** | تغییر استدلال عمیق از طریق `Alt+T`/`Option+T`؛ Opus 4.7+، Sonnet 5+، Haiku 5.5 و Fable همیشه از استدلال تطبیقی استفاده می‌کنند، بنابراین یک بودجه ثابت `MAX_THINKING_TOKENS` اعمال نمی‌شود (عمق را با `/effort` کنترل کنید) | [ویژگی‌های پیشرفته](09-advanced-features/) |
 | **حالت‌های اجازه** | کنترل دقیق: manual (قبلاً default)، acceptEdits، plan، auto، dontAsk، bypassPermissions | [ویژگی‌های پیشرفته](09-advanced-features/) |
 | **حافظه ۷ سطحی** | Managed Policy، Project، Project Rules، User، User Rules، Local، Auto Memory | [راهنمای حافظه](02-memory/) |
-| **رویدادهای هوک** | ۳۳ رویداد: PreToolUse، PostToolUse، PostToolUseFailure، Stop، StopFailure، SubagentStart، SubagentStop، Notification، Elicitation و بیشتر | [راهنمای هوک‌ها](06-hooks/) |
+| **رویدادهای هوک** | ۳۵ رویداد: PreToolUse، PostToolUse، PostToolUseFailure، Stop، StopFailure، SubagentStart، SubagentStop، Notification، Elicitation و بیشتر | [راهنمای هوک‌ها](06-hooks/) |
 | **تیم‌های ایجنت** | هماهنگی چندین ایجنت که روی وظایف پیچیده با هم کار می‌کنند | [راهنمای زیرایجنت‌ها](04-subagents/) |
 | **وظایف زمان‌بندی‌شده** | وظایف تکراری را با `/loop` و ابزارهای cron تنظیم کنید | [ویژگی‌های پیشرفته](09-advanced-features/) |
 | **یکپارچگی Chrome** | خودکارسازی مرورگر در Chrome خود از طریق افزونه Claude in Chrome | [ویژگی‌های پیشرفته](09-advanced-features/) |

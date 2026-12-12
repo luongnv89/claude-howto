@@ -120,7 +120,7 @@ claude -r "session"    # از سرگیری نشست با نام/شناسه
 | **مهارت‌ها** | `.claude/skills/*/SKILL.md` | فراخوانی خودکار |
 | **زیرایجنت‌ها** | `.claude/agents/*.md` | واگذاری خودکار |
 | **MCP** | `.mcp.json` (پروژه) یا `~/.claude.json` (کاربر) | `/mcp__server__action` |
-| **هوک‌ها (۳۳ رویداد)** | `~/.claude/hooks/*.sh` | مبتنی بر رویداد (۵ نوع) |
+| **هوک‌ها (۳۵ رویداد)** | `~/.claude/hooks/*.sh` | مبتنی بر رویداد (۵ نوع) |
 | **پلاگین‌ها** | از طریق `/plugin install` | همه را بسته‌بندی می‌کند |
 | **چک‌پوینت‌ها** | داخلی | `Esc+Esc` یا `/rewind` |
 | **حالت برنامه‌ریزی** | داخلی | `/plan <task>` |
@@ -191,7 +191,7 @@ vim CLAUDE.md
 
 ### اتوماسیون و هوک‌ها
 ```bash
-# نصب هوک‌ها (۳۳ رویداد، ۵ نوع: command، http، mcp_tool، prompt، agent)
+# نصب هوک‌ها (۳۵ رویداد، ۵ نوع: command، http، mcp_tool، prompt، agent)
 mkdir -p ~/.claude/hooks
 cp 06-hooks/*.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/*.sh
@@ -398,7 +398,7 @@ claude --plugin-dir ./07-plugins/pr-review
 | **دیکته صوتی** | دستورات و زمینه را به Claude بگویید | دستور `/voice` |
 | **سبک‌های خروجی** | نقش، لحن و قالب پاسخ پیش‌فرض Claude را تغییر دهید | `/config` → Output style، یا تنظیم `outputStyle`. داخلی: Default، Proactive، Explanatory، Learning، Concise |
 | **خط وضعیت** | وضعیت سفارشی پایین نشست از یک دستور | `/statusline`، یا تنظیم `statusLine`؛ JSON نشست/مدل/هزینه/زمینه را روی stdin می‌گیرد |
-| **هوک‌ها (۳۳ رویداد)** | سیستم هوک گسترده با ۵ نوع | انواع command، http، mcp_tool، prompt، agent |
+| **هوک‌ها (۳۵ رویداد)** | سیستم هوک گسترده با ۵ نوع | انواع command، http، mcp_tool، prompt، agent |
 | **استخراج MCP** | سرورهای MCP می‌توانند در زمان اجرا ورودی کاربر بخواهند | هنگام نیاز سرور به شفاف‌سازی، خودکار پرسیده می‌شود |
 | **LSP پلاگین** | پشتیبانی Language Server Protocol برای پلاگین‌ها | `userConfig`، متغیر `${CLAUDE_PLUGIN_DATA}` |
 | **کنترل از راه دور** | یک نشست محلی را از claude.ai یا اپ Claude هدایت کنید | `claude --remote-control` (یا `/remote-control` در نشست) |
@@ -465,7 +465,7 @@ echo $GITHUB_PERSONAL_ACCESS_TOKEN
 | گردش کار خودکار | مهارت | `03-skills/code-review-specialist/` |
 | وظیفه تخصصی | زیرایجنت | `04-subagents/code-reviewer.md` |
 | داده خارجی | MCP (+ استخراج) | `05-mcp/github-mcp.json` |
-| اتوماسیون رویداد | هوک (۳۳ رویداد، ۵ نوع) | `06-hooks/pre-commit.sh` |
+| اتوماسیون رویداد | هوک (۳۵ رویداد، ۵ نوع) | `06-hooks/pre-commit.sh` |
 | راه‌حل کامل | پلاگین (+ پشتیبانی LSP) | `07-plugins/pr-review/` |
 | آزمایش ایمن | چک‌پوینت | `08-checkpoints/checkpoint-examples.md` |
 | کاملاً مستقل | حالت خودکار | `--permission-mode auto` یا `Shift+Tab` |

@@ -226,9 +226,9 @@ blog-draft/
 
 **انواع هوک** (۵ مورد): `command`، `http`، `prompt`، `mcp_tool`، `agent` — شیوه اجرای هوک.
 
-**رویدادهای هوک** (۳۳ مورد، در ۴ دسته) — زمان اجرا:
-- هوک‌های ابزار: PreToolUse، PostToolUse، PostToolUseFailure، PostToolBatch، PermissionRequest، PermissionDenied
-- هوک‌های نشست: SessionStart، Setup، SessionEnd، Stop، StopFailure، SubagentStart، SubagentStop
+**رویدادهای هوک** (۳۵ مورد، در ۴ دسته) — زمان اجرا:
+- هوک‌های ابزار: PreToolUse، PostToolUse، PostToolUseFailure، PostToolBatch، PermissionRequest، PermissionDenied، PreSkillShellCommand
+- هوک‌های نشست: SessionStart، Setup، SessionEnd، Stop، StopFailure، Interrupt، SubagentStart، SubagentStop
 - هوک‌های وظیفه: UserPromptSubmit، UserPromptExpansion، MessageDisplay، TaskCompleted، TaskCreated، TeammateIdle (رویدادهای TaskCompleted و TaskCreated فقط وقتی فعال می‌شوند که ابزارهای todo فعال باشند — به‌طور پیش‌فرض فقط در مدل‌های Claude 3.x، Opus 4 تا 4.7، Sonnet 4 تا 4.6 و Haiku 4.5 در دسترس است)
 - هوک‌های چرخه حیات: ConfigChange، CwdChanged، DirectoryAdded، FileChanged، PreCompact، PostCompact، PreModelSwitch، PostModelSwitch، WorktreeCreate، WorktreeRemove، Notification، InstructionsLoaded، Elicitation، ElicitationResult
 
