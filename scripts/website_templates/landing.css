@@ -1896,3 +1896,21 @@ html.theme-anim body * {
     animation: none;
   }
 }
+
+/* ---------- Arabic edition (lang="ar") / right-to-left (dir="rtl") ----------
+
+   Arabic type, mirrored decorative chrome, and logical writing for the
+   landing. The landing is only emitted for the English build today; these
+   rules keep any future Arabic landing honest. */
+
+html[lang="ar"] {
+  --font-body: "Noto Naskh Arabic", "Traditional Arabic", "Amiri", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Noto Naskh Arabic", "Fraunces", Georgia, serif;
+}
+
+html[dir="rtl"] .nav-inner,
+html[dir="rtl"] .hero-inner,
+html[dir="rtl"] .section-inner {
+  direction: rtl;
+}
+

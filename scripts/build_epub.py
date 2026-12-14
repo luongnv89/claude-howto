@@ -132,6 +132,8 @@ class EPUBConfig:
     ko_subtitle: str = "주말 동안 Claude Code 마스터하기"
     fa_title: str = "راهنمای Claude Code"
     fa_subtitle: str = "Claude Code را در یک آخر هفته بیاموزید"
+    ar_title: str = "دليل Claude Code"
+    ar_subtitle: str = "أتقن Claude Code خلال عطلة نهاية الأسبوع"
 
     # Cover Settings
     cover_width: int = 600
@@ -608,7 +610,7 @@ class ChapterCollector:
 
         for i, (file_path, file_title) in enumerate(folder_files):
             chapter_filename = f"chap_{chapter_num:02d}_{i:02d}.xhtml"
-            rel_path = str(file_path.relative_to(self.root_path))
+            rel_path = file_path.relative_to(self.root_path).as_posix()
             self.state.path_to_chapter[rel_path] = chapter_filename
 
             chapters.append(
@@ -751,15 +753,20 @@ def create_cover_image(
 
 
 def create_chapter_html(
-    display_name: str, file_title: str, html_content: str, is_overview: bool = False
+    display_name: str,
+    file_title: str,
+    html_content: str,
+    is_overview: bool = False,
+    lang: str = "en",
 ) -> str:
     """Create chapter HTML with proper escaping."""
     safe_display = html.escape(display_name)
     safe_title = html.escape(file_title)
+    lang_dir = ' dir="rtl"' if lang == "ar" else ""
 
     if is_overview:
         return f"""<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="{lang}"{lang_dir}>
 <head>
     <meta charset="utf-8"/>
     <title>{safe_display}</title>
@@ -771,7 +778,7 @@ def create_chapter_html(
 </html>"""
     else:
         return f"""<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="{lang}"{lang_dir}>
 <head>
     <meta charset="utf-8"/>
     <title>{safe_title}</title>
@@ -985,23 +992,29 @@ def md_to_html(
 # =============================================================================
 
 
-def create_stylesheet() -> epub.EpubItem:
+def create_stylesheet(lang: str = "en") -> epub.EpubItem:
     """Create the EPUB stylesheet."""
-    style = """
-    body { font-family: Georgia, serif; line-height: 1.6; padding: 1em; }
-    h1 { color: #333; border-bottom: 2px solid #e67e22; padding-bottom: 0.3em; }
-    h2 { color: #444; margin-top: 1.5em; }
-    h3 { color: #555; }
-    code { background: #f4f4f4; padding: 0.2em 0.4em; border-radius: 3px; font-family: monospace; }
-    pre { background: #f4f4f4; padding: 1em; overflow-x: auto; border-radius: 5px; }
-    pre code { background: none; padding: 0; }
-    table { border-collapse: collapse; width: 100%; margin: 1em 0; }
-    th, td { border: 1px solid #ddd; padding: 0.5em; text-align: left; }
-    th { background: #f4f4f4; }
-    blockquote { border-left: 4px solid #e67e22; margin: 1em 0; padding-left: 1em; color: #666; }
-    a { color: #e67e22; }
-    img { max-width: 100%; height: auto; display: block; margin: 1em auto; }
-    .diagram { text-align: center; margin: 1.5em 0; }
+    font_stack = (
+        '"Noto Naskh Arabic", "Traditional Arabic", "Amiri", "Segoe UI", Tahoma, sans-serif'
+        if lang == "ar"
+        else "Georgia, serif"
+    )
+    style = f"""    body {{ font-family: {font_stack}; line-height: 1.6; padding: 1em; }}
+    h1 {{ color: #333; border-bottom: 2px solid #e67e22; padding-bottom: 0.3em; }}
+    h2 {{ color: #444; margin-top: 1.5em; }}
+    h3 {{ color: #555; }}
+    code {{ background: #f4f4f4; padding: 0.2em 0.4em; border-radius: 3px; font-family: monospace; }}
+    pre {{ background: #f4f4f4; padding: 1em; overflow-x: auto; border-radius: 5px; }}
+    pre code {{ background: none; padding: 0; }}
+    table {{ border-collapse: collapse; width: 100%; margin: 1em 0; }}
+    th, td {{ border: 1px solid #ddd; padding: 0.5em; text-align: left; }}
+    th {{ background: #f4f4f4; }}
+    blockquote {{ border-left: 4px solid #e67e22; margin: 1em 0; padding-left: 1em; color: #666; }}
+    a {{ color: #e67e22; }}
+    img {{ max-width: 100%; height: auto; display: block; margin: 1em auto; }}
+    .diagram {{ text-align: center; margin: 1.5em 0; }}
+    html[dir="rtl"] th, html[dir="rtl"] td {{ text-align: right; }}
+    html[dir="rtl"] blockquote {{ border-left: none; border-right: 4px solid #e67e22; margin: 1em 0; padding: 0 1em; }}
     """
     return epub.EpubItem(
         uid="style_nav",
@@ -1036,7 +1049,7 @@ def build_epub_async(
     book.set_cover("cover.png", cover_data)
 
     # Add CSS
-    nav_css = create_stylesheet()
+    nav_css = create_stylesheet(lang=config.language)
     book.add_item(nav_css)
 
     # Collect all chapters in single pass
@@ -1080,7 +1093,7 @@ def build_epub_async(
         chapter = epub.EpubHtml(
             title=chapter_info.file_title,
             file_name=chapter_info.chapter_filename,
-            lang="en",
+            lang=config.language,
         )
 
         chapter.content = create_chapter_html(
@@ -1089,6 +1102,7 @@ def build_epub_async(
             html_content,
             is_overview=chapter_info.is_folder_overview
             or chapter_info.folder_name is None,
+            lang=config.language,
         )
         chapter.add_item(nav_css)
         book.add_item(chapter)
@@ -1177,11 +1191,11 @@ def main() -> int:
         "--lang",
         type=str,
         default="en",
-        choices=["en", "vi", "zh", "ja", "ko", "fa"],
+        choices=["en", "vi", "zh", "ja", "ko", "fa", "ar"],
         help=(
             "Language code: 'en' for English, 'vi' for Vietnamese, "
             "'zh' for Chinese, 'ja' for Japanese, 'ko' for Korean, "
-            "'fa' for Persian (default: en)"
+            "'fa' for Persian, 'ar' for Arabic (default: en)"
         ),
     )
 
@@ -1200,6 +1214,7 @@ def main() -> int:
         "ja": (repo_root / "ja", "claude-howto-guide-ja.epub", EPUBConfig.ja_title),
         "ko": (repo_root / "ko", "claude-howto-guide-ko.epub", EPUBConfig.ko_title),
         "fa": (repo_root / "fa", "claude-howto-guide-fa.epub", EPUBConfig.fa_title),
+        "ar": (repo_root / "ar", "claude-howto-guide-ar.epub", EPUBConfig.ar_title),
     }
     root, default_output_name, title = lang_map[args.lang]
     output = args.output or (repo_root / default_output_name)
