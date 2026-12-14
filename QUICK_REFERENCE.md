@@ -93,7 +93,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 
 # Permission modes (use --permission-mode flag)
 # manual         - Ask for approval on every action (config value "default"; "manual" is its alias since v2.1.200)
-# acceptEdits    - Auto-accept file edits, ask for others
+# acceptEdits    - Auto-accept file edits (shell commands: see 09-advanced-features, Permission Modes)
 # plan           - Read-only analysis, no modifications
 # auto           - Background classifier decides permissions automatically
 # dontAsk        - Only pre-approved tools run; everything else is denied

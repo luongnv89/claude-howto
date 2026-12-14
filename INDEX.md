@@ -408,7 +408,7 @@ Advanced capabilities for complex workflows.
 
 ### Permission Modes
 - **manual**: Ask before anything beyond reads (shown as Manual since v2.1.200; config value is still `default`)
-- **acceptEdits**: Auto-accept file edits, ask for others
+- **acceptEdits**: Auto-accept file edits; for shell commands see [Permission Modes](09-advanced-features/README.md#permission-modes)
 - **plan**: Research and propose changes without making them — Claude reads files, runs shell commands to explore, and writes a plan; edits stay blocked until you approve the plan (except in interactive terminal sessions with bypass permissions available)
 - **auto**: Everything, with background safety checks — a classifier reviews commands and protected-directory writes (configured via the `autoMode` settings object)
 - **dontAsk**: Only pre-approved tools — auto-denies every call that would otherwise prompt. Claude still runs file reads inside the working directories, read-only Bash commands, and most calls that a `permissions.allow` rule or a `PreToolUse` hook approves; a mod you installed can also approve some calls

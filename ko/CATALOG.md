@@ -133,7 +133,7 @@ Claude Code는 도구 사용 권한을 제어하는 6가지 권한 모드를 지
 | Mode | Description | When to Use |
 |------|-------------|-------------|
 | `manual` | 모든 도구 호출 시마다 권한 요청 | 모든 작업을 직접 검토할 때(v2.1.200부터 Manual로 표시되며, 구성 값은 여전히 `default`이고 `manual`은 별칭). v2.1.283부터 대화형 터미널과 VS Code 세션의 기본 시작 모드는 auto입니다. `claude -p`와 Agent SDK 실행은 v2.1.302부터 Manual로 시작하므로, 무언가가 승인하지 않는 한 승인이 필요한 호출은 거부됩니다 |
-| `acceptEdits` | 파일 수정은 자동 승인하고 나머지는 권한 요청 | 신뢰할 수 있는 편집 워크플로 |
+| `acceptEdits` | 파일 수정 자동 승인 | 신뢰할 수 있는 편집 워크플로 |
 | `plan` | 조사 후 계획을 제안하며, 승인하기 전까지 소스를 편집하지 않음 | 계획 수립 및 탐색 |
 | `auto` | 백그라운드 안전 분류기 검사와 함께 모든 작업 수행 | 긴 작업, 프롬프트 피로 감소 |
 | `bypassPermissions` | 모든 권한 확인 건너뛰기 | CI/CD, 헤드리스 환경 |
@@ -526,7 +526,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **Plugin LSP Support** | 플러그인을 통한 Language Server Protocol 연동 | 에디터 기능을 위해 `plugin.json`에서 LSP 서버 구성 |
 | **Managed Drop-ins** | 조직에서 관리하는 Drop-in 구성 (v2.1.83) | 관리 정책으로 설정되며 모든 사용자에게 자동 적용 |
 | **`claude plugin init`** | `.claude/skills`에 새 플러그인 골격 생성. 마켓플레이스 없이 자동 로드됨 (v2.1.157) | `claude plugin init <name>` 실행 |
-| **Auto Mode on third-party providers** | Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry, 로그인한 Claude apps 게이트웨이 세션에서 기본적으로 사용 가능. 지원 모델은 Claude Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5(v2.1.293+), Fable 모델 (v2.1.158–v2.1.206에서는 옵트인 필요, v2.1.207에서 제거 — `CLAUDE_CODE_ENABLE_AUTO_MODE`는 여전히 허용되지만 효과 없음) | `Shift+Tab`으로 순환 전환하거나 `--permission-mode auto` 사용 |
+| **Auto Mode on third-party providers** | Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry, 로그인한 Claude apps 게이트웨이 세션에서 기본적으로 사용 가능. 지원 모델은 Claude Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5(v2.1.293+), Fable 모델(문서 기준이며, 변경 로그 v2.1.328은 이 제공자에서 Opus 4.6과 Sonnet 4.6도 추가) (v2.1.158–v2.1.206에서는 옵트인 필요, v2.1.207에서 제거 — `CLAUDE_CODE_ENABLE_AUTO_MODE`는 여전히 허용되지만 효과 없음) | `Shift+Tab`으로 순환 전환하거나 `--permission-mode auto` 사용 |
 | **Immediate Dialog Commands** | Claude가 작업 중일 때도 `/permissions`를 열 수 있고(규칙 변경은 해당 턴의 나머지에 적용), `/add-dir`, `/autocompact`, `/theme`, `/help`, `/config`, `/advisor` 대화상자는 **전체 화면 TUI에서** Claude의 응답이 끝날 때까지 대기하지 않고 턴 중간에 열림(`/bug`는 v2.1.232부터 이미 이렇게 동작) (v2.1.234) | Claude가 작업 중일 때 이 명령어 중 하나 실행. [Slash Commands](01-slash-commands/README.md) 참고 |
 | **`CLAUDE_CODE_PROJECT_DIR_NAME`** | 프로젝트별 트랜스크립트 디렉터리 이름을 제어하는 환경 변수 (v2.1.234) | Claude Code 실행 전에 셸/환경에서 설정. `CLAUDE_CONFIG_DIR`도 설정하지 않으면 무시됨. [CLI](10-cli/README.md) 참고 |
 | **Goal Check-In Threshold** | `/goal`이 활성화된 동안 백그라운드 작업이 30분 이상 진척이 없으면, Claude가 조용히 계속하지 않고 상태 업데이트로 확인을 요청. `CLAUDE_CODE_GOAL_CHECKIN_MINUTES`로 조정하며 `0`으로 설정하면 비활성화 (v2.1.234) | 활성화된 `/goal`과 함께 `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=<n>` 설정. [Slash Commands](01-slash-commands/README.md) 참고 |
