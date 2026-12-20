@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "health-vietnam": {
+      "type": "http",
+      "url": "https://healthvietnam.com/mcp",
+      "headers": {
+        "User-Agent": "claude-code/mcp-example"
+      }
+    }
+  }
+}

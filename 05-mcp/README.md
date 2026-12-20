@@ -732,6 +732,37 @@ export SLACK_TEAM_ID="your_slack_team_id"
 claude mcp add --transport stdio filesystem -- npx @modelcontextprotocol/server-filesystem /home/user/projects
 ```
 
+### Example 5: Zero-Auth Public Remote HTTP MCP (Health Vietnam)
+
+**File:** [`05-mcp/health-vietnam-mcp.json`](./health-vietnam-mcp.json)
+
+For testing Streamable HTTP (`"type": "http"`) without an API key or OAuth setup, [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) exposes a read-only public endpoint with clinical reference lookup and calculator tools:
+
+```json
+{
+  "mcpServers": {
+    "health-vietnam": {
+      "type": "http",
+      "url": "https://healthvietnam.com/mcp",
+      "headers": {
+        "User-Agent": "claude-code/mcp-example"
+      }
+    }
+  }
+}
+```
+
+**Setup**:
+```bash
+# Connect directly over Streamable HTTP (no API key required)
+claude mcp add --transport http health-vietnam https://healthvietnam.com/mcp
+
+# Optional: install the 5 companion SKILL.md clinical & nutrition skills
+npx skills add healthvietnam/healthvietnam.com
+```
+
+> **Safety note:** The public endpoint is read-only and non-diagnostic; never send personally identifiable or patient health information (PHI) to any public remote MCP server.
+
 ## MCP vs Memory: Decision Matrix
 
 ```mermaid
