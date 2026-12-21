@@ -165,7 +165,12 @@ Example: for a 7/10 "after" run on Hooks, the report asserts `Score: 7/10 — Pr
 If the argument doesn't match any lesson, show the valid lesson list and ask the user to pick one.
 
 ### User wants to quit mid-quiz
-If the user indicates they want to stop during any round, present partial results for the questions answered so far (score out of the number attempted, not out of 10).
+If the user indicates they want to stop during any round, present partial results for the questions answered so far (score out of the number attempted, not out of 10). If no question was answered, say so and skip the report. Otherwise use `references/results-template.md` with these changes:
+
+- Score line: `**Partial score: [correct] of [attempted] answered**`, with no grade label, because the grade scale assumes 10 questions.
+- Per-question table: only the answered questions.
+- Timing-specific message: replace it with "Quiz stopped after [attempted] of 10 questions, so no grade is given."
+- Recommended Next Steps: list the review sections for any missed questions, and offer to take the full quiz.
 
 ### Lesson README not found
 If the README.md file doesn't exist at the expected path, inform the user and suggest checking the repository structure. Do not proceed with fabricated content.
