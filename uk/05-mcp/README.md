@@ -242,6 +242,8 @@ sequenceDiagram
 
 Claude Code підтримує сповіщення MCP `list_changed`. Коли MCP-сервер динамічно додає, видаляє або змінює доступні інструменти, Claude Code отримує оновлення та автоматично коригує список інструментів — без потреби перепідключення або перезапуску.
 
+**Події MCP (публічна бета):** сервер також може надавати події, наприклад завершену збірку, на які Claude підписується й реагує, коли вони надходять. Потрібні вхід у claude.ai з планом Pro, Max або Ultra, локальна інтерактивна сесія термінала та сервер, який ви додали самі (конектори claude.ai поки не підтримуються). Запустіть Claude Code командою `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude`, запитайте Claude, на які події він може підписатися, і зупиніть підписку в `/tasks` клавішею `x`. Підписуйтеся лише на сервери, яким довіряєте, бо текст події може містити prompt injection, а Claude діє на його основі з вашими дозволами. [Документація MCP](https://code.claude.com/docs/en/mcp#mcp-events) каже, що події потребують v2.1.345 або новішої версії; changelog v2.1.349 оголошує їх як бету за бажанням (opt-in).
+
 ## MCP Apps
 
 MCP Apps — перше офіційне розширення MCP, що дозволяє викликам інструментів MCP повертати інтерактивні UI-компоненти, які рендеряться безпосередньо в інтерфейсі чату. Замість текстових відповідей MCP-сервери можуть надавати інтерактивні дашборди, форми, візуалізації даних та багатокрокові воркфлови — все відображається прямо в розмові.
@@ -1204,9 +1206,12 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/sub-agents
 - https://code.claude.com/docs/en/changelog#2-1-304
 - https://code.claude.com/docs/en/changelog#2-1-305
-- https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
+- https://code.claude.com/docs/en/mcp#tool-search-through-a-gateway
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
 - https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/mcp#mcp-events
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -96,7 +96,7 @@ graph TD
 | `--channels` | MCP 채널 플러그인을 구독합니다. 항목은 `plugin:<name>@<marketplace>` 형식으로 지정해야 하며, 이름만 쓰면 거부됩니다 | `claude --channels plugin:discord@my-marketplace` |
 | `--chrome` / `--no-chrome` | Chrome 브라우저 통합을 활성화/비활성화합니다 | `claude --chrome` |
 | `--effort` | 사고 노력 수준을 설정합니다 | `claude --effort high` |
-| `--desktop` | 현재 디렉터리에서 Claude 데스크톱 앱으로 세션을 엽니다. 세션을 고르려면 `--continue` 또는 `--resume <id>`를 추가합니다 (v2.1.285) | `claude --desktop --continue` |
+| `--desktop` | 현재 디렉터리에서 Claude 데스크톱 앱으로 세션을 엽니다. 세션을 고르려면 `--continue` 또는 `--resume <id>`를 추가합니다 (v2.1.285). [CLI 레퍼런스](https://code.claude.com/docs/en/cli-reference#cli-flags)는 Claude 구독이 필요하다고 하고, [Desktop 문서](https://code.claude.com/docs/en/desktop#coming-from-the-cli)는 API 키 인증으로는 사용할 수 없다고 합니다. 변경 로그 v2.1.347은 이제 API 키나 Console 계정으로 로그인한 사용자도 `/desktop`과 `claude --desktop`을 쓸 수 있고, `/desktop`은 세션을 복사하기 전에 확인을 요청한다고 합니다 | `claude --desktop --continue` |
 | `--init` / `--init-only` | `--init`은 세션 전에 초기화(Setup) 훅을 실행하며 인쇄 모드 전용입니다. `--init-only`는 Setup 및 `SessionStart` 훅을 실행한 뒤 종료합니다 | `claude -p --init "query"` |
 | `--maintenance` | 세션 전에 유지보수(Setup) 훅을 실행합니다 (인쇄 모드 전용) | `claude -p --maintenance "query"` |
 | `--disable-slash-commands` | 모든 스킬과 슬래시 명령을 비활성화합니다 | `claude --disable-slash-commands` |
@@ -193,7 +193,7 @@ claude --model opusplan "design and implement the caching layer"
 
 > **한 번만 표시되는 400K 프롬프트**: **Autocompact now defaults to 400k tokens**라는 제목의 프롬프트가 표시되면, 네이티브 1M 모델 중 어떤 모델이 400K인 `auto`를 사용할지 선택합니다. **Apply (all models)**는 해당 모델을 모두 `auto`로 옮기고 그 모델들에 저장해 둔 크기를 삭제합니다. 현재 모델에 대한 **Apply**는 그 모델만 옮기며, 나머지 모델은 저장된 크기를 유지하거나 `auto`였다면 1M이 저장됩니다. **Keep**은 저장된 크기를 유지하고, `/model` 선택기에 있는 모델 중 `auto`였던 모델에는 1M을 저장합니다. 프롬프트를 닫으면 아무 설정도 바뀌지 않으며, 나중에 `/autocompact 1M` 또는 `/autocompact auto`를 실행해 답을 바꿀 수 있습니다(모델 구성 문서 기준). claude.ai 구독으로 로그인한 경우 **Apply** 또는 **Keep** 답변이 클라우드 세션에도 이어질 수 있습니다. v2.1.336은 `~/.claude.json`이 읽기 전용이거나 실행 사이에 초기화될 때 실행할 때마다 프롬프트가 다시 나타나던 문제와, 여러 터미널이 함께 시작될 때 터미널마다 답해야 하던 문제를 해결했습니다(변경 로그 기준).
 
-> **클라우드 세션의 자동 압축 크기 (v2.1.345)**: claude.ai 구독으로 로그인한 경우, 터미널, VS Code, 데스크톱 앱 또는 claude.ai/code 세션에서 크기를 지정해 `/autocompact`를 실행하면 현재 모델에 대한 그 크기가 계정에도 저장됩니다. 그러면 claude.ai/code 등에서 시작하는 대부분의 클라우드 세션은 저장소의 `.claude/settings.json`이나 클라우드 환경의 `CLAUDE_CODE_AUTO_COMPACT_WINDOW`처럼 이를 재정의하는 설정이 없는 한 그 크기를 사용합니다. 프로젝트 스레드, 클라우드 예약 작업, 자체 호스팅 세션은 이 크기를 사용하지 않습니다. 터미널이나 VS Code에서는 v2.1.340 이상이 필요하며 기능 플래그 가져오기가 켜져 있어야 합니다. 이 명령어는 프로젝트 스레드 밖에서 `CLAUDE_CODE_AUTO_COMPACT_WINDOW`를 설정하지 않은 상태로 실행하십시오. `/autocompact auto`는 현재 모델에 저장된 크기를 지웁니다 ([클라우드 세션용 자동 압축 창 저장](https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions)).
+> **클라우드 세션의 자동 압축 크기 (v2.1.345)**: claude.ai 구독으로 로그인한 경우, 터미널, VS Code, 데스크톱 앱 또는 claude.ai/code 세션에서 크기를 지정해 `/autocompact`를 실행하면 현재 모델에 대한 그 크기가 계정에도 저장됩니다. 그러면 claude.ai/code 등에서 시작하는 대부분의 클라우드 세션은 저장소의 `.claude/settings.json`이나 클라우드 환경의 `CLAUDE_CODE_AUTO_COMPACT_WINDOW`처럼 이를 재정의하는 설정이 없는 한 그 크기를 사용합니다. 프로젝트 스레드, 클라우드 예약 작업, 자체 호스팅 세션은 이 크기를 사용하지 않습니다. 터미널이나 VS Code에서는 v2.1.340 이상이 필요하며 기능 플래그 가져오기가 켜져 있어야 합니다. 이 명령어는 프로젝트 스레드 밖에서 `CLAUDE_CODE_AUTO_COMPACT_WINDOW`를 설정하지 않은 상태로 실행하십시오. `/autocompact auto`는 현재 모델에 저장된 크기를 지웁니다 ([클라우드 세션용 자동 압축 창 저장](https://code.claude.com/docs/en/model-config#save-a-window-for-cloud-sessions)).
 
 > **조직 기본 모델 (v2.1.196)**: 조직 관리자가 기본 모델을 설정하면 `/model`에 "Org default"(또는 "Role default")로 표시됩니다.
 
@@ -259,6 +259,8 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 > **권한 강화 (v2.1.325)**: 읽기 전용 git 명령은 이제 프로젝트의 저장소도 아니고 신뢰한 저장소도 아닌 저장소에서 먼저 확인을 요청합니다. 그곳에서 프롬프트 없이 실행하려면 `additionalDirectories` 설정이 아니라 `--add-dir`로 해당 저장소를 지정하세요. `Read(./.env)` 같은 상대 경로 거부 및 확인(ask) 규칙은 `cd` 이후에도 계속 프로젝트에 적용되며, 이제 추가된 디렉터리에도 적용됩니다. 확인 없이 실행될 수 있던 일부 복합 Bash 명령은 이제 확인을 요청하고, Bash 허용 규칙은 더 이상 규칙에 지정된 프로그램과 다른 프로그램을 실행할 수 없으며, 특정 Bash 명령에 적용되지 않던 일부 거부 및 확인 규칙이 이제 적용됩니다. `plansDirectory`가 설정된 경우, 승인된 계획 편집을 해당 폴더가 받을 수 없으면 기본 계획 폴더에 저장되고, 어디에 왜 저장되었는지 경고가 표시됩니다. 이 내용은 변경 로그에서 가져온 것이며, 권한 문서에는 git 및 추가된 디렉터리 관련 변경 사항이 아직 나와 있지 않습니다.
 
 > **권한 강화 (v2.1.326–v2.1.330)**: 일부 `cp` 및 `mv` 명령은 이제 먼저 확인을 요청하고, `bypassPermissions` 모드의 일부 도구 호출은 승인을 요청하거나, 물어볼 사람이 없는 경우 거부됩니다 (v2.1.326). 작업 디렉터리 안으로 간주되는 범위가 바뀌어 일부 경로는 이제 확인을 요청하며, 경로 검사는 일부 심볼릭 링크를 거부합니다 (v2.1.327). 루트, 홈, 최상위 폴더 또는 작업 폴더를 대상으로 하는 더 많은 `rm` 명령이 승인을 요청하고, 응답할 사람이 없는 경우 거부됩니다 (v2.1.330). 권한 모드 문서는 이러한 대상을 중요 경로(critical paths)라고 부릅니다. 이 내용은 변경 로그에서 가져온 것입니다.
+
+> **권한 강화 (v2.1.347–v2.1.348)**: [권한 문서](https://code.claude.com/docs/en/permissions#process-wrappers)는 `xargs`에 플래그가 없으면 `Bash(grep *)` 같은 허용 규칙이 `xargs grep pattern`과 일치한다고 합니다. 변경 로그 v2.1.347은 (호환성을 깨는 변경으로) `Bash(rm *)`, `Bash(sed *)` 같은 Bash 허용 규칙이 `xargs`가 그 명령을 실행할 때는 더 이상 적용되지 않는다고 합니다. 이제 확인을 요청하거나 `claude -p`에서는 거부됩니다. v2.1.348부터는 규칙이 프로그램은 허용하지만 `xargs`를 통한 실행은 허용하지 않을 때, `claude -p`와 `dontAsk` 모드가 포기하는 대신 그 프로그램을 직접 실행합니다. 또한 v2.1.347부터 Agent SDK 앱과 Claude Code GitHub Actions에서는 `$`나 괄호 같은 셸 구문이 들어간 읽기 전용 Bash 명령에 앱의 권한이나 `Bash` 허용 규칙이 필요합니다 (변경 로그 기준).
 
 ### 권한 예시
 
@@ -352,7 +354,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|-------------|---------|
 | `--session-id` | 특정 세션 ID (UUID)를 사용합니다 | `claude --session-id "550e8400-..."` |
 | `--fork-session` | 재개 시 새 세션을 생성합니다 | `claude --resume abc123 --fork-session` |
-| `--allow-account-switch` | `--resume` 또는 `--continue`와 함께 실행한 `claude -p`가 `This session was started with` 메시지와 함께 멈추면, 현재 claude.ai 계정으로 세션을 계속합니다 (v2.1.341+). 다른 계정이나 API 키의 세션에서 이렇게 멈추는 동작은 단계적으로 배포 중입니다. `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`로도 실행을 계속할 수 있으며, 이 변수는 v2.1.339부터 대화형 "This session belongs to another account" 대화 상자도 끕니다 (변경 로그 기준) | `claude -p --continue --allow-account-switch "query"` |
+| `--allow-account-switch` | `--resume` 또는 `--continue`와 함께 실행한 `claude -p`가 `This session was started with` 메시지와 함께 멈추면, 현재 로그인 정보로 세션을 계속합니다 (v2.1.341+). 다른 계정이나 API 키의 세션에서 이렇게 멈추는 동작은 단계적으로 배포 중입니다. v2.1.348부터 `claude -p`는 Claude 플랜에서 시작한 채팅이 Console API 키로 이어지기 전에도 멈추며, `--fork-session`으로도 계속할 수 있습니다. `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`로도 실행을 계속할 수 있으며, 이 변수는 v2.1.339부터 대화형 "This session belongs to another account" 대화 상자도 끕니다 (변경 로그 기준) | `claude -p --continue --allow-account-switch "query"` |
 
 ### 세션 예시
 
@@ -930,7 +932,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` | 전체 화면 대체 화면 렌더러를 사용하지 않으려면 `1`로 설정합니다. 세션은 일반 터미널 스크롤백에 유지됩니다. 대본을 로그로 파이프하거나 `script(1)`와 페어링할 때 유용합니다 (v2.1.132+). |
 | `CLAUDE_CODE_SESSION_ID` | Claude Code가 시작한 모든 Bash 도구 서브프로세스에 설정됩니다. 훅 입력 JSON의 `session_id`와 같습니다. Bash 로그를 훅 원격 측정과 연관시키는 데 사용합니다 (v2.1.132+). |
 | `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` | OpenTelemetry 데이터를 캡처하는 조직을 위해 Anthropic의 세션 품질 설문조사를 다시 활성화하려면 `1`로 설정합니다. OTEL 배포에서는 기본적으로 꺼져 있습니다 (v2.1.136+). |
-| `OTEL_LOG_TOOL_DETAILS` | OpenTelemetry 이벤트에서 사용자 정의 및 MCP 명령 이름을 비표시 처리 해제하려면 `1`로 설정합니다 (v2.1.117+). 비표시 처리는 기본값으로 유지됩니다. `tool_decision` 이벤트에 `classifier_category`도 추가합니다 (v2.1.301). v2.1.346부터는 모델에 제공된 도구의 이름도 OpenTelemetry 트레이스 스팬에 넣습니다 (변경 로그 기준). |
+| `OTEL_LOG_TOOL_DETAILS` | OpenTelemetry 이벤트에서 사용자 정의 및 MCP 명령 이름을 비표시 처리 해제하려면 `1`로 설정합니다 (v2.1.117+). 비표시 처리는 기본값으로 유지되지만, v2.1.348부터 Claude에 로그인한 경우 비용, 토큰 및 API 요청 데이터에 서드파티 플러그인과 그 스킬의 이름이 들어갑니다. 이 이름을 빼려면 `0`으로 설정합니다. `tool_decision` 이벤트에 `classifier_category`도 추가합니다 (v2.1.301). v2.1.346부터는 모델에 제공된 도구의 이름도 OpenTelemetry 트레이스 스팬에 넣습니다 (변경 로그 기준). |
 | `OTEL_LOG_SYSTEM_PROMPTS` | (v2.1.346) 터미널 및 SDK 세션에서 사용자 정의 시스템 프롬프트와 덧붙인(appended) 시스템 프롬프트를 OpenTelemetry 트레이스 스팬에 넣습니다. 기본값은 꺼짐입니다 (변경 로그 기준이며 env-vars 문서 페이지에는 아직 나와 있지 않음) |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | OpenTelemetry 콘텐츠 속성에 적용되는 잘림 한도(기본값 60 KB)를 구성합니다 (v2.1.214) |
 | `FORCE_HYPERLINK` | 바닥글의 클릭 가능한 PR 배지 하이퍼링크(이제 터미널 지원을 자동 감지하지 못해도 렌더링됨)를 사용하지 않으려면 `0`으로 설정합니다 (v2.1.217) |
@@ -943,7 +945,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_ENABLE_AUTO_MODE` | Bedrock, Vertex, Foundry에서 자동 모드를 켜는 레거시 옵트인 (v2.1.158–v2.1.206). v2.1.207부터 해당 제공자에서 Sonnet 5, Opus 4.7/4.8, Fable 5(v2.1.219에 Opus 5 추가)에 대해 자동 모드를 기본으로 사용할 수 있습니다 — 이 변수는 호환성을 위해 허용되지만 효과는 없습니다 |
 | `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` | 폭주하는 검색 루프를 막기 위한 세션당 WebSearch 도구 호출 상한. 기본값 200 (v2.1.212). v2.1.290부터 대화형 세션에서는 예산이 시간이 지나면 다시 채워집니다 — `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` 참조 |
 | `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` | 세션의 WebSearch 예산이 다시 채워지는 속도(시간당 호출 수). 대화형 세션의 기본값은 `100`, 비대화형(`-p`) 세션은 `0`(채우지 않음). 숫자만 사용 (v2.1.290) |
-| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | 동시에 실행되는 서브에이전트 상한. 기본값 20 (v2.1.217) |
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | 동시에 실행되는 서브에이전트 상한. v2.1.349부터 기본값은 64이며, 메모리가 4 GB 이하인 머신에서는 32입니다 (이전에는 20까지 낮을 수 있었습니다). 숫자만 허용 (v2.1.217) |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | 중첩된 서브에이전트 생성이 얼마나 깊이 갈 수 있는지 제어합니다. v2.1.219부터 기본값은 **3단계**(이전 1)이며, 중첩을 완전히 비활성화하려면 `1`로 설정합니다 |
 | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` | 오래 실행되는 MCP 도구 호출이 자동으로 백그라운드로 전환되기 전까지의 임계값(밀리초). 기본값 120000(2분) (v2.1.212) |
 | `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` | 대화형 세션에서 Claude가 MCP 작업의 결과를 기다리게 하려면 `1`로 설정합니다. 2분 후 자동 백그라운드 전환은 여전히 적용됩니다 (v2.1.304) |
@@ -1007,7 +1009,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | Key | Description |
 |-----|-------------|
 | `respondToBashCommands` | (v2.1.186) `!` bash 명령의 출력에 자동으로 응답합니다. 기본값은 `true`입니다. 컨텍스트 전용 (v2.1.186 이전) 동작을 위해서는 `false`로 설정하십시오. [고급 기능 → Bash 모드](../09-advanced-features/README.md#bash-모드)를 참조하십시오. |
-| `wheelScrollAccelerationEnabled` | (v2.1.174) 전체 화면 렌더러에서 마우스 휠 스크롤 가속을 비활성화하려면 `false`로 설정하십시오. 빠른 휠 움직임이 너무 많이 지나칠 때 유용합니다. |
+| `wheelScrollAccelerationEnabled` | (v2.1.174) 전체 화면 렌더러에서 마우스 휠 스크롤 가속을 비활성화하려면 `false`로 설정하십시오. 빠른 휠 움직임이 너무 많이 지나칠 때 유용합니다. [설정 레퍼런스](https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled)는 기본값을 `true`로 안내하지만, 변경 로그 v2.1.352는 이제 Terminal.app, Ghostty, Rex에서 가속이 기본적으로 꺼져 있다고 하므로, 그곳에서 다시 켜려면 `true`로 설정하십시오. |
 | `footerLinksRegexes` | (v2.1.176) 일치하는 링크를 바닥글 행에 배지로 렌더링하는 정규식 배열입니다. 사용자 또는 관리 설정에서 구성 가능합니다. |
 | `language` | Claude의 선호 응답 언어와 음성 받아쓰기 언어를 설정합니다 (예: `"french"`, `"japanese"`). **v2.1.176**부터 자동 생성되는 세션 제목에 사용되는 언어도 고정합니다. |
 | `sandbox.filesystem.disabled` | (v2.1.216) 네트워크 egress 제어는 유지하면서 파일 시스템 샌드박싱을 건너뜁니다. 파일 샌드박싱이 도구를 깨뜨리지만 네트워크 정책은 계속 적용해야 하는 워크플로용입니다. |
@@ -1144,8 +1146,8 @@ claude -p --output-format json "query"
 
 ---
 
-**최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.346
+**최종 업데이트**: 2026년 12월 21일
+**Claude Code 버전**: 2.1.353
 **출처**:
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
 - https://code.claude.com/docs/en/workflows#set-a-size-guideline
@@ -1235,7 +1237,16 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-341
-- https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions
+- https://code.claude.com/docs/en/model-config#save-a-window-for-cloud-sessions
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/monitoring-usage#cost-counter
+- https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/permissions#process-wrappers
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

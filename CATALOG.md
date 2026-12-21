@@ -70,7 +70,7 @@ Commands are user-invoked shortcuts that execute specific actions.
 | `/reload-skills` | Re-scan skill directories without restarting (v2.1.152); since v2.1.304 it sends Claude only new or changed skills, and compaction re-sends the skill list on its own | Skill management |
 | `/workflows` | View running and completed dynamic workflow runs (v2.1.154) | Multi-agent orchestration |
 | `/changelog` | Browse and search the release notes (v2.1.345+; alias `/release-notes`, its old name) | Check new features |
-| `/remote-control` | Enable remote control | Remote access |
+| `/remote-control [message\|off]` | Make this session available for Remote Control (alias `/rc`). The [Remote Control docs](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session) say a name you pass, as in `/remote-control My Project`, sets the session title; changelog v2.1.347 says `/remote-control <message>` turns Remote Control on and sends the message to Claude, `/rename` names the session, and `/remote-control off` turns it off | Remote access |
 | `/permissions` | Manage permissions | Control access |
 | `/auto-mode-setup` | Draft `autoMode.environment` entries from your project and recent sessions, review them, and save to your user settings. Pro/Max/Ultra/Team v2.1.228+ (v2.1.233+ on native Windows); Enterprise or Console API key v2.1.283+; on Bedrock, Vertex, Foundry and telemetry-off sessions v2.1.304+; not in cloud sessions | Teach auto mode about your environment |
 | `/rename` | Rename current session | Organize sessions |
@@ -253,9 +253,8 @@ cp -r 03-skills/* ~/.claude/skills/
 | `/dataviz [request]` | Design guidance for charts, graphs, and dashboards: chart form, color by role, palette validation for colorblind safety and contrast | Building a chart or dashboard |
 | `/debug [description]` | Turn on debug logging for the session and troubleshoot from the session debug log | Debugging Claude Code itself |
 | `/design` *(v2.1.265+)* | Create a multi-artboard design canvas — UI mockups, screen flows, landing pages, posters — refined visually instead of in code. Pro/Max/Ultra/Team/Enterprise | Designing a screen or page you would rather tweak by hand than in HTML |
-| `/design-sync [hint]` | Convert your repo's React design system and upload it to Claude Design so its designs use your real components. Anthropic API only. Standalone Claude Design (claude.ai/design) closes December 14, 2026. | Syncing a design system to Claude Design |
-| `/design-login` | Authorize design-system access for `/design-sync` (signs in to the standalone claude.ai/design site, which closes by December 14, 2026) | Before running `/design-sync` |
-| `/design consent`, `/design revoke` | Grant Claude access to Claude Design, or withdraw it. When Claude asks you to run `/design consent`, type it at the prompt yourself | Giving or removing Claude Design access |
+| `/design-sync [hint]` | Publish your repo's React design system to claude.ai as a Design System artifact, the only place it publishes since v2.1.349, because standalone Claude Design closed on December 14, 2026. Optionally name it, for example `/design-sync Acme DS`. Needs v2.1.329+; unavailable on third-party providers and through a Claude apps gateway | Syncing a design system to Claude Design |
+| `/design-login`, `/design consent`, `/design revoke` | **Removed in v2.1.349**, because standalone Claude Design (claude.ai/design) has closed. `/design-sync` no longer needs them; on earlier versions, run `/design-login` if `/design-sync` asks for it | — |
 | `/doctor [prompt-audit [path]]` | Setup checkup that diagnoses installation, settings, extension, and `CLAUDE.md` problems and proposes fixes. Alias: `/checkup` | Troubleshooting your setup |
 | `/fewer-permission-prompts` | Scan transcripts and propose a prioritized allowlist | Reduce repeat permission prompts |
 | `/loop` | Run prompts on interval | Recurring tasks |
@@ -534,7 +533,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **`notify_when_idle`** | Cross-session `SendMessage` input that asks another session on the same machine to send one notice when it next goes idle — opt-in, one-shot, no polling (v2.1.236). Related: `ListAgents` reports the session's own name and lists live teammates, and Windows gained cross-session messaging (v2.1.239) | Pass `notify_when_idle` to `SendMessage`. See [Advanced Features](09-advanced-features/README.md#cross-session-messaging) |
 | **Plugin manifest fields** | `plugin.json` accepts `workflows`, `channels`, `dependencies` (semver), `outputStyles`, `keywords`, `metadata`, `lspServers`, and `experimental.themes` / `experimental.monitors`. CLI gained `claude plugin new`, `remove`/`rm`, `prune`/`autoremove`, and the flags `--with`, `-f`/`--force`, `--available`, `--push`, `--dry-run` | See [Plugins](07-plugins/README.md) |
 | **Restricted Mode** | Removes the built-in tools that run commands or code (such as Bash and PowerShell) and WebFetch unless `--tools` names them individually (not via the `default` preset); ignores user, project, and local settings (managed settings and `--settings` still apply); confines file tools to the working directories; refuses `bypassPermissions`; and refuses to create cloud sessions (v2.1.248+) | `claude --restricted`, or `CLAUDE_CODE_RESTRICTED=1`. See [CLI](10-cli/README.md) |
-| **`/advisor` text form** | `/advisor`, `/advisor <model>`, and `/advisor off` work as text commands in the desktop app, Remote Control, and other headless (`-p` / Agent SDK) sessions, not just as a dialog (v2.1.260+) | Type `/advisor off` in a headless session. See [Slash Commands](01-slash-commands/README.md) |
+| **`/advisor` text form** | `/advisor`, `/advisor <model>`, and `/advisor off` work as text commands in the desktop app, Remote Control, and other headless (`-p` / Agent SDK) sessions, not just as a dialog (v2.1.260+). **Deprecated:** the advisor turns off on January 5, 2027 UTC for Claude subscriptions and Console accounts, and on January 20, 2027 UTC for Enterprise billed through AWS Marketplace, Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed). The last two need v2.1.353+. To keep it, set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` (v2.1.353+); otherwise pick one strong model with `/model` | Type `/advisor off` in a headless session. See [Slash Commands](01-slash-commands/README.md) |
 
 ---
 
@@ -594,8 +593,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.346
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -635,7 +634,7 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-307
 - https://code.claude.com/docs/en/skills#work-on-claude-api-projects
 - https://code.claude.com/docs/en/routines
-- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
+- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries
 - https://code.claude.com/docs/en/scheduled-tasks
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
 - https://code.claude.com/docs/en/ultrareview#pricing-and-free-runs
@@ -643,4 +642,10 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-319
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
+- https://code.claude.com/docs/en/changelog#2-1-347
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

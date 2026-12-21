@@ -253,9 +253,8 @@ cp -r 03-skills/* ~/.claude/skills/
 | `/dataviz [request]` | راهنمای طراحی برای نمودارها و داشبوردها: شکل نمودار، رنگ بر اساس نقش، اعتبارسنجی پالت برای ایمنی کوررنگی و کنتراست | ساخت نمودار یا داشبورد |
 | `/debug [description]` | فعال‌سازی گزارش اشکال‌زدایی برای نشست و عیب‌یابی از لاگ اشکال‌زدایی نشست | اشکال‌زدایی خود Claude Code |
 | `/design` *(نسخه 2.1.265 به بعد)* | ایجاد بوم طراحی چند-آرتی‌بورد — ماکاپ رابط کاربری، جریان صفحات، صفحات فرود، پوستر — که به‌جای کد، به‌صورت بصری پالایش می‌شود. Pro/Max/Ultra/Team/Enterprise | طراحی صفحه‌ای که ترجیح می‌دهید دستی و بصری تنظیم کنید نه در HTML |
-| `/design-sync [hint]` | تبدیل سیستم طراحی React مخزن شما و بارگذاری آن در Claude Design تا طراحی‌ها از کامپوننت‌های واقعی شما استفاده کنند. فقط Anthropic API. Claude Design مستقل (claude.ai/design) در ۱۴ دسامبر ۲۰۲۶ بسته می‌شود. | همگام‌سازی یک سیستم طراحی با Claude Design |
-| `/design-login` | احراز دسترسی سیستم طراحی برای `/design-sync` (به سایت مستقل claude.ai/design وارد می‌شود که تا ۱۴ دسامبر ۲۰۲۶ بسته می‌شود) | پیش از اجرای `/design-sync` |
-| `/design consent`، `/design revoke` | اعطا یا لغو دسترسی Claude به Claude Design. وقتی Claude از شما می‌خواهد `/design consent` را اجرا کنید، خودتان آن را در خط فرمان تایپ کنید | دادن یا گرفتن دسترسی Claude Design |
+| `/design-sync [hint]` | انتشار سیستم طراحی React مخزن شما در claude.ai به‌صورت یک آرتیفکت Design System؛ از نسخه 2.1.349 تنها مقصد انتشار همین است، زیرا Claude Design مستقل در ۱۴ دسامبر ۲۰۲۶ بسته شد. می‌توانید به‌دلخواه نامی بدهید، مثلاً `/design-sync Acme DS`. به نسخه 2.1.329 به بعد نیاز دارد؛ روی ارائه‌دهندگان شخص ثالث و از طریق درگاه Claude apps در دسترس نیست | همگام‌سازی یک سیستم طراحی با Claude Design |
+| `/design-login`، `/design consent`، `/design revoke` | **در نسخه 2.1.349 حذف شدند**، زیرا Claude Design مستقل (claude.ai/design) بسته شده است. `/design-sync` دیگر به آن‌ها نیازی ندارد؛ در نسخه‌های قدیمی‌تر، اگر `/design-sync` خواست، `/design-login` را اجرا کنید | — |
 | `/doctor [prompt-audit [path]]` | بررسی راه‌اندازی که مشکلات نصب، تنظیمات، افزونه و `CLAUDE.md` را تشخیص می‌دهد و راه‌حل پیشنهاد می‌کند. مستعار: `/checkup` | عیب‌یابی راه‌اندازی شما |
 | `/fewer-permission-prompts` | اسکن رونوشت‌ها و پیشنهاد یک فهرست مجاز اولویت‌دار | کاهش پرامپت‌های تکراری مجوز |
 | `/loop` | اجرای پرامپت‌ها در بازه‌های زمانی | وظایف تکرارشونده |
@@ -534,7 +533,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **`notify_when_idle`** | ورودی `SendMessage` بین‌نشستی که از نشست دیگری روی همان ماشین می‌خواهد وقتی بی‌کار شد یک اعلان بفرستد — اختیاری، یک‌باره، بدون نظرسنجی مکرر (نسخه 2.1.236). مرتبط: `ListAgents` نام خود نشست را گزارش می‌دهد و هم‌تیمی‌های فعال را فهرست می‌کند، و Windows پیام‌رسانی بین‌نشستی را دریافت کرد (نسخه 2.1.239) | `notify_when_idle` را به `SendMessage` بدهید. به [ویژگی‌های پیشرفته](09-advanced-features/README.md#پیام‌رسانی-بین-نشست‌ها) مراجعه کنید |
 | **فیلدهای مانیفست پلاگین** | `plugin.json` فیلدهای `workflows`، `channels`، `dependencies` (semver)، `outputStyles`، `keywords`، `metadata`، `lspServers` و `experimental.themes` / `experimental.monitors` را می‌پذیرد. CLI دستورات `claude plugin new`، `remove`/`rm`، `prune`/`autoremove` و پرچم‌های `--with`، `-f`/`--force`، `--available`، `--push`، `--dry-run` را دریافت کرد | به [پلاگین‌ها](07-plugins/README.md) مراجعه کنید |
 | **حالت محدود** | ابزارهای داخلی‌ای که دستور یا کد اجرا می‌کنند (مانند Bash و PowerShell) و WebFetch را حذف می‌کند مگر اینکه `--tools` آن‌ها را تک‌تک نام ببرد (نه از طریق پیش‌تنظیم `default`)؛ تنظیمات کاربر، پروژه و محلی را نادیده می‌گیرد (تنظیمات مدیریت‌شده و `--settings` هنوز اعمال می‌شوند)؛ ابزارهای فایل را به دایرکتوری‌های کاری محدود می‌کند؛ `bypassPermissions` را رد می‌کند؛ و از ایجاد نشست‌های ابری امتناع می‌کند (نسخه 2.1.248 به بعد) | `claude --restricted`، یا `CLAUDE_CODE_RESTRICTED=1`. به [CLI](10-cli/README.md) مراجعه کنید |
-| **شکل متنی `/advisor`** | `/advisor`، `/advisor <model>` و `/advisor off` به‌عنوان دستورات متنی در اپلیکیشن دسکتاپ، کنترل از راه دور و سایر نشست‌های بدون رابط (`-p` / Agent SDK) کار می‌کنند، نه فقط به‌صورت گفتگو (نسخه 2.1.260 به بعد) | `/advisor off` را در یک نشست بدون رابط تایپ کنید. به [دستورات اسلش](01-slash-commands/README.md) مراجعه کنید |
+| **شکل متنی `/advisor`** | `/advisor`، `/advisor <model>` و `/advisor off` به‌عنوان دستورات متنی در اپلیکیشن دسکتاپ، کنترل از راه دور و سایر نشست‌های بدون رابط (`-p` / Agent SDK) کار می‌کنند، نه فقط به‌صورت گفتگو (نسخه 2.1.260 به بعد). **منسوخ‌شده:** advisor برای اشتراک‌های Claude و حساب‌های Console در ۵ ژانویه ۲۰۲۷ (UTC) خاموش می‌شود، و برای Enterprise با صورت‌حساب از طریق AWS Marketplace، Claude Platform on AWS و Claude Models on Google Cloud (مدیریت‌شده توسط Anthropic) در ۲۰ ژانویه ۲۰۲۷ (UTC). دو مورد آخر به نسخه 2.1.353 به بعد نیاز دارند. برای نگه داشتن آن، `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` را تنظیم کنید (نسخه 2.1.353 به بعد)؛ در غیر این صورت با `/model` یک مدل قوی انتخاب کنید | `/advisor off` را در یک نشست بدون رابط تایپ کنید. به [دستورات اسلش](01-slash-commands/README.md) مراجعه کنید |
 
 ---
 
@@ -594,8 +593,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.346
+**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.353
 **منابع**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -635,11 +634,15 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-307
 - https://code.claude.com/docs/en/skills#work-on-claude-api-projects
 - https://code.claude.com/docs/en/routines
-- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
+- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries
 - https://code.claude.com/docs/en/scheduled-tasks
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
 - https://code.claude.com/docs/en/ultrareview#pricing-and-free-runs
 - https://code.claude.com/docs/en/changelog#2-1-316
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

@@ -26,7 +26,7 @@
 |---------|---------|
 | `/access` | باز کردن فهرستی فقط‌خواندنی از برنامه‌های راستی‌آزمایی که حساب claude.ai شما در آن‌ها عضو است، مانند Cyber Verification Program. نیازمند اشتراک Claude |
 | `/add-dir <path>` | افزودن دایرکتوری کاری |
-| `/advisor [model\|off]` | پیکربندی مشاور. به‌صورت یک گفت‌وگوی تعاملی باز می‌شود؛ در برنامه دسکتاپ، Remote Control و نشست‌های headless (`-p` / Agent SDK) به جای آن فرم متنی می‌گیرد — `/advisor` ساده، `/advisor <model>` یا `/advisor off` (v2.1.260+) |
+| `/advisor [model\|off]` | **منسوخ‌شده**: از ژانویه ۲۰۲۷ خاموش می‌شود ([دستورات منسوخ‌شده](#دستورات-منسوخ‌شده) را ببینید). پیکربندی مشاور. به‌صورت یک گفت‌وگوی تعاملی باز می‌شود؛ در برنامه دسکتاپ، Remote Control و نشست‌های headless (`-p` / Agent SDK) به جای آن فرم متنی می‌گیرد — `/advisor` ساده، `/advisor <model>` یا `/advisor off` (v2.1.260+) |
 | `/agents` | دیگر یک دستور کارآمد نیست: ویزارد تعاملی در v2.1.198 حذف شد، و از v2.1.281 دیگر در منوی `/` یا `/help` ظاهر نمی‌شود — تایپ کردن آن فقط توضیح می‌دهد که ویزارد کجا رفت. از Claude بخواهید subagentها را ایجاد یا مدیریت کند، یا فایل‌های `.claude/agents/` را مستقیماً ویرایش کنید |
 | `/artifacts` | فهرست artifactهایی که مالک آن‌ها هستید یا با شما به اشتراک گذاشته شده‌اند، سپس یکی را به نشست پیوست کنید، در مرورگر باز کنید یا لینکش را کپی کنید (v2.1.208+). حذف یک مورد با `d` تأیید می‌خواهد: 1 یا Enter نگهش می‌دارد، 2 حذفش می‌کند، Esc لغو می‌کند (v2.1.305) |
 | `/auto-mode-setup` | نوشتن مدخل‌های `autoMode.environment` از پروژه و نشست‌های اخیرتان، بررسی پیش‌نویس، و ذخیرهٔ آن در تنظیمات کاربر. Pro/Max/Ultra/Team: v2.1.228+ (v2.1.233+ روی ویندوز بومی)؛ کلید Enterprise یا Console API: v2.1.283+. همچنین روی Bedrock، Vertex، Foundry، دروازهٔ اپ‌های Claude و نشست‌های با تلمتری خاموش از v2.1.304 در دسترس است |
@@ -43,7 +43,7 @@
 | `/context` | تجسم استفاده از زمینه به‌عنوان شبکه رنگی. هنگامی که استفاده بیش از حد پنجره زمینه است یک هشدار صریح نشان می‌دهد (v2.1.216) |
 | `/copy [N]` | کپس‌کردن پاسخ دستیار به کلیپ‌بورد؛ `w` در فایل می‌نویسد |
 | `/cost` | نام مستعار میانبر تایپ برای `/usage` — تب هزینه را باز می‌کند (v2.1.118+) |
-| `/desktop` | ادامه در برنامه دسکتاپ (نام مستعار: `/app`) |
+| `/desktop` | ادامه در برنامه دسکتاپ (نام مستعار: `/app`). [مستندات Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) می‌گویند به اشتراک Claude نیاز دارد و با احراز هویت API key در دسترس نیست؛ changelog v2.1.347 می‌گوید `/desktop` و `claude --desktop` اکنون برای کسانی که با API key یا حساب Console وارد شده‌اند کار می‌کنند، و `/desktop` پیش از کپی‌کردن نشست شما به Claude Desktop می‌پرسد |
 | `/diff` | نمایشگر diff تعاملی برای تغییرات commit‌نشده. در رندر fullscreen به‌جای آن یک پنل diff در کنار گفت‌وگو باز می‌کند که باز می‌ماند در حالی که به کار ادامه می‌دهید — فایل‌های تغییر یافته با تعداد خطوط اضافه/حذف‌شده لیست می‌شود و هر بار که Claude فایلی را ویرایش می‌کند یا دستور شل اجرا می‌کند تازه می‌شود؛ `/diff` را مجدداً اجرا کنید یا `✕` را کلیک کنید تا بسته شود (v2.1.260+). رندر کلاسیک نمایشگر را به‌جای نوار پرامپت باز می‌کند |
 | `/doctor` | تشخیص سلامت نصب — در حین پاسخ‌گویی Claude قابل باز شدن است؛ یک مهارت همراه: Claude نصب شما را بررسی می‌کند و راه‌حل‌هایی پیشنهاد می‌کند که پس از تأیید شما اعمال می‌کند (`claude doctor` تشخیص فقط‌خواندی اجرا می‌کند); در طرح‌های Pro، Max، Ultra، Team و Enterprise این بررسی همچنین تغییراتی را که `/usage` پیشنهاد می‌کند پیشنهاد می‌دهد (v2.1.305؛ وقتی Remote Control متصل است رد می‌شود)؛ `/doctor prompt-audit` (همچنین `/checkup prompt-audit`) فایل‌های CLAUDE.md، مهارت‌ها، agentها و دستورات را برای الگوهای پرامپت‌نویسی نوشته‌شده برای مدل‌های قدیمی‌تر ممیزی می‌کند (v2.1.283) |
 | `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | تنظیم سطح تلاش از طریق اسلایدر فلش کلیدی تعاملی. سطوح: `low` → `medium` → `high` → `xhigh` (جدید در v2.1.111) → `max`. پیش‌فرض `medium` روی Opus 5.5 (مدل پیش‌فرض از v2.1.280)، Sonnet 5.5، Haiku 5.5 و Fable 5.2، `high` روی Fable 5.1، Fable 5، Opus 5، Sonnet 5 و Opus 4.8، و `xhigh` روی Opus 4.7 است؛ `xhigh` نیازمند Fable 5.2، Fable 5.1، Fable 5، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 یا Opus 4.7 است؛ `max` روی Fable 5.2، Fable 5.1، Fable 5، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7/4.6 و Sonnet 4.6 کار می‌کند. یک سطح ذخیره‌شده پیش از اینکه `/effort` به‌ازای مدل شود برای مدل‌های جدید منتشر‌شده مثل Opus 5.5 اعمال نمی‌شود (v2.1.280). اسلایدر همچنین یک toggle **Ultracode** دارد (Tab یا `/effort ultracode [on\|off]`) — یک سطح تلاش مدل نیست: به Claude می‌گوید گردش کارهای پویا را در هر سطح تلاشی که نشست اجرا می‌شود هماهنگ کند. از v2.1.284 دیگر `xhigh` را تحمیل نمی‌کند و با تغییر سطح روشن می‌ماند؛ `/effort ultracode` برای نشست باقی می‌ماند و تنظیم `ultracode` آن را پایدار می‌کند. اگر هنگام کار Claude اجرا شود، سطح جدید از پیام بعدی شما آغاز می‌شود؛ برای تغییر سطح در همین نوبت، در حالی که Claude در حال اجرای فراخوانی‌های ابزار است یک پیام (مثل `keep going`) در صف بگذارید |
@@ -81,7 +81,7 @@
 | `/recap` | نمایش خلاصه/مرور نشست هنگام بازگشت به یک نشست (اضافه شده در v2.1.108) |
 | `/reload-plugins` | بارگذاری مجدد پلاگین‌های فعال. از v2.1.221 اکثر نصب‌ها بلافاصله فعال می‌شوند، بنابراین این فقط زمانی لازم است که خلاصه نصب بگوید `Run /reload-plugins to activate.` برای پلاگینی که از شل خود نصب کرده‌اید، [مستندات نصب پلاگین](https://code.claude.com/docs/en/plugins/install#install-from-your-shell) می‌گویند یک نشست جدید شروع کنید یا در نشستی که از قبل باز است `/reload-plugins` را اجرا کنید؛ changelog v2.1.339 می‌گوید نشست‌های باز اکنون پلاگین‌های تازه‌نصب‌شده را خودشان بارگذاری می‌کنند. در نشست‌های headless از v2.1.260 در دسترس است، بنابراین در لیست دستورات Claude Code Desktop و SDK هم ظاهر می‌شود |
 | `/reload-skills` | اسکن مجدد دایرکتوری‌های مهارت بدون راه‌اندازی مجدد نشست (اضافه شده در v2.1.152). از v2.1.304 فقط مهارت‌های جدید یا تغییرکرده را به Claude می‌فرستد؛ compaction دیگر خودش لیست مهارت‌ها را دوباره می‌فرستد، پس بعد از compact کردن به `/reload-skills` نیازی نیست |
-| `/remote-control` | کنترل از راه دور از claude.ai (نام مستعار: `/rc`) |
+| `/remote-control` | کنترل از راه دور از claude.ai (نام مستعار: `/rc`). [مستندات Remote Control](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session) می‌گویند نامی که می‌دهید، مانند `/remote-control My Project`، عنوان نشست را تعیین می‌کند؛ changelog v2.1.347 می‌گوید `/remote-control <message>` کنترل از راه دور را روشن می‌کند و پیام را برای Claude می‌فرستد، `/rename` نشست را نام‌گذاری می‌کند و `/remote-control off` آن را خاموش می‌کند |
 | `/remote-env` | پیکربندی محیط راه دور پیش‌فرض |
 | `/rename [name]` | تغییر نام نشست |
 | `/restart` | راه‌اندازی مجدد Claude Code و ازسرگیری همین نشست برای اعمال یک به‌روزرسانی نصب‌شده؛ وقتی پانویس پس از نصب یک به‌روزرسانی آن را پیشنهاد می‌دهد اجرایش کنید. نیازمند طرح Pro، Max یا Ultra و نصب بومی روی macOS یا Linux (نه WSL)؛ v2.1.288+ (نام مستعار: `/update`) |
@@ -122,10 +122,10 @@
 | `/claude-api` | بارگذاری مرجع Claude API برای زبان پروژه. زیردستورها شامل `api-version` (بردن کد به یک نسخهٔ جدیدتر API، v2.1.307+) و `managed-agents-secure` (ممیزی تنظیمات یک Managed Agent، v2.1.304+) است |
 | `/dataviz` | راهنمای طراحی نمودار و داشبورد با یک اعتبارسنج قابل‌اجرا palette رنگ (v2.1.198) |
 | `/debug [description]` | فعال‌سازی لاگ دیباگ |
-| `/design [description]` | ایجاد یک **بوم طراحی** — یک طراحی بصری چندصفحه‌ای (mockupهای UI، جریان‌های صفحه، صفحات فرود، پوستر) که به‌عنوان artifact منتشر و به‌صورت بصری به‌جای کد اصلاح می‌شود. به‌جای نوشتن دستی HTML زمانی استفاده کنید که چیدمان چیزی است که می‌خواهید روی آن تکرار کنید. نیازمند v2.1.265+، یک نشست که در آن artifactها در دسترس‌اند، و یک حساب با قالب Design; در Bedrock، Vertex، Foundry یا Claude Platform on AWS در دسترس نیست. Claude Design مستقل (claude.ai/design) تا ۱۴ دسامبر ۲۰۲۶ بسته می‌شود. `/design consent` و `/design revoke` دسترسی Claude به Claude Design را اعطا یا لغو می‌کنند؛ وقتی Claude از شما می‌خواهد `/design consent` را اجرا کنید، خودتان آن را در خط فرمان تایپ کنید. |
+| `/design [description]` | ایجاد یک **بوم طراحی** — یک طراحی بصری چندصفحه‌ای (mockupهای UI، جریان‌های صفحه، صفحات فرود، پوستر) که به‌عنوان artifact منتشر و به‌صورت بصری به‌جای کد اصلاح می‌شود. به‌جای نوشتن دستی HTML زمانی استفاده کنید که چیدمان چیزی است که می‌خواهید روی آن تکرار کنید. نیازمند v2.1.265+، یک نشست که در آن artifactها در دسترس‌اند، و یک حساب با قالب Design; در Bedrock، Vertex، Foundry یا Claude Platform on AWS در دسترس نیست. Claude Design مستقل (claude.ai/design) بسته شده است، بنابراین `/design consent`، `/design revoke` و `/design-login` در v2.1.349 حذف شدند و `/design-sync` اکنون سیستم طراحی مخزن شما را فقط در یک artifact از نوع Design System منتشر می‌کند (v2.1.349). |
 | `/loop [interval] [prompt]` | اجرای پرامپت تکراری روی بازه |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | بازبینی diff فعلی — یا یک شماره PR، شاخه یا مسیر ارسالی — برای باگ‌های صحت. بدون هدف، [مستندات بازبینی کد محلی](https://code.claude.com/docs/en/code-review-local#choose-what-to-review) می‌گویند commitهای شاخهٔ شما که از شاخهٔ upstream آن جلوترند به‌علاوهٔ تغییرات commit‌نشدهٔ شما را بازبینی می‌کند؛ changelog v2.1.329 می‌گوید در بیشتر مدل‌ها کل شاخه را در برابر شاخه پیش‌فرض بازبینی می‌کند. `--fix` برای اعمال یافته‌ها، `--comment` برای ارسال آن‌ها به‌عنوان کامنت‌های درون‌خطی GitHub PR، یا `ultra` برای اجرای بازبینی عمیق cloud; با `ultra` روی هدف PR `github.com`، `--post` ارسال یافته‌ها به PR را پیش‌انتخاب می‌کند. بدون سطح تلاش داده‌شده، بازبینی آخرین سطح تایپ‌شده را بازاستفاده می‌کند (v2.1.223). در ابتدا `/simplify` را در v2.1.147 جذب کرد، اما `/simplify` در v2.1.154 به‌عنوان یک دستور مجزا بازگشت. `--max-findings <n>\|all` را برای گزارش بیشتر یا کمتر از حد معمول ارسال کنید; انتخاب تا زمانی که `--max-findings default` ارسال کنید بازاستفاده می‌شود (v2.1.288). در بیشتر مدل‌ها فقط باگ‌ها و موارد نقض CLAUDE.md را گزارش می‌کند، هر یافته را Important، Pre-existing یا Nit علامت‌گذاری می‌کند و هر خلاصه را با یک اصلاح پیشنهادی به پایان می‌برد; برای پاکسازی‌های بازاستفاده، ساده‌سازی و کارایی `/simplify` را اجرا کنید (v2.1.328، changelog). بازبینی‌های محلی از `REVIEW.md` ریشه در شاخه پیش‌فرض remote `origin` شما، طبق آخرین fetch شما، پیروی می‌کنند (v2.1.333+)، و با یک بازه commit یا بدون هدف، از فایل‌های `REVIEW.md` شاخه پیش‌فرض در بیشتر زیردایرکتوری‌هایی که تغییرات commit‌شده دارند نیز پیروی می‌کنند (v2.1.334+). v2.1.337 نادیده‌ماندن برخی قواعد `REVIEW.md` در بازبینی‌ها را رفع کرد: پس از ۱۵۰٬۰۰۰ بایت، در پوشه‌هایی که نامشان کروشه یا پرانتز دارد، و گاهی در همه پوشه‌های یک مخزن بزرگ; v2.1.341 پیروی‌نکردن `/code-review` از `REVIEW.md` یک مخزن در نشست‌های cloud را رفع کرد (changelog). v2.1.345 این مشکل را رفع کرد که وقتی شاخه یا commit چک‌اوت نشده بود، برای هر خواندن مجوز می‌خواست، و v2.1.346 این مشکل را که بازبینی یک شاخه در یک shallow clone تغییراتی را گزارش می‌کرد که شاخه هرگز ایجاد نکرده بود رفع کرد (changelog). |
-| `/eval-builder [question]` | آزمودن `/code-review` روی باگ‌های گذشتهٔ مخزن شما و تنظیم `REVIEW.md` بر پایهٔ نتایج، یا آزمودن یک طبقه‌بند سفارشی Claude Approvals. نیازمند ورود با اشتراک Claude، Claude Code v2.1.346 یا جدیدتر، و واکشی feature-flag ([مستندات eval-builder](https://code.claude.com/docs/en/eval-builder)) |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | بازبینی diff فعلی — یا یک شماره PR، شاخه یا مسیر ارسالی — برای باگ‌های صحت. بدون هدف، commitهای شاخهٔ شما را که از شاخهٔ پیش‌فرض remote `origin` شما جلوترند، به‌علاوهٔ تغییرات commit‌نشده در فایل‌های ردگیری‌شده، بازبینی می‌کند. شاخه‌ای که با Graphite یا git-town روی شاخهٔ دیگری چیده شده، با شاخهٔ والدش مقایسه می‌شود (v2.1.347+). روی Claude Opus 5 با سطح تلاش `medium` یا `high`، بازبینی به‌جای آن با upstream شاخهٔ شما مقایسه می‌کند، پس برای بازبینی کل شاخه هدفی مانند `main...my-feature` بدهید ([مستندات بازبینی کد محلی](https://code.claude.com/docs/en/code-review-local#choose-what-to-review)). `--fix` برای اعمال یافته‌ها، `--comment` برای ارسال آن‌ها به‌عنوان کامنت‌های درون‌خطی GitHub PR، یا `ultra` برای اجرای بازبینی عمیق cloud; با `ultra` روی هدف PR `github.com`، `--post` ارسال یافته‌ها به PR را پیش‌انتخاب می‌کند. بدون سطح تلاش داده‌شده، بازبینی آخرین سطح تایپ‌شده را بازاستفاده می‌کند (v2.1.223). در ابتدا `/simplify` را در v2.1.147 جذب کرد، اما `/simplify` در v2.1.154 به‌عنوان یک دستور مجزا بازگشت. `--max-findings <n>\|all` را برای گزارش بیشتر یا کمتر از حد معمول ارسال کنید; انتخاب تا زمانی که `--max-findings default` ارسال کنید بازاستفاده می‌شود (v2.1.288). در بیشتر مدل‌ها فقط باگ‌ها و موارد نقض CLAUDE.md را گزارش می‌کند و هر خلاصه را با یک اصلاح پیشنهادی به پایان می‌برد; برای پاکسازی‌های بازاستفاده، ساده‌سازی و کارایی `/simplify` را اجرا کنید (v2.1.328، changelog). [مستندات بازبینی کد محلی](https://code.claude.com/docs/en/code-review-local#how-findings-are-reported) هر یافته را Important، Pre-existing یا Nit علامت‌گذاری می‌کنند؛ changelog v2.1.347 می‌گوید یافته‌های مربوط به امنیت یا `REVIEW.md` شما اکنون برچسب می‌گیرند و "Important" حذف شده، چون هر یافتهٔ بدون برچسب مهم است. زیر سطح تلاش `max` روی مدل‌های Fable و Opus 5.5 یا جدیدتر، nitها و باگ‌های از پیش موجود را پنهان می‌کند، مگر اینکه دربارهٔ امنیت یا `REVIEW.md` باشند. برای نمایش آن‌ها `--include-nits` یا `--include-pre-existing` (v2.1.339+) را بدهید. [مستندات بازبینی کد محلی](https://code.claude.com/docs/en/code-review-local#show-nits-and-pre-existing-bugs) می‌گویند این پیش‌فرض در ترمینال، با `claude -p` و Agent SDK از v2.1.347، و در VS Code، برنامهٔ دسکتاپ و نشست‌های cloud از v2.1.348 اعمال می‌شود؛ changelog v2.1.348 از ترمینال و cloud نام می‌برد و changelog v2.1.352 از `claude -p` و VS Code. بازبینی‌های محلی از `REVIEW.md` ریشه در شاخه پیش‌فرض remote `origin` شما، طبق آخرین fetch شما، پیروی می‌کنند (v2.1.333+)، و با یک بازه commit یا بدون هدف، از فایل‌های `REVIEW.md` شاخه پیش‌فرض در بیشتر زیردایرکتوری‌هایی که تغییرات commit‌شده دارند نیز پیروی می‌کنند (v2.1.334+). v2.1.337 نادیده‌ماندن برخی قواعد `REVIEW.md` در بازبینی‌ها را رفع کرد: پس از ۱۵۰٬۰۰۰ بایت، در پوشه‌هایی که نامشان کروشه یا پرانتز دارد، و گاهی در همه پوشه‌های یک مخزن بزرگ; v2.1.341 پیروی‌نکردن `/code-review` از `REVIEW.md` یک مخزن در نشست‌های cloud را رفع کرد (changelog). v2.1.345 این مشکل را رفع کرد که وقتی شاخه یا commit چک‌اوت نشده بود، برای هر خواندن مجوز می‌خواست، و v2.1.346 این مشکل را که بازبینی یک شاخه در یک shallow clone تغییراتی را گزارش می‌کرد که شاخه هرگز ایجاد نکرده بود رفع کرد (changelog). |
+| `/eval-builder [question]` | آزمودن `/code-review` روی باگ‌های گذشتهٔ مخزن شما و تنظیم `REVIEW.md` بر پایهٔ نتایج، یا آزمودن یک طبقه‌بند سفارشی Claude Approvals. در بتای عمومی. طبق [مستندات eval-builder](https://code.claude.com/docs/en/eval-builder) نیازمند ورود با اشتراک Claude، Claude Code v2.1.346 یا جدیدتر، و واکشی feature-flag است؛ changelog v2.1.347 `/eval-builder` را افزوده‌شده در همان نسخه فهرست می‌کند (بتا در طرح‌های پولی Claude) |
 | `/simplify` | اجرای یک بازبینی فقط-پاکسازی (بازاستفاده / ساده‌سازی / کارایی / ارتفاع) و اعمال راه‌حل‌ها; برای شکار باگ **نیست** — برای آن از `/code-review` استفاده کنید. به‌طور خلاصه یک نام مستعار `/code-review --fix` بود (v2.1.152)، در v2.1.154 فقط-پاکسازی شد |
 
 ### دستورات منسوخ‌شده
@@ -134,6 +134,8 @@
 |---------|--------|
 | `/pr-comments` | در v2.1.91 حذف شد — از Claude مستقیماً بخواهید کامنت‌های PR را ببیند |
 | `/vim` | در v2.1.92 حذف شد — از /config → Editor mode استفاده کنید |
+| `/design consent`، `/design revoke`، `/design-login` | در v2.1.349 حذف شدند — Claude Design مستقل بسته شده و `/design-sync` دیگر به آن‌ها نیازی ندارد |
+| `/advisor` | منسوخ‌شده. برای اشتراک‌های Claude و حساب‌های Console در ۵ ژانویه ۲۰۲۷ (UTC) خاموش می‌شود. برای سازمان‌های Enterprise که از طریق AWS Marketplace صورت‌حساب می‌گیرند، و برای Claude Platform on AWS و Claude Models on Google Cloud (Anthropic managed) روی v2.1.353+، در ۲۰ ژانویه ۲۰۲۷ (UTC) خاموش می‌شود. [مستندات advisor](https://code.claude.com/docs/en/advisor) توصیه می‌کنند به‌جای آن با `/model` یک مدل قوی انتخاب کنید. برای ادامهٔ استفاده از advisor پس از خاموش‌شدن، `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` (v2.1.353+) را تنظیم کنید و Claude Code را دوباره راه‌اندازی کنید |
 
 ### تغییرات اخیر
 
@@ -330,6 +332,8 @@ Review PR #$0 with priority $1
 ```
 
 استفاده: `/review-pr 456 high` → `$0`="456", `$1`="high"
+
+از v2.1.347، `$N` فقط یک رقم است، پس برای آرگومان یازدهم و بعد از آن از `$ARGUMENTS[10]` استفاده کنید. `$N`ای که بلافاصله پس از یک یا دو حرف بزرگ نوشته شود، مانند `ID$1`، همان‌طور که نوشته شده می‌ماند، پس آنجا از `$ARGUMENTS[1]` استفاده کنید (changelog). [جایگذاری رشته](../03-skills/README.md#جایگذاری-رشته) را ببینید.
 
 `${CLAUDE_PROJECT_DIR}` به مسیر مطلق ریشه پروژه تبدیل می‌شود (v2.1.196).
 
@@ -664,14 +668,14 @@ Deploy the application to production:
 
 ---
 
-**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.346
+**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.353
 **منبع**:
 - https://code.claude.com/docs/en/output-styles
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/slash-commands
 - https://code.claude.com/docs/en/interactive-mode
-- https://code.claude.com/docs/en/interactive-mode#review-changes-with-diff
+- https://code.claude.com/docs/en/interactive-mode#review-changes-with-%2Fdiff
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/commands
 - https://code.claude.com/docs/en/whats-new/2026-w34
@@ -703,7 +707,7 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/skills#check-your-setup-with-/doctor
 - https://code.claude.com/docs/en/routines#where-the-name-routines-still-appears
 - https://code.claude.com/docs/en/artifacts#find-an-artifact-again
-- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
+- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
 - https://code.claude.com/docs/en/changelog#2-1-316
 - https://code.claude.com/docs/en/model-config#when-a-new-effort-level-starts
@@ -721,6 +725,16 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/eval-builder
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/code-review-local#choose-what-to-review
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/code-review-local#how-findings-are-reported
+- https://code.claude.com/docs/en/code-review-local#show-nits-and-pre-existing-bugs
+- https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
 **مدل‌های سازگار**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *بخشی از سری راهنمای [Claude How To](../)*

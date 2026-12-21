@@ -938,7 +938,7 @@ claude --plugin-dir ./path/to/plugin-directory
 
 ### 更新插件
 
-使用 CLI 形式 —— 这是 [`plugin update`](https://code.claude.com/docs/en/plugins-reference) 中记录的形式，也是有可用更新时 Claude Code 自身提示你使用的形式：
+使用 CLI 形式 —— 这是 [`plugin update`](https://code.claude.com/docs/en/plugins/cli-reference#plugin-update) 中记录的形式，也是有可用更新时 Claude Code 自身提示你使用的形式：
 
 ```bash
 claude plugin update plugin-name
@@ -1051,3 +1051,4 @@ claude plugin update plugin-name
 - https://code.claude.com/docs/en/plugins/overview
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/plugins/cli-reference#plugin-update

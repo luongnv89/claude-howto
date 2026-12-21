@@ -245,7 +245,7 @@ Deploy the application:
 | Змінна | Опис |
 |--------|------|
 | `$ARGUMENTS` | Всі аргументи, передані при виклику навички |
-| `$ARGUMENTS[N]` або `$N` | Доступ до конкретного аргументу за індексом (починаючи з 0) |
+| `$ARGUMENTS[N]` або `$N` | Доступ до конкретного аргументу за індексом (починаючи з 0). Починаючи з v2.1.347, `$N` — це одна цифра (`$0`–`$9`), тож ціни на кшталт `$20` більше не перезаписуються аргументами. Для подальших аргументів використовуйте `$ARGUMENTS[10]` і далі. `$N`, записаний одразу після однієї чи двох великих літер, як-от `ID$1`, лишається як є, тож там використовуйте `$ARGUMENTS[1]` (за changelog; документація skills цього ще не згадує) |
 | `${CLAUDE_SESSION_ID}` | ID поточної сесії |
 | `${CLAUDE_SKILL_DIR}` | Каталог, що містить файл SKILL.md навички |
 | `` !`command` `` | Динамічне впровадження контексту — виконує команду оболонки та вставляє результат |
@@ -829,4 +829,6 @@ chmod +x ~/.claude/skills/my-skill/scripts/*.py
 - https://code.claude.com/docs/en/memory
 - https://code.claude.com/docs/en/commands
 - https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/skills#pass-arguments-to-skills
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

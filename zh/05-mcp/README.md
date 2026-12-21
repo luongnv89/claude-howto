@@ -77,6 +77,8 @@ Claude 会根据当前上下文自动查找可用工具。
 
 当 MCP server 增加或移除工具时，Claude 可以在运行时感知变化。
 
+**MCP 事件（公开测试版）：** server 还可以提供事件（例如构建完成），Claude 订阅后会在事件到达时处理。需要用 Pro、Max 或 Ultra 套餐登录 claude.ai、本地交互式终端会话，以及你自己添加的 server（暂不支持 claude.ai 连接器）。用 `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude` 启动 Claude Code，询问 Claude 可以订阅哪些事件，并在 `/tasks` 中按 `x` 停止订阅。只订阅你信任的 server：事件文本可能携带提示注入，而 Claude 会以你的权限据此行动。[MCP 文档](https://code.claude.com/docs/en/mcp#mcp-events)说事件需要 v2.1.345 或更高版本；changelog v2.1.349 将其作为可选加入（opt-in）的 beta 发布。
+
 ## MCP 提示补充（Elicitation）
 
 有些 MCP server 会在需要用户补充信息时触发 elicitation，Claude 再把问题转给用户。

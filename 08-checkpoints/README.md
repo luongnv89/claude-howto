@@ -276,6 +276,7 @@ Checkpoints have the following limitations:
 - Check if checkpoint is corrupted
 - Try rewinding to a different checkpoint
 - `No files were restored` when restoring code to a checkpoint from before `/branch`: fixed in v2.1.319, so update Claude Code
+- Wrong text restored, or files that only an earlier conversation edited overwritten or deleted, after rewinding in a resumed session: fixed in v2.1.348 and v2.1.353, so update Claude Code. Since v2.1.347, `/rewind` also says when a file has no usable backup (changelog)
 
 ## Integration with Git
 
@@ -344,8 +345,8 @@ Remember: checkpoints are not a replacement for git. Use checkpoints for rapid e
 
 ---
 
-**Last Updated**: November 21, 2026
-**Claude Code Version**: 2.1.330
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/checkpointing
 - https://code.claude.com/docs/en/settings
@@ -363,4 +364,7 @@ Remember: checkpoints are not a replacement for git. Use checkpoints for rapid e
 - https://code.claude.com/docs/en/errors#no-files-were-restored
 - https://code.claude.com/docs/en/changelog#2-1-319
 - https://code.claude.com/docs/en/changelog#2-1-326
+- https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/changelog#2-1-347
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

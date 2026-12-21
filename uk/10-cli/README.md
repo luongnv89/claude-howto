@@ -269,7 +269,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |-----------|------|---------|
 | `--session-id` | Використовувати конкретний ID сесії (UUID) | `claude --session-id "550e8400-..."` |
 | `--fork-session` | Створити нову сесію при відновленні | `claude --resume abc123 --fork-session` |
-| `--allow-account-switch` | Якщо `claude -p` з `--resume` або `--continue` зупиняється з повідомленням `This session was started with`, продовжити сесію у вашому поточному обліковому записі claude.ai (v2.1.341+). Така зупинка для сесії іншого облікового запису чи API-ключа поступово впроваджується; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` також дає змогу продовжити запуск, а з v2.1.339 вимикає інтерактивний діалог "This session belongs to another account" (changelog) | `claude -p --continue --allow-account-switch "query"` |
+| `--allow-account-switch` | Якщо `claude -p` з `--resume` або `--continue` зупиняється з повідомленням `This session was started with`, продовжити сесію з вашим поточним входом (v2.1.341+). Така зупинка для сесії іншого облікового запису чи API-ключа поступово впроваджується; з v2.1.348 `claude -p` також зупиняється, перш ніж чат, розпочатий на плані Claude, продовжиться на ключі Console API, і `--fork-session` — інший спосіб продовжити; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` також дає змогу продовжити запуск, а з v2.1.339 вимикає інтерактивний діалог "This session belongs to another account" (changelog) | `claude -p --continue --allow-account-switch "query"` |
 
 ### Приклади сесій
 
@@ -868,4 +868,5 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-341
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/changelog#2-1-348
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

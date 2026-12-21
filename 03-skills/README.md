@@ -92,14 +92,17 @@ sequenceDiagram
 | **Personal** | `~/.claude/skills/<skill-name>/SKILL.md` | Individual | No | Personal workflows |
 | **Project** | `.claude/skills/<skill-name>/SKILL.md` | Team | Yes (via git) | Team standards |
 | **Plugin** | `<plugin>/skills/<skill-name>/SKILL.md` | Where enabled | Depends | Bundled with plugins |
+| **MCP server** | Provided by a connected MCP server or claude.ai connector | Where the server is connected | Depends | Skills that ship with a service |
 
 When skills share the same name across levels, higher-priority locations win: **enterprise > personal > project**. With the same name in `~/.claude/skills/` and `.claude/skills/`, the personal one runs. To change a skill's visibility (not its precedence), use the `skillOverrides` setting (v2.1.129+) — see [Controlling Skill Visibility](#controlling-skill-visibility-skilloverrides). Plugin skills use a `plugin-name:skill-name` namespace, so they cannot conflict.
+
+Skills from MCP servers are generally available as of v2.1.353 (changelog). They need v2.1.331 or later, or v2.1.347 or later for claude.ai connectors. Claude Code ignores local-only frontmatter in them, such as `allowed-tools`, `hooks`, `context` and `paths` ([skills docs](https://code.claude.com/docs/en/skills#skills-from-mcp-servers)). See [MCP](../05-mcp/README.md) for setup.
 
 > **Subagent skill discovery (v2.1.133+)**: Subagents now discover project, user, and plugin skills via the Skill tool the same way the main session does. Earlier versions limited subagents to their own embedded set, which meant skill+subagent workflows quietly degraded; from v2.1.133 the same skill catalog is visible to both.
 
 ### Automatic Discovery
 
-**Nested directories**: When you work with files in subdirectories, Claude Code automatically discovers skills from nested `.claude/skills/` directories. For example, if you're editing a file in `packages/frontend/`, Claude Code also looks for skills in `packages/frontend/.claude/skills/`. This supports monorepo setups where packages have their own skills. When a nested skill has the same name as a repo-root skill, **both load**: for a `deploy` skill at the root and in `apps/web/.claude/skills/`, `/deploy` runs the root one and `/apps/web:deploy` runs the nested one. The changelog adds two exceptions that the skills docs don't list yet: with the Bash sandbox on (v2.1.319+), skills in nested `.claude/skills` folders below the starting folder load only if you start Claude Code in that folder or `/cd` there; and `.claude/skills` folders inside `~/.claude/plugins` no longer load when Claude works on files there (v2.1.321+).
+**Nested directories**: When you work with files in subdirectories, Claude Code automatically discovers skills from nested `.claude/skills/` directories. For example, if you're editing a file in `packages/frontend/`, Claude Code also looks for skills in `packages/frontend/.claude/skills/`. This supports monorepo setups where packages have their own skills. When a nested skill has the same name as a repo-root skill, **both load**: for a `deploy` skill at the root and in `apps/web/.claude/skills/`, `/deploy` runs the root one and `/apps/web:deploy` runs the nested one. Two exceptions: with the sandbox on (v2.1.319+), and until you restart after turning it off, skills in nested `.claude/skills` folders below the starting folder load only if you start Claude Code in that folder or `/cd` there ([skills docs](https://code.claude.com/docs/en/skills#discovery-from-parent-and-nested-directories)); and `.claude/skills` folders inside `~/.claude/plugins` no longer load when Claude works on files there (v2.1.321+; changelog-sourced, the skills docs don't list it yet).
 
 **`--add-dir` directories**: Skills from directories added via `--add-dir` are loaded automatically with live change detection. Any edits to skill files in those directories take effect immediately without restarting Claude Code. If an added directory's skill has the same name as an enterprise, personal, or project skill, or one from a directory added earlier, it runs under a prefixed name instead. For example, with `--add-dir ../cli` and a `verify` skill in both places, `/verify` runs your project's skill and `/cli:verify` runs the one from `../cli` (v2.1.309+).
 
@@ -258,7 +261,7 @@ Skills support dynamic values that are resolved before the skill content reaches
 | Variable | Description |
 |----------|-------------|
 | `$ARGUMENTS` | All arguments passed when invoking the skill |
-| `$ARGUMENTS[N]` or `$N` | Access specific argument by index (0-based) |
+| `$ARGUMENTS[N]` or `$N` | Access specific argument by index (0-based). Since v2.1.347, `$N` is a single digit (`$0`–`$9`), so prices such as `$20` are no longer overwritten by arguments. Use `$ARGUMENTS[10]` and up for later arguments. A `$N` written right after one or two capital letters, such as `ID$1`, stays as written, so use `$ARGUMENTS[1]` there (changelog-sourced; the skills docs don't say this yet) |
 | `${CLAUDE_SESSION_ID}` | Current session ID |
 | `${CLAUDE_SKILL_DIR}` | Directory containing the skill's SKILL.md file |
 | `${CLAUDE_PROJECT_DIR}` | Absolute path to the project root. Usable in the skill body and in `allowed-tools` (v2.1.196) |
@@ -310,6 +313,8 @@ Summarize this pull request...
 ```
 
 Commands execute immediately; Claude only sees the final output. By default, commands run in `bash`. Set `shell: powershell` in frontmatter to use PowerShell instead.
+
+> **Note (v2.1.348)**: In `claude -p` and piped runs, a `!` line in a skill or command that uses piped arguments beyond one plain word isn't run before the skill reaches Claude. It's left for Claude to run. Pass arguments you trust in the prompt instead (changelog).
 
 ## Running Skills in Subagents
 
@@ -810,6 +815,8 @@ Skills support the `` !`command` `` syntax to inject the output of shell command
 
 When `disableSkillShellExecution` is `true`, each `` !`command` `` marker in a skill is replaced with `[shell command execution disabled by policy]` instead of being executed — removing the skill-level shell-injection attack surface without disabling skills themselves. Consider combining this with an `allowedTools` allowlist for defense in depth.
 
+Since v2.1.353, a `disableSkillShellExecution` set in your user settings wins over a project's `.claude/settings.json`, though not over `.claude/settings.local.json` (changelog-sourced; the settings docs don't say this yet).
+
 ### Hiding bundled skills (`disableBundledSkills`)
 
 The `disableBundledSkills` setting (added in **v2.1.169**) hides the bundled skills, workflows, and commands that ship with Claude Code from the model. Use it when the built-in skills are noise for a given project, or to reduce the model's skill surface:
@@ -853,7 +860,7 @@ Claude Code ships with a set of built-in skills that are always available withou
 | `/loop [interval] [prompt]` | Run prompt repeatedly on interval (e.g., `/loop 5m check the deploy`) |
 | `/run` | Launch this project's app to see a change running — looks for a project skill, otherwise falls back to built-in patterns per project type |
 | `/run-skill-generator` | Teach `/run`/`/verify` how to handle a specific project by generating a per-project skill |
-| `/code-review [effort]` | Review the current diff for correctness bugs at a chosen effort level (e.g. `/code-review high`). With no target, the [local code review docs](https://code.claude.com/docs/en/code-review-local#choose-what-to-review) say it reviews your branch's commits ahead of its upstream branch plus your uncommitted changes; changelog v2.1.329 says that on most models it reviews the whole branch against the default branch. Pass `--comment` to post findings as inline PR comments. A distinct skill from `/simplify` (quality/reuse cleanups), which was split back out in v2.1.154. Claude can also start it on its own, everywhere since v2.1.246. Since v2.1.218 it runs as a background subagent, so review work no longer fills your conversation and stacked slash commands stay its review target. |
+| `/code-review [effort]` | Review the current diff for correctness bugs at a chosen effort level (e.g. `/code-review high`). With no target, it reviews your branch's commits ahead of your `origin` remote's default branch, plus your uncommitted changes to tracked files. A branch stacked with Graphite or git-town is compared against its parent branch (v2.1.347+), and on Claude Opus 5 at `medium` or `high` effort the review compares against your branch's upstream ([local code review docs](https://code.claude.com/docs/en/code-review-local#choose-what-to-review)). Pass `--comment` to post findings as inline PR comments. A distinct skill from `/simplify` (quality/reuse cleanups), which was split back out in v2.1.154. Claude can also start it on its own, everywhere since v2.1.246. Since v2.1.218 it runs as a background subagent, so review work no longer fills your conversation and stacked slash commands stay its review target. |
 | `/simplify` | Cleanup-only review — reuse, simplification, efficiency, altitude — and applies the fixes. Split back out from `/code-review` in v2.1.154 |
 | `/verify` | Build, run, and observe the app to confirm a fix works (not just that tests pass) (explicit invocation only since v2.1.215 — Claude won't trigger this on its own) |
 
@@ -906,8 +913,8 @@ Once you start building skills seriously, two things become essential: a library
 
 ---
 
-**Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.341
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/slash-commands
@@ -940,9 +947,15 @@ Once you start building skills seriously, two things become essential: a library
 - https://code.claude.com/docs/en/model-config#set-the-effort-level
 - https://code.claude.com/docs/en/skills#angle-brackets-in-a-skill-description
 - https://code.claude.com/docs/en/changelog#2-1-319
-- https://code.claude.com/docs/en/skills#load-skills-in-monorepos-and-subdirectories
+- https://code.claude.com/docs/en/skills#discovery-from-parent-and-nested-directories
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-330
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/code-review-local#choose-what-to-review
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/skills#pass-arguments-to-skills
+- https://code.claude.com/docs/en/skills#skills-from-mcp-servers
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/changelog#2-1-348
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

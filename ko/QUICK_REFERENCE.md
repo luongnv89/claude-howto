@@ -424,7 +424,7 @@ claude --plugin-dir ./07-plugins/pr-review
 | **/verify** | 빌드, 실행 및 동작 확인을 통해 수정 사항 검증(v2.1.215부터 명시적 호출 전용 — Claude가 스스로 실행하지 않음) | `/verify` |
 | **/run-skill-generator** | 특정 프로젝트에서 `/run`과 `/verify`를 사용할 수 있도록 설정 | `/run-skill-generator` |
 | **Subagent Output Scanning** *(v2.1.210+)* | 서브에이전트 보고서에서 프롬프트 인젝션 패턴을 검사하고 무력화 | 기본적으로 켜져 있으며 끌 수 없음 |
-| **WebSearch Cap and Subagent Fan-Out Limits** *(v2.1.212, v2.1.219에서 확장)* | 세션당 WebSearch 호출 200회(`-p`와 Agent SDK에서는 턴당). v2.1.290부터 대화형 세션에서는 시간당 100회씩 다시 채워짐. 동시 서브에이전트 상한(기본값 20)은 v2.1.217에서 추가. v2.1.219부터 서브에이전트는 **기본적으로 깊이 3**까지 중첩 서브에이전트를 생성할 수 있음(v2.1.217에서는 중첩이 비활성화되어 있었음). 세션당 서브에이전트 200개 생성 상한은 **v2.1.224에서 제거**되어, 이제 세션당 전체 서브에이전트 수에 제한이 없음 | `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`(기본값 200, `/clear`로 초기화), `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR`(대화형 기본값 100, `-p`에서는 0), `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`(기본값 20), `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`(기본값 3, 1로 설정하면 비활성화) |
+| **WebSearch Cap and Subagent Fan-Out Limits** *(v2.1.212, v2.1.219에서 확장)* | 세션당 WebSearch 호출 200회(`-p`와 Agent SDK에서는 턴당). v2.1.290부터 대화형 세션에서는 시간당 100회씩 다시 채워짐. 동시 서브에이전트 상한은 v2.1.217에서 추가(기본값 20. v2.1.349부터는 64, 메모리 4GB 이하에서는 32). v2.1.219부터 서브에이전트는 **기본적으로 깊이 3**까지 중첩 서브에이전트를 생성할 수 있음(v2.1.217에서는 중첩이 비활성화되어 있었음). 세션당 서브에이전트 200개 생성 상한은 **v2.1.224에서 제거**되어, 이제 세션당 전체 서브에이전트 수에 제한이 없음 | `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION`(기본값 200, `/clear`로 초기화), `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR`(대화형 기본값 100, `-p`에서는 0), `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`(기본값 64, 메모리 4GB 이하에서는 32, v2.1.349+), `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`(기본값 3, 1로 설정하면 비활성화) |
 | **Screen Reader Mode** *(v2.1.208)* | 스크린 리더용 일반 텍스트 렌더링 모드 | `--ax-screen-reader` 플래그, 셸에서 `CLAUDE_AX_SCREEN_READER=1`, 또는 사용자 설정(`~/.claude/settings.json`), 관리되는 설정, `--settings` 파일의 `"axScreenReader": true` — v2.1.305부터 프로젝트 및 로컬 설정에서는 무시됨 |
 | **Restricted Mode** *(v2.1.248+)* | `--tools`가 개별적으로 지정하지 않는 한(`default` 프리셋으로는 안 됨) 명령어나 코드를 실행하는 기본 제공 도구(Bash, PowerShell 등)와 WebFetch를 제외하고, 사용자·프로젝트·로컬 설정을 무시하며(관리되는 설정과 `--settings`는 계속 적용), 파일 도구를 작업 디렉터리로 제한하고, `bypassPermissions`와 클라우드 세션을 거부 | `claude --restricted` 또는 `CLAUDE_CODE_RESTRICTED=1` |
 | **Subagent Cache TTL** *(v2.1.248+)* | 에이전트 프런트매터의 `experimental.cacheTtl` 필드로 서브에이전트 프롬프트 캐시 유지 시간 설정 | 에이전트 프런트매터에 `experimental:`과 `cacheTtl: "5m"`(또는 `"1h"`) 추가. [Subagents](04-subagents/README.md) 참고 |
@@ -556,8 +556,11 @@ A: 물론입니다! 예제는 자유롭게 사용자 환경에 맞게 수정할 
 - https://code.claude.com/docs/en/changelog#2-1-307
 - https://code.claude.com/docs/en/settings-reference#axscreenreader
 - https://code.claude.com/docs/en/headless
-- https://code.claude.com/docs/en/permission-modes#tool-calls-denied-in-claude-p-and-agent-sdk-runs
+- https://code.claude.com/docs/en/permission-modes#which-mode-a-non-interactive-run-starts-in
 - https://code.claude.com/docs/en/tools-reference#session-search-limit
 - https://code.claude.com/docs/en/routines
 - https://code.claude.com/docs/en/model-config#work-with-fable
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/changelog#2-1-349
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

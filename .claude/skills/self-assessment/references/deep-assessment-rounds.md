@@ -69,14 +69,14 @@ Options:
 
 ---
 
-**Last Updated**: October 18, 2026
-**Claude Code Version**: 2.1.302
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/memory
 - https://code.claude.com/docs/en/sub-agents
 - https://code.claude.com/docs/en/permission-modes
 - https://code.claude.com/docs/en/checkpointing
-- https://code.claude.com/docs/en/plugins-reference
+- https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/permission-modes#which-mode-a-session-starts-in
 - https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents
 - https://code.claude.com/docs/en/model-config#extended-thinking

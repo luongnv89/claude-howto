@@ -26,7 +26,7 @@ Built-in commands are shortcuts for common actions. There are **60+ built-in com
 |---------|---------|
 | `/access` | Open a read-only list of the verification programs your claude.ai account is in, such as the Cyber Verification Program. Requires a Claude subscription |
 | `/add-dir <path>` | Add working directory |
-| `/advisor [model\|off]` | Configure the advisor. Opens as an interactive dialog; in the desktop app, Remote Control, and headless (`-p` / Agent SDK) sessions it takes a text form instead — bare `/advisor`, `/advisor <model>`, or `/advisor off` (v2.1.260+) |
+| `/advisor [model\|off]` | **Deprecated**: turns off starting January 2027 (see [Deprecated Commands](#deprecated-commands)). Configure the advisor. Opens as an interactive dialog; in the desktop app, Remote Control, and headless (`-p` / Agent SDK) sessions it takes a text form instead — bare `/advisor`, `/advisor <model>`, or `/advisor off` (v2.1.260+) |
 | `/agents` | No longer a working command: the interactive wizard was removed in v2.1.198, and since v2.1.281 `/agents` no longer appears in the `/` menu or `/help` — typing it only explains where the wizard went. Ask Claude to create or manage subagents, or edit `.claude/agents/` files directly |
 | `/artifacts` | List artifacts you own or that are shared with you, then attach one to the session, open it in your browser, or copy its link (v2.1.208+). Deleting one with `d` asks to confirm: 1 or Enter keeps it, 2 deletes it, Esc cancels (v2.1.305) |
 | `/auto-mode-setup` | Draft `autoMode.environment` entries from your project and recent sessions, review the draft, and save it to your user settings. Pro/Max/Ultra/Team: v2.1.228+ (v2.1.233+ on native Windows); Enterprise or Console API key: v2.1.283+. Also available on Bedrock, Vertex, Foundry, the Claude apps gateway and telemetry-off sessions since v2.1.304 |
@@ -43,8 +43,8 @@ Built-in commands are shortcuts for common actions. There are **60+ built-in com
 | `/context` | Visualize context usage as colored grid. Shows an explicit warning when usage is over the context window limit (v2.1.216). Since v2.1.319 Claude reads only the table, not the grid, and at the terminal that table stays short: each of its lists keeps its 10 largest rows, and MCP tools that load on demand share one row per server until they're called. |
 | `/copy [N]` | Copy assistant response to clipboard; `w` writes to file |
 | `/cost` | Typing-shortcut alias for `/usage` — opens the cost tab (v2.1.118+) |
-| `/desktop` | Continue in Desktop app (alias: `/app`) |
-| `/diff` | Interactive diff viewer for uncommitted changes. In fullscreen rendering it instead opens a diff panel beside the conversation that stays open while you keep working — it lists changed files with added/removed line counts and refreshes every time Claude edits a file or runs a shell command; run `/diff` again or click `✕` to close it (v2.1.260+). The classic renderer opens the viewer in place of the prompt |
+| `/desktop` | Continue in Desktop app (alias: `/app`). The [Desktop docs](https://code.claude.com/docs/en/desktop#coming-from-the-cli) say it needs a Claude subscription and isn't available with API key authentication; changelog v2.1.347 says `/desktop` and `claude --desktop` now work for people signed in with an API key or a Console account, and that `/desktop` asks before it copies your session to Claude Desktop |
+| `/diff` | Interactive diff viewer for uncommitted changes. In fullscreen rendering it instead opens a diff panel beside the conversation that stays open while you keep working — it lists changed files with added/removed line counts and refreshes every time Claude edits a file or runs a shell command; run `/diff` again or click `✕` to close it (v2.1.260+). The classic renderer opens the viewer in place of the prompt. Since v2.1.352 it shows a tab for each of the session's repositories, such as one added with `/add-dir`, and works in a session started in a folder that holds several repositories (changelog) |
 | `/doctor` | Diagnose installation health — openable while Claude is responding; a bundled skill: Claude checks your setup and proposes fixes it applies after you confirm (`claude doctor` runs read-only diagnostics); on Pro, Max, Ultra, Team, and Enterprise plans the checkup also proposes the changes `/usage` recommends (v2.1.305; skipped while Remote Control is connected); `/doctor prompt-audit` (also `/checkup prompt-audit`) audits CLAUDE.md files, skills, agents, and commands for prompting patterns written for older models (v2.1.283) |
 | `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | Set effort level via interactive arrow-key slider. Levels: `low` → `medium` → `high` → `xhigh` (new in v2.1.111) → `max`. Default is `medium` on Opus 5.5 (the default model since v2.1.280), Sonnet 5.5, Haiku 5.5, and Fable 5.2, `high` on Fable 5.1, Fable 5, Opus 5, Sonnet 5, and Opus 4.8, and `xhigh` on Opus 4.7; `xhigh` needs Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, or Opus 4.7; `max` works on Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 and Sonnet 4.6. A level saved before `/effort` became per-model doesn't apply to newly released models such as Opus 5.5 (v2.1.280). The slider also has an **Ultracode** toggle (Tab, or `/effort ultracode [on\|off]`) — not a model effort level: it has Claude orchestrate dynamic workflows at whichever effort level the session runs at. Since v2.1.284 it no longer forces `xhigh` and stays on when you change the level; `/effort ultracode` lasts for the session, and the `ultracode` setting makes it persist. Run while Claude is working, the new level starts with your next message; to switch within the current turn, queue a message (such as `keep going`) while Claude is running tool calls |
 | `/exit` | Exit the REPL (alias: `/quit`) |
@@ -81,7 +81,7 @@ Built-in commands are shortcuts for common actions. There are **60+ built-in com
 | `/recap` | Show session recap / summary when returning to a session (added v2.1.108) |
 | `/reload-plugins` | Reload active plugins. Since v2.1.221 most installs activate immediately, so this is only needed when the install summary says `Run /reload-plugins to activate.` For a plugin installed from your shell, the [plugin install docs](https://code.claude.com/docs/en/plugins/install#install-from-your-shell) say to start a new session or run `/reload-plugins` in a session that's already open; changelog v2.1.339 says open sessions now load newly installed plugins on their own. Available in headless sessions as of v2.1.260, so it also appears in the Claude Code Desktop and SDK command lists |
 | `/reload-skills` | Re-scan skill directories without restarting the session (added v2.1.152). Since v2.1.304 it sends Claude only new or changed skills; compaction now re-sends the skill list by itself, so you don't need `/reload-skills` after compacting |
-| `/remote-control` | Remote control from claude.ai (alias: `/rc`) |
+| `/remote-control` | Remote control from claude.ai (alias: `/rc`). The [Remote Control docs](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session) say a name you pass, as in `/remote-control My Project`, sets the session title; changelog v2.1.347 says `/remote-control <message>` turns Remote Control on and sends the message to Claude, `/rename` names the session, and `/remote-control off` turns it off |
 | `/remote-env` | Configure default remote environment |
 | `/rename [name]` | Rename session |
 | `/restart` | Restart Claude Code and resume this session to apply an installed update; run it when the footer offers it after an update installs. Requires a Pro, Max, or Ultra plan and a native install on macOS or Linux (not WSL); v2.1.288+ (alias: `/update`) |
@@ -122,10 +122,10 @@ These skills ship with Claude Code and are invoked like slash commands:
 | `/claude-api` | Load Claude API reference for project language. Subcommands include `api-version` (move code to a newer API version, v2.1.307+), `managed-agents-secure` (audit a Managed Agent's settings, v2.1.304+), and `latency-optimize` (find where your Claude API code makes people wait and try faster settings against your eval, v2.1.319+) |
 | `/dataviz` | Chart and dashboard design guidance with a runnable color-palette validator (v2.1.198) |
 | `/debug [description]` | Enable debug logging |
-| `/design [description]` | Create a **design canvas** — a multi-artboard visual design (UI mockups, screen flows, landing pages, posters) published as an artifact and refined visually rather than in code. Use it instead of hand-writing HTML when the layout is what you want to iterate on. Requires v2.1.265+, a session where artifacts are available, and an account with the Design template; not available on Bedrock, Vertex, Foundry, or Claude Platform on AWS. Standalone Claude Design (claude.ai/design) closes by December 14, 2026. `/design consent` and `/design revoke` grant or withdraw Claude's access to Claude Design; when Claude asks you to run `/design consent`, type it at the prompt yourself. |
+| `/design [description]` | Create a **design canvas** — a multi-artboard visual design (UI mockups, screen flows, landing pages, posters) published as an artifact and refined visually rather than in code. Use it instead of hand-writing HTML when the layout is what you want to iterate on. Requires v2.1.265+, a session where artifacts are available, and an account with the Design template; not available on Bedrock, Vertex, Foundry, or Claude Platform on AWS. Standalone Claude Design (claude.ai/design) has closed, so `/design consent`, `/design revoke` and `/design-login` were removed in v2.1.349, and `/design-sync` now publishes your repo's design system only to a Design System artifact (v2.1.349). |
 | `/loop [interval] [prompt]` | Run prompt repeatedly on interval |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Review the current diff — or a PR number, branch, or path you pass — for correctness bugs. With no target, the [local code review docs](https://code.claude.com/docs/en/code-review-local#choose-what-to-review) say it reviews your branch's commits ahead of its upstream branch plus your uncommitted changes; changelog v2.1.329 says that on most models it reviews the whole branch against the default branch. Pass `--fix` to apply findings, `--comment` to post them as inline GitHub PR comments, or `ultra` to run a deep cloud review; with `ultra` on a `github.com` PR target, `--post` preselects posting the findings to the PR. With no effort level given, the review reuses the last level you typed (v2.1.223). Originally absorbed `/simplify` in v2.1.147, but `/simplify` returned as a distinct command in v2.1.154. Pass `--max-findings <n>\|all` to report more or fewer findings than the usual limit; the choice is reused until you pass `--max-findings default` (v2.1.288). On most models it reports only bugs and CLAUDE.md violations, marks each finding Important, Pre-existing or Nit, and ends each summary with a suggested fix; run `/simplify` for reuse, simplification and efficiency cleanups (v2.1.328, changelog). Local reviews follow the root `REVIEW.md` from your `origin` remote's default branch, as of your last fetch (v2.1.333+), and, with a commit range or no target, the default branch's `REVIEW.md` files in most subdirectories with committed changes (v2.1.334+). v2.1.337 fixed reviews skipping some `REVIEW.md` rules: past 150,000 bytes, in folders with brackets or parentheses in their name, and sometimes in every folder of a large repository; v2.1.341 fixed `/code-review` not following a repository's `REVIEW.md` in cloud sessions (changelog). v2.1.345 fixed it asking for permission at every read when the branch or commit isn't checked out, and v2.1.346 fixed a review of a branch in a shallow clone reporting changes that the branch never made (changelog). |
-| `/eval-builder [question]` | Test `/code-review` on your repository's past bugs and tune `REVIEW.md` from the results, or test a Claude Approvals custom classifier. Requires a Claude subscription sign-in, Claude Code v2.1.346 or later, and feature-flag fetching ([eval-builder docs](https://code.claude.com/docs/en/eval-builder)) |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | Review the current diff — or a PR number, branch, or path you pass — for correctness bugs. With no target, it reviews your branch's commits ahead of your `origin` remote's default branch, plus your uncommitted changes to tracked files. A branch stacked with Graphite or git-town is compared against its parent branch (v2.1.347+). On Claude Opus 5 at `medium` or `high` effort, the review compares against your branch's upstream instead, so pass a target such as `main...my-feature` to review the whole branch ([local code review docs](https://code.claude.com/docs/en/code-review-local#choose-what-to-review)). Pass `--fix` to apply findings, `--comment` to post them as inline GitHub PR comments, or `ultra` to run a deep cloud review; with `ultra` on a `github.com` PR target, `--post` preselects posting the findings to the PR. With no effort level given, the review reuses the last level you typed (v2.1.223). Originally absorbed `/simplify` in v2.1.147, but `/simplify` returned as a distinct command in v2.1.154. Pass `--max-findings <n>\|all` to report more or fewer findings than the usual limit; the choice is reused until you pass `--max-findings default` (v2.1.288). On most models it reports only bugs and CLAUDE.md violations and ends each summary with a suggested fix; run `/simplify` for reuse, simplification and efficiency cleanups (v2.1.328, changelog). The [local code review docs](https://code.claude.com/docs/en/code-review-local#how-findings-are-reported) mark each finding Important, Pre-existing or Nit; changelog v2.1.347 says findings about security or your `REVIEW.md` are now labeled and "Important" is gone, because any finding with no label is important. Below `max` effort on Fable models and Opus 5.5 or later, it hides nits and pre-existing bugs, unless they're about security or `REVIEW.md`. Pass `--include-nits` or `--include-pre-existing` (v2.1.339+) to show them. The [local code review docs](https://code.claude.com/docs/en/code-review-local#show-nits-and-pre-existing-bugs) say this default applies in the terminal, with `claude -p` and the Agent SDK from v2.1.347, and in VS Code, the desktop app and cloud sessions from v2.1.348; changelog v2.1.348 names the terminal and cloud, and changelog v2.1.352 names `claude -p` and VS Code. `/code-review --stack` (v2.1.352) reviews a branch and the branches it is stacked on in one run, with findings grouped by branch; with `--comment`, each finding goes to its own branch's pull request (changelog-sourced; the local code review docs don't list it yet). Local reviews follow the root `REVIEW.md` from your `origin` remote's default branch, as of your last fetch (v2.1.333+), and, with a commit range or no target, the default branch's `REVIEW.md` files in most subdirectories with committed changes (v2.1.334+). v2.1.337 fixed reviews skipping some `REVIEW.md` rules: past 150,000 bytes, in folders with brackets or parentheses in their name, and sometimes in every folder of a large repository; v2.1.341 fixed `/code-review` not following a repository's `REVIEW.md` in cloud sessions (changelog). v2.1.345 fixed it asking for permission at every read when the branch or commit isn't checked out, and v2.1.346 fixed a review of a branch in a shallow clone reporting changes that the branch never made (changelog). |
+| `/eval-builder [question]` | Test `/code-review` on your repository's past bugs and tune `REVIEW.md` from the results, or test a Claude Approvals custom classifier. In public beta. Requires a Claude subscription sign-in, Claude Code v2.1.346 or later, and feature-flag fetching, per the [eval-builder docs](https://code.claude.com/docs/en/eval-builder); changelog v2.1.347 lists `/eval-builder` as added in that release (beta on paid Claude plans) |
 | `/simplify` | Run a cleanup-only review (reuse / simplification / efficiency / altitude) and apply the fixes; does **not** hunt for bugs — use `/code-review` for that. Briefly an alias of `/code-review --fix` (v2.1.152), it became cleanup-only in v2.1.154 |
 
 ### Deprecated Commands
@@ -134,6 +134,8 @@ These skills ship with Claude Code and are invoked like slash commands:
 |---------|--------|
 | `/pr-comments` | Removed in v2.1.91 — ask Claude directly to view PR comments |
 | `/vim` | Removed in v2.1.92 — use /config → Editor mode |
+| `/design consent`, `/design revoke`, `/design-login` | Removed in v2.1.349 — standalone Claude Design has closed, and `/design-sync` no longer needs them |
+| `/advisor` | Deprecated. It turns off on January 5, 2027 UTC for Claude subscriptions and Console accounts. It turns off on January 20, 2027 UTC for Enterprise organizations billed through AWS Marketplace, and for Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) on v2.1.353+. The [advisor docs](https://code.claude.com/docs/en/advisor) recommend picking one strong model with `/model` instead. To keep the advisor after it turns off, set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` (v2.1.353+) and restart Claude Code |
 
 ### Recent Changes
 
@@ -330,6 +332,8 @@ Review PR #$0 with priority $1
 ```
 
 Usage: `/review-pr 456 high` → `$0`="456", `$1`="high"
+
+Since v2.1.347, `$N` is a single digit, so use `$ARGUMENTS[10]` for the eleventh argument and later. A `$N` written right after one or two capital letters, such as `ID$1`, stays as written, so use `$ARGUMENTS[1]` there (changelog). See [String Substitutions](../03-skills/README.md#string-substitutions).
 
 `${CLAUDE_PROJECT_DIR}` resolves to the absolute path of the project root (v2.1.196).
 
@@ -664,14 +668,14 @@ If both exist with the same name, the **skill takes precedence**. Remove one or 
 
 ---
 
-**Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.346
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/output-styles
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/slash-commands
 - https://code.claude.com/docs/en/interactive-mode
-- https://code.claude.com/docs/en/interactive-mode#review-changes-with-diff
+- https://code.claude.com/docs/en/interactive-mode#review-changes-with-%2Fdiff
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/commands
 - https://code.claude.com/docs/en/whats-new/2026-w34
@@ -703,13 +707,13 @@ If both exist with the same name, the **skill takes precedence**. Remove one or 
 - https://code.claude.com/docs/en/skills#check-your-setup-with-/doctor
 - https://code.claude.com/docs/en/routines#where-the-name-routines-still-appears
 - https://code.claude.com/docs/en/artifacts#find-an-artifact-again
-- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
+- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
 - https://code.claude.com/docs/en/changelog#2-1-316
 - https://code.claude.com/docs/en/model-config#when-a-new-effort-level-starts
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-319
-- https://code.claude.com/docs/en/vs-code#run-cli-in-vs-code
+- https://code.claude.com/docs/en/vs-code-settings#run-cli-in-vs-code
 - https://code.claude.com/docs/en/changelog#2-1-318
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/code-review-local
@@ -724,6 +728,16 @@ If both exist with the same name, the **skill takes precedence**. Remove one or 
 - https://code.claude.com/docs/en/eval-builder
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/code-review-local#choose-what-to-review
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/code-review-local#how-findings-are-reported
+- https://code.claude.com/docs/en/code-review-local#show-nits-and-pre-existing-bugs
+- https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Part of the [Claude How To](../) guide series*

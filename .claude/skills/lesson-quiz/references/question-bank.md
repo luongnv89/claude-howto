@@ -19,7 +19,7 @@
 - **Question**: How do you pass all user-provided arguments to a skill?
 - **Options**: A) Use `${args}` | B) Use `$ARGUMENTS` | C) Use `$@` | D) Use `$INPUT`
 - **Correct**: B
-- **Explanation**: `$ARGUMENTS` captures all text after the command name. For positional args, use `$0`, `$1`, etc.
+- **Explanation**: `$ARGUMENTS` captures all text after the command name. For positional args, use `$0` through `$9`: since v2.1.347, `$N` takes a single digit, so use `$ARGUMENTS[10]` for later arguments, and `$ARGUMENTS[1]` where `$1` follows one or two capital letters (`ID$1` stays as written).
 - **Review**: Arguments
 
 ### Q3
@@ -35,7 +35,7 @@
 - **Question**: How do you inject live shell output into a skill's prompt?
 - **Options**: A) Use `$(command)` syntax | B) Use `!`command`` (backtick with !) syntax | C) Use `@shell:command` syntax | D) Use `{command}` syntax
 - **Correct**: B
-- **Explanation**: The `!`command`` syntax runs a shell command and injects its output into the skill prompt before Claude sees it.
+- **Explanation**: The `!`command`` syntax runs a shell command and injects its output into the skill prompt before Claude sees it. In `claude -p` and piped runs (v2.1.348+), a `!` line that uses piped arguments beyond one plain word is left for Claude to run instead.
 - **Review**: Dynamic Context with Shell Commands
 
 ### Q5
@@ -103,7 +103,7 @@
 - **Question**: How do you quickly add a new rule to memory during a conversation?
 - **Options**: A) Use the `/memory` slash command or ask conversationally | B) Prefix your message with `#` (e.g., `# always use TypeScript`) | C) Type `/rule "rule text"` | D) Use `@add-memory "rule text"`
 - **Correct**: A
-- **Explanation**: Use `/memory` to open your CLAUDE.md and auto memory files in your editor, or ask Claude conversationally. Asking Claude to "remember" something (e.g., "remember that we always use TypeScript strict mode") saves it to auto memory; to put it in CLAUDE.md instead, say "add this to CLAUDE.md". The `#` prefix was discontinued and no longer works.
+- **Explanation**: Use `/memory` to open your CLAUDE.md and auto memory files in your editor, or ask Claude conversationally. Asking Claude to "remember" something (e.g., "remember that we always use TypeScript strict mode") saves it to auto memory; to put it in CLAUDE.md instead, say "add this to CLAUDE.md". Since v2.1.348, auto memory's `MEMORY.md` is no longer presented to Claude as instructions to follow exactly, so put strict rules in CLAUDE.md. The `#` prefix was discontinued and no longer works.
 - **Review**: Quick memory updates section in README
 
 ### Q3
@@ -439,7 +439,7 @@
 - **Question**: A hook script exits with code 2. What happens?
 - **Options**: A) Non-blocking warning shown | B) Blocking error — stderr is shown as an error to Claude, tool use is prevented | C) Hook is retried | D) Session ends
 - **Correct**: B
-- **Explanation**: Exit code 0 = success/continue, exit code 2 = blocking error (stderr shown as error), any other non-zero = non-blocking error (a `<hook name> hook error` notice with the first line of stderr appears in the transcript, and the action goes ahead). Since v2.1.295, setting `"onFailure": "block"` on a command or HTTP hook (and, since v2.1.328, on an `mcp_tool` hook) makes such failures block like exit 2.
+- **Explanation**: Exit code 0 = success/continue, exit code 2 = blocking error (stderr shown as error), any other non-zero = non-blocking error (a `<hook name> hook error` notice with the first line of stderr appears in the transcript, and the action goes ahead). Since v2.1.295, setting `"onFailure": "block"` on a command or HTTP hook (and, since v2.1.328, on an `mcp_tool` hook) makes such failures block like exit 2. The hooks docs say an `mcp_tool` hook whose server isn't connected blocks only with `"onFailure": "block"`; changelog v2.1.353 says `mcp_tool` hooks now block the action in some cases when their server's connection or session is lost, and `"onFailure": "continue"` lets it go ahead.
 - **Review**: Exit codes section
 
 ### Q3
@@ -715,7 +715,7 @@
 - **Question**: Does the "ultrathink" keyword trigger deep reasoning?
 - **Options**: A) Yes, it triggers deep reasoning for one response without changing session settings | B) No, it's treated as regular prompt text | C) Yes, but only on Opus 4.6 | D) Yes, and it permanently changes the effort level
 - **Correct**: A
-- **Explanation**: Including "ultrathink" in your prompt adds an in-context instruction for the model to reason more on that turn, without changing your session effort setting. Since v2.1.311, typed in the interactive terminal on Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (v2.1.321+), or Fable 5.1 through Anthropic's API, it also runs that turn at `xhigh` effort, and the word shows in rainbow colors when it can (the VS Code extension does the same since v2.1.316). Typed while Claude is working, it raises the rest of that turn. `CLAUDE_CODE_DISABLE_ULTRATHINK` turns the keyword off (v2.1.316). Use `/effort max` for session-level deep reasoning.
+- **Explanation**: Including "ultrathink" in your prompt adds an in-context instruction for the model to reason more on that turn, without changing your session effort setting. Since v2.1.311, typed in the interactive terminal on Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (v2.1.321+), or Fable 5.1 through Anthropic's API, it also runs that turn at `xhigh` effort, and the word shows in rainbow colors when it can (the VS Code extension does the same since v2.1.316). The model-config docs say the word can't raise a turn on Amazon Bedrock, Google Cloud's Agent Platform or a Claude apps gateway; changelog v2.1.347 says `ultrathink` now runs its turn at xhigh there with newer models. Typed while Claude is working, it raises the rest of that turn. `CLAUDE_CODE_DISABLE_ULTRATHINK` turns the keyword off (v2.1.316). Use `/effort max` for session-level deep reasoning.
 - **Review**: Extended Thinking section
 
 ### Q6
@@ -844,8 +844,8 @@
 
 ---
 
-**Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.341
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/hooks
 - https://code.claude.com/docs/en/skills
@@ -854,7 +854,7 @@
 - https://code.claude.com/docs/en/sub-agents
 - https://code.claude.com/docs/en/permission-modes
 - https://code.claude.com/docs/en/checkpointing
-- https://code.claude.com/docs/en/plugins-reference
+- https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/cli-reference
 - https://code.claude.com/docs/en/model-config#extended-thinking
 - https://code.claude.com/docs/en/plugins/install
@@ -873,7 +873,7 @@
 - https://code.claude.com/docs/en/changelog#2-1-309
 - https://code.claude.com/docs/en/memory#deploy-organization-wide-claude-md
 - https://code.claude.com/docs/en/sub-agents#which-subagents-run-in-the-background
-- https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
+- https://code.claude.com/docs/en/mcp#tool-search-through-a-gateway
 - https://code.claude.com/docs/en/sub-agents#resume-subagents
 - https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning
 - https://code.claude.com/docs/en/changelog#2-1-311
@@ -883,3 +883,8 @@
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/skills#available-string-substitutions
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/skills#inject-dynamic-context
+- https://code.claude.com/docs/en/changelog#2-1-348

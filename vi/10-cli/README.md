@@ -93,7 +93,7 @@ Bundle JavaScript cũ vẫn được build cho Windows và cho các môi trườ
 | `--channels` | Đăng ký các plugin channel MCP. Mỗi mục phải được gắn thẻ `plugin:<name>@<marketplace>`; tên trần sẽ bị từ chối | `claude --channels plugin:discord@my-marketplace` |
 | `--chrome` / `--no-chrome` | Bật/tắt tích hợp trình duyệt Chrome | `claude --chrome` |
 | `--effort` | Đặt mức độ suy nghĩ | `claude --effort high` |
-| `--desktop` | Mở phiên trong ứng dụng Claude desktop tại thư mục hiện tại; thêm `--continue` hoặc `--resume <id>` để chọn phiên (v2.1.285) | `claude --desktop --continue` |
+| `--desktop` | Mở phiên trong ứng dụng Claude desktop tại thư mục hiện tại; thêm `--continue` hoặc `--resume <id>` để chọn phiên (v2.1.285). [Tài liệu tham chiếu CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) cho biết nó cần gói đăng ký Claude, và [tài liệu Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) cho biết nó không dùng được khi xác thực bằng API key; changelog v2.1.347 cho biết `/desktop` và `claude --desktop` giờ hoạt động với người đăng nhập bằng API key hoặc tài khoản Console, và `/desktop` hỏi trước khi sao chép phiên của bạn | `claude --desktop --continue` |
 | `--init` / `--init-only` | `--init` chạy các hook khởi tạo (Setup) trước phiên, chỉ ở chế độ print; `--init-only` chạy hook Setup và `SessionStart` rồi thoát | `claude -p --init "query"` |
 | `--maintenance` | Chạy các hook bảo trì (Setup) trước phiên (chỉ ở chế độ print) | `claude -p --maintenance "query"` |
 | `--disable-slash-commands` | Tắt tất cả skills và lệnh slash | `claude --disable-slash-commands` |
@@ -190,7 +190,7 @@ claude --model opusplan "design and implement the caching layer"
 
 > **Prompt 400K chỉ hiện một lần**: nếu bạn thấy một prompt có tiêu đề **Autocompact now defaults to 400k tokens**, hãy chọn những mô hình 1M native nào của bạn dùng `auto` ở mức 400K. **Apply (all models)** chuyển chúng sang `auto` và bỏ các kích thước bạn đã lưu cho chúng; **Apply** cho mô hình hiện tại chỉ chuyển mô hình đó, còn các mô hình khác giữ kích thước đã lưu hoặc được lưu 1M nếu chúng đang ở `auto`; **Keep** giữ các kích thước bạn đã lưu và lưu 1M cho các mô hình trong bộ chọn `/model` của bạn đang ở `auto`. Đóng prompt không thay đổi cài đặt nào; hãy chạy `/autocompact 1M` hoặc `/autocompact auto` sau đó để thay đổi câu trả lời (tài liệu cấu hình mô hình). Nếu bạn đăng nhập bằng gói đăng ký claude.ai, câu trả lời **Apply** hoặc **Keep** của bạn có thể được mang sang các phiên cloud của bạn. v2.1.336 đã chấm dứt việc prompt xuất hiện lại ở mỗi lần khởi chạy khi `~/.claude.json` ở chế độ chỉ đọc hoặc bị đặt lại giữa các lần chạy, cũng như việc phải trả lời trong từng terminal khi nhiều terminal khởi động cùng lúc (changelog).
 
-> **Kích thước tự động compact cho phiên cloud (v2.1.345)**: nếu bạn đăng nhập bằng gói đăng ký claude.ai, chạy `/autocompact` kèm một kích thước trong một phiên terminal, VS Code, ứng dụng Desktop hoặc claude.ai/code cũng lưu kích thước đó vào tài khoản của bạn cho mô hình hiện tại. Sau đó, hầu hết các phiên cloud bạn khởi động, chẳng hạn từ claude.ai/code, sẽ dùng kích thước này trừ khi có thứ ghi đè nó, như `.claude/settings.json` của repository hoặc `CLAUDE_CODE_AUTO_COMPACT_WINDOW` của môi trường cloud; các thread trong project, tác vụ theo lịch trên cloud và các phiên self-hosted không dùng nó. Trong terminal hoặc VS Code, việc này cần v2.1.340 trở lên và bật việc lấy feature flag. Hãy chạy lệnh bên ngoài thread của project, khi chưa đặt `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; `/autocompact auto` xóa kích thước đã lưu của mô hình hiện tại ([Save an auto-compact window for cloud sessions](https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions)).
+> **Kích thước tự động compact cho phiên cloud (v2.1.345)**: nếu bạn đăng nhập bằng gói đăng ký claude.ai, chạy `/autocompact` kèm một kích thước trong một phiên terminal, VS Code, ứng dụng Desktop hoặc claude.ai/code cũng lưu kích thước đó vào tài khoản của bạn cho mô hình hiện tại. Sau đó, hầu hết các phiên cloud bạn khởi động, chẳng hạn từ claude.ai/code, sẽ dùng kích thước này trừ khi có thứ ghi đè nó, như `.claude/settings.json` của repository hoặc `CLAUDE_CODE_AUTO_COMPACT_WINDOW` của môi trường cloud; các thread trong project, tác vụ theo lịch trên cloud và các phiên self-hosted không dùng nó. Trong terminal hoặc VS Code, việc này cần v2.1.340 trở lên và bật việc lấy feature flag. Hãy chạy lệnh bên ngoài thread của project, khi chưa đặt `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; `/autocompact auto` xóa kích thước đã lưu của mô hình hiện tại ([Save an auto-compact window for cloud sessions](https://code.claude.com/docs/en/model-config#save-a-window-for-cloud-sessions)).
 
 > **Mô hình mặc định của tổ chức (v2.1.196)**: Khi quản trị viên tổ chức đặt mô hình mặc định, `/model` gắn nhãn nó là "Org default" (hoặc "Role default").
 
@@ -256,6 +256,8 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 > **Siết chặt quyền (v2.1.325)**: các lệnh git chỉ đọc giờ hỏi trước khi chạy trong một repository không phải của dự án hoặc không phải repository bạn đã tin cậy; để chạy chúng ở đó mà không bị nhắc, hãy chỉ định repository đó bằng `--add-dir`, không phải bằng thiết lập `additionalDirectories`. Các quy tắc deny và ask tương đối như `Read(./.env)` vẫn bao phủ dự án sau một lệnh `cd`, và giờ cũng áp dụng trong các thư mục được thêm vào. Một số lệnh Bash ghép từng có thể chạy mà không hỏi giờ sẽ hỏi, một quy tắc allow của Bash không còn có thể chạy một chương trình khác với chương trình mà nó nêu tên, và một số quy tắc deny và ask từng không áp dụng cho một số lệnh Bash nhất định giờ đã áp dụng. Khi đặt `plansDirectory`, một lần sửa kế hoạch đã được duyệt mà thư mục đó không nhận được sẽ được lưu vào thư mục kế hoạch mặc định, kèm một cảnh báo cho biết ở đâu và vì sao. Những thay đổi này lấy từ changelog; tài liệu permissions chưa liệt kê các thay đổi về git và thư mục được thêm vào.
 
 > **Siết chặt quyền (v2.1.326–v2.1.330)**: một số lệnh `cp` và `mv` giờ hỏi trước, và một số lần gọi công cụ ở chế độ `bypassPermissions` sẽ xin phê duyệt, hoặc bị từ chối khi không có ai để hỏi (v2.1.326). Cách xác định thế nào là nằm trong một thư mục làm việc đã thay đổi, nên một số đường dẫn giờ sẽ hỏi, và các bước kiểm tra đường dẫn từ chối một số symbolic link (v2.1.327). Nhiều lệnh `rm` hơn nhắm vào thư mục gốc, thư mục home, một thư mục cấp cao nhất hoặc thư mục làm việc sẽ xin phê duyệt, và bị từ chối khi không ai có thể trả lời (v2.1.330); tài liệu permission modes gọi các đích này là đường dẫn quan trọng (critical paths). Những thay đổi này lấy từ changelog.
+
+> **Siết chặt quyền (v2.1.347–v2.1.348)**: [tài liệu permissions](https://code.claude.com/docs/en/permissions#process-wrappers) cho biết một quy tắc allow như `Bash(grep *)` khớp với `xargs grep pattern` khi `xargs` không có cờ; changelog v2.1.347 cho biết (thay đổi phá vỡ tương thích) các quy tắc allow của Bash như `Bash(rm *)` và `Bash(sed *)` không còn bao phủ các lệnh đó khi `xargs` chạy chúng: giờ chúng sẽ hỏi, hoặc bị từ chối trong `claude -p`. Từ v2.1.348, khi một quy tắc cho phép một chương trình nhưng không cho phép chạy qua `xargs`, `claude -p` và chế độ `dontAsk` chạy trực tiếp chương trình đó thay vì bỏ cuộc. Cũng từ v2.1.347, trong các ứng dụng Agent SDK và Claude Code GitHub Actions, các lệnh Bash chỉ đọc có cú pháp shell, như `$` hoặc dấu ngoặc, cần sự cho phép của ứng dụng hoặc một quy tắc allow `Bash` (changelog).
 
 ### Ví Dụ Quyền / Permission Examples
 
@@ -349,7 +351,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|-------------|---------|
 | `--session-id` | Dùng session ID cụ thể (UUID) | `claude --session-id "550e8400-..."` |
 | `--fork-session` | Tạo phiên mới khi resume | `claude --resume abc123 --fork-session` |
-| `--allow-account-switch` | Nếu `claude -p` với `--resume` hoặc `--continue` dừng lại với thông báo `This session was started with`, tiếp tục phiên trên tài khoản claude.ai hiện tại của bạn (v2.1.341+). Việc dừng này, đối với phiên của một tài khoản hoặc API key khác, đang được triển khai dần; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` cũng cho phép lần chạy tiếp tục, và từ v2.1.339 tắt hộp thoại tương tác "This session belongs to another account" (changelog) | `claude -p --continue --allow-account-switch "query"` |
+| `--allow-account-switch` | Nếu `claude -p` với `--resume` hoặc `--continue` dừng lại với thông báo `This session was started with`, tiếp tục phiên với thông tin đăng nhập hiện tại của bạn (v2.1.341+). Việc dừng này, đối với phiên của một tài khoản hoặc API key khác, đang được triển khai dần; từ v2.1.348, `claude -p` cũng dừng trước khi một cuộc trò chuyện bắt đầu trên gói Claude tiếp tục bằng Console API key, và `--fork-session` là cách khác để đi tiếp; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` cũng cho phép lần chạy tiếp tục, và từ v2.1.339 tắt hộp thoại tương tác "This session belongs to another account" (changelog) | `claude -p --continue --allow-account-switch "query"` |
 
 ### Ví Dụ Phiên / Session Examples
 
@@ -927,7 +929,7 @@ Từ khóa "ultrathink" trong prompt kích hoạt suy luận sâu; từ v2.1.311
 | `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` | Đặt `1` để không dùng renderer alternate-screen toàn màn hình; phiên giữ nguyên trong scrollback thông thường của terminal. Hữu ích khi pipe transcript vào log hoặc dùng cùng `script(1)` (v2.1.132+). |
 | `CLAUDE_CODE_SESSION_ID` | Được đặt trong mọi tiến trình con của công cụ Bash do Claude Code khởi chạy; bằng `session_id` trong JSON đầu vào của hook. Dùng để đối chiếu log bash với telemetry của hook (v2.1.132+). |
 | `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` | Đặt `1` để bật lại khảo sát chất lượng phiên của Anthropic cho các tổ chức thu thập dữ liệu OpenTelemetry. Mặc định tắt trong các triển khai OTEL (v2.1.136+). |
-| `OTEL_LOG_TOOL_DETAILS` | Đặt `1` để bỏ che tên lệnh tùy chỉnh và lệnh MCP trong các sự kiện OpenTelemetry (v2.1.117+). Mặc định vẫn che. Cũng thêm `classifier_category` vào các sự kiện `tool_decision` (v2.1.301). Từ v2.1.346, biến này cũng đưa tên của các công cụ được cung cấp cho mô hình vào các trace span của OpenTelemetry (changelog). |
+| `OTEL_LOG_TOOL_DETAILS` | Đặt `1` để bỏ che tên lệnh tùy chỉnh và lệnh MCP trong các sự kiện OpenTelemetry (v2.1.117+). Mặc định vẫn che, ngoại trừ việc từ v2.1.348, khi bạn đăng nhập vào Claude, dữ liệu chi phí, token và yêu cầu API sẽ nêu tên các plugin bên thứ ba và skill của chúng; đặt `0` để giữ các tên đó ẩn đi. Cũng thêm `classifier_category` vào các sự kiện `tool_decision` (v2.1.301). Từ v2.1.346, biến này cũng đưa tên của các công cụ được cung cấp cho mô hình vào các trace span của OpenTelemetry (changelog). |
 | `OTEL_LOG_SYSTEM_PROMPTS` | (v2.1.346) Đưa các system prompt tùy chỉnh và được nối thêm vào các trace span của OpenTelemetry trong các phiên terminal và SDK; mặc định tắt (lấy từ changelog; tài liệu biến môi trường chưa liệt kê nó) |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | Cấu hình giới hạn cắt ngắn (mặc định 60 KB) áp dụng cho các thuộc tính nội dung OpenTelemetry (v2.1.214) |
 | `FORCE_HYPERLINK` | Đặt `0` để không dùng hyperlink badge PR có thể bấm ở footer, vốn giờ được render ngay cả khi không tự phát hiện được terminal có hỗ trợ (v2.1.217) |
@@ -940,7 +942,7 @@ Từ khóa "ultrathink" trong prompt kích hoạt suy luận sâu; từ v2.1.311
 | `CLAUDE_CODE_ENABLE_AUTO_MODE` | Cách opt-in cũ cho chế độ auto trên Bedrock, Vertex, và Foundry (v2.1.158–v2.1.206). Từ v2.1.207, chế độ auto có sẵn mặc định trên các nhà cung cấp đó cho Sonnet 5, Opus 4.7/4.8, và Fable 5 (Opus 5 được thêm ở v2.1.219) — biến này vẫn được chấp nhận để tương thích nhưng không có tác dụng |
 | `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` | Giới hạn số lần gọi công cụ WebSearch mỗi phiên, để ngăn vòng lặp tìm kiếm mất kiểm soát. Mặc định 200 (v2.1.212). Từ v2.1.290, ngân sách này được nạp lại theo thời gian trong phiên tương tác — xem `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` |
 | `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` | Tốc độ nạp lại ngân sách WebSearch của phiên, tính bằng số lần gọi mỗi giờ. Mặc định `100` trong phiên tương tác; `0` (không nạp lại) trong phiên không tương tác (`-p`). Chỉ nhận chữ số thuần (v2.1.290) |
-| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Giới hạn số tác nhân con chạy đồng thời. Mặc định 20 (v2.1.217) |
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Giới hạn số tác nhân con chạy đồng thời. Từ v2.1.349, mặc định là 64, hoặc 32 trên máy có 4 GB bộ nhớ trở xuống (trước đó có thể thấp tới 20). Chỉ nhận chữ số thuần (v2.1.217) |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | Điều khiển độ sâu tối đa của việc tạo tác nhân con lồng nhau. Từ v2.1.219 mặc định là **3 lớp** (trước là 1); đặt `1` để tắt hoàn toàn việc lồng nhau |
 | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` | Ngưỡng, tính bằng mili giây, trước khi một lần gọi công cụ MCP chạy lâu tự động chuyển sang chạy nền. Mặc định 120000 (2 phút) (v2.1.212) |
 | `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` | Đặt `1` để Claude chờ kết quả của một task MCP trong phiên tương tác; việc tự động chuyển sang chạy nền vẫn áp dụng sau hai phút (v2.1.304) |
@@ -1008,7 +1010,7 @@ Các key này nằm trong file `settings.json` (`~/.claude/settings.json` cho ph
 | Key | Mô Tả |
 |-----|-------------|
 | `respondToBashCommands` | (v2.1.186) Tự động phản hồi đầu ra của các lệnh bash `!`. Mặc định `true`. Đặt `false` để có hành vi chỉ thêm vào ngữ cảnh (như trước v2.1.186). Xem [Tính Năng Nâng Cao → Chế Độ Bash](../09-advanced-features/README.md#chế-độ-bash). |
-| `wheelScrollAccelerationEnabled` | (v2.1.174) Đặt `false` để tắt tăng tốc cuộn bánh xe chuột trong renderer toàn màn hình. Hữu ích khi các cú lướt bánh xe nhanh bị cuộn quá đà. |
+| `wheelScrollAccelerationEnabled` | (v2.1.174) Đặt `false` để tắt tăng tốc cuộn bánh xe chuột trong renderer toàn màn hình. Hữu ích khi các cú lướt bánh xe nhanh bị cuộn quá đà. [Tài liệu tham chiếu settings](https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled) ghi mặc định là `true`; changelog v2.1.352 cho biết tăng tốc giờ tắt theo mặc định trong Terminal.app, Ghostty và Rex, nên hãy đặt `true` để bật lại ở đó. |
 | `footerLinksRegexes` | (v2.1.176) Mảng các regex để render các link khớp thành badge ở dòng footer. Cấu hình được trong user hoặc managed settings. |
 | `language` | Đặt ngôn ngữ phản hồi ưa thích của Claude và ngôn ngữ đọc chính tả bằng giọng nói (ví dụ `"french"`, `"japanese"`). Từ **v2.1.176** nó cũng cố định ngôn ngữ dùng cho tiêu đề phiên được tự động tạo. |
 | `sandbox.filesystem.disabled` | (v2.1.216) Bỏ qua sandbox filesystem trong khi vẫn thực thi kiểm soát egress mạng. Dành cho các workflow mà sandbox file làm hỏng công cụ nhưng chính sách mạng vẫn phải được thực thi. |
@@ -1145,8 +1147,8 @@ claude -p --output-format json "query"
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.346
+**Cập Nhật Lần Cuối**: Ngày 21 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.353
 **Nguồn**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1247,7 +1249,16 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-341
-- https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions
+- https://code.claude.com/docs/en/model-config#save-a-window-for-cloud-sessions
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/monitoring-usage#cost-counter
+- https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/permissions#process-wrappers
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -63,7 +63,7 @@ Hooks được cấu hình trong các file settings với cấu trúc cụ thể
 | `asyncRewake` | Nếu `true`, chạy nền và đánh thức Claude khi mã thoát là 2. Ngầm bật `async`. Từ v2.1.333, việc đánh thức dừng lại sau 8 lần liên tiếp; `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` thay đổi giới hạn này (changelog). | `true` |
 | `shell` | Chấp nhận `"bash"` hoặc `"powershell"`. Mặc định `"bash"`, hoặc `"powershell"` trên Windows khi chưa cài Git Bash. Mã thoát 2 của hook PowerShell chỉ chặn được từ v2.1.309; hãy nâng cấp trước khi dựa vào một hook PowerShell làm lớp bảo vệ. | `"bash"` |
 | `statusMessage` | Thông điệp spinner tùy chỉnh hiển thị khi hook đang chạy | `"Đang định dạng…"` |
-| `onFailure` | Điều gì xảy ra với hành động khi một command hook, HTTP hook hoặc `mcp_tool` hook thất bại (không khởi động được, hết thời gian, thoát với mã không mong đợi): `"continue"` (mặc định) hoặc `"block"` (v2.1.295+; với `mcp_tool` hook là v2.1.328+) | `"block"` |
+| `onFailure` | Điều gì xảy ra với hành động khi một command hook, HTTP hook hoặc `mcp_tool` hook thất bại (không khởi động được, hết thời gian, thoát với mã không mong đợi): `"continue"` (mặc định; với `mcp_tool` hook khi mất kết nối, xem [MCP Tool Hooks](#mcp-tool-hooks--hooks-công-cụ-mcp)) hoặc `"block"` (v2.1.295+; với `mcp_tool` hook là v2.1.328+) | `"block"` |
 
 > **Lưu ý**: Một số sự kiện hạ thấp timeout mặc định. `UserPromptSubmit` hạ mặc định của `command`, `http` và `mcp_tool` xuống 30 giây, còn `MessageDisplay` hạ xuống 10 giây. Các hook `SessionEnd` dùng chung ngân sách 1,5 giây; nếu cài đặt của bạn khai báo `timeout` dài hơn cho một hook, Claude Code nâng ngân sách đó cho khớp, tối đa 60 giây. Trong các phiên `claude -p` và Agent SDK, Claude Code gửi một heartbeat tiến độ mỗi 30 giây khi hook chạy lâu (v2.1.323), để một host như Claude Desktop không kết thúc lượt vì cho rằng đã bị treo, một khi host đó đã bao gồm phiên bản này.
 
@@ -227,7 +227,7 @@ Loại `mcp_tool` gọi trực tiếp một công cụ MCP đã được cấu h
 - `"tool"` -- tên công cụ cần gọi trên server đó
 - `"input"` -- tham số tùy chọn truyền cho công cụ; giá trị chuỗi hỗ trợ thay thế `${path}` từ đầu vào JSON của hook, ví dụ `"${tool_input.file_path}"`
 
-Tham số của công cụ lấy từ `input` (có thay thế `${path}`), không lấy trực tiếp từ đầu vào của hook. Xem [thiết lập MCP server](../05-mcp/README.md) để cấu hình MCP servers.
+Tham số của công cụ lấy từ `input` (có thay thế `${path}`), không lấy trực tiếp từ đầu vào của hook. Xem [thiết lập MCP server](../05-mcp/README.md) để cấu hình MCP servers. Khi server của hook không được kết nối, [tài liệu hooks](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) coi đó là một lần hook thất bại, và hành động vẫn tiếp tục trừ khi `onFailure` là `"block"`; changelog v2.1.353 cho biết hook `mcp_tool` giờ chặn hành động mà nó bảo vệ trong một số trường hợp khi kết nối hoặc phiên của server bị mất, và đặt `"onFailure": "continue"` trên hook sẽ cho hành động tiếp tục.
 
 ### Agent Hooks / Hooks Agent
 
@@ -336,7 +336,7 @@ Chạy sau khi Claude tạo tham số công cụ và trước khi xử lý. Sử
   - `"allow"` bỏ qua prompt quyền (trừ các công cụ yêu cầu tương tác người dùng, và các công cụ connector mà tổ chức của bạn đặt thành `ask`). Từ v2.1.345, auto mode bỏ qua `"allow"` từ một hook `PreToolUse` hoặc `PermissionRequest` nằm trong một skill, command hoặc subagent; hook như vậy vẫn có thể từ chối một lệnh gọi, và `"allow"` kèm `updatedInput` vẫn hoạt động với `AskUserQuestion` và `ExitPlanMode`. Để gỡ giới hạn này cho một hook bạn tin cậy, hãy chuyển nó vào một file cài đặt ([Hook approvals in auto mode](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode))
   - `"deny"` ngăn lệnh gọi công cụ
   - `"ask"` nhắc người dùng xác nhận; prompt nêu tên plugin hoặc skill mà hook đến từ đó (v2.1.301). Ở auto mode, lệnh gọi sẽ đi tới prompt thay vì classifier, ngoại trừ việc classifier vẫn có thể từ chối các lệnh gọi bị chính các bước kiểm tra của Claude Code gắn cờ (đường dẫn được bảo vệ, lần thử lại không sandbox), và các lệnh gọi `SubagentHandback` chạy mà không có prompt — hãy trả về `"deny"` để chặn một lệnh như vậy
-  - `"defer"` kết thúc turn để công cụ có thể được tiếp tục sau, và chỉ hoạt động ở chế độ không tương tác với `-p` (phiên tương tác ghi một cảnh báo vào log và bỏ qua nó); kết quả mang `stop_reason: "tool_deferred"`. `permissionDecisionReason`, `updatedInput` và `additionalContext` đều bị bỏ qua với giá trị này
+  - `"defer"` kết thúc turn để công cụ có thể được tiếp tục sau, và chỉ hoạt động ở chế độ không tương tác với `-p` (phiên tương tác ghi một cảnh báo vào log và bỏ qua nó); kết quả mang `stop_reason: "tool_deferred"`. Nếu hook của bạn hoãn (defer) nhiều lời gọi công cụ từ cùng một phản hồi, chỉ lời gọi đầu tiên được giữ ở trạng thái chờ; từ v2.1.349, Claude Code từ chối các lời gọi còn lại và yêu cầu Claude thực hiện lại chúng, và hook của bạn chạy trên mỗi lời gọi lặp lại (trước đó, nó giữ một lời gọi bị hoãn và không chạy các lời gọi khác) ([Defer a tool call for later](https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later)). `permissionDecisionReason`, `updatedInput` và `additionalContext` đều bị bỏ qua với giá trị này
   - Các quy tắc deny và ask vẫn được đánh giá bất kể hook trả về gì. Khi nhiều hook `PreToolUse` bất đồng, thứ tự ưu tiên là `deny` > `defer` > `ask` > `allow`
 - `permissionDecisionReason`: Giải thích cho quyết định. Hiển thị cho người dùng (không phải Claude) với `"ask"`; hiển thị cho Claude với `"deny"`; với `"allow"` và `"defer"`, chỉ được ghi vào debug log
 - `updatedInput`: Đầu vào công cụ thay thế (thay toàn bộ đối tượng đầu vào). Từ v2.1.300, nó được xác thực như đầu vào của chính Claude — các khóa không xác định bị loại bỏ, và đầu vào bị công cụ từ chối sẽ khiến lệnh gọi bị từ chối. Khi nhiều hook `PreToolUse` cùng trả về `updatedInput` cho cùng một lệnh gọi, Claude Code không gộp các bản viết lại và cũng không đảm bảo công cụ sẽ chạy với bản nào, vì vậy chỉ nên để một hook viết lại đầu vào của một công cụ nhất định.
@@ -431,6 +431,8 @@ Chạy khi người dùng gửi prompt, trước khi Claude xử lý nó. Từ v
 Chạy khi Claude hoàn thành phản hồi (Stop) hoặc một subagent hoàn thành (SubagentStop). Hỗ trợ đánh giá dựa trên prompt để kiểm tra hoàn thành tác vụ thông minh.
 
 **Trường đầu vào thêm:** Cả hai hooks `Stop` và `SubagentStop` nhận một trường `last_assistant_message` trong đầu vào JSON của chúng, chứa thông báo cuối cùng từ Claude hoặc subagent trước khi dừng. Điều này hữu ích để đánh giá hoàn thành tác vụ.
+
+Với một subagent báo cáo qua công cụ `SubagentHandback`, [tài liệu hooks](https://code.claude.com/docs/en/hooks#subagentstop-input) cho biết `last_assistant_message` chứa văn bản kết thúc của subagent, không phải báo cáo đã gửi; hook `PreToolUse` hoặc `PostToolUse` khớp với `SubagentHandback` nhận báo cáo đó dưới dạng `tool_input.message`. Changelog v2.1.353 cho biết `last_assistant_message` giờ chứa báo cáo đó, và hook `SubagentStop` giờ có thể chặn một subagent như vậy (tối đa `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` lần).
 
 Cả hai cũng nhận các mảng `background_tasks` và `session_crons`, nhờ đó hook có thể phân biệt một phiên đã xong với một phiên đang chờ công việc nền hoặc một tác vụ theo lịch đánh thức nó. Mỗi mục trong `background_tasks` có nhãn `type` như `shell`, `subagent`, `monitor`, `workflow` hoặc `MCP task`; từ v2.1.329, script của một Monitor được liệt kê là `monitor`, không phải `shell` (changelog).
 
@@ -1492,6 +1494,7 @@ Các công cụ MCP theo mẫu `mcp__<server>__<tool>`:
 - **Kích thước terminal cho status-line (v2.1.153):** Các script lệnh status-line giờ nhận biến môi trường `COLUMNS` và `LINES`, để script có thể điều chỉnh đầu ra theo chiều rộng/chiều cao terminal (ví dụ `[ "$COLUMNS" -lt 80 ] && short_output`).
 - **HTTP hooks và biến môi trường:** HTTP hooks yêu cầu danh sách `allowedEnvVars` rõ ràng để sử dụng nội suy biến môi trường trong giá trị header. Điều này ngăn chặn lộ vô ý các biến môi trường nhạy cảm đến các endpoints từ xa.
 - **Phân cấp settings được quản lý:** Cài đặt `disableAllHooks` bây giờ tôn trọng phân cấp settings được quản lý, nghĩa là settings cấp tổ chức có thể thực thi vô hiệu hóa hook mà người dùng cá nhân không thể ghi đè.
+- **`disableAllHooks` cấp người dùng:** [tài liệu hooks](https://code.claude.com/docs/en/hooks#disable-or-remove-hooks) cho biết `"disableAllHooks": false` trong `.claude/settings.json` của một dự án sẽ ghi đè `true` trong settings người dùng của bạn, và `--settings '{"disableAllHooks": true}'` tắt hooks cho một lần chạy bất kể dự án đặt gì; changelog v2.1.353 cho biết `disableAllHooks` trong settings người dùng giờ thắng `.claude/settings.json` của dự án, nhưng không thắng `settings.local.json` của nó.
 - **Tự động phê duyệt PowerShell (v2.1.119):** Các lệnh của công cụ PowerShell có thể được tự động phê duyệt trong permission mode, giống như Bash. Điều này mang lại sự tương đương cho người dùng Windows chạy Claude Code với các công cụ shell dựa trên PowerShell.
 - **Đóng lỗ hổng tự động phê duyệt env-var trần trong Bash (v2.1.145):** Trước v2.1.145, một lệnh Bash dạng `FOO=bar somecommand` (một phép gán biến trần đi kèm một lệnh không nằm trong allowlist) có thể được tự động phê duyệt khi chỉ riêng `FOO=bar` nằm trong allowlist. v2.1.145 đã đóng lỗ hổng này — các lệnh như vậy giờ sẽ hiện prompt quyền. Các script dựa vào việc cho phép ngầm định này sẽ bắt đầu hiện prompt; hãy cho phép lại chúng một cách rõ ràng qua một permission rule `Bash(...)` bao quát toàn bộ lệnh, không chỉ phép gán biến.
 
@@ -1701,4 +1704,11 @@ Chỉnh sửa `~/.claude/settings.json` hoặc `.claude/settings.json` với c�
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
+- https://code.claude.com/docs/en/hooks#mcp-tool-hook-fields
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/hooks#subagentstop-input
+- https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
+- https://code.claude.com/docs/en/settings-reference#disableallhooks
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

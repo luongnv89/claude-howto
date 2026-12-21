@@ -1022,6 +1022,8 @@ For a plugin installed from your shell, the [plugin install docs](https://code.c
 
 The `/plugin` interface surfaces unused plugins so you can clean them up (v2.1.187+). Enable/disable also works when a plugin's `plugin.json` `name` differs from its marketplace entry name (v2.1.195+).
 
+Claude Code also ships built-in plugins, listed on the `/plugin` **Built-in** tab, whose IDs end in `@builtin`. Since v2.1.349 they include **Claude Platform**, which searches the Claude API docs as you build (Pro, Max and Ultra, in interactive terminal sessions); turn it off in `/plugin`. Since v2.1.353, `claude plugin disable --all` leaves built-in plugins that are on by default alone; if an earlier run turned one off, run `claude plugin enable cc-plugin-<name>@builtin` (changelog).
+
 ### Listing installed plugins (v2.1.163)
 Confirm which plugins are active in the current session:
 ```bash
@@ -1163,6 +1165,7 @@ Administrators can control plugin behavior across an organization using managed 
 | `blockedMarketplaces` | Blocklist of marketplaces; enforced on every plugin lifecycle event since v2.1.117; supports `hostPattern` / `pathPattern` regex fields since v2.1.119 |
 | `allowedChannelPlugins` | Allowlist of [channel](https://code.claude.com/docs/en/channels) plugins that may push messages into sessions (entries name a `marketplace` and a `plugin`) |
 | `disableCommandPluginSources` | Block the `command` plugin source type org-wide (v2.1.229+) |
+| `pluginRedirects` | Move users from a plugin to a vetted copy in a marketplace your organization manages, keeping its enabled state and non-secret options (v2.1.352; changelog-sourced, the settings reference doesn't list it yet) |
 
 > **Friendlier aliases (v2.1.232)**: `additionalMarketplaces` is accepted as an alias for
 > `extraKnownMarketplaces`, and `allowedMarketplaces` for `strictKnownMarketplaces`.
@@ -1329,7 +1332,7 @@ claude --plugin-dir ./path/to/plugin-directory
 
 ### Updating a Plugin
 
-Use the CLI form — it is the one documented under [`plugin update`](https://code.claude.com/docs/en/plugins-reference) and the one Claude Code itself points you to when an update is available:
+Use the CLI form — it is the one documented under [`plugin update`](https://code.claude.com/docs/en/plugins/cli-reference#plugin-update) and the one Claude Code itself points you to when an update is available:
 
 ```bash
 claude plugin update plugin-name
@@ -1396,6 +1399,7 @@ The following Claude Code features work together with plugins:
 - Check file permissions: `chmod +x scripts/`
 - Review component file syntax
 - Check the component inventory: `claude plugin details plugin-name`
+- Plugin enabled only in the project's `.claude/settings.json`: it doesn't load until you install it on your machine, for example with `claude plugin install <name>@<marketplace> --scope project`, then `/reload-plugins` ([plugin loading docs](https://code.claude.com/docs/en/plugins/loading#enabled-in-project-settings-but-not-installed)). Since v2.1.349, an interactive session also stops loading such uninstalled plugins when the project's `extraKnownMarketplaces` are set up, and startup no longer downloads a plugin from your own `enabledPlugins` when only the project declares its marketplace or the project sets custom environment variables; run `claude plugin install` (changelog).
 
 ### MCP Connection Failed
 - Verify environment variables are set correctly
@@ -1431,8 +1435,8 @@ If `claude plugin list` shows `Version: unknown` for a git-sourced plugin, updat
 
 ---
 
-**Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.341
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference
@@ -1483,7 +1487,7 @@ If `claude plugin list` shows `Version: unknown` for a git-sourced plugin, updat
 - https://code.claude.com/docs/en/plugins/loading#skills-directory-plugins-blocked-by-managed-settings
 - https://code.claude.com/docs/en/plugins/org#keep-skills-directory-plugins-loading
 - https://code.claude.com/docs/en/changelog#2-1-304
-- https://code.claude.com/docs/en/plugins/mods/events#change-or-refuse-a-settings-read
+- https://code.claude.com/docs/en/plugins/mods/events#settings-read-hook
 - https://code.claude.com/docs/en/plugins/mods/events#check-whether-a-tool-call-is-read-only
 - https://code.claude.com/docs/en/plugins/mods/gallery#draw-an-image-inside-tmux
 - https://code.claude.com/docs/en/plugins/mods/admin#know-what-happens-by-default
@@ -1497,7 +1501,7 @@ If `claude plugin list` shows `Version: unknown` for a git-sourced plugin, updat
 - https://code.claude.com/docs/en/plugins/cli-reference#advice-on-the-readme
 - https://code.claude.com/docs/en/plugins/create-marketplace#host-your-marketplace
 - https://code.claude.com/docs/en/plugins/mods/create#ask-claude-for-a-mod
-- https://code.claude.com/docs/en/plugins/mods/create#sessions-where-a-mod-claude-writes-cant-load
+- https://code.claude.com/docs/en/plugins/mods/create#sessions-that-cant-load
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-318
 - https://code.claude.com/docs/en/changelog#2-1-319
@@ -1510,4 +1514,11 @@ If `claude plugin list` shows `Version: unknown` for a git-sourced plugin, updat
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
+- https://code.claude.com/docs/en/plugins/loading#enabled-in-project-settings-but-not-installed
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/plugins/cli-reference#plugin-disable
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

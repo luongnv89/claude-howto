@@ -1048,7 +1048,7 @@ claude --plugin-dir ./path/to/plugin-directory
 
 ### プラグインの更新
 
-更新には CLI 形式を使う。これは [`plugin update`](https://code.claude.com/docs/en/plugins-reference) として文書化されている形式であり、更新がある場合に Claude Code 自身が案内する形式でもある：
+更新には CLI 形式を使う。これは [`plugin update`](https://code.claude.com/docs/en/plugins/cli-reference#plugin-update) として文書化されている形式であり、更新がある場合に Claude Code 自身が案内する形式でもある：
 
 ```bash
 claude plugin update plugin-name
@@ -1167,4 +1167,5 @@ claude plugin update plugin-name
 - https://code.claude.com/docs/en/plugins/overview
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
 **対応モデル**: Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

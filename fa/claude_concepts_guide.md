@@ -1407,7 +1407,7 @@ claude -r "Feature"    # ادامه نشست بر اساس نام/شناسه
 }
 ```
 
-هیچ بلوک `settings.json` برای وظایف پس‌زمینه وجود ندارد — این قابلیت با متغیر محیطی `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` کنترل می‌شود و هم‌زمانی با `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (پیش‌فرض `20`).
+هیچ بلوک `settings.json` برای وظایف پس‌زمینه وجود ندارد — این قابلیت با متغیر محیطی `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` کنترل می‌شود و هم‌زمانی با `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (پیش‌فرض `64`، یا `32` با حافظه ۴ گیگابایت یا کمتر، از v2.1.349؛ پیش‌تر `20` بود).
 
 **ببینید**: [09-advanced-features/](09-advanced-features/) برای راهنمای جامع
 
@@ -1476,4 +1476,6 @@ Claude Code از مدل‌های زیر با تلاش استدلال تطبیق�
 - https://code.claude.com/docs/en/skills#work-on-claude-api-projects
 - https://code.claude.com/docs/en/model-config#adjust-effort-level
 - https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/changelog#2-1-349
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

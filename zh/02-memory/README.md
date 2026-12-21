@@ -54,7 +54,7 @@ Claude 会根据当前项目生成一个 `CLAUDE.md`，通常包含类似如下�
 
 1. 受管策略记忆
 2. 项目记忆（`./CLAUDE.md`）
-3. 用户记忆（`~/.claude/CLAUDE.md`）
+3. 用户记忆（`~/.claude/CLAUDE.md`，或你设为 `CLAUDE_CONFIG_DIR` 的文件夹中的 `CLAUDE.md`）。自 v2.1.347 起，设置 `CLAUDE_CONFIG_DIR` 后 `~/.claude/CLAUDE.md` 和 `~/.claude/rules/` 不再加载；要保留它们，在 `$CLAUDE_CONFIG_DIR/CLAUDE.md` 中加入 `@~/.claude/CLAUDE.md`，并把 `$CLAUDE_CONFIG_DIR/rules` 设为指向 `~/.claude/rules` 的符号链接（[memory 文档](https://code.claude.com/docs/en/memory)）
 4. 本地项目记忆
 
 适合你把长期规则、项目规范和个人偏好分层管理。
@@ -90,6 +90,8 @@ Claude 会按更接近当前上下文的规则优先使用更具体的 memory。
 2. 项目设置
 3. 本地设置
 4. 临时会话输入
+
+自 v2.1.353 起，有三个键是例外：用户设置中的 `disableAllHooks`、`disableSkillShellExecution` 和 `"skipWebFetchPreflight": false` 会覆盖项目的 `.claude/settings.json`，但不会覆盖 `.claude/settings.local.json`（来自 changelog；settings 文档尚未说明）。
 
 ## 模块化规则系统
 

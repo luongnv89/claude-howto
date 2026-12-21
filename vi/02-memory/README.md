@@ -315,6 +315,8 @@ Các cài đặt Claude Code (bao gồm `autoMemoryDirectory`, `claudeMdExcludes
 | 4 | `.claude/settings.json` | Cấp dự án (được commit vào git) |
 | 5 (Thấp nhất) | `~/.claude/settings.json` | Tùy thích người dùng |
 
+Từ v2.1.353, có ba khóa là ngoại lệ: `disableAllHooks`, `disableSkillShellExecution` và `"skipWebFetchPreflight": false` trong user settings của bạn sẽ thắng `.claude/settings.json` của dự án, nhưng không thắng `.claude/settings.local.json` (theo changelog; tài liệu settings chưa nói điều này).
+
 **Cấu hình cụ thể theo nền tảng (v2.1.51+):**
 
 Các cài đặt cũng có thể được cấu hình qua:
@@ -389,7 +391,7 @@ Các quy tắc trong `.claude/rules/` hỗ trợ hai tính năng tổ chức:
 | `managed-settings.d/*.md` (bên cạnh chính sách) | Managed Drop-ins | 1.5 | Tổ chức | Hệ thống | Các file chính sách mô-đun (v2.1.83+) |
 | `./CLAUDE.md` hoặc `./.claude/CLAUDE.md` | Project Memory | 2 | Đội | Git | Tiêu chuẩn đội, kiến trúc được chia sẻ |
 | `./.claude/rules/*.md` | Project Rules | 3 | Đội | Git | Các quy tắc mô-đun, cụ thể theo đường dẫn |
-| `~/.claude/CLAUDE.md` | User Memory | 4 | Cá nhân | Filesystem | Tùy thích cá nhân (tất cả dự án) |
+| `~/.claude/CLAUDE.md`, hoặc `CLAUDE.md` trong thư mục bạn đặt làm `CLAUDE_CONFIG_DIR` | User Memory | 4 | Cá nhân | Filesystem | Tùy thích cá nhân (tất cả dự án). Từ v2.1.347, khi đặt `CLAUDE_CONFIG_DIR`, `~/.claude/CLAUDE.md` và `~/.claude/rules/` không còn được tải. Để giữ chúng, thêm `@~/.claude/CLAUDE.md` vào `$CLAUDE_CONFIG_DIR/CLAUDE.md` và biến `$CLAUDE_CONFIG_DIR/rules` thành symlink tới `~/.claude/rules` ([tài liệu memory](https://code.claude.com/docs/en/memory)) |
 | `~/.claude/rules/*.md` | User Rules | 5 | Cá nhân | Filesystem | Quy tắc cá nhân (tất cả dự án) |
 | `./CLAUDE.local.md` | Project Local | 6 | Cá nhân | Git (bị bỏ qua) | Tùy thích cụ thể dự án cá nhân |
 | `~/.claude/projects/<project>/memory/` | Auto Memory | 7 (Thấp nhất) | Cá nhân | Filesystem | Các ghi chú và bài học tự động của Claude |
@@ -1173,4 +1175,8 @@ Claude sẽ nhắc bạn chọn file bộ nhớ nào để cập nhật.
 - https://code.claude.com/docs/en/claude-directory
 - https://code.claude.com/docs/en/memory#how-claude-md-files-load
 - https://code.claude.com/docs/en/troubleshoot-install#fix-an-npm-12-install
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

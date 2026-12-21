@@ -37,7 +37,7 @@ Lệnh tích hợp sẵn là các lối tắt cho các hành động phổ biế
 | `/context` | Trực quan hóa việc sử dụng bối cảnh dưới dạng lưới màu |
 | `/copy [N]` | Sao chép phản hồi trợ lý vào clipboard; `w` ghi vào file |
 | `/cost` | Hiển thị thống kê sử dụng token |
-| `/desktop` | Tiếp tục trong ứng dụng Desktop (bí danh: `/app`) |
+| `/desktop` | Tiếp tục trong ứng dụng Desktop (bí danh: `/app`). [Tài liệu Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) cho biết lệnh này cần gói đăng ký Claude và không dùng được khi xác thực bằng API key; changelog v2.1.347 cho biết `/desktop` và `claude --desktop` giờ hoạt động với người đăng nhập bằng API key hoặc tài khoản Console, và `/desktop` hỏi trước khi sao chép phiên của bạn sang Claude Desktop |
 | `/diff` | Trình xem diff tương tác cho các thay đổi chưa commit |
 | `/doctor` | Chẩn đoán tình trạng cài đặt |
 | `/effort [low\|medium\|high\|max\|auto]` | Đặt mức nỗ lực. `max` yêu cầu Opus 4.6 |
@@ -69,7 +69,7 @@ Lệnh tích hợp sẵn là các lối tắt cho các hành động phổ biế
 | `/privacy-settings` | Cài đặt quyền riêng tư (chỉ Pro/Max/Ultra) |
 | `/changelog` | Duyệt và tìm kiếm ghi chú phát hành (release notes) của từng phiên bản (v2.1.345+). Bí danh: `/release-notes`, tên cũ của lệnh này |
 | `/reload-plugins` | Tải lại các plugins hoạt động. Từ v2.1.221, hầu hết các lần cài đặt đều kích hoạt ngay, nên chỉ cần lệnh này khi bản tóm tắt cài đặt hiển thị `Run /reload-plugins to activate.` Với plugin được cài từ shell, [tài liệu cài đặt plugin](https://code.claude.com/docs/en/plugins/install#install-from-your-shell) ghi rằng hãy khởi động một phiên mới hoặc chạy `/reload-plugins` trong một phiên đang mở; changelog v2.1.339 ghi rằng các phiên đang mở giờ tự tải các plugin mới được cài. |
-| `/remote-control` | Điều khiển từ xa từ claude.ai (bí danh: `/rc`) |
+| `/remote-control` | Điều khiển từ xa từ claude.ai (bí danh: `/rc`). [Tài liệu Remote Control](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session) cho biết tên bạn truyền vào, như `/remote-control My Project`, sẽ đặt tiêu đề phiên; changelog v2.1.347 cho biết `/remote-control <message>` bật Remote Control và gửi tin nhắn đó tới Claude, `/rename` đặt tên phiên, và `/remote-control off` tắt nó |
 | `/remote-env` | Cấu hình môi trường từ xa mặc định |
 | `/rename [name]` | Đổi tên phiên |
 | `/resume [session]` | Tiếp tục cuộc hội thoại (bí danh: `/continue`) |
@@ -99,7 +99,7 @@ Những skills này được gửi kèm với Claude Code và được gọi nh�
 | `/claude-api` | Tải tài liệu tham khảo Claude API cho ngôn ngữ dự án |
 | `/debug [description]` | Bật ghi log debug |
 | `/loop [interval] [prompt]` | Chạy prompt lặp lại trên khoảng thời gian |
-| `/eval-builder [question]` | Kiểm thử `/code-review` trên các lỗi trong quá khứ của repository của bạn và tinh chỉnh `REVIEW.md` dựa trên kết quả, hoặc kiểm thử một bộ phân loại tùy chỉnh (custom classifier) của Claude Approvals. Yêu cầu đăng nhập bằng gói đăng ký Claude, Claude Code v2.1.346 trở lên, và việc lấy feature flag ([tài liệu eval-builder](https://code.claude.com/docs/en/eval-builder)) |
+| `/eval-builder [question]` | Kiểm thử `/code-review` trên các lỗi trong quá khứ của repository của bạn và tinh chỉnh `REVIEW.md` dựa trên kết quả, hoặc kiểm thử một bộ phân loại tùy chỉnh (custom classifier) của Claude Approvals. Đang ở giai đoạn public beta. Yêu cầu đăng nhập bằng gói đăng ký Claude, Claude Code v2.1.346 trở lên, và việc lấy feature flag, theo [tài liệu eval-builder](https://code.claude.com/docs/en/eval-builder); changelog v2.1.347 ghi `/eval-builder` là được thêm vào trong bản phát hành đó (beta trên các gói Claude trả phí) |
 | `/simplify [focus]` | Review các file đã thay đổi để kiểm tra chất lượng code |
 
 ### Lệnh Đã Lỗi Thời
@@ -108,6 +108,8 @@ Những skills này được gửi kèm với Claude Code và được gọi nh�
 |---------|--------|
 | `/pr-comments` | Đã xóa trong v2.1.91 — hỏi Claude trực tiếp để xem bình luận PR |
 | `/vim` | Đã xóa trong v2.1.92 — sử dụng /config → Editor mode |
+| `/design consent`, `/design revoke`, `/design-login` | Đã xóa trong v2.1.349 — Claude Design độc lập đã đóng cửa, và `/design-sync` không còn cần đến chúng |
+| `/advisor` | Đã ngừng hỗ trợ (deprecated). Lệnh tắt vào ngày 5 tháng 1 năm 2027 (UTC) với gói đăng ký Claude và tài khoản Console. Lệnh tắt vào ngày 20 tháng 1 năm 2027 (UTC) với các tổ chức Enterprise thanh toán qua AWS Marketplace, và với Claude Platform on AWS và Claude Models on Google Cloud (Anthropic managed) trên v2.1.353+. [Tài liệu advisor](https://code.claude.com/docs/en/advisor) khuyên bạn chọn một mô hình mạnh bằng `/model` thay thế. Để tiếp tục dùng advisor sau khi nó tắt, đặt `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` (v2.1.353+) rồi khởi động lại Claude Code |
 
 ### Thay Đổi Gần Đây
 
@@ -238,6 +240,8 @@ Review PR #$0 with priority $1
 ```
 
 Cách sử dụng: `/review-pr 456 high` → `$0`="456", `$1`="high"
+
+Từ v2.1.347, `$N` chỉ là một chữ số, nên hãy dùng `$ARGUMENTS[10]` cho đối số thứ mười một trở đi. Một `$N` viết ngay sau một hoặc hai chữ cái in hoa, như `ID$1`, được giữ nguyên, nên hãy dùng `$ARGUMENTS[1]` ở đó (changelog). Xem [Thay Thế Chuỗi](../03-skills/README.md#thay-thế-chuỗi).
 
 ### Bối Cảnh Động Với Lệnh Shell
 
@@ -589,6 +593,13 @@ Nếu cả hai tồn tại với cùng tên, **skill sẽ được ưu tiên**. 
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/eval-builder
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/commands#all-commands
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Phần của series hướng dẫn [Claude How To](../)*

@@ -37,7 +37,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | `/context` | 用彩色网格可视化上下文占用 |
 | `/copy [N]` | 将 assistant 回复复制到剪贴板；`w` 会写入文件 |
 | `/cost` | 查看 token 使用统计 |
-| `/desktop` | 继续在桌面应用中处理（别名：`/app`） |
+| `/desktop` | 继续在桌面应用中处理（别名：`/app`）。[Desktop 文档](https://code.claude.com/docs/en/desktop#coming-from-the-cli)说它需要 Claude 订阅，使用 API key 认证时不可用；changelog v2.1.347 说 `/desktop` 和 `claude --desktop` 现在也支持用 API key 或 Console 账号登录的用户，且 `/desktop` 在把会话复制到 Claude Desktop 前会先询问 |
 | `/diff` | 查看未提交更改的交互式 diff |
 | `/doctor` | 检查安装健康状态 |
 | `/effort [low\|medium\|high\|max\|auto]` | 设置推理强度；`max` 需要 Opus 4.6 |
@@ -69,7 +69,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | `/privacy-settings` | 隐私设置（仅 Pro/Max/Ultra） |
 | `/changelog` | 浏览并搜索每个版本的更新说明（v2.1.345+）。别名：`/release-notes`，即该命令的旧名称 |
 | `/reload-plugins` | 重新加载当前插件。自 v2.1.221 起，大多数安装会立即生效，只有当安装摘要提示 `Run /reload-plugins to activate.` 时才需要执行。对于从 shell 安装的插件，[插件安装文档](https://code.claude.com/docs/en/plugins/install#install-from-your-shell)建议启动新会话，或在已打开的会话中运行 `/reload-plugins`；changelog v2.1.339 则称已打开的会话现在会自行加载新安装的插件 |
-| `/remote-control` | 从 claude.ai 进行远程控制（别名：`/rc`） |
+| `/remote-control` | 从 claude.ai 进行远程控制（别名：`/rc`）。[Remote Control 文档](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session)说传入的名称（如 `/remote-control My Project`）会设为会话标题；changelog v2.1.347 说 `/remote-control <message>` 会开启 Remote Control 并把该消息发给 Claude，会话命名改用 `/rename`，`/remote-control off` 则关闭它 |
 | `/remote-env` | 配置默认远程环境 |
 | `/rename [name]` | 重命名会话 |
 | `/resume [session]` | 恢复对话（别名：`/continue`） |
@@ -97,7 +97,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | `/claude-api` | 加载 Claude API 参考，便于为项目所用语言编写代码 |
 | `/debug [description]` | 启用调试日志 |
 | `/loop [interval] [prompt]` | 按固定间隔重复运行提示词 |
-| `/eval-builder [question]` | 用你仓库过去的 bug 测试 `/code-review`，并根据结果调整 `REVIEW.md`；也可以测试 Claude Approvals 的自定义分类器。需要使用 Claude 订阅登录、Claude Code v2.1.346 或更高版本，并开启功能标志（feature flag）获取（[eval-builder 文档](https://code.claude.com/docs/en/eval-builder)） |
+| `/eval-builder [question]` | 用你仓库过去的 bug 测试 `/code-review`，并根据结果调整 `REVIEW.md`；也可以测试 Claude Approvals 的自定义分类器。处于公开测试（public beta）阶段。按 [eval-builder 文档](https://code.claude.com/docs/en/eval-builder)，需要使用 Claude 订阅登录、Claude Code v2.1.346 或更高版本，并开启功能标志（feature flag）获取；changelog v2.1.347 把 `/eval-builder` 列为该版本新增（在付费 Claude 套餐中为 beta） |
 | `/simplify [focus]` | 审查改动文件的代码质量 |
 
 ### 已弃用命令
@@ -105,6 +105,8 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | 命令 | 状态 |
 |---------|--------|
 | `/vim` | 自 v2.1.92 起移除；改用 `/config → Editor mode` |
+| `/design consent`、`/design revoke`、`/design-login` | 自 v2.1.349 起移除；独立版 Claude Design 已关闭，`/design-sync` 也不再需要它们 |
+| `/advisor` | 已弃用。对 Claude 订阅和 Console 账号，它将于 2027 年 1 月 5 日（UTC）关闭；对通过 AWS Marketplace 计费的 Enterprise 组织，以及 v2.1.353+ 上的 Claude Platform on AWS 和 Claude Models on Google Cloud（Anthropic managed），它将于 2027 年 1 月 20 日（UTC）关闭。[advisor 文档](https://code.claude.com/docs/en/advisor)建议改用 `/model` 选择一个强模型。若要在关闭后继续使用 advisor，设置 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`（v2.1.353+）并重启 Claude Code |
 
 ### 最近变化
 
@@ -228,6 +230,8 @@ description: 按优先级审查 PR
 ```
 
 调用 `/review-pr 456 high` 时，`$0="456"`，`$1="high"`。
+
+自 v2.1.347 起，`$N` 只取一位数字，第十一个及之后的参数请用 `$ARGUMENTS[10]` 等。紧跟在一两个大写字母后的 `$N`（如 `ID$1`）会保持原样，这种情况请用 `$ARGUMENTS[1]`（changelog）。参见[字符串替换](../03-skills/README.md#字符串替换)。
 
 ### 用 Shell 命令注入动态上下文
 
@@ -580,6 +584,13 @@ allowed-tools: Bash(npm *), Bash(git *)
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/eval-builder
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/commands#all-commands
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
 **兼容模型**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 ---

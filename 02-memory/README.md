@@ -218,7 +218,7 @@ Claude Code has two complementary memory systems, both loaded at the start of ev
 | Scope | Location | Purpose |
 |-------|----------|---------|
 | Managed policy | macOS: `/Library/Application Support/ClaudeCode/CLAUDE.md`<br>Linux/WSL: `/etc/claude-code/CLAUDE.md`<br>Windows: `C:\Program Files\ClaudeCode\CLAUDE.md` | Organization-wide instructions managed by IT/DevOps. Managed CLAUDE.md loads first and can't be skipped with `claudeMdExcludes`, but a session started with CLAUDE.md loading turned off doesn't load it either — enforce hard rules with managed `permissions.deny`. |
-| User instructions | `~/.claude/CLAUDE.md` | Personal preferences for all projects |
+| User instructions | `~/.claude/CLAUDE.md`, or `CLAUDE.md` in the folder you set as `CLAUDE_CONFIG_DIR` | Personal preferences for all projects. Since v2.1.347, setting `CLAUDE_CONFIG_DIR` stops `~/.claude/CLAUDE.md` and `~/.claude/rules/` from loading. To keep them, add `@~/.claude/CLAUDE.md` to `$CLAUDE_CONFIG_DIR/CLAUDE.md` and make `$CLAUDE_CONFIG_DIR/rules` a symlink to `~/.claude/rules` ([memory docs](https://code.claude.com/docs/en/memory)) |
 | Project instructions | `./CLAUDE.md` or `./.claude/CLAUDE.md` | Team-shared instructions, version controlled. Since v2.1.277, `./AGENTS.md` loads at this same tier instead, when no `CLAUDE.md` or `CLAUDE.local.md` exists at or above the working directory — controlled by **Project instructions** in `/config` |
 | Local instructions | `./CLAUDE.local.md` | Personal project-specific preferences; add to `.gitignore` |
 
@@ -339,6 +339,8 @@ Claude Code settings (including `autoMemoryDirectory`, `claudeMdExcludes`, and o
 Managed settings also support a drop-in directory, `managed-settings.d/`, alongside `managed-settings.json`: the base file merges first, then `*.json` files in the drop-in directory merge on top in alphabetical order (scalars override, arrays concatenate and de-duplicate, objects deep-merge). This lets separate teams deploy independent policy fragments without editing a shared file. Note this is a **settings.json** mechanism, not a CLAUDE.md one — it doesn't apply to the CLAUDE.md file locations described above.
 
 Permission rules (`allow`/`ask`/`deny`) behave differently from other settings: they merge across scopes instead of the higher level replacing the lower one.
+
+Since v2.1.353, three keys are exceptions: `disableAllHooks`, `disableSkillShellExecution` and `"skipWebFetchPreflight": false` in your user settings win over a project's `.claude/settings.json`, though not over `.claude/settings.local.json` (changelog-sourced; the settings docs don't say this yet).
 
 **Platform-specific configuration (v2.1.51+):**
 
@@ -503,6 +505,7 @@ Auto memory is a persistent directory where Claude automatically saves typed not
 - **Loading behavior**: The first 200 lines of `MEMORY.md` (or first 25KB, whichever comes first) are loaded into context at session start. Topic files are loaded on demand, not at startup.
 - **Read/write**: Claude reads and writes memory files during sessions as it learns your preferences, feedback, and project context
 - **Frontmatter**: Files that begin with YAML frontmatter get a `modified` field — an ISO 8601 timestamp Claude Code records each time it writes the file (v2.1.214)
+- **Not strict instructions**: since v2.1.348, `MEMORY.md` is no longer presented to Claude as instructions it must follow exactly, so put rules that must hold in `CLAUDE.md` (changelog)
 
 ### Auto Memory Architecture
 
@@ -1250,8 +1253,8 @@ Auto Memory is a separate mechanism (`~/.claude/projects/<project>/memory/`), no
 
 ---
 
-**Last Updated**: November 1, 2026
-**Claude Code Version**: 2.1.316
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/memory
 - https://code.claude.com/docs/en/memory#agents-md
@@ -1271,4 +1274,9 @@ Auto Memory is a separate mechanism (`~/.claude/projects/<project>/memory/`), no
 - https://code.claude.com/docs/en/memory#how-claude-md-files-load
 - https://code.claude.com/docs/en/troubleshoot-install#fix-an-npm-12-install
 - https://code.claude.com/docs/en/best-practices
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
+- https://code.claude.com/docs/en/changelog#2-1-348
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

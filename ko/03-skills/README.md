@@ -262,7 +262,7 @@ Deploy the application:
 | Variable | Description |
 |----------|-------------|
 | `$ARGUMENTS` | 스킬 호출 시 전달된 모든 인수 |
-| `$ARGUMENTS[N]` 또는 `$N` | 인덱스(0부터 시작)로 특정 인수에 접근 |
+| `$ARGUMENTS[N]` 또는 `$N` | 인덱스(0부터 시작)로 특정 인수에 접근. v2.1.347부터 `$N`은 한 자리 숫자(`$0`–`$9`)이므로 `$20` 같은 가격이 더 이상 인수로 덮어쓰이지 않습니다. 그 이후 인수에는 `$ARGUMENTS[10]` 이상을 사용하십시오. `ID$1`처럼 대문자 한두 개 바로 뒤에 쓴 `$N`은 쓴 그대로 남으므로, 그런 곳에는 `$ARGUMENTS[1]`을 사용하십시오 (변경 로그 기준, 스킬 문서에는 아직 나와 있지 않음) |
 | `${CLAUDE_SESSION_ID}` | 현재 세션 ID |
 | `${CLAUDE_SKILL_DIR}` | 스킬의 SKILL.md 파일이 포함된 디렉터리 |
 | `${CLAUDE_PROJECT_DIR}` | 프로젝트 루트의 절대 경로. 스킬 본문과 `allowed-tools`에서 사용할 수 있습니다 (v2.1.196) |
@@ -857,7 +857,7 @@ Claude Code는 설치 없이 항상 사용할 수 있는 내장 스킬 세트와
 | `/loop [interval] [prompt]` | 지정된 간격으로 프롬프트를 반복 실행합니다 (예: `/loop 5m check the deploy`). |
 | `/run` | 이 프로젝트의 앱을 실행하여 변경 사항이 실행되는지 확인합니다. 프로젝트 스킬을 찾고, 그렇지 않으면 프로젝트 유형별 내장 패턴으로 폴백합니다. |
 | `/run-skill-generator` | 프로젝트별 스킬을 생성하여 `/run`/`/verify`가 특정 프로젝트를 처리하는 방법을 학습시킵니다. |
-| `/code-review [effort]` | 선택한 노력 수준에서 현재 diff의 정확성 버그를 검토합니다 (예: `/code-review high`). 대상을 지정하지 않으면 [로컬 코드 리뷰 문서](https://code.claude.com/docs/en/code-review-local#choose-what-to-review)에 따르면 업스트림 브랜치보다 앞선 브랜치의 커밋과 커밋하지 않은 변경 사항을 검토하며, 변경 로그 v2.1.329는 대부분의 모델에서 기본 브랜치를 기준으로 브랜치 전체를 검토한다고 기재합니다. `--comment`를 전달하여 발견 사항을 인라인 PR 댓글로 게시합니다. `/simplify`(품질/재사용 정리)와는 별개의 스킬이며, `/simplify`는 v2.1.154에서 다시 분리되었습니다. v2.1.246부터는 모든 환경에서 Claude가 스스로 시작할 수도 있습니다. v2.1.218부터 백그라운드 서브에이전트로 실행되므로 리뷰 작업이 대화를 채우지 않으며, 쌓인 슬래시 명령어도 계속 리뷰 대상으로 유지됩니다. |
+| `/code-review [effort]` | 선택한 노력 수준에서 현재 diff의 정확성 버그를 검토합니다 (예: `/code-review high`). 대상을 지정하지 않으면 `origin` 원격의 기본 브랜치보다 앞선 브랜치의 커밋과, 추적 중인 파일의 커밋하지 않은 변경 사항을 검토합니다. Graphite나 git-town으로 쌓은 브랜치는 부모 브랜치와 비교하며 (v2.1.347+), Claude Opus 5의 `medium` 또는 `high` 노력 수준에서는 브랜치의 업스트림과 비교합니다 ([로컬 코드 리뷰 문서](https://code.claude.com/docs/en/code-review-local#choose-what-to-review)). `--comment`를 전달하여 발견 사항을 인라인 PR 댓글로 게시합니다. `/simplify`(품질/재사용 정리)와는 별개의 스킬이며, `/simplify`는 v2.1.154에서 다시 분리되었습니다. v2.1.246부터는 모든 환경에서 Claude가 스스로 시작할 수도 있습니다. v2.1.218부터 백그라운드 서브에이전트로 실행되므로 리뷰 작업이 대화를 채우지 않으며, 쌓인 슬래시 명령어도 계속 리뷰 대상으로 유지됩니다. |
 | `/simplify` | 정리 전용 리뷰(재사용, 단순화, 효율성, 추상화 수준)를 수행하고 수정 사항을 적용합니다. v2.1.154에서 `/code-review`로부터 다시 분리됨 |
 | `/verify` | 앱을 빌드, 실행 및 관찰하여 수정 사항이 (테스트 통과뿐만 아니라) 작동하는지 확인합니다(v2.1.215부터 명시적 호출 전용 — Claude가 스스로 트리거하지 않음). |
 
@@ -943,4 +943,7 @@ chmod +x ~/.claude/skills/my-skill/scripts/*.py
 - https://code.claude.com/docs/en/skills#work-on-claude-api-projects
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/skills#pass-arguments-to-skills
+- https://code.claude.com/docs/en/code-review-local#choose-what-to-review
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

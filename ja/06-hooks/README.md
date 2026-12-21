@@ -167,7 +167,7 @@ LLM はプロンプトを評価し、構造化された判定を返す（詳細�
 - `"tool"` -- そのサーバー上で呼び出すツール名
 - `"input"` -- ツールに渡す任意の引数。文字列値ではフックの JSON 入力から `${path}` 置換が使える（例：`"${tool_input.file_path}"`）
 
-ツールの引数は `input`（`${path}` 置換付き）から作られ、フック入力がそのまま渡されるわけではない。MCP サーバーの設定方法は [MCP サーバーセットアップ](../05-mcp/README.md) を参照。
+ツールの引数は `input`（`${path}` 置換付き）から作られ、フック入力がそのまま渡されるわけではない。MCP サーバーの設定方法は [MCP サーバーセットアップ](../05-mcp/README.md) を参照。フックのサーバーが接続されていない場合、[フックのドキュメント](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)はそれをフックの失敗とみなし、`onFailure` が `"block"` でない限りアクションは続行される。changelog v2.1.353 によると、`mcp_tool` フックはサーバーの接続またはセッションが失われた場合に、保護対象のアクションを一部のケースでブロックするようになり、フックに `"onFailure": "continue"` を設定するとアクションを続行させられる。
 
 ### Agent フック
 
@@ -269,7 +269,7 @@ Claude がツールパラメータを生成した後、処理開始前に動作�
   - `"allow"` は権限プロンプトをスキップする（ユーザー操作が必須のツール、および組織が `ask` に設定したコネクタツールを除く）。v2.1.345 以降、オートモードは、スキル、コマンド、サブエージェント内の `PreToolUse` フックまたは `PermissionRequest` フックからの `"allow"` を無視する。そうしたフックでも呼び出しを拒否することはでき、`updatedInput` を伴う `"allow"` は `AskUserQuestion` と `ExitPlanMode` では引き続き機能する。信頼できるフックについてこの制限を解除するには、そのフックを設定ファイルに移す（[Hook approvals in auto mode](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode)）
   - `"deny"` はツール呼び出しを阻止する
   - `"ask"` はユーザーに確認を求める
-  - `"defer"` はターンを終了して後でツールを再開できるようにする。`-p` を使った非対話モードでのみ機能する（対話セッションでは警告をログに記録して無視する）。結果には `stop_reason: "tool_deferred"` が含まれる。この値では `permissionDecisionReason`、`updatedInput`、`additionalContext` はいずれも無視される
+  - `"defer"` はターンを終了して後でツールを再開できるようにする。`-p` を使った非対話モードでのみ機能する（対話セッションでは警告をログに記録して無視する）。結果には `stop_reason: "tool_deferred"` が含まれる。フックが 1 つの応答内の複数のツール呼び出しを defer した場合、保留のまま残るのは最初の 1 つだけである。v2.1.349 以降、Claude Code は残りを拒否して Claude に呼び出し直すよう伝え、フックは呼び出し直された各呼び出しで実行される（それ以前は、defer された呼び出しを 1 つだけ保持し、残りは実行しなかった）（[Defer a tool call for later](https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later)）。この値では `permissionDecisionReason`、`updatedInput`、`additionalContext` はいずれも無視される
   - フックが何を返しても deny／ask のルールは引き続き評価される。複数の `PreToolUse` フックの判定が食い違う場合、優先順位は `deny` > `defer` > `ask` > `allow` となる
 - `permissionDecisionReason`: 判定の理由。`"ask"` では（Claude ではなく）ユーザーに表示され、`"deny"` では Claude に表示される。`"allow"` と `"defer"` ではデバッグログにのみ記録される
 - `updatedInput`: 置き換え用のツール入力（入力オブジェクト全体を置き換える）。v2.1.300 以降は Claude 自身の入力と同様に検証され、未知のキーは破棄され、ツールが拒否する入力では呼び出しが拒否される。
@@ -339,6 +339,8 @@ Claude がツールパラメータを生成した後、処理開始前に動作�
 Claude が応答を終えたとき（Stop）、サブエージェントが完了したとき（SubagentStop）に動作する。知的なタスク完了チェックのために、prompt ベースの評価をサポートする。
 
 **追加入力フィールド：** `Stop` と `SubagentStop` の両フックは、JSON 入力に `last_assistant_message` フィールドを受け取る。これは停止前の Claude もしくはサブエージェントからの最終メッセージを含み、タスク完了の評価に有用である。
+
+`SubagentHandback` ツールで報告するサブエージェントの場合、[フックのドキュメント](https://code.claude.com/docs/en/hooks#subagentstop-input)では `last_assistant_message` は届けられたレポートではなくサブエージェントの締めくくりのテキストを保持し、レポートは `SubagentHandback` にマッチさせた `PreToolUse` または `PostToolUse` フックが `tool_input.message` として受け取るとしている。changelog v2.1.353 によると、`last_assistant_message` は現在そのレポートを保持し、`SubagentStop` フックはそのようなサブエージェントをブロックできるようになった（最大 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 回）。
 
 両フックは `background_tasks` と `session_crons` の配列も受け取るため、フックは終了したセッションと、バックグラウンド作業やスケジュールされたタスクによって再び起こされるのを待っているセッションとを区別できる。`background_tasks` の各エントリには `shell`、`subagent`、`monitor`、`workflow`、`MCP task` などの `type` ラベルがある。v2.1.329 以降、Monitor のスクリプトは `shell` ではなく `monitor` として示される（changelog）。
 
@@ -1228,6 +1230,7 @@ MCP ツールは `mcp__<server>__<tool>` パターンに従う。
 - **ワークスペースの信頼が必要：** `statusLine` および `fileSuggestion` のフック出力コマンドは、有効化前にワークスペースの信頼を受け入れる必要がある。
 - **HTTP フックと環境変数：** HTTP フックはヘッダー値で環境変数の補間を使うために明示的な `allowedEnvVars` リストを必要とする。これにより、機密の環境変数がリモートエンドポイントへ意図せず漏洩することを防ぐ。
 - **管理対象設定の階層：** `disableAllHooks` 設定は管理対象設定の階層を尊重するようになった。つまり、組織レベルの設定でフック無効化を強制でき、個別ユーザーが上書きできない。
+- **ユーザーレベルの `disableAllHooks`：** [フックのドキュメント](https://code.claude.com/docs/en/hooks#disable-or-remove-hooks)によると、プロジェクトの `.claude/settings.json` にある `"disableAllHooks": false` はユーザー設定の `true` を上書きし、`--settings '{"disableAllHooks": true}'` はプロジェクトの設定にかかわらずその 1 回の実行でフックをオフにする。changelog v2.1.353 によると、ユーザー設定の `disableAllHooks` はプロジェクトの `.claude/settings.json` より優先されるようになったが、`settings.local.json` よりは優先されない。
 - **PowerShell 自動承認（v2.1.119）：** PowerShell ツールコマンドは権限モードで Bash と同様に自動承認可能になった。Windows ユーザーが PowerShell バックエンドのシェルツールで Claude Code を実行する際の同等性が確保された。
 
 ### ベストプラクティス
@@ -1419,4 +1422,11 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
+- https://code.claude.com/docs/en/hooks#mcp-tool-hook-fields
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/hooks#subagentstop-input
+- https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
+- https://code.claude.com/docs/en/settings-reference#disableallhooks
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

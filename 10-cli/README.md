@@ -34,6 +34,8 @@ The **recommended install** is the native installer (`curl -fsSL https://claude.
 
 > **Corporate / proxy users**: If your network requires an explicit allowlist, add `downloads.claude.ai` (and `https://downloads.claude.ai/claude-code-releases`) to your proxy egress rules. Environments that previously allowlisted only `storage.googleapis.com` or the npm registry will need to be updated or `claude update` and the initial install will fail. On Bedrock, Mantle, Vertex, and Foundry, Claude Code also loads model settings from a signed file on `downloads.claude.ai` (v2.1.311); set `CLAUDE_CODE_MODEL_CATALOG=off` to turn that off.
 
+> **Proxy and TLS changes (v2.1.347–v2.1.353)**: TLS now refuses trusted root and intermediate certificates that aren't marked as a certificate authority, or that are limited to another use; reissue them and remove old copies (v2.1.347, breaking). Pro, Max and Ultra sessions with custom certificate or TLS settings now send some model requests to paths under `/v1/messages/`, and all paid subscriptions behind a proxy or custom CA will do so from January 5, 2027 or later, so proxy rules should match the `/v1/messages` prefix (v2.1.352). With `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`, `x-api-key` is now set only by `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header; set one if your proxy answers 401 (v2.1.353). These come from the changelog.
+
 The older JavaScript bundle is still produced for Windows and for environments that pin to it; those installs continue to ship Glob and Grep as first-class tools (see the Glob/Grep footnote under [Tools](#tool--permission-management)).
 
 ## CLI Commands
@@ -93,7 +95,7 @@ The older JavaScript bundle is still produced for Windows and for environments t
 | `--channels` | Subscribe to MCP channel plugins. Entries must be tagged `plugin:<name>@<marketplace>`; bare names are rejected | `claude --channels plugin:discord@my-marketplace` |
 | `--chrome` / `--no-chrome` | Enable/disable Chrome browser integration | `claude --chrome` |
 | `--effort` | Set thinking effort level | `claude --effort high` |
-| `--desktop` | Open the session in the Claude desktop app on the current directory; add `--continue` or `--resume <id>` to pick the session (v2.1.285) | `claude --desktop --continue` |
+| `--desktop` | Open the session in the Claude desktop app on the current directory; add `--continue` or `--resume <id>` to pick the session (v2.1.285). The [CLI reference](https://code.claude.com/docs/en/cli-reference#cli-flags) says it needs a Claude subscription, and the [Desktop docs](https://code.claude.com/docs/en/desktop#coming-from-the-cli) say it isn't available with API key authentication; changelog v2.1.347 says `/desktop` and `claude --desktop` now work for people signed in with an API key or a Console account, and `/desktop` asks before it copies your session | `claude --desktop --continue` |
 | `--init` / `--init-only` | `--init` runs initialization (Setup) hooks before the session, print mode only; `--init-only` runs Setup and `SessionStart` hooks, then exits | `claude -p --init "query"` |
 | `--maintenance` | Run maintenance (Setup) hooks before the session (print mode only) | `claude -p --maintenance "query"` |
 | `--disable-slash-commands` | Disable all skills and slash commands | `claude --disable-slash-commands` |
@@ -190,7 +192,7 @@ claude --model opusplan "design and implement the caching layer"
 
 > **The one-time 400K prompt**: if you see a prompt titled **Autocompact now defaults to 400k tokens**, choose which of your native 1M models use `auto` at 400K. **Apply (all models)** moves them to `auto` and drops the sizes you saved for them; **Apply** for the current model only moves that model, and the others keep their saved size or get 1M saved if they were on `auto`; **Keep** keeps your saved sizes and saves 1M for models in your `/model` picker that were on `auto`. Closing the prompt changes no setting; run `/autocompact 1M` or `/autocompact auto` later to change your answer (model configuration docs). If you're signed in with a claude.ai subscription, your **Apply** or **Keep** answer can carry over to your cloud sessions. v2.1.336 stopped the prompt coming back at each launch when `~/.claude.json` is read-only or reset between runs, and needing an answer in every terminal when several start together (changelog).
 
-> **Auto-compact size for cloud sessions (v2.1.345)**: if you're signed in with a claude.ai subscription, `/autocompact` with a size in a terminal, VS Code, Desktop app or claude.ai/code session also saves the size to your account for the current model. Most cloud sessions you start, such as from claude.ai/code, then use it unless something overrides it, such as the repository's `.claude/settings.json` or the cloud environment's `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; project threads, cloud scheduled tasks and self-hosted sessions don't use it. In a terminal or VS Code, this needs v2.1.340 or later with feature-flag fetching on. Run the command outside a project thread, with `CLAUDE_CODE_AUTO_COMPACT_WINDOW` unset; `/autocompact auto` clears the current model's saved size ([Save an auto-compact window for cloud sessions](https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions)).
+> **Auto-compact size for cloud sessions (v2.1.345)**: if you're signed in with a claude.ai subscription, `/autocompact` with a size in a terminal, VS Code, Desktop app or claude.ai/code session also saves the size to your account for the current model. Most cloud sessions you start, such as from claude.ai/code, then use it unless something overrides it, such as the repository's `.claude/settings.json` or the cloud environment's `CLAUDE_CODE_AUTO_COMPACT_WINDOW`; project threads, cloud scheduled tasks and self-hosted sessions don't use it. In a terminal or VS Code, this needs v2.1.340 or later with feature-flag fetching on. Run the command outside a project thread, with `CLAUDE_CODE_AUTO_COMPACT_WINDOW` unset; `/autocompact auto` clears the current model's saved size ([Save an auto-compact window for cloud sessions](https://code.claude.com/docs/en/model-config#save-a-window-for-cloud-sessions)).
 
 > **Org default model (v2.1.196)**: When an org admin sets a default model, `/model` labels it as "Org default" (or "Role default").
 
@@ -258,6 +260,8 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 > **Permission hardening (v2.1.325)**: read-only git commands now ask first in a repository that isn't the project's or one you trusted; to run them there without prompts, name that repository with `--add-dir`, not the `additionalDirectories` setting. Relative deny and ask rules such as `Read(./.env)` keep covering the project after a `cd`, and now also apply in added directories. Some compound Bash commands that could run without asking now ask, a Bash allow rule can no longer run a different program than the one it names, and some deny and ask rules that didn't apply to certain Bash commands now do. With `plansDirectory` set, an approved plan edit that the folder can't take is saved in the default plans folder, and a warning says where and why. These come from the changelog; the permissions docs don't list the git and added-directory changes yet.
 
 > **Permission hardening (v2.1.326–v2.1.330)**: some `cp` and `mv` commands now ask first, and some tool calls in `bypassPermissions` mode ask for approval, or are denied where no one can be asked (v2.1.326). What counts as inside a working directory changed, so some paths now ask, and path checks refuse some symbolic links (v2.1.327). More `rm` commands aimed at the root, home, a top-level folder or the working folder ask for approval, and are refused where nobody can answer (v2.1.330); the permission modes docs call these targets critical paths. These come from the changelog.
+
+> **Permission hardening (v2.1.347–v2.1.348)**: the [permissions docs](https://code.claude.com/docs/en/permissions#process-wrappers) say an allow rule such as `Bash(grep *)` matches `xargs grep pattern` when `xargs` has no flags; changelog v2.1.347 says (breaking) that Bash allow rules such as `Bash(rm *)` and `Bash(sed *)` no longer cover those commands when `xargs` runs them: they now ask, or are refused in `claude -p`. Since v2.1.348, when a rule allows a program but not through `xargs`, `claude -p` and `dontAsk` mode run the program directly instead of giving up. Also since v2.1.347, in Agent SDK apps and Claude Code GitHub Actions, read-only Bash commands with shell syntax, such as `$` or brackets, need the app's permission or a `Bash` allow rule (changelog).
 
 ### Permission Examples
 
@@ -351,7 +355,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|-------------|---------|
 | `--session-id` | Use specific session ID (UUID) | `claude --session-id "550e8400-..."` |
 | `--fork-session` | Create new session when resuming | `claude --resume abc123 --fork-session` |
-| `--allow-account-switch` | If `claude -p` with `--resume` or `--continue` stops with a `This session was started with` message, continue the session on your current claude.ai account (v2.1.341+). That stop, for another account's or API key's session, is rolling out; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` also lets the run continue, and since v2.1.339 turns off the interactive "This session belongs to another account" dialog (changelog) | `claude -p --continue --allow-account-switch "query"` |
+| `--allow-account-switch` | If `claude -p` with `--resume` or `--continue` stops with a `This session was started with` message, continue the session on your current sign-in (v2.1.341+). That stop, for another account's or API key's session, is rolling out; since v2.1.348, `claude -p` also stops before a chat started on a Claude plan continues on a Console API key, and `--fork-session` is the other way to go on; `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` also lets the run continue, and since v2.1.339 turns off the interactive "This session belongs to another account" dialog (changelog) | `claude -p --continue --allow-account-switch "query"` |
 
 ### Session Examples
 
@@ -820,6 +824,8 @@ claude -p --output-format json --json-schema "$SCHEMA" "list improvements" | jq 
 
 With a stored claude.ai sign-in, JSON results also carry `credential_expires_at`, and text output prints a one-line stderr warning starting 10 days before that sign-in ends (v2.1.318).
 
+When background work, such as a background subagent or command, starts another turn, `.result` holds only the last turn's text. Since v2.1.353, an `earlier_results` array lists Claude's answers from earlier turns, oldest first, and appears only when Claude answered in an earlier turn: `claude -p --output-format json "query" | jq -r '.earlier_results[]?, .result'` ([headless docs](https://code.claude.com/docs/en/headless#read-answers-when-background-work-starts-another-turn)).
+
 ---
 
 ## Models
@@ -918,7 +924,7 @@ The "ultrathink" keyword in prompts activates deep reasoning; since v2.1.311, ty
 | `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | Env vars to scrub from subprocesses |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | Override auto-compaction percentage |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | Auto-compact window, from `100000` to `1000000` tokens. Accepts `k`/`M` suffixes such as `200k` since v2.1.304 (earlier versions read `200k` as 200 and clamped to 100K) and warns on out-of-range values |
-| `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Stream idle timeout in milliseconds |
+| `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Stream idle timeout in milliseconds; a value you set is raised to at least `300000` (5 minutes). Since v2.1.347, the wait for a first response on custom base URLs, gateways, Bedrock, Vertex and Foundry ends at 5 minutes (was 5 to 6); raise this variable to wait longer |
 | `API_TIMEOUT_MS` | Time each API request attempt has to receive its response headers (default 600000). `0` removes the limit since v2.1.305; a non-streaming attempt still stops after 300 s locally |
 | `CLAUDE_CODE_WARN_DISK_FREE_GIB` / `CLAUDE_CODE_WARN_MEMORY_FREE_GIB` | Whole GiB thresholds below which Claude is warned about free disk space on the working directory's filesystem / available memory (memory: Linux and WSL); launch environment only (v2.1.304) |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | Character budget for slash command tools |
@@ -930,15 +936,19 @@ The "ultrathink" keyword in prompts activates deep reasoning; since v2.1.311, ty
 | `CLAUDE_CODE_FORK_SUBAGENT` | Set to `0` to turn fork subagents off. Since v2.1.302 they are on by default in the terminal, `claude -p`, the Agent SDK, the desktop app and VS Code; before v2.1.302, set `1` to turn them on in `claude -p` and the Agent SDK. |
 | `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` | Ceiling in milliseconds on idle waiting for background work, such as subagents and workflows, after the final turn of a `-p` run. Default `600000` (10 minutes); `0` waits indefinitely (v2.1.182+). Since v2.1.328, with `CLAUDE_CODE_FORK_SUBAGENT=0`, a background subagent and those it waits for count against one 10-minute wait; raise this for longer chains (changelog) |
 | `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME` | Set to `1` to skip a tool call that a hook deferred when you resume or continue with `-p`; Claude can still repeat the call. Ignored in a settings `env` block (v2.1.328+) |
+| `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` | Set to `1` so `claude -p` restores a damaged `~/.claude.json` from its newest good backup and keeps running instead of exiting; changes made since that backup are lost. Ignored in a settings `env` block (v2.1.348) |
 | `CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT` | Choose the full system prompt or a shorter one with abbreviated tool descriptions. Unset: Haiku 4.5, Sonnet 5, Opus 4.7 and earlier models in those families use the full prompt, and newer models use the shorter one. `1` uses the shorter prompt on any model; `0` uses the full prompt on any model. Either prompt keeps the full tool set, hooks, MCP servers, and CLAUDE.md discovery. Since v2.1.330, unrecognized model names containing "sonnet" or "haiku" use the shorter prompt, like other unrecognized names (changelog) |
 | `CLAUDE_CODE_MAX_OUTPUT_TOKENS` | Maximum output tokens for most requests; a value above a model's cap is lowered to the cap. For a model ID Claude Code can't resolve, the default is 32000 and the cap is 128000. The changelog's retry history: v2.1.326 added an automatic retry when `max_tokens` exceeds a model's limit, v2.1.329 removed it (behind a gateway whose model takes fewer output tokens, set this variable to that limit), and v2.1.330 restored it |
 | `CLAUDE_CODE_FULL_SIGN_IN_LINK` | Set to `1` to print the full claude.ai sign-in link instead of the short one, when the short link shows an error or a script reads values from it. Set it in your shell or user settings (v2.1.330+) |
 | `OTEL_RESOURCE_INCLUDE_HOST` | Set to `1` to add the machine's name and ID to OpenTelemetry resource attributes as `host.name` and `host.id` (off by default). Set it in your shell, user settings, or managed settings; project and local settings ignore it (v2.1.326+) |
 | `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | Set to `1` to stop shell start-up files from running before a session's first Bash command is approved. Since v2.1.327 they may run early, even if the command is then refused, to speed it up. On Windows, it also turns off PowerShell's early start, which v2.1.346 extended to Bedrock, Vertex and Foundry and to sessions with telemetry off (changelog). Requires v2.1.327 or later (env-vars) |
 | `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` | Set to `1` to opt out of the fullscreen alternate-screen renderer; the session stays in normal terminal scrollback. Useful when piping transcripts to logs or pairing with `script(1)` (v2.1.132+). |
+| `CLAUDE_CODE_IMAGE_THUMBNAILS` | Set to `0` to hide image thumbnails in the fullscreen transcript in Ghostty and kitty, or `1` to show them; click a thumbnail to enlarge it. The [env var docs](https://code.claude.com/docs/en/env-vars#variables) say it needs v2.1.346 or later; changelog v2.1.353 announces the thumbnails, except on third-party providers |
+| `CLAUDE_CODE_DIM_BEHIND_DIALOGS` | Set to `0` to keep the transcript at full brightness behind dialogs such as `/model` in fullscreen. The [env var docs](https://code.claude.com/docs/en/env-vars#variables) say it needs v2.1.346 or later; changelog v2.1.353 announces the dimming, except on third-party providers |
+| `CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS` | Set to `1` to show invisible characters as `U+` codes, which copied text includes, or `0` to leave them invisible. The [env var docs](https://code.claude.com/docs/en/env-vars#variables) say it needs v2.1.326 or later; changelog v2.1.353 makes showing them the default, except on third-party providers |
 | `CLAUDE_CODE_SESSION_ID` | Set in every Bash tool subprocess launched by Claude Code; equals the `session_id` in hook input JSON. Use to correlate bash logs with hook telemetry (v2.1.132+). |
 | `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` | Set to `1` to re-enable Anthropic's session-quality survey for organizations capturing OpenTelemetry data. Off by default in OTEL deployments (v2.1.136+). |
-| `OTEL_LOG_TOOL_DETAILS` | Set to `1` to unredact custom and MCP command names in OpenTelemetry events (v2.1.117+). Redaction remains the default. Also adds `classifier_category` to `tool_decision` events (v2.1.301). Since v2.1.346, it also puts the names of the tools offered to the model on OpenTelemetry trace spans (changelog). |
+| `OTEL_LOG_TOOL_DETAILS` | Set to `1` to unredact custom and MCP command names in OpenTelemetry events (v2.1.117+). Redaction remains the default, except that since v2.1.348, when you're signed in to Claude, cost, token and API request data name third-party plugins and their skills; set it to `0` to keep those names out. Also adds `classifier_category` to `tool_decision` events (v2.1.301). Since v2.1.346, it also puts the names of the tools offered to the model on OpenTelemetry trace spans (changelog). |
 | `OTEL_LOG_SYSTEM_PROMPTS` | (v2.1.346) Puts custom and appended system prompts on OpenTelemetry trace spans in terminal and SDK sessions; off by default (changelog-sourced; the env var docs don't list it yet) |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | Configures the truncation limit (default 60 KB) applied to OpenTelemetry content attributes (v2.1.214) |
 | `FORCE_HYPERLINK` | Set to `0` to opt out of clickable PR-badge hyperlinks in the footer, which now render even when terminal support can't be auto-detected (v2.1.217) |
@@ -951,7 +961,9 @@ The "ultrathink" keyword in prompts activates deep reasoning; since v2.1.311, ty
 | `CLAUDE_CODE_ENABLE_AUTO_MODE` | Legacy opt-in for auto mode on Bedrock, Vertex, and Foundry (v2.1.158–v2.1.206). As of v2.1.207, auto mode is available by default on those providers for Sonnet 5, Opus 4.7/4.8, and Fable 5 (Opus 5 added in v2.1.219) — this variable is accepted for compatibility but has no effect |
 | `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` | Cap on WebSearch tool calls per session, to stop runaway search loops. Default 200 (v2.1.212). Since v2.1.290 the budget refills over time in interactive sessions — see `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` |
 | `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` | Rate at which a session's WebSearch budget refills, in calls per hour. Default `100` in an interactive session; `0` (no refill) in a non-interactive (`-p`) session. Plain digits only (v2.1.290) |
-| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Cap on subagents running concurrently. Default 20 (v2.1.217) |
+| `CLAUDE_CODE_WEB_SEARCH_MODEL` | Model that runs WebSearch searches and summarizes the results in local sessions: an alias such as `sonnet`, a full model ID, or `inherit` for the model that asked for the search. A model that `availableModels` blocks is ignored (v2.1.349) |
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | Cap on subagents running concurrently. Since v2.1.349 the default is 64, or 32 on a machine with 4 GB of memory or less (before, it could be as low as 20). Plain digits only (v2.1.217) |
+| `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY` | Maximum number of tool calls from one of Claude's replies that run at the same time; unset means no cap (v2.1.348) |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | Controls how deep nested subagent spawns can go. Since v2.1.219 the default is **3 layers** (was 1); set to `1` to disable nesting entirely |
 | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` | Threshold, in milliseconds, before a long-running MCP tool call auto-backgrounds. Default 120000 (2 minutes) (v2.1.212) |
 | `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` | Set to `1` so Claude waits for an MCP task's result in an interactive session; automatic backgrounding still applies after two minutes (v2.1.304) |
@@ -987,6 +999,7 @@ The "ultrathink" keyword in prompts activates deep reasoning; since v2.1.311, ty
 | `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS` | Set to `1` in the launching environment (ignored in a settings `env` block) to let critical-path `rm`/`rmdir` commands run with no prompt in `bypassPermissions` mode; no effect in plan mode, the VS Code panel, Desktop, or while a `PermissionRequest` hook or a Bash/Edit/Read ask or deny rule applies (v2.1.311) |
 | `CLAUDE_CODE_MODEL_CATALOG` | Set to `off` to stop Claude Code on Bedrock, Mantle, Vertex, and Foundry from loading model settings from a signed file on `downloads.claude.ai` (v2.1.311) |
 | `CLAUDE_CODE_DISABLE_ULTRATHINK` | Set to `1` to turn the `ultrathink` keyword off (v2.1.316) |
+| `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` | Set to `1` in your shell, user settings or managed settings to keep using the deprecated advisor tool after it turns off on January 5, 2027 UTC (January 20, 2027 UTC for Enterprise organizations billed through AWS Marketplace, and for Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed)), then restart Claude Code; ignored in project and local settings (v2.1.353+) |
 | `CLAUDE_CODE_SUBAGENT_EFFORT` | Effort level subagents run at when nothing else names one, instead of inheriting the session's (v2.1.316). Since v2.1.317, a subagent on a different model from the main conversation uses that model's saved effort level or its default, instead of the session's effort level |
 | `CLAUDE_CODE_DISABLE_AGENT_PROGRESS_SUMMARIES` | Set to `1` to turn off subagent progress summaries and the requests that write them. Available since v2.1.318 and announced in the v2.1.323 changelog; the env-vars docs page doesn't list it yet |
 | `CLAUDE_CODE_RESUME_HINT_COMMAND` | A program that starts Claude Code can set it so the exit hint names that program's own resume command (v2.1.323; changelog-sourced, the env-vars docs page doesn't list it yet) |
@@ -1019,7 +1032,7 @@ These keys live in a `settings.json` file (`~/.claude/settings.json` for user sc
 | Key | Description |
 |-----|-------------|
 | `respondToBashCommands` | (v2.1.186) Auto-respond to the output of `!` bash commands. Default `true`. Set `false` for context-only (pre-v2.1.186) behavior. See [Advanced Features → Bash Mode](../09-advanced-features/README.md#bash-mode). |
-| `wheelScrollAccelerationEnabled` | (v2.1.174) Set to `false` to disable mouse-wheel scroll acceleration in the fullscreen renderer. Useful when fast wheel flicks overshoot. |
+| `wheelScrollAccelerationEnabled` | (v2.1.174) Set to `false` to disable mouse-wheel scroll acceleration in the fullscreen renderer. Useful when fast wheel flicks overshoot. The [settings reference](https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled) gives the default as `true`; changelog v2.1.352 says acceleration is now off by default in Terminal.app, Ghostty and Rex, so set it to `true` to turn it back on there. |
 | `footerLinksRegexes` | (v2.1.176) Array of regexes that render matched links as badges in the footer row. Configurable in user or managed settings. |
 | `language` | Sets Claude's preferred response language and voice-dictation language (e.g. `"french"`, `"japanese"`). As of **v2.1.176** it also pins the language used for auto-generated session titles. |
 | `sandbox.filesystem.disabled` | (v2.1.216) Skips filesystem sandboxing while keeping network egress control enforced. For workflows where file sandboxing breaks tooling but network policy must stay enforced. |
@@ -1158,8 +1171,8 @@ claude -p --output-format json "query"
 
 ---
 
-**Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.346
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1274,7 +1287,19 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-341
-- https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions
+- https://code.claude.com/docs/en/model-config#save-a-window-for-cloud-sessions
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/monitoring-usage#cost-counter
+- https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/permissions#process-wrappers
+- https://code.claude.com/docs/en/headless#read-answers-when-background-work-starts-another-turn
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/changelog#2-1-353
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
