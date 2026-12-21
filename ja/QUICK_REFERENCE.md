@@ -97,7 +97,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 
 # 権限モード (--permission-mode フラグを使う)
 # default        - 危険な操作で承認を求める
-# acceptEdits    - ファイル編集を自動承認、それ以外は確認
+# acceptEdits    - ファイル編集を自動承認
 # plan           - 読み取り専用分析、変更なし
 # dontAsk        - 事前承認済みのツールのみ実行、それ以外はすべて拒否
 # auto           - バックグラウンド分類器が自動的に権限を判断

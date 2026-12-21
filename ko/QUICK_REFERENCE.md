@@ -97,7 +97,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 
 # 권한 모드(--permission-mode 플래그 사용)
 # manual             - 모든 작업에 대해 승인 요청(구성 값 "default", v2.1.200부터 "manual"이 별칭)
-# acceptEdits        - 파일 편집은 자동 승인, 그 외는 승인 요청
+# acceptEdits        - 파일 편집 자동 승인
 # plan               - 읽기 전용 분석, 수정 없음
 # auto               - 백그라운드 분류기가 권한을 자동 결정
 # dontAsk            - 사전 승인된 도구만 실행, 나머지는 모두 거부
