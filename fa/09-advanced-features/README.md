@@ -259,7 +259,7 @@ claude --effort high "بازبینی پیچیده معماری"
 /effort high
 ```
 
-> **نکته:** کلیدواژه «ultrathink» در پرامپت‌ها حالت استدلال عمیق را فعال می‌کند. از v2.1.311، اگر در ترمینال تعاملی تایپ شود، آن نوبت را نیز روی Opus 5.5، Sonnet 5.5، Haiku 5.5، Fable 5.2 (v2.1.321+) و Fable 5.1 از طریق Anthropic API با تلاش `xhigh` اجرا می‌کند (وقتی ممکن باشد واژه رنگین‌کمانی می‌شود؛ اگر هنگام کار Claude تایپ شود، بقیهٔ همان نوبت را بالا می‌برد؛ در VS Code از v2.1.316). روی Bedrock یا مدل‌های دیگر، به‌جای آن سطح تلاش را تنظیم کنید. `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) این کلیدواژه را خاموش می‌کند. سطوح تلاش `low`، `medium`، `high` و `max` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6 و Sonnet 4.6 پشتیبانی می‌شوند (Haiku 4.5 هیچ‌کدام را ندارد). `xhigh` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 و Opus 4.7 در دسترس است. تلاش پیش‌فرض روی Fable 5.2، Opus 5.5، Sonnet 5.5 و Haiku 5.5 برابر `medium`، روی Fable 5.1، Fable 5، Opus 5، Sonnet 5، Opus 4.8 (و Opus 4.6 / Sonnet 4.6) برابر `high` و روی Opus 4.7 برابر `xhigh` است. برخلاف Opus 4.8 و Opus 4.7 که تلاش پیش‌فرض خود را در نخستین اجرا ثابت می‌کنند، Opus 5 چنین قفلی ندارد — سطحی که پیش‌تر تنظیم کرده‌اید باقی می‌ماند. لغزنده `/effort` همچنین یک کلید **Ultracode** دارد (Tab، یا `/effort ultracode [on|off]`)، که **نه** یک سطح تلاش مدل است — با آن، Claude گردش‌کارهای پویا را در همان سطح تلاشی که نشست در آن اجرا می‌شود هماهنگ می‌کند. از v2.1.284 دیگر `xhigh` را تحمیل نمی‌کند و با تغییر سطح روشن می‌ماند؛ `--effort ultracode` و `effortLevel: "ultracode"` در Agent SDK همچنان `xhigh` را تنظیم می‌کنند.
+> **نکته:** کلیدواژه «ultrathink» در پرامپت‌ها حالت استدلال عمیق را فعال می‌کند. از v2.1.311، اگر در ترمینال تعاملی تایپ شود، آن نوبت را نیز روی Opus 5.5، Sonnet 5.5، Haiku 5.5، Fable 5.2 (v2.1.321+) و Fable 5.1 از طریق Anthropic API با تلاش `xhigh` اجرا می‌کند (وقتی ممکن باشد واژه رنگین‌کمانی می‌شود؛ اگر هنگام کار Claude تایپ شود، بقیهٔ همان نوبت را بالا می‌برد؛ در VS Code از v2.1.316). روی Bedrock یا مدل‌های دیگر، به‌جای آن سطح تلاش را تنظیم کنید: [مستندات پیکربندی مدل](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning) می‌گویند این واژه روی Amazon Bedrock، Agent Platform در Google Cloud یا یک gateway برنامه‌های Claude نمی‌تواند سطح یک نوبت را بالا ببرد؛ changelog v2.1.347 می‌گوید `ultrathink` اکنون در آن‌جا با مدل‌های جدیدتر نوبت خود را با xhigh اجرا می‌کند. `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) این کلیدواژه را خاموش می‌کند. سطوح تلاش `low`، `medium`، `high` و `max` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6 و Sonnet 4.6 پشتیبانی می‌شوند (Haiku 4.5 هیچ‌کدام را ندارد). `xhigh` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 و Opus 4.7 در دسترس است. تلاش پیش‌فرض روی Fable 5.2، Opus 5.5، Sonnet 5.5 و Haiku 5.5 برابر `medium`، روی Fable 5.1، Fable 5، Opus 5، Sonnet 5، Opus 4.8 (و Opus 4.6 / Sonnet 4.6) برابر `high` و روی Opus 4.7 برابر `xhigh` است. برخلاف Opus 4.8 و Opus 4.7 که تلاش پیش‌فرض خود را در نخستین اجرا ثابت می‌کنند، Opus 5 چنین قفلی ندارد — سطحی که پیش‌تر تنظیم کرده‌اید باقی می‌ماند. لغزنده `/effort` همچنین یک کلید **Ultracode** دارد (Tab، یا `/effort ultracode [on|off]`)، که **نه** یک سطح تلاش مدل است — با آن، Claude گردش‌کارهای پویا را در همان سطح تلاشی که نشست در آن اجرا می‌شود هماهنگ می‌کند. از v2.1.284 دیگر `xhigh` را تحمیل نمی‌کند و با تغییر سطح روشن می‌ماند؛ `--effort ultracode` و `effortLevel: "ultracode"` در Agent SDK همچنان `xhigh` را تنظیم می‌کنند.
 
 ### بازگشت طبقه‌بند ایمنی روی Opus 5
 
@@ -376,7 +376,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high
 
 ## حالت خودکار
 
-حالت خودکار یک حالت مجوز است که از یک طبقه‌بند ایمنی پس‌زمینه برای بررسی هر اقدام پیش از اجرا استفاده می‌کند. این حالت به Claude اجازه می‌دهد به‌صورت خودمختار کار کند و در همان حال عملیات خطرناک را مسدود می‌کند. روی همه پلن‌ها در دسترس است، اما به مدلی واجد شرایط نیاز دارد (Claude Opus 4.6 یا جدیدتر، Sonnet 4.6 یا جدیدتر، Haiku 5.5، یا یک مدل Fable روی Anthropic API، Claude Platform on AWS و Claude Models on Google Cloud (Anthropic managed)؛ Sonnet 5 یا جدیدتر، Opus 4.7 یا جدیدتر، Haiku 5.5، یا یک مدل Fable روی Bedrock، Vertex، Foundry و نشست‌های gateway برنامه‌های Claude که وارد شده‌اند، طبق مستندات؛ changelog v2.1.328 در آن‌جا Opus 4.6 و Sonnet 4.6 را اضافه می‌کند، [پیش‌نیازها](#پیش‌نیازها) را ببینید). پشت یک gateway در `ANTHROPIC_BASE_URL`، حالت خودکار مدلی را که نامش در gateway شامل «haiku» باشد، به‌جز `claude-haiku-5-5`، رد می‌کند، همان‌طور که Haiku 4.5 را رد می‌کند (v2.1.323). در Team و Enterprise به‌صورت پیش‌فرض روشن است — مدیران می‌توانند آن را برای سازمان در تنظیمات مدیریت‌شده خاموش کنند.
+حالت خودکار یک حالت مجوز است که از یک طبقه‌بند ایمنی پس‌زمینه برای بررسی هر اقدام پیش از اجرا استفاده می‌کند. این حالت به Claude اجازه می‌دهد به‌صورت خودمختار کار کند و در همان حال عملیات خطرناک را مسدود می‌کند. روی همه پلن‌ها در دسترس است، اما به مدلی واجد شرایط نیاز دارد (Claude Opus 4.6 یا جدیدتر، Sonnet 4.6 یا جدیدتر، Haiku 5.5، یا یک مدل Fable، روی هر ارائه‌دهنده؛ روی Bedrock، Vertex، Foundry و نشست‌های gateway برنامه‌های Claude که وارد شده‌اند، Opus 4.6 و Sonnet 4.6 به v2.1.328 یا جدیدتر و Haiku 5.5 به v2.1.293 یا جدیدتر نیاز دارند، [پیش‌نیازها](#پیش‌نیازها) را ببینید). پشت یک gateway در `ANTHROPIC_BASE_URL`، حالت خودکار مدلی را که نامش در gateway شامل «haiku» باشد، به‌جز `claude-haiku-5-5`، رد می‌کند، همان‌طور که Haiku 4.5 را رد می‌کند (v2.1.323). در Team و Enterprise به‌صورت پیش‌فرض روشن است — مدیران می‌توانند آن را برای سازمان در تنظیمات مدیریت‌شده خاموش کنند.
 
 ### پیش‌نیازها
 
@@ -384,11 +384,11 @@ export CLAUDE_CODE_EFFORT_LEVEL=high
 
 - **پلن**: همه پلن‌ها.
 - **سازمان**: در Team و Enterprise، حالت خودکار به‌صورت پیش‌فرض در دسترس است. مدیران می‌توانند آن را برای سازمان با تنظیم `permissions.disableAutoMode` روی `"disable"` در تنظیمات مدیریت‌شده خاموش کنند.
-- **مدل**: روی Anthropic API، Claude Platform on AWS و Claude Models on Google Cloud (Anthropic managed) — Claude Opus 4.6 یا جدیدتر، Sonnet 4.6 یا جدیدتر، Haiku 5.5، یا یک مدل Fable. روی Amazon Bedrock، Agent Platform گوگل Claude (Vertex AI)، Microsoft Foundry و نشست‌های gateway برنامه‌های Claude که وارد شده‌اند — تنها Claude Sonnet 5 یا جدیدتر، Opus 4.7 یا جدیدتر، Haiku 5.5 (v2.1.293+) و مدل‌های Fable، همان‌طور که [مستندات حالت‌های مجوز](https://code.claude.com/docs/en/permission-modes#auto-mode-on-bedrock-agent-platform-or-foundry) می‌گویند؛ changelog v2.1.328 می‌گوید حالت خودکار را برای Claude Opus 4.6 و Sonnet 4.6 روی Amazon Bedrock، Agent Platform گوگل کلاد، Microsoft Foundry و gateway برنامه‌های Claude افزوده است. مدل‌های قدیمی‌تر — Sonnet 4.5، Opus 4.5، Haiku 4.5 و مدل‌های claude-3 — روی هیچ ارائه‌دهنده‌ای پشتیبانی نمی‌شوند.
+- **مدل**: Claude Opus 4.6 یا جدیدتر، Sonnet 4.6 یا جدیدتر، Haiku 5.5، یا یک مدل Fable، روی هر ارائه‌دهنده. روی Amazon Bedrock، Agent Platform گوگل Claude (Vertex AI)، Microsoft Foundry و نشست‌های gateway برنامه‌های Claude که وارد شده‌اند، Opus 4.6 و Sonnet 4.6 به v2.1.328 یا جدیدتر و Haiku 5.5 به v2.1.293 یا جدیدتر نیاز دارند ([مستندات حالت‌های مجوز](https://code.claude.com/docs/en/permission-modes#enable-auto-mode-on-bedrock-agent-platform-or-foundry)). مدل‌های قدیمی‌تر — Sonnet 4.5، Opus 4.5، Haiku 4.5 و مدل‌های claude-3 — روی هیچ ارائه‌دهنده‌ای پشتیبانی نمی‌شوند.
 - **ارائه‌دهنده**: به‌صورت پیش‌فرض روی Anthropic API، Claude Platform on AWS، Claude Models on Google Cloud (Anthropic managed)، Amazon Bedrock، Agent Platform گوگل Claude (Vertex AI)، Microsoft Foundry و نشست‌های gateway برنامه‌های Claude که وارد شده‌اند در دسترس است. در v2.1.158 تا v2.1.206، حالت خودکار روی همه این‌ها به‌جز Anthropic API و Claude Platform on AWS خاموش بود تا زمانی که `CLAUDE_CODE_ENABLE_AUTO_MODE=1` را تنظیم می‌کردید؛ v2.1.207 آن الزام را حذف کرد. این متغیر هنوز برای سازگاری پذیرفته می‌شود و از v2.1.207 به بعد اثری ندارد.
 - **طبقه‌بند**: هزینه توکن اضافی دارد، به‌جز در پلن‌های Enterprise و حساب‌های Claude API که v2.1.278+ بررسی را سمت سرور و بدون هزینه اجرا می‌کند
 
-> **پایان بررسی داخلی (v2.1.339، changelog)**: در نشست‌هایی که مستقیماً یا از طریق یک gateway به Anthropic متصل می‌شوند و بررسی سمت سروری را که جایگزین آن می‌شود دریافت نمی‌کنند، Claude Code اکنون هشدار می‌دهد که بررسی ایمنی داخلی حالت خودکار در حال پایان است؛ در نشست‌هایی که مستقیماً یا از طریق یک gateway به Anthropic متصل می‌شوند، همچنین هشدار می‌دهد که پس از پایان آن چه چیزی برای هوک‌هایی که ورودی ابزار را ویرایش می‌کنند تغییر خواهد کرد. مستندات حالت‌های مجوز هنوز می‌گویند Claude Code وقتی سرور نشست را بازبینی نمی‌کند می‌تواند به درخواست‌های طبقه‌بند خودش بازگردد.
+> **پایان بررسی داخلی (v2.1.339، changelog)**: در نشست‌هایی که مستقیماً یا از طریق یک gateway به Anthropic متصل می‌شوند و بررسی سمت سروری را که جایگزین آن می‌شود دریافت نمی‌کنند، Claude Code اکنون هشدار می‌دهد که بررسی ایمنی داخلی حالت خودکار در حال پایان است؛ در نشست‌هایی که مستقیماً یا از طریق یک gateway به Anthropic متصل می‌شوند، همچنین هشدار می‌دهد که پس از پایان آن چه چیزی برای هوک‌هایی که ورودی ابزار را ویرایش می‌کنند تغییر خواهد کرد. مستندات اکنون برای پایان این بازگشت تاریخ تعیین کرده‌اند: از ۱۶ فوریه ۲۰۲۷، ساعت ۱۸:۰۰ UTC، Claude Code دیگر درخواست‌های طبقه‌بند خودش را نمی‌فرستد، و حالت خودکار به [بازبینی طبقه‌بند در سمت سرور](https://code.claude.com/docs/en/permission-modes#server-side-classifier-review) و Claude Code v2.1.345 یا جدیدتر نیاز دارد. در نشست‌هایی که بررسی‌های سرور را ندارند، مانند یک مدل غیر Claude یا gatewayای که بررسی‌ها را عبور نمی‌دهد، از آن پس یا خودتان اقداماتی را که حالت خودکار بررسی می‌کرد تأیید می‌کنید، یا Claude Code آن‌ها را رد می‌کند. برای آمادگی، به v2.1.345 یا جدیدتر به‌روزرسانی کنید و بررسی کنید که نشست‌هایتان بازبینی سرور را دریافت می‌کنند ([When Claude Code's own classifier requests end](https://code.claude.com/docs/en/auto-mode-classifier-billing#when-the-fallback-ends)).
 
 ### فعال‌سازی حالت خودکار
 
@@ -672,7 +672,7 @@ Claude: [Shows linter output from bg-5002]
 export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1
 ```
 
-هم‌زمانی نیز تنظیم وظیفه پس‌زمینه نیست — تعداد ایجنت‌هایی که هم‌زمان اجرا می‌شوند توسط `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (پیش‌فرض `20`) کنترل می‌شود.
+هم‌زمانی نیز تنظیم وظیفه پس‌زمینه نیست — تعداد ایجنت‌هایی که هم‌زمان اجرا می‌شوند توسط `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (پیش‌فرض `64`، یا `32` با ۴ گیگابایت حافظه یا کمتر، از v2.1.349؛ پیش از آن می‌توانست تا `20` پایین باشد) کنترل می‌شود.
 
 دستورهای Bash و PowerShell پس‌زمینه فقط در نشست‌های بدون نظارت محدودیت زمانی دارند (v2.1.288): در یک اجرای `-p`، یک نشست Agent SDK، CI یا نشست ابری، دستوری که با `run_in_background` شروع شده پس از `timeout` خود متوقف می‌شود — به‌طور پیش‌فرض ۳۰ دقیقه (۱۰ دقیقه در اجرای `-p` که پرامپت آن را به‌صورت متن و نه با `--input-format stream-json` می‌دهید)، حداکثر ۲ ساعت — و Claude هنگام توقف یکی مطلع می‌شود. دستورهای پس‌زمینه در ترمینال، برنامه دسکتاپ یا نشست VS Code محدودیت زمانی ندارند (در v2.1.285–v2.1.287 این محدودیت برای همه نشست‌ها اعمال می‌شد).
 
@@ -740,7 +740,7 @@ done
 ### اجرا و مشاهده
 
 - **اجرا**: از Claude بخواهید برای وظیفه یک گردش‌کار بسازد (مثلاً «یک گردش‌کار اجرا کن تا هر فایل در `src/` را مرور کند»). Claude اسکریپت ارکستراسیون را می‌نویسد و آن را در پس‌زمینه اجرا می‌کند.
-- **مشاهده**: دستور `/workflows` اجراهای در حال انجام و تکمیل‌شدهٔ گردش‌کار را با پیشرفت زنده نشان می‌دهد. [مستندات گردش‌کارها](https://code.claude.com/docs/en/workflows#resume-after-a-pause) می‌گویند یک اجرای متوقف‌شده (paused) را همان‌جا با انتخاب آن و فشردن `p` از سر می‌گیرید، و اجرایی را که خودتان متوقف کرده‌اید با درخواست از Claude دوباره راه می‌اندازید؛ changelog v2.1.345 می‌گوید `p` گردش‌کارهایی را هم که شکست خورده‌اند یا شما متوقفشان کرده‌اید از سر می‌گیرد، و ایجنت‌هایی که کارشان تمام شده بود دوباره اجرا نمی‌شوند.
+- **مشاهده**: دستور `/workflows` اجراهای در حال انجام و تکمیل‌شدهٔ گردش‌کار را با پیشرفت زنده نشان می‌دهد. برای از سر گرفتن یک اجرای مکث‌شده (paused)، متوقف‌شده یا شکست‌خورده، آن را در `/workflows` باز کنید و `p` را فشار دهید؛ ایجنت‌هایی که کارشان تمام شده بود دوباره اجرا نمی‌شوند. اگر پانویس نمای پیشرفت `p` را فهرست نمی‌کند، از Claude بخواهید گردش‌کار را با همان اسکریپت دوباره راه بیندازد. Claude Code تا زمانی که ایجنت‌های یک اجرا خارج نشده‌اند از سر گرفتن آن را رد می‌کند ([مستندات گردش‌کارها](https://code.claude.com/docs/en/workflows#resume-after-a-pause)).
 - **`ultracode`**: آن را با کلید Ultracode در اسلایدر `/effort` (Tab) یا با `/effort ultracode [on|off]` روشن کنید — Claude سپس به‌طور پیش‌فرض گردش‌کارهای پویا را ارکستراسیون می‌کند، در همان سطح تلاشی که نشست با آن اجرا می‌شود. از v2.1.284 این کلید سطح تلاش را تغییر نمی‌دهد (پیش‌تر `xhigh` را اجباری می‌کرد)؛ `--effort ultracode` و `effortLevel: "ultracode"` در Agent SDK همچنان `xhigh` را تنظیم می‌کنند. `/effort ultracode` تا پایان نشست دوام دارد؛ کلید `ultracode` را در تنظیمات قرار دهید تا هر نشست با آن آغاز شود (`effortLevel` و `CLAUDE_CODE_EFFORT_LEVEL` مقدار `ultracode` را نمی‌پذیرند). (از v2.1.160 کلیدواژهٔ محرک `ultracode` است؛ واژهٔ خالی «workflow» دیگر اجرایی را راه نمی‌اندازد.)
 
 گردش‌کارها بر مدل زیرایجنت بنا شده‌اند — برای اینکه ایجنت‌های منفرد چگونه تعریف و محدود می‌شوند، [زیرایجنت‌ها](../04-subagents/README.md) را ببینید.
@@ -841,7 +841,7 @@ export CLAUDE_CODE_DISABLE_CRON=1
 | `manual` | فقط خواندن فایل‌ها؛ برای همهٔ اقدامات دیگر پرامپت می‌پرسد. در v2.1.200 از `default` تغییر نام یافت — `default` هنوز به‌عنوان نام مستعار پذیرفته می‌شود |
 | `acceptEdits` | خواندن و ویرایش فایل‌ها. [مستندات حالت‌های مجوز](https://code.claude.com/docs/en/permission-modes#auto-approve-file-edits-with-acceptedits-mode) می‌گویند دستورهای رایج سیستم فایل (`mkdir`، `touch`، `rm`، `rmdir`، `mv`، `cp`، `sed`) را هم خودکار تأیید می‌کند و برای دستورهای دیگر پرامپت می‌پرسد؛ changelog v2.1.340 می‌گوید پیش از هر `mv` می‌پرسد، و اجراهای بدون رابط، پس‌زمینه و زمان‌بندی‌شده در این حالت به یک قاعدهٔ allow مانند `Bash(mv *)` نیاز دارند |
 | `plan` | فقط خواندن فایل‌ها (حالت پژوهش، بدون ویرایش) |
-| `auto` | همهٔ اقدامات با بررسی‌های طبقه‌بند ایمنی در پس‌زمینه. نیازمند مدل واجدشرط (Sonnet 5 یا بالاتر، Opus 4.7 یا بالاتر، Haiku 5.5، یا یک مدل Fable روی هر ارائه‌دهنده؛ Opus 4.6 و Sonnet 4.6 نیز روی Anthropic API، Claude Platform on AWS و Claude Models on Google Cloud (Anthropic managed) واجدشرط‌اند، طبق مستندات، و changelog v2.1.328 آن‌ها را روی Bedrock، Agent Platform، Foundry و gateway برنامه‌های Claude اضافه می‌کند) و ارائه‌دهنده — روی همهٔ طرح‌ها در دسترس است، [حالت خودکار](#حالت-خودکار) را ببینید |
+| `auto` | همهٔ اقدامات با بررسی‌های طبقه‌بند ایمنی در پس‌زمینه. نیازمند مدل واجدشرط (Opus 4.6 یا بالاتر، Sonnet 4.6 یا بالاتر، Haiku 5.5، یا یک مدل Fable، روی هر ارائه‌دهنده؛ روی Bedrock، Agent Platform، Foundry و gateway برنامه‌های Claude، Opus 4.6 و Sonnet 4.6 به v2.1.328 یا بالاتر نیاز دارند) و ارائه‌دهنده — روی همهٔ طرح‌ها در دسترس است، [حالت خودکار](#حالت-خودکار) را ببینید |
 | `bypassPermissions` | همهٔ اقدامات بدون پرامپت، به‌جز اقداماتی که هیچ حالتی خودکار تأیید نمی‌کند، مانند حذف‌های `rm` در مسیرهای بحرانی (خطرناک) |
 | `dontAsk` | فقط ابزارهای پیش‌تأییدشده اجرا می‌شوند؛ بقیه رد می‌شوند |
 
@@ -1661,6 +1661,7 @@ CLAUDE_CODE_NO_FLICKER=1 claude  # راه‌اندازی مستقیم در تم�
 | تنظیم | توضیحات | پیش‌فرض |
 |---------|-------------|---------|
 | `autoScrollEnabled` | پیمایش خودکار تا آخرین پیام | `true` |
+| `wheelScrollAccelerationEnabled` | وقتی چرخ ماوس را سریع می‌چرخانید، پیمایش را سریع‌تر می‌کند؛ `false` برای هر پله سرعت ثابتی نگه می‌دارد (v2.1.174+). [settings reference](https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled) پیش‌فرض را `true` می‌داند؛ changelog v2.1.352 می‌گوید شتاب اکنون در Terminal.app، Ghostty و Rex به‌صورت پیش‌فرض خاموش است و `true` آن را دوباره روشن می‌کند | `true` (توضیح را ببینید) |
 
 پیمایش خودکار را از طریق `/config` یا `settings.json` غیرفعال کنید:
 
@@ -1827,8 +1828,10 @@ claude remote-control --name "Auth Refactor"
 
 ```
 /remote-control
-/remote-control "Auth Refactor"
+/rename Auth Refactor
 ```
+
+> **نام نشست یا نخستین پیام؟** [مستندات Remote Control](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session) می‌گویند آرگومانی که به `/remote-control` می‌دهید عنوان نشست را تعیین می‌کند، مانند `/remote-control My Project`، و برای قطع اتصال دوباره `/remote-control` را اجرا می‌کنید؛ changelog v2.1.347 می‌گوید `/remote-control <message>` Remote Control را روشن می‌کند و پیام را برای Claude می‌فرستد، نشست را با `/rename` نام‌گذاری می‌کنید، و `/remote-control off` Remote Control را خاموش می‌کند.
 
 **فلگ‌های موجود**:
 
@@ -1977,7 +1980,7 @@ claude --teleport
 /desktop
 ```
 
-`/desktop`، و `claude --desktop` از شل شما، به اشتراک Claude نیاز دارند و روی macOS، Windows و Linux بیرون از WSL کار می‌کنند. Windows روی Arm64 به v2.1.334+ نیاز دارد، و Linux به v2.1.335+ و یک دسکتاپ گرافیکی؛ روی Linux این دو در Docker، از طریق SSH یا در یک نشست پس‌زمینه در دسترس نیستند. هیچ‌کدام با احراز هویت کلید API یا روی Amazon Bedrock، Agent Platform در Google Cloud یا Microsoft Foundry کار نمی‌کند.
+`/desktop`، و `claude --desktop` از شل شما، به اشتراک Claude نیاز دارند و روی macOS، Windows و Linux بیرون از WSL کار می‌کنند. Windows روی Arm64 به v2.1.334+ نیاز دارد، و Linux به v2.1.335+ و یک دسکتاپ گرافیکی؛ روی Linux این دو در Docker، از طریق SSH یا در یک نشست پس‌زمینه در دسترس نیستند. هیچ‌کدام روی Amazon Bedrock، Agent Platform در Google Cloud یا Microsoft Foundry کار نمی‌کند. [مستندات دسکتاپ](https://code.claude.com/docs/en/desktop#coming-from-the-cli) می‌گویند هیچ‌کدام با احراز هویت کلید API کار نمی‌کند؛ changelog v2.1.347 می‌گوید `/desktop` و `claude --desktop` را برای کسانی که با کلید API یا حساب Console وارد شده‌اند افزوده است، و `/desktop` پیش از کپی کردن نشست شما به Claude Desktop می‌پرسد.
 
 ### ویژگی‌های اصلی
 
@@ -2212,7 +2215,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | تنظیم | توضیح |
 |---------|-------------|
 | `sandbox.enabled` | فعال یا غیرفعال‌کردن سندباکس |
-| `sandbox.failIfUnavailable` | اگر سندباکس نتواند راه‌اندازی شود، به‌جای اجرای بدون سندباکس از شروع خودداری می‌کند — به‌جز در محیطی که Anthropic میزبانی می‌کند، که نشست در آن به‌هرحال می‌تواند شروع شود (settings reference). Claude Code در وب، وظایف زمان‌بندی‌شدهٔ ابری و نشست‌های ابری Cowork با وجود آن شروع می‌شوند (v2.1.325): کانتینر میزبانی‌شده سندباکس دستور ندارد. بدون این کلید، [settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable) می‌گوید Claude Code دستورها را بدون سندباکس اجرا می‌کند؛ changelog v2.1.328 می‌گوید دستور Bash سندباکس‌شدهٔ بعدی رد می‌شود و اعلام می‌کند که سندباکس برای این نشست خاموش است |
+| `sandbox.failIfUnavailable` | اگر سندباکس نتواند راه‌اندازی شود، به‌جای اجرای بدون سندباکس از شروع خودداری می‌کند — به‌جز در محیطی که Anthropic میزبانی می‌کند، که نشست در آن به‌هرحال می‌تواند شروع شود (settings reference). Claude Code در وب، وظایف زمان‌بندی‌شدهٔ ابری و نشست‌های ابری Cowork با وجود آن شروع می‌شوند (v2.1.325): کانتینر میزبانی‌شده سندباکس دستور ندارد. بدون این کلید، وقتی سندباکس نتواند راه‌اندازی شود، Claude Code دستوری را که Claude می‌خواست اجرا کند رد می‌کند، سندباکس را با پیام `Sandboxing is disabled for the rest of this session` خاموش می‌کند، و دستورهای بعدی Claude در آن نشست را بدون سندباکس اجرا می‌کند ([sandbox troubleshooting](https://code.claude.com/docs/en/sandbox-troubleshooting#sandbox-is-enabled-but-failed-to-initialize))؛ برای تلاش دوباره با سندباکس، Claude Code را دوباره راه‌اندازی کنید |
 | `sandbox.autoAllowBashIfSandboxed` | دستورهای Bash سندباکس‌شده را بدون درخواست مجوز اجرا می‌کند (حالت auto-allow). پیش‌فرض `false` از v2.1.324 طبق settings reference (changelog آن را در v2.1.325 فهرست می‌کند)، بنابراین دستورهای سندباکس‌شده از قواعد allow و حالت مجوز شما عبور می‌کنند؛ برای آنچه با `true` همچنان درخواست مجوز می‌کند، یادداشت بالا را ببینید. از v2.1.345 در حالت خودکار دستورها را تأیید نمی‌کند |
 | `sandbox.filesystem.allowWrite` | مسیرهای مجاز برای دسترسی نوشتن |
 | `sandbox.filesystem.allowRead` | مسیرهای مجاز برای دسترسی خواندن |
@@ -2262,6 +2265,8 @@ claude --settings '{"sandbox": {"enabled": true}}'
 wildcard به همه‌چیز روی `example.com` اجازهٔ عبور می‌دهد، اما `deniedDomains` همچنان میزبان مشخص‌شده را مسدود می‌کند.
 
 > **توجه** (v2.1.243): پرامپت مجوز ابزار Bash سندباکس‌شده **دیگر میزبان‌های شبکهٔ مجاز را فهرست نمی‌کند**. Claude صرفاً درخواست را امتحان می‌کند و شما هر میزبان جدید را هنگام ظاهر شدن تأیید می‌کنید — پس انتظار نداشته باشید که پرامپت فهرست مجاز را از قبل نشان دهد. همین نسخه همچنین دیگر جزئیات نقض شبکه را حذف نمی‌کند وقتی دستور مسدودشده با کد `0` خارج می‌شود؛ بنابراین یک موفقیت به‌ظاهر بی‌صدا اکنون همچنان گزارش می‌دهد چه چیزی مسدود شده است.
+
+> **تأیید یک سایت مسدودشده (v2.1.349، v2.1.353)**: [مستندات سندباکس](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains) می‌گویند در حالت‌های Manual و `acceptEdits` دربارهٔ میزبانی که مجاز نکرده‌اید از شما پرسیده می‌شود، و گزینهٔ **Yes** در پرامپت **Network request outside of sandbox** آن را برای نشست مجاز می‌کند؛ changelog v2.1.349 می‌گوید دستوری به سایتی که مجاز نکرده‌اید اکنون بی‌درنگ شکست می‌خورد و یک کارت پس از نوبت می‌پرسد: `Ctrl+X O` سایت را برای این نشست مجاز می‌کند، `Ctrl+X Y` برای همیشه، و Claude دوباره تلاش می‌کند. changelog v2.1.353 آن کارت را به دو خط زیر فراخوانی مسدودشده کوتاه می‌کند، `Ctrl+X D` را برای رد کردن و رفتن به پرامپت بعدی می‌افزاید، و «always allow» یک سایت را به‌محض حذف قاعده‌اش در `/permissions` پایان می‌دهد.
 
 ### اعتبارنامه‌های پنهان به‌طور پیش‌فرض (v2.1.341)
 
@@ -2599,7 +2604,7 @@ export CLAUDE_CODE_GOAL_CHECKIN_MINUTES=30                  # (v2.1.234) تعد�
 export CLAUDE_CODE_MCP_STARTUP_WAIT_MS=5000                 # (v2.1.274) مدت انتظار نخستین نوبت غیرتعاملی برای سرورهای MCP که هنوز در حال اتصال‌اند. مقدار 0 = منتظر نمان، به‌جز سرورهایی که با --allowedTools یا هوک mcp_tool نام برده شده‌اند (همچنان تا ۲ ثانیه، v2.1.284+).
 export CLAUDE_CODE_WEBFETCH_DEADLINE_MS=300000              # (v2.1.268) مهلت جدید ۳۰۰ ثانیه‌ای WebFetch را بازنویسی می‌کند. مقدار 0 مهلت را غیرفعال می‌کند.
 export CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS=32        # (v2.1.269) سقف ایجنت‌های هم‌زمان در هر اجرای ابزار Workflow را بالا می‌برد. مقادیر 1-256 را می‌پذیرد.
-export CLAUDE_CODE_AUTO_MODE_SERVER=0                       # (v2.1.278؛ API مستقیم Anthropic از v2.1.281) انصراف از بازبینی طبقه‌بند حالت خودکار در سمت سرور
+export CLAUDE_CODE_AUTO_MODE_SERVER=0                       # (v2.1.278؛ API مستقیم Anthropic از v2.1.281) انصراف از بازبینی طبقه‌بند حالت خودکار در سمت سرور؛ از ۱۶ فوریه ۲۰۲۷، v2.1.345+ مقدار 0 را بیرون از نشست‌های ابری نادیده می‌گیرد
 
 # متغیرهای جدیدتر (v2.1.299-v2.1.300)
 export CLAUDE_CODE_DISABLE_FILE_MENTIONS=1                  # (v2.1.299) اشاره‌های @ به فایل/پوشه را باز نکن؛ Claude مسیرها را می‌گیرد و با ابزارهای فایل خودش می‌خواند. در تنظیمات پروژه/محلی نادیده گرفته می‌شود.
@@ -2697,7 +2702,7 @@ export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) یک We
 > مرجع تنظیمات هنوز آن‌ها را به‌روشنی بیان نکرده است.
 
 یک مضمون تکرارشونده در نسخه‌های اخیر: تنظیمات مرتبط با امنیت دیگر نمی‌توانند
-توسط مخزنی که کلون کرده‌اید گسترده‌تر شوند. سه تغییر که باید بدانید.
+توسط مخزنی که کلون کرده‌اید گسترده‌تر شوند. چهار تغییر که باید بدانید.
 
 **مخزن‌های تودرتو به تأیید اعتماد جداگانه خود نیاز دارند (v2.1.232).** یک مخزن گیت
 داخل یک پوشه والد مورد اعتماد دیگر آن اعتماد را به ارث نمی‌برد. اگر به
@@ -2710,6 +2715,13 @@ export CLAUDE_CODE_WEBFETCH_SILENCE_MS=30000                # (v2.1.333) یک We
 
 **شروع خودکار Remote Control فقط در دامنه کاربر است (v2.1.222).** تنظیمات محلی مخزن نمی‌توانند
 شروع خودکار Remote Control را فعال کنند؛ این فقط در دامنه کاربر و از طریق `/config` روشن می‌شود.
+
+**تنظیمات کاربر برای سه کلید ایمنی برنده‌اند (v2.1.353).**
+[مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#disable-or-remove-hooks) می‌گویند
+`"disableAllHooks": false` در `.claude/settings.json` یک پروژه بر `true` در تنظیمات کاربر شما
+غلبه می‌کند؛ changelog v2.1.353 می‌گوید `disableAllHooks`،
+`disableSkillShellExecution` و `"skipWebFetchPreflight": false` در تنظیمات کاربر اکنون
+بر `.claude/settings.json` پروژه غلبه می‌کنند، اما نه بر `.claude/settings.local.json`.
 
 الگویی که باید درونی کنید: اگر تنظیمی به یک فایل ثبت‌شده در مخزن اجازه دهد دامنه کارهای مجاز
 Claude Code روی ماشین شما را گسترش دهد، فرض کنید که اکنون فقط در دامنه کاربر است.
@@ -2833,8 +2845,8 @@ claude --teammate-mode in-process
 
 ---
 
-**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.346
+**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.353
 **منابع**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2915,13 +2927,13 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/monitoring-usage#standard-attributes
 - https://code.claude.com/docs/en/monitoring-usage#tool-decision-event
 - https://code.claude.com/docs/en/changelog#2-1-304
-- https://code.claude.com/docs/en/sessions#the-resume-this-conversation-dialog
+- https://code.claude.com/docs/en/sessions#resume-usage-limit-dialog
 - https://code.claude.com/docs/en/worktrees#clean-up-worktrees
-- https://code.claude.com/docs/en/sandboxing#run-commands-outside-the-sandbox-with-excludedcommands
+- https://code.claude.com/docs/en/sandbox-setup#run-commands-outside-the-sandbox-with-excludedcommands
 - https://code.claude.com/docs/en/settings-reference#sandbox-allownestedusernamespaces
 - https://code.claude.com/docs/en/env-vars#variables
-- https://code.claude.com/docs/en/model-config#values-and-warnings-for-claude_code_auto_compact_window
-- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
+- https://code.claude.com/docs/en/model-config#claude_code_auto_compact_window-values
+- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries
 - https://code.claude.com/docs/en/remote-control#requirements
 - https://code.claude.com/docs/en/cli-reference#cli-flags
 - https://code.claude.com/docs/en/scheduled-tasks#recurring-task-expiry
@@ -2933,10 +2945,10 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed
-- https://code.claude.com/docs/en/sandbox-setup#choose-a-sandbox-mode
+- https://code.claude.com/docs/en/sandbox-setup#sandbox-modes
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/interactive-mode#prompt-suggestions
-- https://code.claude.com/docs/en/vs-code#use-or-turn-off-suggested-prompts
+- https://code.claude.com/docs/en/vs-code-settings#use-or-turn-off-suggested-prompts
 - https://code.claude.com/docs/en/settings-reference#promptsuggestionenabled
 - https://code.claude.com/docs/en/remote-control#what-connected-devices-see
 - https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable
@@ -2959,7 +2971,7 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/sandbox-reference#credentials-hidden-by-default
 - https://code.claude.com/docs/en/settings-reference#sandbox-credentials-preset
 - https://code.claude.com/docs/en/sandbox-setup
-- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
+- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed
 - https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop
 - https://code.claude.com/docs/en/sandbox-reference#commands-auto-allow-can-still-ask-about
 - https://code.claude.com/docs/en/permissions#how-permissions-interact-with-sandboxing
@@ -2971,4 +2983,17 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/fast-mode#use-fast-mode-in-cloud-sessions
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode https://code.claude.com/docs/en/permission-modes#enable-auto-mode-on-bedrock-agent-platform-or-foundry
+- https://code.claude.com/docs/en/permission-modes#enable-auto-mode-on-bedrock-agent-platform-or-foundry
+- https://code.claude.com/docs/en/auto-mode-classifier-billing#when-the-fallback-ends https://code.claude.com/docs/en/permission-modes#server-side-classifier-review https://claude.com/changelog/auto-mode-changes-february-16
+- https://code.claude.com/docs/en/env-vars#variables https://code.claude.com/docs/en/auto-mode-classifier-billing#when-the-fallback-ends
+- https://code.claude.com/docs/en/workflows#resume-after-a-pause
+- https://code.claude.com/docs/en/sandbox-troubleshooting#sandbox-is-enabled-but-failed-to-initialize https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable
+- https://code.claude.com/docs/en/env-vars#variables https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains https://code.claude.com/docs/en/changelog#2-1-349 https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/hooks#disable-or-remove-hooks https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning https://code.claude.com/docs/en/changelog#2-1-347
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

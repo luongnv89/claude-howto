@@ -290,7 +290,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|------|-----|
 | `--session-id` | 特定セッション ID（UUID）を使用 | `claude --session-id "550e8400-..."` |
 | `--fork-session` | 再開時に新しいセッションを作成 | `claude --resume abc123 --fork-session` |
-| `--allow-account-switch` | `--resume` または `--continue` を付けた `claude -p` が `This session was started with` メッセージで停止した場合に、現在の claude.ai アカウントでセッションを続行する（v2.1.341+）。別のアカウントや API キーのセッションに対するこの停止は段階的にロールアウト中である。`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` でも実行を続行でき、v2.1.339 以降は対話型の "This session belongs to another account" ダイアログもオフになる（changelog） | `claude -p --continue --allow-account-switch "query"` |
+| `--allow-account-switch` | `--resume` または `--continue` を付けた `claude -p` が `This session was started with` メッセージで停止した場合に、現在のサインインでセッションを続行する（v2.1.341+）。別のアカウントや API キーのセッションに対するこの停止は段階的にロールアウト中である。v2.1.348 以降、`claude -p` は Claude プランで始めたチャットが Console API キーで続行される前にも停止し、`--fork-session` でも続行できる。`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` でも実行を続行でき、v2.1.339 以降は対話型の "This session belongs to another account" ダイアログもオフになる（changelog） | `claude -p --continue --allow-account-switch "query"` |
 
 ### セッションの例
 
@@ -778,7 +778,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=xhigh   # low, medium, high, xhigh (default on O
 | `CLAUDE_CODE_FULL_SIGN_IN_LINK` | `1` を設定すると、短いリンクの代わりに claude.ai の完全なサインインリンクを表示する。短いリンクでエラーが表示される場合や、スクリプトがリンクから値を読み取る場合に使う。シェルまたはユーザー設定で設定する（v2.1.330+） |
 | `OTEL_RESOURCE_INCLUDE_HOST` | `1` を設定すると、マシンの名前と ID を OpenTelemetry のリソース属性 `host.name` と `host.id` として追加する（デフォルトはオフ）。シェル、ユーザー設定、またはマネージド設定で設定する。プロジェクト設定とローカル設定では無視される（v2.1.326+） |
 | `CLAUDE_CODE_DISABLE_SHELL_HEAD_START` | `1` を設定すると、セッションの最初の Bash コマンドが承認される前にシェルの起動ファイルが実行されるのを止める。v2.1.327 以降、高速化のため、コマンドがその後拒否された場合でも起動ファイルが先に実行されることがある。Windows では PowerShell の早期起動もオフにする。この早期起動は v2.1.346 で Bedrock、Vertex、Foundry と、テレメトリをオフにしたセッションにも拡大された（changelog）。v2.1.327 以降が必要（env-vars） |
-| `OTEL_LOG_TOOL_DETAILS` | `1` を設定すると OpenTelemetry イベント中のカスタムおよび MCP コマンド名のリダクションを解除する（v2.1.117+）。デフォルトはリダクション有効。v2.1.346 以降は、モデルに提示されたツールの名前も OpenTelemetry のトレーススパンに含める（changelog）。 |
+| `OTEL_LOG_TOOL_DETAILS` | `1` を設定すると OpenTelemetry イベント中のカスタムおよび MCP コマンド名のリダクションを解除する（v2.1.117+）。デフォルトはリダクション有効。ただし v2.1.348 以降、Claude にサインインしている場合は、コスト、トークン、API リクエストのデータにサードパーティプラグインとそのスキルの名前が含まれる。これらの名前を含めないようにするには `0` を設定する。v2.1.346 以降は、モデルに提示されたツールの名前も OpenTelemetry のトレーススパンに含める（changelog）。 |
 | `OTEL_LOG_SYSTEM_PROMPTS` | （v2.1.346）ターミナルと SDK のセッションで、カスタムシステムプロンプトと追記したシステムプロンプトを OpenTelemetry のトレーススパンに含める。デフォルトはオフ（changelog による情報で、環境変数のドキュメントにはまだ載っていない） |
 | `CLAUDE_CODE_DISABLE_RESPONSE_COMPRESSION` | `1` を設定すると、プロキシが圧縮レスポンスを途中で終わらせる場合に、非圧縮のモデルレスポンスを要求する。セルフホストランナーや Remote Control では非推奨。プロジェクト設定とローカル設定では無視される（v2.1.331） |
 
@@ -925,4 +925,6 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-341
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/monitoring-usage#cost-counter
+- https://code.claude.com/docs/en/changelog#2-1-348
 **対応モデル**: Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

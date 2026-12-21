@@ -39,7 +39,7 @@
 | `/context` | Візуалізація використання контексту кольоровою сіткою |
 | `/copy [N]` | Скопіювати відповідь у буфер; `w` записує у файл |
 | `/cost` | Показати статистику використання токенів |
-| `/desktop` | Продовжити в десктопному застосунку (аліас: `/app`) |
+| `/desktop` | Продовжити в десктопному застосунку (аліас: `/app`). [Документація Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) каже, що команда потребує підписки Claude і недоступна з автентифікацією через API key; changelog v2.1.347 каже, що `/desktop` і `claude --desktop` тепер працюють для тих, хто ввійшов з API key або обліковим записом Console, і що `/desktop` питає, перш ніж скопіювати вашу сесію в Claude Desktop |
 | `/diff` | Інтерактивний перегляд незакомічених змін |
 | `/doctor` | Діагностика стану встановлення |
 | `/effort [low\|medium\|high\|max\|auto]` | Встановити рівень зусиль. `max` потребує Opus 4.6 |
@@ -71,7 +71,7 @@
 | `/privacy-settings` | Налаштування приватності (Pro/Max/Ultra) |
 | `/changelog` | Переглядати нотатки до релізу кожної версії та шукати в них (v2.1.345+). Аліас: `/release-notes`, стара назва команди |
 | `/reload-plugins` | Перезавантажити активні плагіни. Починаючи з v2.1.221 більшість установок активуються одразу, тож команда потрібна лише коли підсумок установки каже `Run /reload-plugins to activate.` Для плагіна, встановленого з вашої оболонки, [документація зі встановлення плагінів](https://code.claude.com/docs/en/plugins/install#install-from-your-shell) радить почати нову сесію або виконати `/reload-plugins` у вже відкритій сесії; changelog v2.1.339 каже, що відкриті сесії тепер самі завантажують щойно встановлені плагіни. |
-| `/remote-control` | Віддалене керування з claude.ai (аліас: `/rc`) |
+| `/remote-control` | Віддалене керування з claude.ai (аліас: `/rc`). [Документація Remote Control](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session) каже, що передана назва, як у `/remote-control My Project`, задає заголовок сесії; changelog v2.1.347 каже, що `/remote-control <message>` вмикає Remote Control і надсилає повідомлення Claude, `/rename` дає сесії назву, а `/remote-control off` вимикає його |
 | `/remote-env` | Налаштування стандартного віддаленого середовища |
 | `/rename [name]` | Перейменувати сесію |
 | `/resume [session]` | Відновити розмову (аліас: `/continue`) |
@@ -102,7 +102,7 @@
 | `/claude-api` | Завантажити довідник Claude API для мови проекту |
 | `/debug [description]` | Увімкнути налагоджувальне логування |
 | `/loop [interval] [prompt]` | Запускати промпт повторно за інтервалом |
-| `/eval-builder [question]` | Протестувати `/code-review` на минулих помилках вашого репозиторію й налаштувати `REVIEW.md` за результатами або протестувати власний класифікатор (custom classifier) Claude Approvals. Потребує входу з підпискою Claude, Claude Code v2.1.346 або новішого та отримання feature flags ([документація eval-builder](https://code.claude.com/docs/en/eval-builder)) |
+| `/eval-builder [question]` | Протестувати `/code-review` на минулих помилках вашого репозиторію й налаштувати `REVIEW.md` за результатами або протестувати власний класифікатор (custom classifier) Claude Approvals. У публічній беті. Потребує входу з підпискою Claude, Claude Code v2.1.346 або новішого та отримання feature flags, згідно з [документацією eval-builder](https://code.claude.com/docs/en/eval-builder); changelog v2.1.347 називає `/eval-builder` доданою в цьому релізі (бета на платних планах Claude) |
 | `/simplify [focus]` | Перевірити змінені файли на якість коду |
 
 ### Застарілі команди
@@ -112,6 +112,8 @@
 | `/fork` | Перейменована на `/branch` (аліас працює, v2.1.77) |
 | `/pr-comments` | Видалена в v2.1.91 — запитайте Claude напряму |
 | `/vim` | Видалена в v2.1.92 — використовуйте /config → Editor mode |
+| `/design consent`, `/design revoke`, `/design-login` | Видалені в v2.1.349 — окремий Claude Design закрито, і `/design-sync` вони більше не потрібні |
+| `/advisor` | Застаріла. Вимикається 5 січня 2027 (UTC) для підписок Claude та облікових записів Console. Вимикається 20 січня 2027 (UTC) для організацій Enterprise з оплатою через AWS Marketplace, а також для Claude Platform on AWS і Claude Models on Google Cloud (Anthropic managed) на v2.1.353+. [Документація advisor](https://code.claude.com/docs/en/advisor) радить натомість вибрати одну сильну модель через `/model`. Щоб і далі користуватися advisor після вимкнення, задайте `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` (v2.1.353+) і перезапустіть Claude Code |
 
 ### Останні зміни
 
@@ -244,6 +246,8 @@ Review PR #$0 with priority $1
 ```
 
 Використання: `/review-pr 456 high` → `$0`="456", `$1`="high"
+
+Починаючи з v2.1.347, `$N` — це одна цифра, тож для одинадцятого й наступних аргументів використовуйте `$ARGUMENTS[10]` і далі. `$N`, записаний одразу після однієї чи двох великих літер, як-от `ID$1`, лишається як є, тож там використовуйте `$ARGUMENTS[1]` (changelog). Див. [Підстановки рядків](../03-skills/README.md#підстановки-рядків).
 
 ### Динамічний контекст з shell-командами
 
@@ -608,6 +612,13 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/eval-builder
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/commands#all-commands
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Частина серії посібників [Claude How To](../)*

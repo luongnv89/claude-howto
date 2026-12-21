@@ -886,11 +886,11 @@ Khi quá trình quét gắn cờ một nội dung, Claude Code vô hiệu hóa n
 
 Hai giới hạn về mức độ phân nhánh của tác nhân con vẫn áp dụng, cả hai đều được đặt qua biến môi trường:
 
-- `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (v2.1.217) - Số lượng tối đa tác nhân con chạy **đồng thời** cùng lúc. Mặc định: 20.
+- `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (v2.1.217) - Số lượng tối đa tác nhân con chạy **đồng thời** cùng lúc. Mặc định: 64, hoặc 32 trên máy có 4 GB bộ nhớ trở xuống (v2.1.349+; trước đó có thể thấp tới 20).
 - `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (v2.1.217) - **Độ sâu lồng nhau** tối đa khi tác nhân con tạo tác nhân con của riêng chúng. **Mặc định: 3 kể từ v2.1.219** (là 1 trong v2.1.217–v2.1.218). Đặt thành `1` để tắt lồng nhau (xem [Hành Vi Chính](#hành-vi-chính)).
 
 ```bash
-export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=20
+export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=32
 export CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=5
 ```
 
@@ -1354,8 +1354,8 @@ Xem phần OpenTelemetry trong [Tính Năng Nâng Cao → Telemetry](../09-advan
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.346
+**Cập Nhật Lần Cuối**: Ngày 21 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.353
 **Nguồn**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1381,21 +1381,24 @@ Xem phần OpenTelemetry trong [Tính Năng Nâng Cao → Telemetry](../09-advan
 - https://code.claude.com/docs/en/sub-agents#which-subagents-run-in-the-background
 - https://code.claude.com/docs/en/agent-teams#have-teammates-plan-before-implementing
 - https://code.claude.com/docs/en/sub-agents#let-claude-wait-for-a-subagent
-- https://code.claude.com/docs/en/sub-agents#mcp-server-names-that-contain-a-double-underscore
+- https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent
 - https://code.claude.com/docs/en/agent-teams#permissions
 - https://code.claude.com/docs/en/changelog#2-1-309
 - https://code.claude.com/docs/en/changelog#2-1-304
-- https://code.claude.com/docs/en/vs-code#see-a-background-subagents-tool-calls
+- https://code.claude.com/docs/en/vs-code-guide#monitor-background-processes
 - https://code.claude.com/docs/en/changelog#2-1-312
 - https://code.claude.com/docs/en/agent-teams#assign-and-claim-tasks
 - https://code.claude.com/docs/en/best-practices#know-what-subagents-cost
 - https://code.claude.com/docs/en/changelog#2-1-316
 - https://code.claude.com/docs/en/sub-agents#choose-a-model
-- https://code.claude.com/docs/en/errors#a-command-line-deny-rule-cannot-be-handed-to-a-teammate-intact
+- https://code.claude.com/docs/en/errors#command-line-deny-rule-cannot-be-handed-to-a-teammate
 - https://code.claude.com/docs/en/model-config#effort-level-of-subagents-and-teammates
 - https://code.claude.com/docs/en/changelog#2-1-317
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
 - https://code.claude.com/docs/en/sub-agents#built-in-subagents
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/env-vars
+- https://code.claude.com/docs/en/changelog#2-1-349
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

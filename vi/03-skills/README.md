@@ -239,7 +239,7 @@ Skills hỗ trợ các giá trị động được giải quyết trước khi n
 | Biến | Mô Tả |
 |----------|-------------|
 | `$ARGUMENTS` | Tất cả đối số được truyền khi gọi skill |
-| `$ARGUMENTS[N]` hoặc `$N` | Truy cập đối số cụ thể theo chỉ mục (0-based) |
+| `$ARGUMENTS[N]` hoặc `$N` | Truy cập đối số cụ thể theo chỉ mục (0-based). Từ v2.1.347, `$N` chỉ là một chữ số (`$0`–`$9`), nên các giá như `$20` không còn bị đối số ghi đè. Dùng `$ARGUMENTS[10]` trở lên cho các đối số sau đó. Một `$N` viết ngay sau một hoặc hai chữ cái in hoa, như `ID$1`, được giữ nguyên, nên hãy dùng `$ARGUMENTS[1]` ở đó (theo changelog; tài liệu skills chưa nói điều này) |
 | `${CLAUDE_SESSION_ID}` | ID phiên hiện tại |
 | `${CLAUDE_SKILL_DIR}` | Thư mục chứa file SKILL.md của skill |
 | `` !`command` `` | Tiêm bối cảnh động — chạy một lệnh shell và đưa đầu ra vào |
@@ -826,4 +826,6 @@ Khi bạn bắt đầu xây dựng skills một cách nghiêm túc, hai điều 
 - https://code.claude.com/docs/en/skills#frontmatter-reference
 - https://code.claude.com/docs/en/model-config#set-the-effort-level
 - https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/skills#pass-arguments-to-skills
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

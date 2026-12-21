@@ -245,7 +245,7 @@ Deploy the application:
 | 変数 | 説明 |
 |----------|-------------|
 | `$ARGUMENTS` | スキル呼び出し時に渡された全引数 |
-| `$ARGUMENTS[N]` または `$N` | インデックス（0 始まり）で特定の引数にアクセス |
+| `$ARGUMENTS[N]` または `$N` | インデックス（0 始まり）で特定の引数にアクセス。v2.1.347 以降、`$N` は 1 桁（`$0`〜`$9`）なので、`$20` のような価格が引数で上書きされなくなった。それ以降の引数には `$ARGUMENTS[10]` 以上を使う。1〜2 文字の大文字の直後に書いた `$N`（`ID$1` など）は書いたまま残るので、そこでは `$ARGUMENTS[1]` を使う（changelog による。スキルのドキュメントにはまだ記載がない） |
 | `${CLAUDE_SESSION_ID}` | 現在のセッション ID |
 | `${CLAUDE_SKILL_DIR}` | スキルの SKILL.md ファイルを含むディレクトリ |
 | `` !`command` `` | 動的コンテキスト注入 — シェルコマンドを実行し出力をインライン化する |
@@ -846,4 +846,6 @@ chmod +x ~/.claude/skills/my-skill/scripts/*.py
 - https://code.claude.com/docs/en/skills#frontmatter-reference
 - https://code.claude.com/docs/en/model-config#set-the-effort-level
 - https://code.claude.com/docs/en/changelog#2-1-340
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/skills#pass-arguments-to-skills
 **対応モデル**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

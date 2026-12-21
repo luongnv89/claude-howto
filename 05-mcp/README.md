@@ -182,6 +182,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 | Feature | Description |
 |---------|-------------|
 | **Interactive OAuth** | Use `/mcp` to trigger the browser-based OAuth flow |
+| **Sign-in prompts** | When a server or claude.ai connector asks for authentication during a tool call, Claude Code shows a sign-in prompt (v2.1.349). After you finish a sign-in from a link Claude gives you, Claude Code asks you to confirm, with No selected; sessions that can't ask send you to `/mcp` (v2.1.353, changelog) |
 | **Pre-configured OAuth clients** | Built-in OAuth clients for common services like Notion, Stripe, and others (v2.1.30+) |
 | **Pre-configured credentials** | `--client-id`, `--client-secret`, `--callback-port` flags for automated setup. Without `--callback-port`, Claude Code picks a random available port for the OAuth callback; set it when the server needs a pre-registered `http://localhost:PORT/callback` redirect URI. v2.1.341 changed how MCP sign-in picks its local port, so also set it if your provider accepts only one port (changelog) |
 | **Token storage** | Tokens are stored securely in your system keychain |
@@ -266,6 +267,7 @@ Type `/mcp` inside a session to list connected servers, trigger OAuth flows, and
 - Since **v2.1.121**, MCP retries the initial connection up to 3 times on transient errors.
 - Since **v2.1.128**, `/mcp` displays the **tool count** for each connected server and visually flags servers reporting **0 tools** so misconfigured servers stand out at a glance.
 - `/mcp reconnect`, `/mcp enable` and `/mcp disable` take a server name or `all` to change connection state without opening the panel. Since **v2.1.335**, `/mcp enable` or `/mcp disable` with no server name opens the MCP screen in the terminal; type `all` there to change every server (changelog; the commands reference doesn't describe the no-name form yet).
+- Since **v2.1.352**, `/mcp` also lists a project's `.mcp.json` servers that are pending approval or were rejected, with what to do about each (changelog).
 
 ## MCP Tool Search
 
@@ -315,6 +317,8 @@ Server authors: mark tools that are safe to call twice with the `idempotentHint`
 ## Dynamic Tool Updates
 
 Claude Code supports MCP `list_changed` notifications. When an MCP server dynamically adds, removes, or modifies its available tools, Claude Code receives the update and adjusts its tool list automatically -- no reconnection or restart required.
+
+**MCP events (public beta):** a server can also offer events, such as a finished build, that Claude subscribes to and acts on when they arrive. You need a claude.ai sign-in on a Pro, Max or Ultra plan, a local interactive terminal session, and a server you added yourself (claude.ai connectors aren't supported yet). Start Claude Code with `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude`, ask Claude which events it can subscribe to, and stop a subscription in `/tasks` with `x`. Subscribe only to servers you trust, because an event's text can carry prompt injection, and Claude acts on it with your permissions. The [MCP docs](https://code.claude.com/docs/en/mcp#mcp-events) say events need v2.1.345 or later; changelog v2.1.349 announces them as an opt-in beta.
 
 ## MCP Apps
 
@@ -451,7 +455,7 @@ cat server.json | claude mcp add-json events-server -
 
 Since v2.1.238, `claude mcp list` and `claude mcp get` show disabled servers as `⊘ Disabled` without connecting to them for a health check. A server one of your organization's policies refuses shows as `✘ Blocked by enterprise managed policy` in both commands; one filtered out by an allowlist, denylist, or other managed MCP restriction is hidden rather than listed. Since v2.1.346, `claude mcp get` hides secret header and environment values, such as `Authorization` tokens; scripts that read them get `[REDACTED]` (changelog).
 
-`claude mcp login <name>` / `claude mcp logout <name>` are the non-interactive equivalent of the OAuth flow in the `/mcp` menu — authenticate or sign out without opening it. Add `--no-browser` to `login` to complete OAuth over SSH or in a headless session (it redirects the flow through stdin). `claude mcp remove` deletes the stored OAuth tokens but doesn't revoke them; to revoke them where the authorization server supports it, run `claude mcp logout <name>` before `claude mcp remove <name>`.
+`claude mcp login <name>` / `claude mcp logout <name>` are the non-interactive equivalent of the OAuth flow in the `/mcp` menu — authenticate or sign out without opening it. Add `--no-browser` to `login` to complete OAuth over SSH or in a headless session (it redirects the flow through stdin). `claude mcp remove` deletes the stored OAuth tokens but doesn't revoke them; to revoke them where the authorization server supports it, run `claude mcp logout <name>` before `claude mcp remove <name>`. Since v2.1.347, `/logout` and `claude auth logout` also ask MCP servers to revoke recently used logins where possible (some servers then sign you out on your other computers too), and warn about any logins they couldn't revoke (changelog).
 
 ## Available MCP Servers Table
 
@@ -951,11 +955,11 @@ Set it to `0` to turn automatic backgrounding off; `CLAUDE_CODE_DISABLE_BACKGROU
 
 ### MCP Tasks (public beta, v2.1.304+)
 
-A server that supports the MCP tasks extension can run a long job itself: Claude's tool call returns as soon as the server accepts the job, the footer shows a count such as `1 MCP task`, and Claude gets the result when the job ends. Stop one in `/tasks` with `x`. A task on a remote server keeps running after you exit; resume the same session to follow it again. Tasks need protocol revision 2026-07-28 and a terminal CLI, Agent SDK or GitHub Actions session (for VS Code and the desktop app, see below); with feature-flag fetching off (for example on Bedrock or with telemetry off), only an interactive terminal session gets them. A non-interactive run gets them only from the Agent SDK or `claude -p --input-format stream-json`, and either needs `CLAUDE_AUTO_BACKGROUND_TASKS=1` (a plain `claude -p "<prompt>"` doesn't get them). From v2.1.331, VS Code and local desktop app sessions that fetch feature flags can get them too, and so can calls from a non-fork subagent that the main conversation started in an interactive terminal session that fetches feature flags, unless the server is defined in the subagent's own file. In those VS Code and desktop app sessions, when a task asks a question, Claude Code asks the server to cancel the task if you decline or no form or prompt opens, unless an `Elicitation` hook accepts the request; VS Code can open a form on v2.1.346 or later, and the desktop app a prompt if the task asks while Claude is still replying (a claude.ai connector's task in the desktop app shows a card instead) ([MCP tasks in VS Code and the desktop app](https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app)). To make Claude wait for a task's result, set `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (or `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` to wait for every MCP call).
+A server that supports the MCP tasks extension can run a long job itself: Claude's tool call returns as soon as the server accepts the job, the footer shows a count such as `1 MCP task`, and Claude gets the result when the job ends. Stop one in `/tasks` with `x`. A task on a remote server keeps running after you exit; resume the same session to follow it again. Tasks need protocol revision 2026-07-28 and a terminal CLI, Agent SDK or GitHub Actions session (for VS Code and the desktop app, see below); with feature-flag fetching off (for example on Bedrock or with telemetry off), only an interactive terminal session gets them. A non-interactive run gets them only from the Agent SDK or `claude -p --input-format stream-json`, and either needs `CLAUDE_AUTO_BACKGROUND_TASKS=1` (a plain `claude -p "<prompt>"` doesn't get them). From v2.1.331, VS Code and local desktop app sessions that fetch feature flags can get them too, and so can calls from a non-fork subagent that the main conversation started in an interactive terminal session that fetches feature flags, unless the server is defined in the subagent's own file. In those VS Code and desktop app sessions, when a task asks a question, Claude Code asks the server to cancel the task if you decline or no form or prompt opens, unless an `Elicitation` hook accepts the request; VS Code can open a form on v2.1.346 or later, and the desktop app a prompt if the task asks while Claude is still replying (a claude.ai connector's task in the desktop app shows a card instead) ([MCP tasks in VS Code and the desktop app](https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-desktop)). To make Claude wait for a task's result, set `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (or `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` to wait for every MCP call). The [MCP docs](https://code.claude.com/docs/en/mcp#requirements-for-mcp-tasks) still limit subagent calls to non-fork subagents in an interactive terminal session, and with feature-flag fetching off to interactive terminal sessions; changelog v2.1.347 says MCP tasks now also work in forks, in subagents in VS Code and Claude Desktop, and in both apps on Bedrock, Vertex and Foundry, and that `CLAUDE_CODE_DISABLE_MCP_TASKS=1` turns them off.
 
-## Skills from MCP servers (public beta)
+## Skills from MCP servers
 
-An MCP server can provide [skills](../03-skills/README.md) alongside its tools, whether it is a claude.ai connector, a server you add, or a plugin's server. Type `/` (or run `/skills`) to find them. A skill's name is `<server>:<skill>`, so a `pdf` skill from a server named `docs` runs as `/docs:pdf report.pdf`; connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf`. In auto mode the classifier decides whether Claude loads an MCP skill, without a prompt; in Manual or `acceptEdits` mode you see a prompt, where **Allow this version** skips it until the server changes the skill. In `deny` or `ask` rules, `Skill(mcp__docs__*)` covers all of the `docs` server's skills and `Skill(docs:pdf)` one skill.
+An MCP server can provide [skills](../03-skills/README.md) alongside its tools, whether it is a claude.ai connector, a server you add, or a plugin's server. Type `/` (or run `/skills`) to find them. A skill's name is `<server>:<skill>`, so a `pdf` skill from a server named `docs` runs as `/docs:pdf report.pdf`; connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf`. In auto mode the classifier decides whether Claude loads an MCP skill, without a prompt; in Manual or `acceptEdits` mode you see a prompt, where **Allow this version** skips it until the server changes the skill. In `deny` or `ask` rules, `Skill(mcp__docs__*)` covers all of the `docs` server's skills and `Skill(docs:pdf)` one skill. Skills from MCP servers are generally available since v2.1.353 (changelog). They need v2.1.331 or later, or v2.1.347 or later for skills from claude.ai connectors, and they're on when you sign in on a Pro, Max or Ultra plan. On Team and Enterprise plans they stay off until your organization turns them on, and on January 21, 2027 they turn on by default for those plans ([MCP skills default change](https://code.claude.com/docs/en/mcp#mcp-skills-default-change)). On Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and the other supported cloud providers, an admin turns them on by setting `disableDirectMcpSkills` to `false` in managed settings (v2.1.347+) ([MCP skills on cloud providers](https://code.claude.com/docs/en/mcp#mcp-skills-on-cloud-providers)).
 
 ## Solving Context Bloat with Code Execution
 
@@ -1193,6 +1197,8 @@ MCPorter complements the code-execution approach described above by providing th
 - Don't cache sensitive data in logs
 - Don't disable authentication mechanisms
 
+To block or confirm one parameter value of an MCP tool, the [permissions docs](https://code.claude.com/docs/en/permissions#match-by-input-parameter) say to pass a deny rule with `--disallowedTools`, because a settings file skips any `mcp__` rule that has parentheses; changelog v2.1.352 says settings files now accept deny and ask rules on one parameter of an MCP tool, such as `mcp__github__create_pull_request(repo:acme*)`. Allow rules keep each tool's own syntax.
+
 ### Configuration Best Practices
 
 1. **Version Control**: Keep `.mcp.json` in git but use environment variables for secrets
@@ -1381,8 +1387,8 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 
 ---
 
-**Last Updated**: December 12, 2026
-**Claude Code Version**: 2.1.346
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1400,15 +1406,14 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/sub-agents
 - https://code.claude.com/docs/en/changelog#2-1-304
 - https://code.claude.com/docs/en/changelog#2-1-305
-- https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
+- https://code.claude.com/docs/en/mcp#tool-search-through-a-gateway
 - https://code.claude.com/docs/en/managed-mcp#how-allowlists-and-denylists-apply-to-the-managed-set
 - https://code.claude.com/docs/en/mcp#mcp-tasks-that-run-on-the-server
-- https://code.claude.com/docs/en/mcp#what-a-call-needs-to-become-an-mcp-task
 - https://code.claude.com/docs/en/mcp#make-claude-wait-for-the-result-of-an-mcp-task
 - https://code.claude.com/docs/en/mcp#automatic-backgrounding-of-long-tool-calls
 - https://code.claude.com/docs/en/mcp#time-limits-on-mcp-tool-calls
 - https://code.claude.com/docs/en/changelog#2-1-307
-- https://code.claude.com/docs/en/mcp#mark-tools-that-are-safe-to-call-twice
+- https://code.claude.com/docs/en/mcp#tool-calls-pending-when-a-connection-closes
 - https://code.claude.com/docs/en/mcp#variables-set-to-an-empty-string
 - https://code.claude.com/docs/en/mcp#managing-your-servers
 - https://code.claude.com/docs/en/mcp#server-status
@@ -1423,7 +1428,15 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
-- https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app
 - https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/mcp#mcp-skills-default-change
+- https://code.claude.com/docs/en/mcp#mcp-skills-on-cloud-providers
+- https://code.claude.com/docs/en/settings-reference#disabledirectmcpskills
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/mcp#mcp-events
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/permissions#match-by-input-parameter
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

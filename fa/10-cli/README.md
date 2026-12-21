@@ -93,7 +93,7 @@ graph TD
 | `--channels` | اشتراک در پلاگین‌های کانال MCP. ورودی‌ها باید با تگ `plugin:<name>@<marketplace>` باشند؛ نام‌های بدون تگ رد می‌شوند | `claude --channels plugin:discord@my-marketplace` |
 | `--chrome` / `--no-chrome` | فعال/غیرفعال کردن یکپارچه‌سازی مرورگر Chrome | `claude --chrome` |
 | `--effort` | تعیین سطح تلاش تفکر | `claude --effort high` |
-| `--desktop` | باز کردن نشست در اپلیکیشن دسکتاپ Claude روی دایرکتوری جاری؛ `--continue` یا `--resume <id>` را برای انتخاب نشست اضافه کنید (نسخه 2.1.285) | `claude --desktop --continue` |
+| `--desktop` | باز کردن نشست در اپلیکیشن دسکتاپ Claude روی دایرکتوری جاری؛ `--continue` یا `--resume <id>` را برای انتخاب نشست اضافه کنید (نسخه 2.1.285). [مرجع CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) می‌گوید به اشتراک Claude نیاز دارد، و [مستندات Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) می‌گوید با احراز هویت کلید API در دسترس نیست؛ changelog نسخه 2.1.347 می‌گوید `/desktop` و `claude --desktop` اکنون برای کسانی که با کلید API یا حساب Console وارد شده‌اند کار می‌کنند، و `/desktop` پیش از کپی کردن نشست شما می‌پرسد | `claude --desktop --continue` |
 | `--init` / `--init-only` | `--init` هوک‌های مقداردهی اولیه (Setup) را پیش از نشست اجرا می‌کند، فقط در حالت چاپ؛ `--init-only` هوک‌های Setup و `SessionStart` را اجرا می‌کند و سپس خارج می‌شود | `claude -p --init "query"` |
 | `--maintenance` | اجرای هوک‌های نگهداری (Setup) پیش از نشست (فقط حالت چاپ) | `claude -p --maintenance "query"` |
 | `--disable-slash-commands` | غیرفعال کردن همه مهارت‌ها و دستورات اسلش | `claude --disable-slash-commands` |
@@ -190,7 +190,7 @@ claude --model opusplan "design and implement the caching layer"
 
 > **پرامپت یک‌بارهٔ ۴۰۰ هزار**: اگر پرامپتی با عنوان **Autocompact now defaults to 400k tokens** می‌بینید، انتخاب کنید کدام‌یک از مدل‌های شما با پنجرهٔ بومی ۱ میلیونی از `auto` در ۴۰۰ هزار استفاده کنند. **Apply (all models)** آن‌ها را به `auto` می‌برد و اندازه‌هایی را که برایشان ذخیره کرده‌اید کنار می‌گذارد؛ **Apply** برای مدل فعلی فقط همان مدل را می‌برد، و بقیه اندازهٔ ذخیره‌شدهٔ خود را نگه می‌دارند یا اگر روی `auto` بودند ۱ میلیون برایشان ذخیره می‌شود؛ **Keep** اندازه‌های ذخیره‌شدهٔ شما را نگه می‌دارد و برای مدل‌هایی در انتخاب‌گر `/model` شما که روی `auto` بودند ۱ میلیون ذخیره می‌کند. بستن پرامپت هیچ تنظیمی را تغییر نمی‌دهد؛ برای تغییر پاسخ خود بعداً `/autocompact 1M` یا `/autocompact auto` را اجرا کنید (مستندات پیکربندی مدل). اگر با اشتراک claude.ai وارد شده‌اید، پاسخ **Apply** یا **Keep** شما می‌تواند به نشست‌های ابری‌تان هم منتقل شود. نسخه 2.1.336 کاری کرد که پرامپت دیگر وقتی `~/.claude.json` فقط‌خواندنی است یا بین اجراها بازنشانی می‌شود در هر بار راه‌اندازی برنگردد، و وقتی چند ترمینال با هم شروع می‌شوند در هر ترمینال پاسخ نخواهد (changelog).
 
-> **اندازهٔ فشرده‌سازی خودکار برای نشست‌های ابری (نسخه 2.1.345)**: اگر با اشتراک claude.ai وارد شده‌اید، اجرای `/autocompact` همراه با یک اندازه در یک نشست ترمینال، VS Code، اپلیکیشن دسکتاپ یا claude.ai/code، آن اندازه را برای مدل فعلی در حساب شما نیز ذخیره می‌کند. سپس بیشتر نشست‌های ابری که شروع می‌کنید، مثلاً از claude.ai/code، از آن استفاده می‌کنند، مگر اینکه چیزی آن را بازنویسی کند، مانند `.claude/settings.json` مخزن یا `CLAUDE_CODE_AUTO_COMPACT_WINDOW` در محیط ابری؛ رشته‌های پروژه (project threads)، وظایف زمان‌بندی‌شدهٔ ابری و نشست‌های self-hosted از آن استفاده نمی‌کنند. در ترمینال یا VS Code، این کار به نسخه 2.1.340 یا بالاتر با واکشی feature-flag روشن نیاز دارد. دستور را بیرون از یک رشتهٔ پروژه و با `CLAUDE_CODE_AUTO_COMPACT_WINDOW` تنظیم‌نشده اجرا کنید؛ `/autocompact auto` اندازهٔ ذخیره‌شدهٔ مدل فعلی را پاک می‌کند ([ذخیرهٔ یک پنجرهٔ فشرده‌سازی خودکار برای نشست‌های ابری](https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions)).
+> **اندازهٔ فشرده‌سازی خودکار برای نشست‌های ابری (نسخه 2.1.345)**: اگر با اشتراک claude.ai وارد شده‌اید، اجرای `/autocompact` همراه با یک اندازه در یک نشست ترمینال، VS Code، اپلیکیشن دسکتاپ یا claude.ai/code، آن اندازه را برای مدل فعلی در حساب شما نیز ذخیره می‌کند. سپس بیشتر نشست‌های ابری که شروع می‌کنید، مثلاً از claude.ai/code، از آن استفاده می‌کنند، مگر اینکه چیزی آن را بازنویسی کند، مانند `.claude/settings.json` مخزن یا `CLAUDE_CODE_AUTO_COMPACT_WINDOW` در محیط ابری؛ رشته‌های پروژه (project threads)، وظایف زمان‌بندی‌شدهٔ ابری و نشست‌های self-hosted از آن استفاده نمی‌کنند. در ترمینال یا VS Code، این کار به نسخه 2.1.340 یا بالاتر با واکشی feature-flag روشن نیاز دارد. دستور را بیرون از یک رشتهٔ پروژه و با `CLAUDE_CODE_AUTO_COMPACT_WINDOW` تنظیم‌نشده اجرا کنید؛ `/autocompact auto` اندازهٔ ذخیره‌شدهٔ مدل فعلی را پاک می‌کند ([ذخیرهٔ یک پنجرهٔ فشرده‌سازی خودکار برای نشست‌های ابری](https://code.claude.com/docs/en/model-config#save-a-window-for-cloud-sessions)).
 
 > **مدل پیش‌فرض سازمان (نسخه 2.1.196)**: وقتی یک ادمین سازمان مدل پیش‌فرض تعیین می‌کند، `/model` آن را «Org default» (یا «Role default») برچسب می‌زند.
 
@@ -256,6 +256,8 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 > **سخت‌سازی مجوز (نسخه 2.1.325)**: دستورات فقط‌خواندنی git اکنون در مخزنی که نه مخزن پروژه است و نه مخزنی که به آن اعتماد کرده‌اید، ابتدا می‌پرسند؛ برای اجرای آن‌ها در آنجا بدون پرامپت، آن مخزن را با `--add-dir` نام ببرید، نه با تنظیم `additionalDirectories`. قواعد deny و ask نسبی مانند `Read(./.env)` پس از یک `cd` همچنان پروژه را پوشش می‌دهند و اکنون در دایرکتوری‌های افزوده‌شده نیز اعمال می‌شوند. برخی دستورات مرکب Bash که می‌توانستند بدون پرسیدن اجرا شوند اکنون می‌پرسند، یک قاعدهٔ allow در Bash دیگر نمی‌تواند برنامه‌ای غیر از برنامه‌ای که نام می‌برد را اجرا کند، و برخی قواعد deny و ask که روی برخی دستورات Bash اعمال نمی‌شدند اکنون اعمال می‌شوند. با تنظیم `plansDirectory`، ویرایش تأییدشدهٔ طرحی که آن پوشه نمی‌تواند بپذیرد در پوشهٔ پیش‌فرض طرح‌ها ذخیره می‌شود و هشداری می‌گوید کجا و چرا. این موارد از changelog آمده‌اند؛ مستندات permissions هنوز تغییرات مربوط به git و دایرکتوری‌های افزوده‌شده را فهرست نمی‌کند.
 
 > **سخت‌سازی مجوز (نسخه‌های 2.1.326 تا 2.1.330)**: برخی دستورات `cp` و `mv` اکنون ابتدا می‌پرسند، و برخی فراخوانی‌های ابزار در حالت `bypassPermissions` درخواست تأیید می‌کنند، یا جایی که کسی برای پرسیدن نیست رد می‌شوند (نسخه 2.1.326). تعریف اینکه چه چیزی درون یک دایرکتوری کاری به شمار می‌آید تغییر کرده است، بنابراین برخی مسیرها اکنون می‌پرسند، و بررسی‌های مسیر برخی پیوندهای نمادین را رد می‌کنند (نسخه 2.1.327). دستورات `rm` بیشتری که ریشه، دایرکتوری خانه، یک پوشهٔ سطح بالا یا پوشهٔ کاری را هدف می‌گیرند درخواست تأیید می‌کنند، و جایی که کسی نمی‌تواند پاسخ دهد رد می‌شوند (نسخه 2.1.330)؛ مستندات permission modes این هدف‌ها را مسیرهای بحرانی (critical paths) می‌نامد. این موارد از changelog آمده‌اند.
+
+> **سخت‌سازی مجوز (نسخه‌های 2.1.347 تا 2.1.348)**: [مستندات permissions](https://code.claude.com/docs/en/permissions#process-wrappers) می‌گوید قاعدهٔ allowای مانند `Bash(grep *)` وقتی `xargs` پرچمی ندارد با `xargs grep pattern` مطابقت دارد؛ changelog نسخه 2.1.347 می‌گوید (تغییر ناسازگار) قواعد allow در Bash مانند `Bash(rm *)` و `Bash(sed *)` دیگر آن دستورات را وقتی `xargs` اجرایشان می‌کند پوشش نمی‌دهند: اکنون می‌پرسند، یا در `claude -p` رد می‌شوند. از نسخه 2.1.348، وقتی یک قاعده برنامه‌ای را مجاز می‌کند اما نه از طریق `xargs`، `claude -p` و حالت `dontAsk` به‌جای کنار گذاشتن کار، برنامه را مستقیماً اجرا می‌کنند. همچنین از نسخه 2.1.347، در اپلیکیشن‌های Agent SDK و Claude Code GitHub Actions، دستورات فقط‌خواندنی Bash با نحو shell، مانند `$` یا براکت‌ها، به مجوز اپلیکیشن یا یک قاعدهٔ allow برای `Bash` نیاز دارند (changelog).
 
 ### مثال‌های مجوز
 
@@ -349,7 +351,7 @@ claude --strict-mcp-config --mcp-config ./production-mcp.json "deploy to staging
 |------|-------------|---------|
 | `--session-id` | استفاده از شناسه نشست مشخص (UUID) | `claude --session-id "550e8400-..."` |
 | `--fork-session` | ایجاد نشست جدید هنگام از سرگیری | `claude --resume abc123 --fork-session` |
-| `--allow-account-switch` | اگر `claude -p` همراه با `--resume` یا `--continue` با پیام `This session was started with` متوقف شود، نشست را روی حساب claude.ai فعلی شما ادامه می‌دهد (نسخه 2.1.341 به بعد). این توقف، برای نشستی که متعلق به حساب یا کلید API دیگری است، در حال عرضهٔ تدریجی است؛ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` هم اجازه می‌دهد اجرا ادامه یابد، و از نسخه 2.1.339 گفت‌وگوی تعاملی «This session belongs to another account» را خاموش می‌کند (changelog) | `claude -p --continue --allow-account-switch "query"` |
+| `--allow-account-switch` | اگر `claude -p` همراه با `--resume` یا `--continue` با پیام `This session was started with` متوقف شود، نشست را با ورود فعلی شما ادامه می‌دهد (نسخه 2.1.341 به بعد). این توقف، برای نشستی که متعلق به حساب یا کلید API دیگری است، در حال عرضهٔ تدریجی است؛ از نسخه 2.1.348، `claude -p` همچنین پیش از آنکه گفت‌وگویی که با یک پلن Claude شروع شده روی یک کلید API کنسول (Console) ادامه یابد متوقف می‌شود، و `--fork-session` راه دیگر ادامه دادن است؛ `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` هم اجازه می‌دهد اجرا ادامه یابد، و از نسخه 2.1.339 گفت‌وگوی تعاملی «This session belongs to another account» را خاموش می‌کند (changelog) | `claude -p --continue --allow-account-switch "query"` |
 
 ### مثال‌های نشست
 
@@ -927,7 +929,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` | برای انصراف از رندر‌کننده صفحه جایگزین تمام‌صفحه آن را `1` بگذارید؛ نشست در اسکرول‌بک عادی ترمینال می‌ماند. مفید هنگام pipe کردن رونوشت‌ها به لاگ‌ها یا جفت کردن با `script(1)` (نسخه 2.1.132 به بعد). |
 | `CLAUDE_CODE_SESSION_ID` | در هر زیرفرایند ابزار Bash که Claude Code اجرا می‌کند تعیین می‌شود؛ برابر با `session_id` در JSON ورودی هوک است. برای همبسته‌سازی لاگ‌های bash با تله‌متری هوک استفاده کنید (نسخه 2.1.132 به بعد). |
 | `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` | برای فعال‌سازی مجدد نظرسنجی کیفیت نشست Anthropic برای سازمان‌هایی که داده OpenTelemetry جمع می‌کنند آن را `1` بگذارید. در استقرارهای OTEL به‌طور پیش‌فرض خاموش است (نسخه 2.1.136 به بعد). |
-| `OTEL_LOG_TOOL_DETAILS` | برای برداشتن پوشش از نام دستورات سفارشی و MCP در رویدادهای OpenTelemetry آن را `1` بگذارید (نسخه 2.1.117 به بعد). پوشاندن همچنان پیش‌فرض است. همچنین `classifier_category` را به رویدادهای `tool_decision` اضافه می‌کند (نسخه 2.1.301). از نسخه 2.1.346، نام ابزارهایی را که در اختیار مدل گذاشته می‌شوند نیز روی spanهای ردیابی OpenTelemetry قرار می‌دهد (changelog). |
+| `OTEL_LOG_TOOL_DETAILS` | برای برداشتن پوشش از نام دستورات سفارشی و MCP در رویدادهای OpenTelemetry آن را `1` بگذارید (نسخه 2.1.117 به بعد). پوشاندن همچنان پیش‌فرض است، جز اینکه از نسخه 2.1.348، وقتی وارد Claude شده‌اید، داده‌های هزینه، توکن و درخواست API نام پلاگین‌های شخص ثالث و مهارت‌های آن‌ها را می‌آورند؛ برای بیرون نگه داشتن این نام‌ها آن را `0` بگذارید. همچنین `classifier_category` را به رویدادهای `tool_decision` اضافه می‌کند (نسخه 2.1.301). از نسخه 2.1.346، نام ابزارهایی را که در اختیار مدل گذاشته می‌شوند نیز روی spanهای ردیابی OpenTelemetry قرار می‌دهد (changelog). |
 | `OTEL_LOG_SYSTEM_PROMPTS` | (نسخه 2.1.346) پرامپت‌های سیستم سفارشی و افزوده‌شده را در نشست‌های ترمینال و SDK روی spanهای ردیابی OpenTelemetry قرار می‌دهد؛ به‌طور پیش‌فرض خاموش است (برگرفته از changelog؛ صفحهٔ مستندات env-vars هنوز آن را فهرست نکرده است) |
 | `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | محدودیت برش (پیش‌فرض ۶۰ کیلوبایت) اعمال‌شده بر صفات محتوای OpenTelemetry را پیکربندی می‌کند (نسخه 2.1.214) |
 | `FORCE_HYPERLINK` | برای انصراف از ابرپیوندهای نشان PR قابل کلیک در پاورقی که اکنون حتی وقتی پشتیبانی ترمینال به‌طور خودکار قابل تشخیص نیست رندر می‌شوند، آن را `0` بگذارید (نسخه 2.1.217) |
@@ -940,7 +942,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_ENABLE_AUTO_MODE` | انصراف قدیمی برای حالت auto در Bedrock، Vertex و Foundry (نسخه‌های 2.1.158 تا 2.1.206). از نسخه 2.1.207، حالت auto به‌طور پیش‌فرض در آن ارائه‌دهندگان برای Sonnet 5، Opus 4.7/4.8 و Fable 5 در دسترس است (Opus 5 در نسخه 2.1.219 اضافه شد) — این متغیر برای سازگاری پذیرفته می‌شود اما اثری ندارد |
 | `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` | سقف فراخوانی‌های ابزار WebSearch در هر نشست، برای توقف حلقه‌های جستجوی بی‌کنترل. پیش‌فرض ۲۰۰ (نسخه 2.1.212). از نسخه 2.1.290 این بودجه در نشست‌های تعاملی به‌مرور زمان پر می‌شود — به `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` مراجعه کنید |
 | `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` | نرخی که بودجه WebSearch یک نشست پر می‌شود، به فراخوانی در ساعت. پیش‌فرض `100` در نشست تعاملی؛ `0` (بدون پر شدن) در نشست غیرتعاملی (`-p`). فقط ارقام ساده (نسخه 2.1.290) |
-| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | سقف زیرایجنت‌های در حال اجرای هم‌زمان. پیش‌فرض ۲۰ (نسخه 2.1.217) |
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | سقف زیرایجنت‌های در حال اجرای هم‌زمان. از نسخه 2.1.349 پیش‌فرض ۶۴ است، یا ۳۲ روی ماشینی با ۴ گیگابایت حافظه یا کمتر (پیش از آن ممکن بود تا ۲۰ پایین بیاید). فقط رقم ساده (نسخه 2.1.217) |
 | `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | کنترل می‌کند ایجاد تودرتوی زیرایجنت تا چه عمقی می‌تواند برود. از نسخه 2.1.219 پیش‌فرض **۳ لایه** است (قبلاً ۱)؛ برای غیرفعال کردن کامل تودرتویی آن را `1` بگذارید |
 | `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS` | آستانه، به میلی‌ثانیه، پیش از آنکه یک فراخوانی طولانی ابزار MCP به‌طور خودکار به پس‌زمینه منتقل شود. پیش‌فرض 120000 (۲ دقیقه) (نسخه 2.1.212) |
 | `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` | برای اینکه Claude در یک نشست تعاملی منتظر نتیجهٔ یک MCP task بماند آن را `1` بگذارید؛ انتقال خودکار به پس‌زمینه همچنان پس از دو دقیقه اعمال می‌شود (نسخه 2.1.304) |
@@ -1008,7 +1010,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | کلید | توضیح |
 |-----|-------------|
 | `respondToBashCommands` | (نسخه 2.1.186) پاسخ خودکار به خروجی دستورات bash با `!`. پیش‌فرض `true`. برای رفتار فقط-زمینه (پیش از نسخه 2.1.186) `false` بگذارید. به [ویژگی‌های پیشرفته → حالت Bash](../09-advanced-features/README.md#حالت-بش) مراجعه کنید. |
-| `wheelScrollAccelerationEnabled` | (نسخه 2.1.174) برای غیرفعال کردن شتاب اسکرول چرخ ماوس در رندر‌کننده تمام‌صفحه `false` بگذارید. مفید وقتی تکان‌های سریع چرخ از هدف فراتر می‌روند. |
+| `wheelScrollAccelerationEnabled` | (نسخه 2.1.174) برای غیرفعال کردن شتاب اسکرول چرخ ماوس در رندر‌کننده تمام‌صفحه `false` بگذارید. مفید وقتی تکان‌های سریع چرخ از هدف فراتر می‌روند. [مرجع تنظیمات](https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled) پیش‌فرض را `true` می‌داند؛ changelog نسخه 2.1.352 می‌گوید شتاب اکنون در Terminal.app، Ghostty و Rex به‌طور پیش‌فرض خاموش است، پس برای روشن کردن دوبارهٔ آن در آنجا `true` بگذارید. |
 | `footerLinksRegexes` | (نسخه 2.1.176) آرایه‌ای از regexها که پیوندهای منطبق را به‌عنوان نشان در ردیف پاورقی رندر می‌کند. قابل پیکربندی در تنظیمات کاربر یا مدیریت‌شده. |
 | `language` | زبان پاسخ ترجیحی Claude و زبان دیکته صوتی را تعیین می‌کند (مثلاً `"french"`، `"japanese"`). از **نسخه 2.1.176** زبان استفاده‌شده برای عنوان‌های خودکار نشست را هم پین می‌کند. |
 | `sandbox.filesystem.disabled` | (نسخه 2.1.216) سندباکس فایل‌سیستم را رد می‌کند در حالی که کنترل خروج شبکه اجرا می‌ماند. برای جریان‌های کاری‌ای که سندباکس فایل ابزار را می‌شکند اما سیاست شبکه باید اجرا بماند. |
@@ -1145,8 +1147,8 @@ claude -p --output-format json "query"
 
 ---
 
-**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.346
+**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.353
 **منابع**:
 - https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-messages
 - https://code.claude.com/docs/en/permission-modes#time-limits-and-denials-in-auto-and-bypasspermissions-modes
@@ -1247,7 +1249,16 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-341
-- https://code.claude.com/docs/en/model-config#save-an-auto-compact-window-for-cloud-sessions
+- https://code.claude.com/docs/en/model-config#save-a-window-for-cloud-sessions
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/monitoring-usage#cost-counter
+- https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/permissions#process-wrappers
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

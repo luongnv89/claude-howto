@@ -256,7 +256,7 @@ claude --effort high "complex architectural review"
 /effort high
 ```
 
-> **注：** プロンプトに「ultrathink」というキーワードを含めると深い推論モードが起動する。v2.1.311 以降、対話型ターミナルで入力すると、Anthropic の API 経由の Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2（v2.1.321 以降）、Fable 5.1 ではそのターンを `xhigh` の努力度で実行する（可能な場合はキーワードが虹色で表示される。Claude の作業中に入力すると、そのターンの残りの努力度を引き上げる。VS Code は v2.1.316 以降）。Bedrock やその他のモデルでは、代わりに努力度レベルを設定すること。`CLAUDE_CODE_DISABLE_ULTRATHINK=1`（v2.1.316）でこのキーワードを無効化できる。努力度レベル `low`、`medium`、`high`、`max` は Fable モデル、Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7、Opus 4.6、Sonnet 4.6 でサポートされる（Haiku 4.5 は非対応）。`xhigh` は Fable モデル、Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 で使える。デフォルトの努力度は Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 では `medium`、Fable 5.1、Fable 5、Opus 5、Sonnet 5、Opus 4.8（および Opus 4.6 / Sonnet 4.6）では `high`、Opus 4.7 では `xhigh` である。
+> **注：** プロンプトに「ultrathink」というキーワードを含めると深い推論モードが起動する。v2.1.311 以降、対話型ターミナルで入力すると、Anthropic の API 経由の Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2（v2.1.321 以降）、Fable 5.1 ではそのターンを `xhigh` の努力度で実行する（可能な場合はキーワードが虹色で表示される。Claude の作業中に入力すると、そのターンの残りの努力度を引き上げる。VS Code は v2.1.316 以降）。Bedrock やその他のモデルでは、代わりに努力度レベルを設定すること。[モデル設定のドキュメント](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning)では、Amazon Bedrock、Google Cloud の Agent Platform、Claude apps gateway ではこのキーワードでターンの努力度を引き上げられないとしている。一方 changelog v2.1.347 では、そこでも新しいモデルでは `ultrathink` がそのターンを xhigh で実行するようになったとしている。`CLAUDE_CODE_DISABLE_ULTRATHINK=1`（v2.1.316）でこのキーワードを無効化できる。努力度レベル `low`、`medium`、`high`、`max` は Fable モデル、Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7、Opus 4.6、Sonnet 4.6 でサポートされる（Haiku 4.5 は非対応）。`xhigh` は Fable モデル、Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 で使える。デフォルトの努力度は Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 では `medium`、Fable 5.1、Fable 5、Opus 5、Sonnet 5、Opus 4.8（および Opus 4.6 / Sonnet 4.6）では `high`、Opus 4.7 では `xhigh` である。
 
 ### 拡張思考のメリット
 
@@ -362,11 +362,11 @@ export CLAUDE_CODE_EFFORT_LEVEL=xhigh
 
 - **プラン：** すべてのプラン
 - **組織：** Team と Enterprise では、オートモードはデフォルトで利用可能。管理者は managed settings で `permissions.disableAutoMode` を `"disable"` に設定すると、組織全体でオフにできる
-- **モデル：** Anthropic API、Claude Platform on AWS、Claude Models on Google Cloud (Anthropic managed) では Claude Opus 4.6 以降、Sonnet 4.6 以降、Haiku 5.5、または Fable モデル。Amazon Bedrock、Google Cloud の Agent Platform（Vertex AI）、Microsoft Foundry、サインイン済みの Claude apps gateway セッションでは Claude Sonnet 5 以降、Opus 4.7 以降、Haiku 5.5（v2.1.293+）、Fable モデルのみ（[パーミッションモードのドキュメント](https://code.claude.com/docs/en/permission-modes#auto-mode-on-bedrock-agent-platform-or-foundry)による）。一方 changelog v2.1.328 では、Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry、Claude apps gateway で Claude Opus 4.6 と Sonnet 4.6 向けのオートモードを追加したとしている。Sonnet 4.5、Opus 4.5、Haiku 4.5、claude-3 系の旧モデルはどのプロバイダでも非対応。`ANTHROPIC_BASE_URL` のゲートウェイ経由では、ゲートウェイ上の名前に "haiku" を含むモデルは `claude-haiku-5-5` を除き、Haiku 4.5 と同様に拒否される（v2.1.323）
+- **モデル：** すべてのプロバイダで Claude Opus 4.6 以降、Sonnet 4.6 以降、Haiku 5.5、または Fable モデル。Amazon Bedrock、Google Cloud の Agent Platform（Vertex AI）、Microsoft Foundry、サインイン済みの Claude apps gateway セッションでは、Opus 4.6 と Sonnet 4.6 には v2.1.328 以降、Haiku 5.5 には v2.1.293 以降が必要（[パーミッションモードのドキュメント](https://code.claude.com/docs/en/permission-modes#enable-auto-mode-on-bedrock-agent-platform-or-foundry)）。Sonnet 4.5、Opus 4.5、Haiku 4.5、claude-3 系の旧モデルはどのプロバイダでも非対応。`ANTHROPIC_BASE_URL` のゲートウェイ経由では、ゲートウェイ上の名前に "haiku" を含むモデルは `claude-haiku-5-5` を除き、Haiku 4.5 と同様に拒否される（v2.1.323）
 - **プロバイダ：** Anthropic API、Claude Platform on AWS、Claude Models on Google Cloud (Anthropic managed)、Amazon Bedrock、Google Cloud の Agent Platform（Vertex AI）、Microsoft Foundry、サインイン済みの Claude apps gateway セッションでデフォルトで利用可能。v2.1.158 から v2.1.206 までは、Anthropic API と Claude Platform on AWS 以外では `CLAUDE_CODE_ENABLE_AUTO_MODE=1` を設定するまでオートモードはオフだったが、v2.1.207 でこの要件は削除された。この変数は互換性のために引き続き受け付けられるが、v2.1.207 以降は効果がない
 - **分類器：** 追加のトークンコストが発生する。ただし Enterprise プランと Claude API アカウントでは、v2.1.278 以降サーバー側でチェックが実行され、課金されない
 
-> **組み込みチェックの終了（v2.1.339、changelog）：** Anthropic に直接またはゲートウェイ経由で接続し、それに代わるサーバー側のチェックを受けないセッションでは、Claude Code はオートモードの組み込み安全チェックが終了することを警告するようになった。Anthropic に直接またはゲートウェイ経由で接続するセッションでは、終了後にツール入力を編集するフックで何が変わるかも警告する。権限モードのドキュメントには、サーバーがセッションをレビューしない場合、Claude Code は自身の分類器リクエストにフォールバックできると引き続き書かれている。
+> **組み込みチェックの終了（v2.1.339、changelog）：** Anthropic に直接またはゲートウェイ経由で接続し、それに代わるサーバー側のチェックを受けないセッションでは、Claude Code はオートモードの組み込み安全チェックが終了することを警告するようになった。Anthropic に直接またはゲートウェイ経由で接続するセッションでは、終了後にツール入力を編集するフックで何が変わるかも警告する。ドキュメントでは、このフォールバックの終了日が明記された。2027 年 2 月 16 日 18:00 UTC 以降、Claude Code は自身の分類器リクエストを送らなくなり、オートモードには[サーバー側の分類器レビュー](https://code.claude.com/docs/en/permission-modes#server-side-classifier-review)と Claude Code v2.1.345 以降が必要になる。Claude 以外のモデルや、チェックを中継しないゲートウェイなど、サーバーのチェックを受けないセッションでは、以後オートモードがチェックするはずの操作を自分で承認するか、Claude Code がそれを拒否する。備えとして v2.1.345 以降に更新し、セッションがサーバーのレビューを受けていることを確認すること（[When Claude Code's own classifier requests end](https://code.claude.com/docs/en/auto-mode-classifier-billing#when-the-fallback-ends)）。
 
 ### オートモードの有効化
 
@@ -600,7 +600,7 @@ Claude: [Shows linter output from bg-5002]
 export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=true
 ```
 
-同時実行数もバックグラウンドタスクの設定ではない。同時に実行されるエージェント数は `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`（デフォルトは `20`）で決まる。
+同時実行数もバックグラウンドタスクの設定ではない。同時に実行されるエージェント数は `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`（v2.1.349 以降のデフォルトは `64`、メモリが 4 GB 以下なら `32`。それ以前は `20` まで低くなることがあった）で決まる。
 
 ---
 
@@ -1249,6 +1249,7 @@ CLAUDE_CODE_NO_FLICKER=1 claude  # start directly in fullscreen
 | 設定 | 説明 | デフォルト |
 |---------|-------------|---------|
 | `autoScrollEnabled` | 最新メッセージへ自動スクロール | `true` |
+| `wheelScrollAccelerationEnabled` | マウスホイールを速く回したときにスクロールを加速する。`false` ではホイール 1 ノッチごとに一定の速度になる（v2.1.174+）。[設定リファレンス](https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled)ではデフォルトを `true` としている。一方 changelog v2.1.352 では、Terminal.app、Ghostty、Rex では加速がデフォルトでオフになり、`true` で再びオンにできるとしている | `true`（注を参照） |
 
 `/config` または `settings.json` から自動スクロールを無効化する：
 
@@ -1409,8 +1410,10 @@ claude remote-control --name "Auth Refactor"
 
 ```
 /remote-control
-/remote-control "Auth Refactor"
+/rename Auth Refactor
 ```
+
+> **セッション名か、最初のメッセージか？** [Remote Control のドキュメント](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session)では、`/remote-control` に引数を渡すと `/remote-control My Project` のようにセッションタイトルが設定され、切断するには `/remote-control` をもう一度実行するとしている。一方 changelog v2.1.347 では、`/remote-control <message>` は Remote Control をオンにしてそのメッセージを Claude に送り、セッション名は `/rename` で付け、`/remote-control off` で Remote Control をオフにするとしている。
 
 **利用可能なフラグ：**
 
@@ -1530,7 +1533,7 @@ Claude Code デスクトップアプリは、視覚的な diff レビュー、�
 /desktop
 ```
 
-`/desktop` と、シェルからの `claude --desktop` には Claude サブスクリプションが必要で、macOS、Windows、および WSL 外の Linux で動作する。Arm64 の Windows では v2.1.334+、Linux では v2.1.335+ とグラフィカルデスクトップが必要で、Linux では Docker 内、SSH 経由、バックグラウンドセッションでは利用できない。どちらも API キー認証や、Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry では動作しない。
+`/desktop` と、シェルからの `claude --desktop` には Claude サブスクリプションが必要で、macOS、Windows、および WSL 外の Linux で動作する。Arm64 の Windows では v2.1.334+、Linux では v2.1.335+ とグラフィカルデスクトップが必要で、Linux では Docker 内、SSH 経由、バックグラウンドセッションでは利用できない。どちらも Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry では動作しない。[デスクトップのドキュメント](https://code.claude.com/docs/en/desktop#coming-from-the-cli)では、どちらも API キー認証では動作しないとしている。一方 changelog v2.1.347 では、API キーまたは Console アカウントでサインインしている人向けに `/desktop` と `claude --desktop` を追加し、`/desktop` はセッションを Claude Desktop にコピーする前に確認するとしている。
 
 ### コア機能
 
@@ -1736,7 +1739,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | 設定 | 説明 |
 |---------|-------------|
 | `sandbox.enabled` | サンドボックスを有効化／無効化 |
-| `sandbox.failIfUnavailable` | サンドボックスを起動できない場合、サンドボックスなしで実行する代わりに起動を拒否する。ただし Anthropic がホストする環境では、セッションはそれでも起動できる（設定リファレンス）。Claude Code on the web、クラウドスケジュールタスク、Cowork のクラウドセッションは、この設定があっても起動する（v2.1.325）。ホストされたコンテナにはコマンドサンドボックスがないため。このキーがない場合、[設定リファレンス](https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable)によれば Claude Code はコマンドをサンドボックスなしで実行する。一方 changelog v2.1.328 では、次のサンドボックス化された Bash コマンドが拒否され、そのセッションではサンドボックスがオフであることが通知されるとしている |
+| `sandbox.failIfUnavailable` | サンドボックスを起動できない場合、サンドボックスなしで実行する代わりに起動を拒否する。ただし Anthropic がホストする環境では、セッションはそれでも起動できる（設定リファレンス）。Claude Code on the web、クラウドスケジュールタスク、Cowork のクラウドセッションは、この設定があっても起動する（v2.1.325）。ホストされたコンテナにはコマンドサンドボックスがないため。このキーがない場合、サンドボックスの起動に失敗すると、Claude Code は Claude が実行しようとしたコマンドを拒否し、`Sandboxing is disabled for the rest of this session` と表示してサンドボックスをオフにし、そのセッションでの Claude の以降のコマンドをサンドボックスなしで実行する（[サンドボックスのトラブルシューティング](https://code.claude.com/docs/en/sandbox-troubleshooting#sandbox-is-enabled-but-failed-to-initialize)）。サンドボックスを再試行するには Claude Code を再起動する |
 | `sandbox.autoAllowBashIfSandboxed` | 権限プロンプトなしでサンドボックス内の Bash コマンドを実行する（自動許可モード）。設定リファレンスでは v2.1.324 以降デフォルト `false`（changelog では v2.1.325 に記載）のため、サンドボックス内のコマンドは allow ルールと権限モードを通る。`true` でも確認が出るケースは上記の注記を参照。v2.1.345 以降、オートモードではコマンドを承認しない |
 | `sandbox.filesystem.allowWrite` | 書き込みを許可するパス |
 | `sandbox.filesystem.allowRead` | 読み取りを許可するパス |
@@ -2157,8 +2160,8 @@ Claude Code および関連機能の詳細：
 
 ---
 
-**最終更新：** 2026 年 12 月 12 日
-**Claude Code バージョン：** 2.1.346
+**最終更新：** 2026 年 12 月 21 日
+**Claude Code バージョン：** 2.1.353
 **情報源：**
 - https://code.claude.com/docs/en/desktop#run-a-session-in-its-own-worktree
 - https://code.claude.com/docs/en/settings-reference#worktree-sparsepaths
@@ -2203,10 +2206,10 @@ Claude Code および関連機能の詳細：
 - https://code.claude.com/docs/en/scheduled-tasks#limitations
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed
-- https://code.claude.com/docs/en/sandbox-setup#choose-a-sandbox-mode
+- https://code.claude.com/docs/en/sandbox-setup#sandbox-modes
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/interactive-mode#prompt-suggestions
-- https://code.claude.com/docs/en/vs-code#use-or-turn-off-suggested-prompts
+- https://code.claude.com/docs/en/vs-code-settings#use-or-turn-off-suggested-prompts
 - https://code.claude.com/docs/en/settings-reference#promptsuggestionenabled
 - https://code.claude.com/docs/en/remote-control#what-connected-devices-see
 - https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable
@@ -2222,7 +2225,7 @@ Claude Code および関連機能の詳細：
 - https://code.claude.com/docs/en/changelog#2-1-341
 - https://code.claude.com/docs/en/permission-modes#server-side-classifier-review
 - https://code.claude.com/docs/en/sandbox-setup
-- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed-with-bash-sandboxing-on
+- https://code.claude.com/docs/en/sandbox-troubleshooting#commands-run-unsandboxed
 - https://code.claude.com/docs/en/remote-control#enable-remote-control-for-all-sessions
 - https://code.claude.com/docs/en/sandbox-reference#credentials-hidden-by-default
 - https://code.claude.com/docs/en/sandbox-reference#hidden-credentials-in-claude-desktop
@@ -2235,5 +2238,13 @@ Claude Code および関連機能の詳細：
 - https://code.claude.com/docs/en/fast-mode#use-fast-mode-in-cloud-sessions
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/permission-modes#enable-auto-mode-on-bedrock-agent-platform-or-foundry
+- https://code.claude.com/docs/en/auto-mode-classifier-billing#when-the-fallback-ends https://code.claude.com/docs/en/permission-modes#server-side-classifier-review https://claude.com/changelog/auto-mode-changes-february-16
+- https://code.claude.com/docs/en/sandbox-troubleshooting#sandbox-is-enabled-but-failed-to-initialize https://code.claude.com/docs/en/settings-reference#sandbox-failifunavailable
+- https://code.claude.com/docs/en/env-vars#variables https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning https://code.claude.com/docs/en/changelog#2-1-347
 
 **互換モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

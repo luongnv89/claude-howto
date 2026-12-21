@@ -30,7 +30,7 @@
 |---------|---------|
 | `/access` | claude.ai 계정이 참여 중인 검증 프로그램(예: Cyber Verification Program)의 읽기 전용 목록을 엽니다. Claude 구독이 필요합니다 |
 | `/add-dir <path>` | 작업 디렉터리 추가 |
-| `/advisor [model\|off]` | 어드바이저를 구성합니다. 대화형 대화 상자로 열리며, 데스크톱 앱, 원격 제어, 헤드리스(`-p` / Agent SDK) 세션에서는 텍스트 형식을 사용합니다 — 인자 없는 `/advisor`, `/advisor <model>`, 또는 `/advisor off` (v2.1.260+) |
+| `/advisor [model\|off]` | **지원 중단됨**: 2027년 1월부터 꺼집니다 ([지원 중단된 명령어](#지원-중단된-명령어) 참조). 어드바이저를 구성합니다. 대화형 대화 상자로 열리며, 데스크톱 앱, 원격 제어, 헤드리스(`-p` / Agent SDK) 세션에서는 텍스트 형식을 사용합니다 — 인자 없는 `/advisor`, `/advisor <model>`, 또는 `/advisor off` (v2.1.260+) |
 | `/agents` | 더 이상 작동하는 명령어가 아닙니다: 대화형 마법사는 v2.1.198에서 제거되었고, v2.1.281부터 `/agents`는 `/` 메뉴나 `/help`에 나타나지 않습니다 — 입력하면 마법사가 어디로 갔는지만 설명합니다. Claude에게 서브에이전트 생성·관리를 요청하거나 `.claude/agents/` 파일을 직접 편집하십시오 |
 | `/artifacts` | 내가 소유하거나 나와 공유된 아티팩트를 나열한 다음, 세션에 첨부하거나 브라우저에서 열거나 링크를 복사합니다 (v2.1.208+). `d`로 삭제하면 확인을 요청합니다: 1 또는 Enter는 유지, 2는 삭제, Esc는 취소 (v2.1.305) |
 | `/auto-mode-setup` | 프로젝트와 최근 세션에서 `autoMode.environment` 항목 초안을 작성하고, 초안을 검토한 뒤 사용자 설정에 저장합니다. Pro/Max/Team: v2.1.228+ (네이티브 Windows는 v2.1.233+); Enterprise 또는 Console API 키: v2.1.283+. v2.1.304부터 Bedrock, Vertex, Foundry, Claude 앱 게이트웨이, 텔레메트리 꺼짐 세션에서도 사용할 수 있습니다 |
@@ -47,7 +47,7 @@
 | `/context` | 컨텍스트 사용량을 컬러 그리드로 시각화합니다. 사용량이 컨텍스트 창 한도를 넘으면 명시적인 경고를 표시합니다 (v2.1.216) |
 | `/copy [N]` | 어시스턴트 응답을 클립보드에 복사합니다. `w`는 파일에 씁니다 |
 | `/cost` | `/usage`의 타이핑 단축 별칭 — 비용 탭을 엽니다 (v2.1.118+) |
-| `/desktop` | 데스크톱 앱에서 계속 (별칭: `/app`) |
+| `/desktop` | 데스크톱 앱에서 계속 (별칭: `/app`). [Desktop 문서](https://code.claude.com/docs/en/desktop#coming-from-the-cli)는 Claude 구독이 필요하고 API 키 인증으로는 사용할 수 없다고 하며, 변경 로그 v2.1.347은 `/desktop`과 `claude --desktop`이 이제 API 키나 Console 계정으로 로그인한 사용자도 쓸 수 있고, `/desktop`은 세션을 Claude Desktop으로 복사하기 전에 묻는다고 기재합니다 |
 | `/diff` | 커밋되지 않은 변경 사항에 대한 대화형 Diff 뷰어. 전체 화면 렌더링에서는 대신 대화 옆에 Diff 패널을 열어 작업을 계속하는 동안 열린 상태로 유지합니다 — 추가/삭제된 줄 수와 함께 변경된 파일을 나열하며, Claude가 파일을 편집하거나 셸 명령을 실행할 때마다 새로 고칩니다. `/diff`를 다시 실행하거나 `✕`를 클릭하면 닫힙니다 (v2.1.260+). 클래식 렌더러는 프롬프트 자리에 뷰어를 엽니다 |
 | `/doctor` | 설치 상태를 진단합니다 — Claude가 응답 중일 때도 열 수 있습니다. 번들 스킬로서 Claude가 설정을 점검하고 수정 사항을 제안하며, 사용자가 확인하면 적용합니다(`claude doctor`는 읽기 전용 진단을 실행). Pro, Max, Team, Enterprise 플랜에서는 점검 시 `/usage`가 권장하는 변경 사항도 제안합니다 (v2.1.305, 원격 제어가 연결된 동안에는 건너뜀). `/doctor prompt-audit`(또는 `/checkup prompt-audit`)는 CLAUDE.md 파일, 스킬, 에이전트, 명령어에서 이전 모델용으로 작성된 프롬프트 패턴을 점검합니다 (v2.1.283) |
 | `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | 대화형 화살표 키 슬라이더로 노력 수준을 설정합니다. 수준: `low` → `medium` → `high` → `xhigh` (v2.1.111에 새로 추가) → `max`. 기본값은 Opus 5.5(v2.1.280부터 기본 모델), Sonnet 5.5, Haiku 5.5, Fable 5.2에서 `medium`, Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8에서 `high`, Opus 4.7에서 `xhigh`입니다. `xhigh`는 Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 또는 Opus 4.7이 필요합니다. `max`는 Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 및 Sonnet 4.6에서 작동합니다. `/effort`가 모델별 설정이 되기 전에 저장된 수준은 Opus 5.5처럼 새로 출시된 모델에는 적용되지 않습니다 (v2.1.280). 슬라이더에는 **Ultracode** 토글(Tab 또는 `/effort ultracode [on\|off]`)도 있습니다 — 모델 노력 수준이 아니며, 세션이 실행 중인 노력 수준에서 Claude가 동적 워크플로를 조율하게 합니다. v2.1.284부터 더 이상 `xhigh`를 강제하지 않으며 수준을 바꿔도 켜진 상태로 유지됩니다. `/effort ultracode`는 세션 동안 유지되며, `ultracode` 설정을 사용하면 영구적으로 유지됩니다 |
@@ -85,7 +85,7 @@
 | `/recap` | 세션으로 돌아올 때 세션 요약 표시 (v2.1.108에 추가) |
 | `/reload-plugins` | 활성 플러그인 다시 로드. v2.1.221부터 대부분의 설치가 즉시 활성화되므로, 설치 요약에 `Run /reload-plugins to activate.`가 표시될 때만 필요합니다. 셸에서 설치한 플러그인의 경우 [플러그인 설치 문서](https://code.claude.com/docs/en/plugins/install#install-from-your-shell)는 새 세션을 시작하거나 이미 열려 있는 세션에서 `/reload-plugins`를 실행하라고 안내하지만, 변경 로그 v2.1.339는 이제 열려 있는 세션이 새로 설치된 플러그인을 스스로 로드한다고 기재합니다. v2.1.260부터 헤드리스 세션에서도 사용할 수 있어 Claude Code Desktop 및 SDK 명령어 목록에도 나타납니다 |
 | `/reload-skills` | 세션을 다시 시작하지 않고 스킬 디렉터리를 다시 스캔합니다 (v2.1.152에 추가). v2.1.304부터 새로 추가되거나 변경된 스킬만 Claude에 보냅니다. 이제 압축 시 스킬 목록을 자동으로 다시 보내므로, 압축 후에 `/reload-skills`를 실행할 필요가 없습니다 |
-| `/remote-control` | claude.ai에서 원격 제어 (별칭: `/rc`) |
+| `/remote-control` | claude.ai에서 원격 제어 (별칭: `/rc`). [Remote Control 문서](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session)는 `/remote-control My Project`처럼 전달한 이름이 세션 제목이 된다고 하며, 변경 로그 v2.1.347은 `/remote-control <message>`가 Remote Control을 켜고 그 메시지를 Claude에게 보내며, 세션 이름은 `/rename`으로 지정하고, `/remote-control off`로 끈다고 기재합니다 |
 | `/remote-env` | 기본 원격 환경 구성 |
 | `/rename [name]` | 세션 이름 변경 |
 | `/resume [session]` | 대화 재개 (별칭: `/continue`) |
@@ -125,10 +125,10 @@
 | `/claude-api` | 프로젝트 언어에 맞는 Claude API 참조를 로드합니다. 하위 명령어로 `api-version`(코드를 최신 API 버전으로 이전, v2.1.307+)과 `managed-agents-secure`(Managed Agent의 설정 점검, v2.1.304+)가 있습니다 |
 | `/dataviz` | 실행 가능한 색상 팔레트 검증기를 포함한 차트 및 대시보드 디자인 가이드 (v2.1.198) |
 | `/debug [description]` | 디버그 로깅 활성화 |
-| `/design [description]` | **디자인 캔버스**를 만듭니다 — 아티팩트로 게시되고 코드가 아닌 시각적으로 다듬는 다중 아트보드 비주얼 디자인(UI 목업, 화면 흐름, 랜딩 페이지, 포스터)입니다. 레이아웃 자체를 반복 개선하고 싶을 때 HTML을 직접 작성하는 대신 사용하십시오. v2.1.265+, 아티팩트를 사용할 수 있는 세션, Design 템플릿이 있는 계정이 필요하며, Bedrock, Vertex, Foundry, Claude Platform on AWS에서는 사용할 수 없습니다. 독립형 Claude Design(claude.ai/design)은 2026년 12월 14일까지 종료됩니다. `/design consent`와 `/design revoke`는 Claude Design에 대한 Claude의 접근 권한을 부여하거나 철회합니다. Claude가 `/design consent` 실행을 요청하면 프롬프트에 직접 입력하십시오. |
+| `/design [description]` | **디자인 캔버스**를 만듭니다 — 아티팩트로 게시되고 코드가 아닌 시각적으로 다듬는 다중 아트보드 비주얼 디자인(UI 목업, 화면 흐름, 랜딩 페이지, 포스터)입니다. 레이아웃 자체를 반복 개선하고 싶을 때 HTML을 직접 작성하는 대신 사용하십시오. v2.1.265+, 아티팩트를 사용할 수 있는 세션, Design 템플릿이 있는 계정이 필요하며, Bedrock, Vertex, Foundry, Claude Platform on AWS에서는 사용할 수 없습니다. 독립형 Claude Design(claude.ai/design)이 종료되어 `/design consent`, `/design revoke`, `/design-login`은 v2.1.349에서 제거되었고, `/design-sync`는 이제 저장소의 디자인 시스템을 Design System 아티팩트에만 게시합니다 (v2.1.349). |
 | `/loop [interval] [prompt]` | 지정된 간격으로 프롬프트를 반복 실행합니다 |
-| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | 현재 Diff 또는 전달한 PR 번호, 브랜치, 경로에서 정확성 버그를 검토합니다. 대상을 지정하지 않으면 [로컬 코드 리뷰 문서](https://code.claude.com/docs/en/code-review-local#choose-what-to-review)에 따르면 업스트림 브랜치보다 앞선 브랜치의 커밋과 커밋하지 않은 변경 사항을 검토하며, 변경 로그 v2.1.329는 대부분의 모델에서 기본 브랜치를 기준으로 브랜치 전체를 검토한다고 기재합니다. `--fix`를 전달하면 발견 사항을 적용하고, `--comment`는 GitHub PR 인라인 댓글로 게시하며, `ultra`는 심층 클라우드 리뷰를 실행합니다. `github.com` PR 대상에 `ultra`를 사용할 때 `--post`는 발견 사항을 PR에 게시하도록 미리 선택합니다. 노력 수준을 지정하지 않으면 마지막으로 입력한 수준을 재사용합니다 (v2.1.223). 원래 v2.1.147에서 `/simplify`를 흡수했지만, v2.1.154에서 `/simplify`는 별도 명령어로 돌아왔습니다. `--max-findings <n>\|all`을 전달하면 일반적인 한도보다 많거나 적은 발견 사항을 보고하며, `--max-findings default`를 전달할 때까지 이 선택이 재사용됩니다 (v2.1.288). 대부분의 모델에서는 버그와 CLAUDE.md 위반 사항만 보고하고, 각 발견 사항을 Important, Pre-existing 또는 Nit으로 표시하며, 각 요약을 수정 제안으로 마무리합니다. 재사용, 단순화, 효율성 정리가 필요하면 `/simplify`를 실행하십시오 (v2.1.328, 변경 로그 기준). 로컬 리뷰는 `origin` 원격의 기본 브랜치에 있는 루트 `REVIEW.md`를 마지막 fetch 시점 기준으로 따르며 (v2.1.333+), 커밋 범위를 지정하거나 대상을 지정하지 않으면 커밋된 변경 사항이 있는 대부분의 하위 디렉터리에서 기본 브랜치의 `REVIEW.md` 파일도 따릅니다 (v2.1.334+). v2.1.337은 리뷰가 일부 `REVIEW.md` 규칙(150,000바이트를 넘는 부분, 이름에 대괄호나 소괄호가 들어간 폴더, 그리고 대규모 저장소에서는 때때로 모든 폴더의 규칙)을 건너뛰던 문제를 수정했고, v2.1.341은 클라우드 세션에서 `/code-review`가 저장소의 `REVIEW.md`를 따르지 않던 문제를 수정했습니다 (변경 로그 기준). v2.1.345는 브랜치나 커밋이 체크아웃되어 있지 않을 때 읽을 때마다 권한을 요청하던 문제를 수정했고, v2.1.346은 얕은 클론(shallow clone)에서 브랜치를 리뷰하면 그 브랜치가 만들지 않은 변경 사항을 보고하던 문제를 수정했습니다 (변경 로그 기준). |
-| `/eval-builder [question]` | 저장소의 과거 버그로 `/code-review`를 테스트하고 그 결과로 `REVIEW.md`를 조정하거나, Claude Approvals 사용자 지정 분류기(custom classifier)를 테스트합니다. Claude 구독 로그인, Claude Code v2.1.346 이상, 기능 플래그 가져오기가 필요합니다 ([eval-builder 문서](https://code.claude.com/docs/en/eval-builder)) |
+| `/code-review [low\|medium\|high\|xhigh\|max\|ultra] [--fix] [--comment] [--max-findings n\|all\|default] [pr#\|branch\|path]` | 현재 Diff 또는 전달한 PR 번호, 브랜치, 경로에서 정확성 버그를 검토합니다. 대상을 지정하지 않으면 `origin` 원격의 기본 브랜치보다 앞선 브랜치의 커밋과, 추적 중인 파일의 커밋하지 않은 변경 사항을 검토합니다. Graphite나 git-town으로 쌓은 브랜치는 부모 브랜치와 비교합니다 (v2.1.347+). Claude Opus 5의 `medium` 또는 `high` 노력 수준에서는 대신 브랜치의 업스트림과 비교하므로, 브랜치 전체를 검토하려면 `main...my-feature` 같은 대상을 전달하십시오 ([로컬 코드 리뷰 문서](https://code.claude.com/docs/en/code-review-local#choose-what-to-review)). `--fix`를 전달하면 발견 사항을 적용하고, `--comment`는 GitHub PR 인라인 댓글로 게시하며, `ultra`는 심층 클라우드 리뷰를 실행합니다. `github.com` PR 대상에 `ultra`를 사용할 때 `--post`는 발견 사항을 PR에 게시하도록 미리 선택합니다. 노력 수준을 지정하지 않으면 마지막으로 입력한 수준을 재사용합니다 (v2.1.223). 원래 v2.1.147에서 `/simplify`를 흡수했지만, v2.1.154에서 `/simplify`는 별도 명령어로 돌아왔습니다. `--max-findings <n>\|all`을 전달하면 일반적인 한도보다 많거나 적은 발견 사항을 보고하며, `--max-findings default`를 전달할 때까지 이 선택이 재사용됩니다 (v2.1.288). 대부분의 모델에서는 버그와 CLAUDE.md 위반 사항만 보고하고, 각 요약을 수정 제안으로 마무리합니다. 재사용, 단순화, 효율성 정리가 필요하면 `/simplify`를 실행하십시오 (v2.1.328, 변경 로그 기준). [로컬 코드 리뷰 문서](https://code.claude.com/docs/en/code-review-local#how-findings-are-reported)는 각 발견 사항을 Important, Pre-existing 또는 Nit으로 표시한다고 하지만, 변경 로그 v2.1.347은 보안이나 `REVIEW.md`에 관한 발견 사항에 이제 라벨이 붙고, 라벨이 없는 발견 사항은 모두 중요하므로 "Important"는 없어졌다고 기재합니다. Fable 모델과 Opus 5.5 이상에서 `max`보다 낮은 노력 수준일 때는 보안이나 `REVIEW.md`에 관한 것이 아니면 nit과 기존(pre-existing) 버그를 숨깁니다. 이를 표시하려면 `--include-nits` 또는 `--include-pre-existing`(v2.1.339+)을 전달하십시오. [로컬 코드 리뷰 문서](https://code.claude.com/docs/en/code-review-local#show-nits-and-pre-existing-bugs)는 이 기본 동작이 터미널, `claude -p`, Agent SDK에서는 v2.1.347부터, VS Code, 데스크톱 앱, 클라우드 세션에서는 v2.1.348부터 적용된다고 하며, 변경 로그 v2.1.348은 터미널과 클라우드를, 변경 로그 v2.1.352는 `claude -p`와 VS Code를 명시합니다. 로컬 리뷰는 `origin` 원격의 기본 브랜치에 있는 루트 `REVIEW.md`를 마지막 fetch 시점 기준으로 따르며 (v2.1.333+), 커밋 범위를 지정하거나 대상을 지정하지 않으면 커밋된 변경 사항이 있는 대부분의 하위 디렉터리에서 기본 브랜치의 `REVIEW.md` 파일도 따릅니다 (v2.1.334+). v2.1.337은 리뷰가 일부 `REVIEW.md` 규칙(150,000바이트를 넘는 부분, 이름에 대괄호나 소괄호가 들어간 폴더, 그리고 대규모 저장소에서는 때때로 모든 폴더의 규칙)을 건너뛰던 문제를 수정했고, v2.1.341은 클라우드 세션에서 `/code-review`가 저장소의 `REVIEW.md`를 따르지 않던 문제를 수정했습니다 (변경 로그 기준). v2.1.345는 브랜치나 커밋이 체크아웃되어 있지 않을 때 읽을 때마다 권한을 요청하던 문제를 수정했고, v2.1.346은 얕은 클론(shallow clone)에서 브랜치를 리뷰하면 그 브랜치가 만들지 않은 변경 사항을 보고하던 문제를 수정했습니다 (변경 로그 기준). |
+| `/eval-builder [question]` | 저장소의 과거 버그로 `/code-review`를 테스트하고 그 결과로 `REVIEW.md`를 조정하거나, Claude Approvals 사용자 지정 분류기(custom classifier)를 테스트합니다. 공개 베타입니다. [eval-builder 문서](https://code.claude.com/docs/en/eval-builder)에 따르면 Claude 구독 로그인, Claude Code v2.1.346 이상, 기능 플래그 가져오기가 필요하며, 변경 로그 v2.1.347은 `/eval-builder`를 해당 릴리스에서 추가된 것(유료 Claude 플랜에서 베타)으로 기재합니다 |
 | `/simplify` | 정리 전용 검토(재사용 / 단순화 / 효율성 / 추상화 수준)를 실행하고 수정 사항을 적용합니다. 버그를 찾지 **않습니다** — 버그를 찾으려면 `/code-review`를 사용하십시오. 잠시 `/code-review --fix`의 별칭이었다가 (v2.1.152), v2.1.154에서 정리 전용이 되었습니다 |
 
 ### 지원 중단된 명령어
@@ -137,6 +137,8 @@
 |---------|--------|
 | `/pr-comments` | v2.1.91에서 제거됨 — PR 댓글을 보려면 Claude에게 직접 요청하십시오 |
 | `/vim` | v2.1.92에서 제거됨 — `/config` → 편집기 모드를 사용하십시오 |
+| `/design consent`, `/design revoke`, `/design-login` | v2.1.349에서 제거됨 — 독립형 Claude Design이 종료되었고, `/design-sync`에도 더 이상 필요하지 않습니다 |
+| `/advisor` | 지원 중단됨. Claude 구독과 Console 계정에서는 2027년 1월 5일(UTC)에 꺼집니다. AWS Marketplace를 통해 청구되는 Enterprise 조직, 그리고 v2.1.353+의 Claude Platform on AWS와 Claude Models on Google Cloud(Anthropic managed)에서는 2027년 1월 20일(UTC)에 꺼집니다. [advisor 문서](https://code.claude.com/docs/en/advisor)는 대신 `/model`로 강력한 모델 하나를 고르도록 권장합니다. 꺼진 뒤에도 어드바이저를 계속 사용하려면 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`(v2.1.353+)을 설정하고 Claude Code를 다시 시작하십시오 |
 
 ### 최근 변경 사항
 
@@ -333,6 +335,8 @@ Review PR #$0 with priority $1
 ```
 
 사용법: `/review-pr 456 high` → `$0`="456", `$1`="high"
+
+v2.1.347부터 `$N`은 한 자리 숫자이므로, 열한 번째 이후 인수에는 `$ARGUMENTS[10]`을 사용하십시오. `ID$1`처럼 대문자 한두 개 바로 뒤에 쓴 `$N`은 쓴 그대로 남으므로, 그런 곳에는 `$ARGUMENTS[1]`을 사용하십시오 (변경 로그 기준). [문자열 대체](../03-skills/README.md#문자열-대체)를 참조하십시오.
 
 `${CLAUDE_PROJECT_DIR}`는 프로젝트 루트의 절대 경로로 해석됩니다 (v2.1.196).
 
@@ -667,14 +671,14 @@ Deploy the application to production:
 
 ---
 
-**최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.346
+**최종 업데이트**: 2026년 12월 21일
+**Claude Code 버전**: 2.1.353
 **출처**:
 - https://code.claude.com/docs/en/output-styles
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/slash-commands
 - https://code.claude.com/docs/en/interactive-mode
-- https://code.claude.com/docs/en/interactive-mode#review-changes-with-diff
+- https://code.claude.com/docs/en/interactive-mode#review-changes-with-%2Fdiff
 - https://code.claude.com/docs/en/changelog
 - https://code.claude.com/docs/en/commands
 - https://code.claude.com/docs/en/whats-new/2026-w34
@@ -706,7 +710,7 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/skills#check-your-setup-with-/doctor
 - https://code.claude.com/docs/en/routines#where-the-name-routines-still-appears
 - https://code.claude.com/docs/en/artifacts#find-an-artifact-again
-- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
+- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-329
 - https://code.claude.com/docs/en/code-review-local
@@ -721,6 +725,16 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/eval-builder
 - https://code.claude.com/docs/en/changelog#2-1-345
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/code-review-local#choose-what-to-review
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/code-review-local#how-findings-are-reported
+- https://code.claude.com/docs/en/code-review-local#show-nits-and-pre-existing-bugs
+- https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *[Claude How To](../) 가이드 시리즈의 일부입니다*

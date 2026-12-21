@@ -3042,7 +3042,7 @@ claude -r "Feature"    # 名前 / ID でセッションを再開
 }
 ```
 
-`settings.json` にバックグラウンドタスク用のブロックは存在しない。この機能は環境変数 `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` で制御し、同時実行数は `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`（デフォルトは `20`）で決まる。
+`settings.json` にバックグラウンドタスク用のブロックは存在しない。この機能は環境変数 `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` で制御し、同時実行数は `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`（v2.1.349 以降のデフォルトは `64`、メモリが 4 GB 以下なら `32`。それ以前は `20`）で決まる。
 
 **詳細ガイド：** [09-advanced-features/](09-advanced-features/)
 
@@ -3099,5 +3099,7 @@ Claude Code は推論努力を調整可能な 3 モデルをサポートする�
 - https://code.claude.com/docs/en/headless#auto-approve-tools
 - https://code.claude.com/docs/en/permission-modes#which-mode-a-non-interactive-run-starts-in
 - https://code.claude.com/docs/en/model-config#adjust-effort-level
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/changelog#2-1-349
 
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

@@ -419,7 +419,7 @@ claude --plugin-dir ./07-plugins/pr-review
 | **/verify** | ساخت، اجرا و مشاهده اپ برای تأیید کارکرد یک اصلاح (از v2.1.215 فقط با فراخوانی صریح — Claude خودش آن را فعال نمی‌کند) | `/verify` |
 | **/run-skill-generator** | آموزش `/run`/`/verify` برای رسیدگی به یک پروژه خاص | `/run-skill-generator` |
 | **اسکن خروجی زیرایجنت** *(v2.1.210+)* | گزارش‌های زیرایجنت را برای الگوهای تزریق پرامپت اسکن و خنثی می‌کند | به‌طور پیش‌فرض روشن، بدون امکان غیرفعال‌سازی |
-| **سقف WebSearch و محدودیت‌های انشعاب زیرایجنت** *(v2.1.212، تمدید در v2.1.219)* | ۲۰۰ فراخوانی WebSearch در هر نشست (در هر نوبت با `-p` و Agent SDK)، با شارژ مجدد ۱۰۰ فراخوانی در ساعت در نشست‌های تعاملی از v2.1.290؛ سقف زیرایجنت هم‌زمان (پیش‌فرض ۲۰) در v2.1.217 اضافه شد؛ از v2.1.219 زیرایجنت‌ها می‌توانند زیرایجنت تودرتو تا **عمق ۳ به‌طور پیش‌فرض** بسازند (v2.1.217 تودرتویی را غیرفعال کرده بود). سقف ۲۰۰ زیرایجنت در هر نشست **در v2.1.224 حذف شد** — دیگر هیچ محدودیتی برای مجموع زیرایجنت‌ها در هر نشست وجود ندارد | `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` (پیش‌فرض ۲۰۰؛ `/clear` بازنشانی می‌کند)، `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` (پیش‌فرض ۱۰۰ تعاملی، ۰ با `-p`)، `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (پیش‌فرض ۲۰)، `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (پیش‌فرض ۳؛ برای غیرفعال‌سازی ۱ بگذارید) |
+| **سقف WebSearch و محدودیت‌های انشعاب زیرایجنت** *(v2.1.212، تمدید در v2.1.219)* | ۲۰۰ فراخوانی WebSearch در هر نشست (در هر نوبت با `-p` و Agent SDK)، با شارژ مجدد ۱۰۰ فراخوانی در ساعت در نشست‌های تعاملی از v2.1.290؛ سقف زیرایجنت هم‌زمان در v2.1.217 اضافه شد (پیش‌فرض ۲۰؛ از v2.1.349، ۶۴، یا ۳۲ با حافظه ۴ گیگابایت یا کمتر)؛ از v2.1.219 زیرایجنت‌ها می‌توانند زیرایجنت تودرتو تا **عمق ۳ به‌طور پیش‌فرض** بسازند (v2.1.217 تودرتویی را غیرفعال کرده بود). سقف ۲۰۰ زیرایجنت در هر نشست **در v2.1.224 حذف شد** — دیگر هیچ محدودیتی برای مجموع زیرایجنت‌ها در هر نشست وجود ندارد | `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` (پیش‌فرض ۲۰۰؛ `/clear` بازنشانی می‌کند)، `CLAUDE_CODE_WEB_SEARCH_REFILLS_PER_HOUR` (پیش‌فرض ۱۰۰ تعاملی، ۰ با `-p`)، `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (پیش‌فرض ۶۴، یا ۳۲ با حافظه ۴ گیگابایت یا کمتر، v2.1.349+)، `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (پیش‌فرض ۳؛ برای غیرفعال‌سازی ۱ بگذارید) |
 | **حالت صفحه‌خوان** *(v2.1.208)* | حالت رندر متن ساده برای صفحه‌خوان‌ها | پرچم `--ax-screen-reader`، `CLAUDE_AX_SCREEN_READER=1` در شل شما، یا `"axScreenReader": true` در تنظیمات کاربر (`~/.claude/settings.json`)، تنظیمات مدیریت‌شده یا فایل `--settings` — از نسخه 2.1.305 در تنظیمات پروژه و محلی نادیده گرفته می‌شود |
 | **حالت محدود** *(v2.1.248+)* | ابزارهای داخلی اجرای دستور یا کد (مانند Bash و PowerShell) و WebFetch را حذف می‌کند، مگر اینکه `--tools` آن‌ها را جداگانه نام ببرد (نه از طریق پیش‌تنظیم `default`)؛ تنظیمات کاربر، پروژه و محلی را نادیده می‌گیرد (تنظیمات مدیریت‌شده و `--settings` همچنان اعمال می‌شوند)؛ ابزارهای فایل را به دایرکتوری‌های کاری محدود می‌کند؛ `bypassPermissions` و نشست‌های ابری را رد می‌کند | `claude --restricted`، یا `CLAUDE_CODE_RESTRICTED=1` |
 | **TTL کش زیرایجنت** *(v2.1.248+)* | فیلد frontmatter ایجنت `experimental.cacheTtl` تعیین می‌کند کش پرامپت زیرایجنت چقدر زنده بماند | `experimental:` با `cacheTtl: "5m"` (یا `"1h"`) را به frontmatter ایجنت اضافه کنید. [زیرایجنت‌ها](04-subagents/README.md) را ببینید |
@@ -550,8 +550,11 @@ echo $GITHUB_PERSONAL_ACCESS_TOKEN
 - https://code.claude.com/docs/en/changelog#2-1-307
 - https://code.claude.com/docs/en/settings-reference#axscreenreader
 - https://code.claude.com/docs/en/headless
-- https://code.claude.com/docs/en/permission-modes#tool-calls-denied-in-claude-p-and-agent-sdk-runs
+- https://code.claude.com/docs/en/permission-modes#which-mode-a-non-interactive-run-starts-in
 - https://code.claude.com/docs/en/tools-reference#session-search-limit
 - https://code.claude.com/docs/en/routines
 - https://code.claude.com/docs/en/model-config#work-with-fable
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/changelog#2-1-349
 **مدل‌های سازگار**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

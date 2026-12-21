@@ -222,7 +222,7 @@ Claude Code에는 서로 보완하는 두 가지 메모리 시스템이 있으�
 | 범위 | 위치 | 목적 |
 |-------|----------|---------|
 | 관리 정책 | macOS: `/Library/Application Support/ClaudeCode/CLAUDE.md`<br>Linux/WSL: `/etc/claude-code/CLAUDE.md`<br>Windows: `C:\Program Files\ClaudeCode\CLAUDE.md` | IT/DevOps가 관리하는 조직 전체 지침. 관리 CLAUDE.md는 가장 먼저 로드되며 `claudeMdExcludes`로 건너뛸 수 없지만, CLAUDE.md 로드를 끈 상태로 시작한 세션에서는 이 파일도 로드되지 않습니다 — 강제해야 하는 규칙은 관리 `permissions.deny`로 적용하십시오. |
-| 사용자 지침 | `~/.claude/CLAUDE.md` | 모든 프로젝트에 대한 개인 환경 설정 |
+| 사용자 지침 | `~/.claude/CLAUDE.md`, 또는 `CLAUDE_CONFIG_DIR`로 설정한 폴더의 `CLAUDE.md` | 모든 프로젝트에 대한 개인 환경 설정. v2.1.347부터 `CLAUDE_CONFIG_DIR`을 설정하면 `~/.claude/CLAUDE.md`와 `~/.claude/rules/`가 로드되지 않습니다. 계속 로드하려면 `$CLAUDE_CONFIG_DIR/CLAUDE.md`에 `@~/.claude/CLAUDE.md`를 추가하고 `$CLAUDE_CONFIG_DIR/rules`를 `~/.claude/rules`에 대한 심볼릭 링크로 만드십시오 ([메모리 문서](https://code.claude.com/docs/en/memory)) |
 | 프로젝트 지침 | `./CLAUDE.md` 또는 `./.claude/CLAUDE.md` | 팀 공유 지침, 버전 관리됨. v2.1.277부터 작업 디렉터리 또는 그 상위에 `CLAUDE.md`나 `CLAUDE.local.md`가 없으면 대신 `./AGENTS.md`가 이 계층에서 로드됩니다 — `/config`의 **Project instructions**로 제어합니다 |
 | 로컬 지침 | `./CLAUDE.local.md` | 개인 프로젝트별 환경 설정. `.gitignore`에 추가하십시오 |
 
@@ -343,6 +343,8 @@ Claude Code 설정(`autoMemoryDirectory`, `claudeMdExcludes` 및 기타 구성 �
 관리 설정은 `managed-settings.json` 옆에 드롭인 디렉터리 `managed-settings.d/`도 지원합니다: 기본 파일이 먼저 병합되고, 그다음 드롭인 디렉터리의 `*.json` 파일이 알파벳 순으로 그 위에 병합됩니다(스칼라는 재정의, 배열은 연결 후 중복 제거, 객체는 깊은 병합). 이를 통해 여러 팀이 공유 파일을 편집하지 않고 독립적인 정책 조각을 배포할 수 있습니다. 이는 CLAUDE.md가 아니라 **settings.json** 메커니즘이므로, 위에서 설명한 CLAUDE.md 파일 위치에는 적용되지 않습니다.
 
 권한 규칙(`allow`/`ask`/`deny`)은 다른 설정과 다르게 동작합니다: 상위 수준이 하위 수준을 대체하는 대신 범위 간에 병합됩니다.
+
+v2.1.353부터 세 가지 키는 예외입니다: 사용자 설정의 `disableAllHooks`, `disableSkillShellExecution`, `"skipWebFetchPreflight": false`는 프로젝트의 `.claude/settings.json`보다 우선하지만 `.claude/settings.local.json`보다는 우선하지 않습니다 (변경 로그 기준, 설정 문서에는 아직 나와 있지 않음).
 
 **플랫폼별 구성 (v2.1.51+):**
 
@@ -1269,4 +1271,8 @@ Opus 5 또는 Fable 5를 대상으로 하는 기존 CLAUDE.md 파일에서 검�
 - https://code.claude.com/docs/en/memory#how-it-works
 - https://code.claude.com/docs/en/memory#path-specific-rules
 - https://code.claude.com/docs/en/memory#how-claude-md-files-load
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

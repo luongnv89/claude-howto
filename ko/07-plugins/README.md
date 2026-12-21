@@ -1342,7 +1342,7 @@ claude --plugin-dir ./path/to/plugin-directory
 
 ### 플러그인 업데이트
 
-CLI 형식을 사용하십시오. [`plugin update`](https://code.claude.com/docs/en/plugins-reference)에 문서화된 형식이며, 업데이트가 있을 때 Claude Code가 직접 안내하는 형식이기도 합니다.
+CLI 형식을 사용하십시오. [`plugin update`](https://code.claude.com/docs/en/plugins/cli-reference#plugin-update)에 문서화된 형식이며, 업데이트가 있을 때 Claude Code가 직접 안내하는 형식이기도 합니다.
 
 ```bash
 claude plugin update plugin-name
@@ -1501,7 +1501,7 @@ git 소스 플러그인에 대해 `claude plugin list`가 `Version: unknown`을 
 - https://code.claude.com/docs/en/plugins/loading#skills-directory-plugins-blocked-by-managed-settings
 - https://code.claude.com/docs/en/plugins/org#keep-skills-directory-plugins-loading
 - https://code.claude.com/docs/en/changelog#2-1-304
-- https://code.claude.com/docs/en/plugins/mods/events#change-or-refuse-a-settings-read
+- https://code.claude.com/docs/en/plugins/mods/events#settings-read-hook
 - https://code.claude.com/docs/en/plugins/mods/events#check-whether-a-tool-call-is-read-only
 - https://code.claude.com/docs/en/plugins/mods/gallery#draw-an-image-inside-tmux
 - https://code.claude.com/docs/en/plugins/mods/admin#know-what-happens-by-default
@@ -1511,7 +1511,7 @@ git 소스 플러그인에 대해 `claude plugin list`가 `Version: unknown`을 
 - https://code.claude.com/docs/en/plugins/host-marketplace
 - https://code.claude.com/docs/en/plugins/components#frontmatter-fields-in-plugin-agents
 - https://code.claude.com/docs/en/plugins/mods/create#ask-claude-for-a-mod
-- https://code.claude.com/docs/en/plugins/mods/create#sessions-where-a-mod-claude-writes-cant-load
+- https://code.claude.com/docs/en/plugins/mods/create#sessions-that-cant-load
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/plugins/troubleshooting#language-server-doesnt-start
@@ -1521,4 +1521,5 @@ git 소스 플러그인에 대해 `claude plugin list`가 `Version: unknown`을 
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

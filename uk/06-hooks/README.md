@@ -151,6 +151,8 @@ Claude Code підтримує чотири типи хуків:
 - `"server"` — ім'я налаштованого MCP-сервера
 - `"tool"` — ім'я інструмента, який слід викликати на цьому сервері
 
+Коли сервер хука не підключено, [документація хуків](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) вважає це збоєм хука, і дія виконується, якщо `onFailure` не має значення `"block"`; changelog v2.1.353 каже, що хуки `mcp_tool` тепер у деяких випадках блокують дію, яку захищають, коли з'єднання або сесію їхнього сервера втрачено, а `"onFailure": "continue"` на хуку дозволяє дії виконатися.
+
 ### Prompt-хуки
 
 Промпти, оцінювані LLM, де вміст хука є промптом, який оцінює Claude. Переважно використовуються з подіями `Stop` та `SubagentStop` для інтелектуальної перевірки завершення завдань.
@@ -263,7 +265,7 @@ Claude Code підтримує **35 подій хуків**:
   - `"allow"` пропускає запит дозволу (крім інструментів, які потребують взаємодії з користувачем, та інструментів конекторів, для яких організація встановила `ask`). З v2.1.345 auto mode ігнорує `"allow"` від хука `PreToolUse` або `PermissionRequest` у навичці, команді чи субагенті; такий хук і далі може відхилити виклик, а `"allow"` з `updatedInput` і далі працює для `AskUserQuestion` та `ExitPlanMode`. Щоб зняти це обмеження для хука, якому ви довіряєте, перенесіть його у файл налаштувань ([Схвалення від хуків в auto mode](https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode))
   - `"deny"` блокує виклик інструмента
   - `"ask"` просить користувача підтвердити
-  - `"defer"` завершує хід, щоб інструмент можна було відновити пізніше, і працює лише в неінтерактивному режимі з `-p` (інтерактивні сесії записують попередження в журнал і ігнорують його); результат містить `stop_reason: "tool_deferred"`. `permissionDecisionReason`, `updatedInput` та `additionalContext` для цього значення ігноруються
+  - `"defer"` завершує хід, щоб інструмент можна було відновити пізніше, і працює лише в неінтерактивному режимі з `-p` (інтерактивні сесії записують попередження в журнал і ігнорують його); результат містить `stop_reason: "tool_deferred"`. Якщо ваш хук відкладає кілька викликів інструментів з однієї відповіді, у стані очікування лишається лише перший; починаючи з v2.1.349, Claude Code відхиляє решту й просить Claude зробити їх знову, а ваш хук запускається на кожному повторному виклику (до цього лишався один відкладений виклик, а решта не виконувалися) ([Defer a tool call for later](https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later)). `permissionDecisionReason`, `updatedInput` та `additionalContext` для цього значення ігноруються
   - Правила deny та ask обчислюються незалежно від того, що повертає хук. Якщо кілька хуків `PreToolUse` дають різні рішення, пріоритет такий: `deny` > `defer` > `ask` > `allow`
 - `permissionDecisionReason`: Пояснення рішення. Показується користувачеві (не Claude) для `"ask"`; показується Claude для `"deny"`; для `"allow"` та `"defer"` записується лише в журнал налагодження (debug log)
 - `updatedInput`: Замінні вхідні дані інструмента (замінюють увесь вхідний об'єкт). З v2.1.300 вони перевіряються так само, як власні вхідні дані Claude — невідомі ключі відкидаються, а вхідні дані, які інструмент відхиляє, призводять до відмови у виклику.
@@ -327,6 +329,8 @@ Claude Code підтримує **35 подій хуків**:
 Запускаються, коли Claude завершує відповідь (Stop) або субагент завершує роботу (SubagentStop). Підтримують оцінку на основі промптів для інтелектуальної перевірки завершення завдань.
 
 **Додаткове поле введення:** Обидва хуки `Stop` та `SubagentStop` отримують поле `last_assistant_message` у JSON-вході, що містить останнє повідомлення від Claude або субагента перед зупинкою. Це корисно для оцінки завершення завдання.
+
+Для субагента, який звітує через інструмент `SubagentHandback`, [документація хуків](https://code.claude.com/docs/en/hooks#subagentstop-input) каже, що `last_assistant_message` містить завершальний текст субагента, а не доставлений звіт, який хук `PreToolUse` або `PostToolUse` зі збігом на `SubagentHandback` отримує як `tool_input.message`. Changelog v2.1.353 каже, що `last_assistant_message` тепер містить цей звіт і що хуки `SubagentStop` тепер можуть блокувати такого субагента (до `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` разів).
 
 Обидва хуки також отримують масиви `background_tasks` і `session_crons`, тож хук може відрізнити завершену сесію від тієї, що чекає, поки її розбудить фонова робота або заплановане завдання. Кожен запис `background_tasks` має мітку `type`, як-от `shell`, `subagent`, `monitor`, `workflow` або `MCP task`; з v2.1.329 скрипт Monitor позначається як `monitor`, а не `shell` (changelog).
 
@@ -1062,6 +1066,7 @@ MCP-інструменти використовують шаблон `mcp__<serv
 - **Потрібна довіра до робочого простору:** Команди виводу хуків `statusLine` та `fileSuggestion` тепер вимагають прийняття довіри до робочого простору перед набранням чинності.
 - **HTTP-хуки та змінні оточення:** HTTP-хуки вимагають явного списку `allowedEnvVars` для використання інтерполяції змінних оточення у значеннях заголовків. Це запобігає випадковому витоку чутливих змінних оточення на віддалені ендпоінти.
 - **Ієрархія керованих налаштувань:** Налаштування `disableAllHooks` тепер поважає ієрархію керованих налаштувань, тобто налаштування рівня організації можуть примусово вимкнути хуки, що не може бути перевизначено окремими користувачами.
+- **`disableAllHooks` на рівні користувача:** [документація хуків](https://code.claude.com/docs/en/hooks#disable-or-remove-hooks) каже, що `"disableAllHooks": false` у `.claude/settings.json` проєкту перевизначає `true` у ваших налаштуваннях користувача, а `--settings '{"disableAllHooks": true}'` вимикає хуки на один запуск незалежно від налаштувань проєкту; changelog v2.1.353 каже, що `disableAllHooks` у налаштуваннях користувача тепер переважає `.claude/settings.json` проєкту, але не його `settings.local.json`.
 
 ### Найкращі практики
 
@@ -1248,4 +1253,11 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/permissions#hook-approvals-in-auto-mode
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails
+- https://code.claude.com/docs/en/hooks#mcp-tool-hook-fields
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/hooks#subagentstop-input
+- https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
+- https://code.claude.com/docs/en/settings-reference#disableallhooks
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

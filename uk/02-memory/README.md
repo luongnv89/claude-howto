@@ -306,6 +306,8 @@ graph TD
 | 4 | `.claude/settings.json` | Рівень проєкту (комітиться в git) |
 | 5 (Найнижчий) | `~/.claude/settings.json` | Налаштування користувача |
 
+Починаючи з v2.1.353, три ключі є винятками: `disableAllHooks`, `disableSkillShellExecution` і `"skipWebFetchPreflight": false` у ваших налаштуваннях користувача мають пріоритет над `.claude/settings.json` проєкту, але не над `.claude/settings.local.json` (за changelog; документація налаштувань цього ще не згадує).
+
 **Платформо-специфічна конфігурація (v2.1.51+):**
 
 Налаштування також можна конфігурувати через:
@@ -380,7 +382,7 @@ paths: src/api/**/*.ts
 | `managed-settings.d/*.md` (поруч з policy) | Managed Drop-ins | 1.5 | Організація | Система | Модульні файли політик (v2.1.83+) |
 | `./CLAUDE.md` або `./.claude/CLAUDE.md` | Project Memory | 2 | Команда | Git | Командні стандарти, спільна архітектура |
 | `./.claude/rules/*.md` | Project Rules | 3 | Команда | Git | Модульні правила для конкретних шляхів |
-| `~/.claude/CLAUDE.md` | User Memory | 4 | Індивідуальний | Файлова система | Персональні налаштування (всі проєкти) |
+| `~/.claude/CLAUDE.md` або `CLAUDE.md` у теці, заданій як `CLAUDE_CONFIG_DIR` | User Memory | 4 | Індивідуальний | Файлова система | Персональні налаштування (всі проєкти). Починаючи з v2.1.347, якщо задано `CLAUDE_CONFIG_DIR`, `~/.claude/CLAUDE.md` і `~/.claude/rules/` перестають завантажуватися. Щоб зберегти їх, додайте `@~/.claude/CLAUDE.md` у `$CLAUDE_CONFIG_DIR/CLAUDE.md` і зробіть `$CLAUDE_CONFIG_DIR/rules` символьним посиланням на `~/.claude/rules` ([документація memory](https://code.claude.com/docs/en/memory)) |
 | `~/.claude/rules/*.md` | User Rules | 5 | Індивідуальний | Файлова система | Персональні правила (всі проєкти) |
 | `./CLAUDE.local.md` | Project Local | 6 | Індивідуальний | Git (ігнорується) | Персональні налаштування проєкту |
 | `~/.claude/projects/<project>/memory/` | Auto Memory | 7 (Найнижчий) | Індивідуальний | Файлова система | Автоматичні нотатки та висновки Claude |
@@ -1173,4 +1175,8 @@ Claude запропонує обрати, який файл пам'яті оно
 - https://code.claude.com/docs/en/claude-directory
 - https://code.claude.com/docs/en/memory#how-claude-md-files-load
 - https://code.claude.com/docs/en/troubleshoot-install#fix-an-npm-12-install
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

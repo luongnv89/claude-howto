@@ -39,7 +39,7 @@
 | `/context` | コンテキスト使用量をカラーグリッドで可視化 |
 | `/copy [N]` | アシスタントの応答をクリップボードにコピー。`w` でファイル書き出し |
 | `/cost` | `/usage` のタイピング用エイリアス — コストタブを開く（v2.1.118+） |
-| `/desktop` | Desktop アプリで継続（エイリアス: `/app`） |
+| `/desktop` | Desktop アプリで継続（エイリアス: `/app`）。[Desktop のドキュメント](https://code.claude.com/docs/en/desktop#coming-from-the-cli)は、Claude サブスクリプションが必要で API キー認証では使えないとしている。changelog v2.1.347 は、`/desktop` と `claude --desktop` が API キーまたは Console アカウントでサインインしたユーザーでも使えるようになり、`/desktop` はセッションを Claude Desktop にコピーする前に確認するとしている |
 | `/diff` | 未コミット変更のインタラクティブ差分ビューア |
 | `/doctor` | インストール状態を診断 — Claude が応答中でも開ける。バンドルスキルであり、Claude がセットアップを点検して修正を提案し、確認後に適用する（読み取り専用の診断は `claude doctor`） |
 | `/effort [low\|medium\|high\|xhigh\|max\|auto]` | 矢印キーのスライダーで思考量を設定。レベル: `low` → `medium` → `high` → `xhigh`（v2.1.111 で追加）→ `max`。Opus 4.7 のデフォルトは `xhigh`、`max` は Opus 4.7 が必要 |
@@ -75,7 +75,7 @@
 | `/changelog` | バージョンごとのリリースノートを閲覧・検索する（v2.1.345+）。エイリアス: `/release-notes`（このコマンドの旧名） |
 | `/recap` | セッションへ戻ってきた際にセッションのおさらい／要約を表示（v2.1.108 で追加） |
 | `/reload-plugins` | アクティブなプラグインをリロード。v2.1.221 以降、ほとんどのインストールは即座に有効化されるため、インストール要約に `Run /reload-plugins to activate.` と表示された場合にのみ必要。シェルからインストールしたプラグインについて、[プラグインのインストールのドキュメント](https://code.claude.com/docs/en/plugins/install#install-from-your-shell)では新しいセッションを開始するか、すでに開いているセッションで `/reload-plugins` を実行するよう案内している。一方 changelog v2.1.339 では、開いているセッションが新たにインストールされたプラグインを自動で読み込むようになったとしている |
-| `/remote-control` | claude.ai からのリモート制御（エイリアス: `/rc`） |
+| `/remote-control` | claude.ai からのリモート制御（エイリアス: `/rc`）。[Remote Control のドキュメント](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session)は、`/remote-control My Project` のように渡した名前がセッションのタイトルになるとしている。changelog v2.1.347 は、`/remote-control <message>` が Remote Control をオンにしてそのメッセージを Claude に送り、セッション名は `/rename` で付け、`/remote-control off` でオフにするとしている |
 | `/remote-env` | デフォルトのリモート環境を設定 |
 | `/rename [name]` | セッションをリネーム |
 | `/resume [session]` | 会話を再開（エイリアス: `/continue`） |
@@ -109,7 +109,7 @@
 | `/claude-api` | プロジェクトの言語に応じた Claude API リファレンスを読み込む |
 | `/debug [description]` | デバッグログを有効化 |
 | `/loop [interval] [prompt]` | プロンプトを定期的に繰り返し実行 |
-| `/eval-builder [question]` | リポジトリの過去のバグで `/code-review` をテストし、その結果から `REVIEW.md` を調整する。または Claude Approvals のカスタム分類器をテストする。Claude サブスクリプションでのサインイン、Claude Code v2.1.346 以降、フィーチャーフラグの取得が必要（[eval-builder のドキュメント](https://code.claude.com/docs/en/eval-builder)） |
+| `/eval-builder [question]` | リポジトリの過去のバグで `/code-review` をテストし、その結果から `REVIEW.md` を調整する。または Claude Approvals のカスタム分類器をテストする。パブリックベータ。[eval-builder のドキュメント](https://code.claude.com/docs/en/eval-builder)によると、Claude サブスクリプションでのサインイン、Claude Code v2.1.346 以降、フィーチャーフラグの取得が必要。changelog v2.1.347 は `/eval-builder` をそのリリースで追加されたもの（有料 Claude プランでベータ）として記載している |
 | `/simplify [focus]` | 変更されたファイルをコード品質の観点でレビュー |
 
 ### 非推奨コマンド
@@ -119,6 +119,8 @@
 | `/fork` | `/branch` に改名（エイリアスは引き続き有効、v2.1.77） |
 | `/pr-comments` | v2.1.91 で削除 — Claude に直接 PR コメントを見るよう依頼する |
 | `/vim` | v2.1.92 で削除 — /config → エディタモードを使う |
+| `/design consent`、`/design revoke`、`/design-login` | v2.1.349 で削除 — スタンドアロンの Claude Design が終了し、`/design-sync` にもこれらは不要になった |
+| `/advisor` | 非推奨。Claude サブスクリプションと Console アカウントでは 2027 年 1 月 5 日（UTC）に無効になる。AWS Marketplace 経由で請求される Enterprise 組織、および v2.1.353 以降の Claude Platform on AWS と Claude Models on Google Cloud（Anthropic managed）では 2027 年 1 月 20 日（UTC）に無効になる。[advisor のドキュメント](https://code.claude.com/docs/en/advisor)は、代わりに `/model` で強力なモデルを 1 つ選ぶことを推奨している。無効化後も advisor を使い続けるには、`CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`（v2.1.353 以降）を設定して Claude Code を再起動する |
 
 ### 直近の変更点
 
@@ -281,6 +283,8 @@ Review PR #$0 with priority $1
 ```
 
 使い方: `/review-pr 456 high` → `$0`="456"、`$1`="high"
+
+v2.1.347 以降、`$N` は 1 桁の数字だけなので、11 番目以降の引数には `$ARGUMENTS[10]` を使います。1〜2 文字の大文字の直後に書いた `$N`（`ID$1` など）は書いたまま残るので、そこでは `$ARGUMENTS[1]` を使います（changelog）。[文字列置換](../03-skills/README.md#文字列置換)を参照してください。
 
 ### シェルコマンドによる動的コンテキスト
 
@@ -639,6 +643,12 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/eval-builder
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/desktop#coming-from-the-cli
+- https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *[Claude How To](../) ガイドシリーズの一部*

@@ -307,6 +307,8 @@ Claude Code の設定（`autoMemoryDirectory`、`claudeMdExcludes` などを含�
 | 4 | `.claude/settings.json` | プロジェクトレベル（git にコミット） |
 | 5（最低） | `~/.claude/settings.json` | ユーザー設定 |
 
+v2.1.353 以降、3 つのキーは例外となる: ユーザー設定の `disableAllHooks`、`disableSkillShellExecution`、`"skipWebFetchPreflight": false` は、プロジェクトの `.claude/settings.json` より優先されるが、`.claude/settings.local.json` よりは優先されない（changelog による。設定ドキュメントにはまだ記載がない）。
+
 **プラットフォーム固有の設定（v2.1.51+）:**
 
 設定は次の方法でも構成できる:
@@ -430,7 +432,7 @@ paths: src/api/**/*.ts
 | `managed-settings.d/*.md`（ポリシーと並ぶ） | Managed Drop-ins | 1.5 | 組織 | システム | モジュール式ポリシーファイル（v2.1.83+） |
 | `./CLAUDE.md` または `./.claude/CLAUDE.md` | Project Memory | 2 | チーム | Git | チーム標準、共有アーキテクチャ |
 | `./.claude/rules/*.md` | Project Rules | 3 | チーム | Git | パス固有・モジュール式ルール |
-| `~/.claude/CLAUDE.md` | User Memory | 4 | 個人 | ファイルシステム | 個人設定（全プロジェクト） |
+| `~/.claude/CLAUDE.md`、または `CLAUDE_CONFIG_DIR` に設定したフォルダ内の `CLAUDE.md` | User Memory | 4 | 個人 | ファイルシステム | 個人設定（全プロジェクト）。v2.1.347 以降、`CLAUDE_CONFIG_DIR` を設定すると `~/.claude/CLAUDE.md` と `~/.claude/rules/` は読み込まれなくなる。読み込み続けるには、`$CLAUDE_CONFIG_DIR/CLAUDE.md` に `@~/.claude/CLAUDE.md` を追加し、`$CLAUDE_CONFIG_DIR/rules` を `~/.claude/rules` へのシンボリックリンクにする（[メモリのドキュメント](https://code.claude.com/docs/en/memory)） |
 | `~/.claude/rules/*.md` | User Rules | 5 | 個人 | ファイルシステム | 個人ルール（全プロジェクト） |
 | `./CLAUDE.local.md` | Project Local | 6 | 個人 | Git（無視） | プロジェクト固有の個人設定 |
 | `~/.claude/projects/<project>/memory/` | Auto Memory | 7（最低） | 個人 | ファイルシステム | Claude による自動メモと学習内容 |
@@ -1226,4 +1228,8 @@ Claude はどのメモリファイルを更新するかを尋ねる。
 - https://code.claude.com/docs/en/claude-directory
 - https://code.claude.com/docs/en/memory#how-claude-md-files-load
 - https://code.claude.com/docs/en/troubleshoot-install#fix-an-npm-12-install
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

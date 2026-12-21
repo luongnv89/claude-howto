@@ -256,9 +256,8 @@ cp -r 03-skills/* ~/.claude/skills/
 | `/dataviz [request]` | 차트, 그래프, 대시보드 디자인 가이드: 차트 형태, 역할별 색상, 색맹 안전성과 대비를 위한 팔레트 검증 | 차트나 대시보드를 만들 때 |
 | `/debug [description]` | 세션의 디버그 로깅을 켜고 세션 디버그 로그로 문제 해결 | Claude Code 자체 디버깅 |
 | `/design` *(v2.1.265+)* | 여러 아트보드로 구성된 디자인 캔버스 생성 — UI 목업, 화면 흐름, 랜딩 페이지, 포스터 — 코드가 아닌 시각적으로 다듬음. Pro/Max/Team/Enterprise | HTML보다 직접 다듬고 싶은 화면이나 페이지를 디자인할 때 |
-| `/design-sync [hint]` | 저장소의 React 디자인 시스템을 변환해 Claude Design에 업로드하여 실제 컴포넌트로 디자인하게 함. Anthropic API 전용. 독립형 Claude Design(claude.ai/design)은 2026년 12월 14일에 종료됩니다. | 디자인 시스템을 Claude Design에 동기화할 때 |
-| `/design-login` | `/design-sync`용 디자인 시스템 접근 권한 부여(2026년 12월 14일까지 종료되는 독립형 claude.ai/design 사이트에 로그인) | `/design-sync` 실행 전 |
-| `/design consent`, `/design revoke` | Claude에게 Claude Design 접근 권한을 부여하거나 철회. Claude가 `/design consent` 실행을 요청하면 프롬프트에 직접 입력하세요 | Claude Design 접근 권한 부여 또는 해제 |
+| `/design-sync [hint]` | 저장소의 React 디자인 시스템을 claude.ai에 Design System 아티팩트로 게시. 독립형 Claude Design이 2026년 12월 14일에 종료되었기 때문에 v2.1.349부터는 이곳에만 게시됩니다. 선택적으로 이름을 지정할 수 있습니다(예: `/design-sync Acme DS`). v2.1.329+ 필요. 서드파티 제공자와 Claude apps 게이트웨이를 통해서는 사용할 수 없음 | 디자인 시스템을 Claude Design에 동기화할 때 |
+| `/design-login`, `/design consent`, `/design revoke` | 독립형 Claude Design(claude.ai/design)이 종료되어 **v2.1.349에서 제거됨**. `/design-sync`에는 더 이상 필요하지 않습니다. 이전 버전에서는 `/design-sync`가 요청하면 `/design-login`을 실행하세요 | — |
 | `/doctor [prompt-audit [path]]` | 설치, 설정, 확장 기능, `CLAUDE.md` 문제를 진단하고 수정 방법을 제안하는 설정 점검. 별칭: `/checkup` | 설정 문제 해결 |
 | `/fewer-permission-prompts` | 대화 기록을 분석하여 우선순위가 지정된 허용 목록 제안 | 반복적인 권한 요청 감소 |
 | `/loop` | 일정 간격으로 프롬프트 실행 | 반복 작업 |
@@ -537,7 +536,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **`notify_when_idle`** | 같은 머신의 다른 세션에 다음 번 유휴 상태가 될 때 알림을 한 번 보내 달라고 요청하는 세션 간 `SendMessage` 입력 — 옵트인, 일회성, 폴링 없음 (v2.1.236). 관련: `ListAgents`가 세션 자신의 이름을 보고하고 실행 중인 팀원 목록을 표시하며, Windows에서도 세션 간 메시징 지원 (v2.1.239) | `SendMessage`에 `notify_when_idle` 전달. [Advanced Features](09-advanced-features/README.md#세션-간-메시징) 참고 |
 | **Plugin manifest fields** | `plugin.json`이 `workflows`, `channels`, `dependencies`(semver), `outputStyles`, `keywords`, `metadata`, `lspServers`, `experimental.themes` / `experimental.monitors`를 지원. CLI에는 `claude plugin new`, `remove`/`rm`, `prune`/`autoremove`와 `--with`, `-f`/`--force`, `--available`, `--push`, `--dry-run` 플래그가 추가됨 | [Plugins](07-plugins/README.md) 참고 |
 | **Restricted Mode** | `--tools`가 개별적으로 지정하지 않는 한(`default` 프리셋으로는 안 됨) 명령어나 코드를 실행하는 기본 제공 도구(Bash, PowerShell 등)와 WebFetch를 제거하고, 사용자·프로젝트·로컬 설정을 무시하며(관리되는 설정과 `--settings`는 계속 적용), 파일 도구를 작업 디렉터리로 제한하고, `bypassPermissions`를 거부하며, 클라우드 세션 생성을 거부 (v2.1.248+) | `claude --restricted` 또는 `CLAUDE_CODE_RESTRICTED=1`. [CLI](10-cli/README.md) 참고 |
-| **`/advisor` text form** | `/advisor`, `/advisor <model>`, `/advisor off`가 대화상자뿐 아니라 데스크톱 앱, Remote Control, 기타 헤드리스(`-p` / Agent SDK) 세션에서 텍스트 명령어로 동작 (v2.1.260+) | 헤드리스 세션에서 `/advisor off` 입력. [Slash Commands](01-slash-commands/README.md) 참고 |
+| **`/advisor` text form** | `/advisor`, `/advisor <model>`, `/advisor off`가 대화상자뿐 아니라 데스크톱 앱, Remote Control, 기타 헤드리스(`-p` / Agent SDK) 세션에서 텍스트 명령어로 동작 (v2.1.260+). **지원 중단:** advisor는 Claude 구독과 Console 계정에서는 2027년 1월 5일 UTC에, AWS Marketplace로 청구되는 Enterprise, Claude Platform on AWS, Claude Models on Google Cloud(Anthropic 관리형)에서는 2027년 1월 20일 UTC에 꺼집니다. 마지막 두 경우는 v2.1.353+가 필요합니다. 계속 사용하려면 `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1`을 설정하세요(v2.1.353+). 그렇지 않으면 `/model`로 강력한 모델 하나를 고르세요 | 헤드리스 세션에서 `/advisor off` 입력. [Slash Commands](01-slash-commands/README.md) 참고 |
 
 ---
 
@@ -597,8 +596,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.346
+**최종 업데이트**: 2026년 12월 21일
+**Claude Code 버전**: 2.1.353
 **출처**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -638,8 +637,12 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/changelog#2-1-307
 - https://code.claude.com/docs/en/skills#work-on-claude-api-projects
 - https://code.claude.com/docs/en/routines
-- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries-with-auto-mode-setup
+- https://code.claude.com/docs/en/auto-mode-config#generate-environment-entries
 - https://code.claude.com/docs/en/scheduled-tasks
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository
+- https://code.claude.com/docs/en/advisor
+- https://code.claude.com/docs/en/env-vars#variables
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

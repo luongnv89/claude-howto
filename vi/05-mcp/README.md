@@ -315,6 +315,8 @@ Dành cho tác giả server: đánh dấu các công cụ an toàn khi được 
 
 Claude Code hỗ trợ các thông báo `list_changed` của MCP. Khi một MCP server động thêm, xóa hoặc sửa đổi các công cụ có sẵn của nó, Claude Code nhận cập nhật và điều chỉnh danh sách công cụ tự động -- không cần kết nối lại hoặc khởi động lại.
 
+**MCP events (public beta):** một server cũng có thể cung cấp các sự kiện (event), chẳng hạn một bản build đã hoàn tất, mà Claude đăng ký theo dõi và xử lý khi chúng đến. Bạn cần đăng nhập claude.ai với gói Pro, Max hoặc Ultra, một phiên terminal tương tác cục bộ, và một server do chính bạn thêm (connector của claude.ai chưa được hỗ trợ). Khởi động Claude Code bằng `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude`, hỏi Claude những sự kiện nào nó có thể đăng ký, và dừng một đăng ký trong `/tasks` bằng `x`. Chỉ đăng ký với các server bạn tin tưởng, vì nội dung của một sự kiện có thể chứa prompt injection, và Claude hành động theo nó với quyền của bạn. [Tài liệu MCP](https://code.claude.com/docs/en/mcp#mcp-events) cho biết sự kiện cần v2.1.345 trở lên; changelog v2.1.349 công bố chúng là bản beta tùy chọn (opt-in).
+
 ## MCP Apps
 
 MCP Apps là extension MCP chính thức đầu tiên, cho phép các lời gọi công cụ MCP trả về các thành phần UI tương tác được render trực tiếp trong giao diện chat. Thay vì phản hồi văn bản thuần, MCP server có thể cung cấp dashboard phong phú, biểu mẫu, trực quan hóa dữ liệu và workflow nhiều bước -- tất cả hiển thị inline mà không cần rời khỏi cuộc hội thoại.
@@ -950,11 +952,11 @@ export CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=300000
 
 ### MCP Task (public beta, v2.1.304+)
 
-Một server hỗ trợ extension MCP tasks có thể tự chạy một công việc dài: lời gọi công cụ của Claude trả về ngay khi server chấp nhận công việc, footer hiển thị số đếm như `1 MCP task`, và Claude nhận kết quả khi công việc kết thúc. Dừng một task trong `/tasks` bằng `x`. Task trên server từ xa vẫn tiếp tục chạy sau khi bạn thoát; hãy tiếp tục lại cùng phiên để theo dõi nó. Task cần protocol revision 2026-07-28 và một phiên CLI terminal, Agent SDK hoặc GitHub Actions; khi việc lấy feature flag bị tắt (ví dụ trên Bedrock hoặc khi tắt telemetry), chỉ phiên terminal tương tác mới có task. Một lần chạy không tương tác chỉ có task từ Agent SDK hoặc `claude -p --input-format stream-json`, và cả hai đều cần `CLAUDE_AUTO_BACKGROUND_TASKS=1` (một lệnh `claude -p "<prompt>"` thông thường không có). Từ v2.1.331, các phiên VS Code và ứng dụng desktop cục bộ có lấy feature flag cũng có thể có task, và lời gọi từ một tác nhân con không phải fork do cuộc hội thoại chính khởi chạy trong một phiên terminal tương tác có lấy feature flag cũng có thể trở thành task, trừ khi server được định nghĩa trong chính file của tác nhân con đó. Trong các phiên VS Code và ứng dụng desktop đó, khi một task đặt câu hỏi, Claude Code yêu cầu server hủy task đó nếu bạn từ chối hoặc không có form hay prompt nào mở ra, trừ khi một hook `Elicitation` chấp nhận yêu cầu; VS Code có thể mở form từ v2.1.346 trở lên, còn ứng dụng desktop có thể mở prompt nếu task hỏi trong khi Claude vẫn đang trả lời (task của một connector claude.ai trong ứng dụng desktop thì hiển thị một thẻ thay vào đó) ([MCP tasks in VS Code and the desktop app](https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app)). Để Claude chờ kết quả của task, đặt `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (hoặc `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` để chờ mọi lời gọi MCP).
+Một server hỗ trợ extension MCP tasks có thể tự chạy một công việc dài: lời gọi công cụ của Claude trả về ngay khi server chấp nhận công việc, footer hiển thị số đếm như `1 MCP task`, và Claude nhận kết quả khi công việc kết thúc. Dừng một task trong `/tasks` bằng `x`. Task trên server từ xa vẫn tiếp tục chạy sau khi bạn thoát; hãy tiếp tục lại cùng phiên để theo dõi nó. Task cần protocol revision 2026-07-28 và một phiên CLI terminal, Agent SDK hoặc GitHub Actions; khi việc lấy feature flag bị tắt (ví dụ trên Bedrock hoặc khi tắt telemetry), chỉ phiên terminal tương tác mới có task. Một lần chạy không tương tác chỉ có task từ Agent SDK hoặc `claude -p --input-format stream-json`, và cả hai đều cần `CLAUDE_AUTO_BACKGROUND_TASKS=1` (một lệnh `claude -p "<prompt>"` thông thường không có). Từ v2.1.331, các phiên VS Code và ứng dụng desktop cục bộ có lấy feature flag cũng có thể có task, và lời gọi từ một tác nhân con không phải fork do cuộc hội thoại chính khởi chạy trong một phiên terminal tương tác có lấy feature flag cũng có thể trở thành task, trừ khi server được định nghĩa trong chính file của tác nhân con đó. Trong các phiên VS Code và ứng dụng desktop đó, khi một task đặt câu hỏi, Claude Code yêu cầu server hủy task đó nếu bạn từ chối hoặc không có form hay prompt nào mở ra, trừ khi một hook `Elicitation` chấp nhận yêu cầu; VS Code có thể mở form từ v2.1.346 trở lên, còn ứng dụng desktop có thể mở prompt nếu task hỏi trong khi Claude vẫn đang trả lời (task của một connector claude.ai trong ứng dụng desktop thì hiển thị một thẻ thay vào đó) ([MCP tasks in VS Code and the desktop app](https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-desktop)). Để Claude chờ kết quả của task, đặt `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND=1` (hoặc `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS=0` để chờ mọi lời gọi MCP). [Tài liệu MCP](https://code.claude.com/docs/en/mcp#requirements-for-mcp-tasks) vẫn giới hạn lời gọi từ tác nhân con ở các tác nhân con không phải fork trong một phiên terminal tương tác, và khi tắt việc lấy feature flag thì chỉ ở các phiên terminal tương tác; changelog v2.1.347 cho biết MCP task giờ cũng hoạt động trong fork, trong tác nhân con trên VS Code và Claude Desktop, và trong cả hai ứng dụng trên Bedrock, Vertex và Foundry, và `CLAUDE_CODE_DISABLE_MCP_TASKS=1` sẽ tắt chúng.
 
-## Skill Từ Các MCP Server (public beta)
+## Skill Từ Các MCP Server
 
-Một MCP server có thể cung cấp [skill](../03-skills/README.md) bên cạnh các công cụ của nó, dù đó là một connector của claude.ai, một server bạn tự thêm, hay server của một plugin. Gõ `/` (hoặc chạy `/skills`) để tìm chúng. Tên của một skill là `<server>:<skill>`, nên một skill `pdf` từ server tên `docs` được chạy bằng `/docs:pdf report.pdf`; server của connector và của plugin thêm một tiền tố, chẳng hạn `claude_ai_Docs:pdf`. Ở chế độ auto, bộ phân loại quyết định Claude có tải một MCP skill hay không mà không có lời nhắc quyền; ở chế độ Manual hoặc `acceptEdits`, bạn sẽ thấy một lời nhắc quyền, trong đó **Allow this version** bỏ qua lời nhắc này cho đến khi server thay đổi skill đó. Trong các quy tắc `deny` hoặc `ask`, `Skill(mcp__docs__*)` bao gồm mọi skill của server `docs`, còn `Skill(docs:pdf)` chỉ bao gồm một skill.
+Một MCP server có thể cung cấp [skill](../03-skills/README.md) bên cạnh các công cụ của nó, dù đó là một connector của claude.ai, một server bạn tự thêm, hay server của một plugin. Gõ `/` (hoặc chạy `/skills`) để tìm chúng. Tên của một skill là `<server>:<skill>`, nên một skill `pdf` từ server tên `docs` được chạy bằng `/docs:pdf report.pdf`; server của connector và của plugin thêm một tiền tố, chẳng hạn `claude_ai_Docs:pdf`. Ở chế độ auto, bộ phân loại quyết định Claude có tải một MCP skill hay không mà không có lời nhắc quyền; ở chế độ Manual hoặc `acceptEdits`, bạn sẽ thấy một lời nhắc quyền, trong đó **Allow this version** bỏ qua lời nhắc này cho đến khi server thay đổi skill đó. Trong các quy tắc `deny` hoặc `ask`, `Skill(mcp__docs__*)` bao gồm mọi skill của server `docs`, còn `Skill(docs:pdf)` chỉ bao gồm một skill. Skill từ các MCP server đã chính thức phát hành (GA) từ v2.1.353 (changelog). Chúng cần v2.1.331 trở lên, hoặc v2.1.347 trở lên với skill từ connector của claude.ai, và được bật khi bạn đăng nhập bằng gói Pro, Max hoặc Ultra. Trên gói Team và Enterprise, chúng vẫn tắt cho đến khi tổ chức của bạn bật lên, và vào ngày 21 tháng 1 năm 2027 chúng sẽ được bật mặc định cho các gói này ([MCP skills default change](https://code.claude.com/docs/en/mcp#mcp-skills-default-change)). Trên Amazon Bedrock, Agent Platform của Google Cloud, Microsoft Foundry và các nhà cung cấp đám mây được hỗ trợ khác, quản trị viên bật chúng bằng cách đặt `disableDirectMcpSkills` thành `false` trong managed settings (v2.1.347+) ([MCP skills on cloud providers](https://code.claude.com/docs/en/mcp#mcp-skills-on-cloud-providers)).
 
 ## Giải Quyết Phình Ngữ Cảnh Bằng Thực Thi Code
 
@@ -1380,8 +1382,8 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 12 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.346
+**Cập Nhật Lần Cuối**: Ngày 21 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.353
 **Nguồn**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1399,15 +1401,14 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/sub-agents
 - https://code.claude.com/docs/en/changelog#2-1-304
 - https://code.claude.com/docs/en/changelog#2-1-305
-- https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
+- https://code.claude.com/docs/en/mcp#tool-search-through-a-gateway
 - https://code.claude.com/docs/en/managed-mcp#how-allowlists-and-denylists-apply-to-the-managed-set
 - https://code.claude.com/docs/en/mcp#mcp-tasks-that-run-on-the-server
-- https://code.claude.com/docs/en/mcp#what-a-call-needs-to-become-an-mcp-task
 - https://code.claude.com/docs/en/mcp#make-claude-wait-for-the-result-of-an-mcp-task
 - https://code.claude.com/docs/en/mcp#automatic-backgrounding-of-long-tool-calls
 - https://code.claude.com/docs/en/mcp#time-limits-on-mcp-tool-calls
 - https://code.claude.com/docs/en/changelog#2-1-307
-- https://code.claude.com/docs/en/mcp#mark-tools-that-are-safe-to-call-twice
+- https://code.claude.com/docs/en/mcp#tool-calls-pending-when-a-connection-closes
 - https://code.claude.com/docs/en/mcp#variables-set-to-an-empty-string
 - https://code.claude.com/docs/en/mcp#managing-your-servers
 - https://code.claude.com/docs/en/mcp#server-status
@@ -1422,7 +1423,14 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
-- https://code.claude.com/docs/en/mcp#mcp-tasks-in-vs-code-and-the-desktop-app
 - https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/mcp#mcp-skills-default-change
+- https://code.claude.com/docs/en/mcp#mcp-skills-on-cloud-providers
+- https://code.claude.com/docs/en/settings-reference#disabledirectmcpskills
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/mcp#mcp-events
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -218,7 +218,7 @@ Claude Code دو سیستم حافظه مکمل دارد، که هر دو در �
 | Scope | مکان | هدف |
 |-------|----------|---------|
 | Managed policy | macOS: `/Library/Application Support/ClaudeCode/CLAUDE.md`<br>Linux/WSL: `/etc/claude-code/CLAUDE.md`<br>Windows: `C:\Program Files\ClaudeCode\CLAUDE.md` | دستورالعمل‌های سازمان‌گستر مدیریت‌شده توسط IT/DevOps. CLAUDE.md مدیریت‌شده اول بارگذاری می‌شود و با `claudeMdExcludes` قابل رد کردن نیست، اما نشستی که با بارگذاری خاموش CLAUDE.md شروع شده باشد آن را هم بارگذاری نمی‌کند — قواعد سخت را با `permissions.deny` مدیریت‌شده اعمال کنید. |
-| User instructions | `~/.claude/CLAUDE.md` | ترجیحات شخصی برای همه پروژه‌ها |
+| User instructions | `~/.claude/CLAUDE.md`، یا `CLAUDE.md` در پوشه‌ای که به‌عنوان `CLAUDE_CONFIG_DIR` تنظیم کرده‌اید | ترجیحات شخصی برای همه پروژه‌ها. از v2.1.347، تنظیم `CLAUDE_CONFIG_DIR` باعث می‌شود `~/.claude/CLAUDE.md` و `~/.claude/rules/` دیگر بارگذاری نشوند. برای نگه‌داشتن آن‌ها، `@~/.claude/CLAUDE.md` را به `$CLAUDE_CONFIG_DIR/CLAUDE.md` اضافه کنید و `$CLAUDE_CONFIG_DIR/rules` را یک symlink به `~/.claude/rules` کنید ([مستندات memory](https://code.claude.com/docs/en/memory)) |
 | Project instructions | `./CLAUDE.md` یا `./.claude/CLAUDE.md` | دستورالعمل‌های مشترک تیم، کنترل نسخه. از v2.1.277، `./AGENTS.md` در همین لایه بارگذاری می‌شود، زمانی که هیچ `CLAUDE.md` یا `CLAUDE.local.md` در یا بالای دایرکتوری کاری وجود ندارد — کنترل‌شده توسط **Project instructions** در `/config` |
 | Local instructions | `./CLAUDE.local.md` | ترجیحات خاص پروژه شخصی; به `.gitignore` اضافه کنید |
 
@@ -339,6 +339,8 @@ graph TD
 تنظیمات مدیریت‌شده همچنین یک دایرکتوری drop-in, `managed-settings.d/`، در کنار `managed-settings.json` پشتیبانی می‌کنند: فایل پایه اول merge می‌شود، سپس فایل‌های `*.json` در دایرکتوری drop-in به ترتیب حروف الفبا روی آن merge می‌شوند (اسکالرها بازنویسی، آرایه‌ها concat و de-duplicate می‌شوند، اشیاء deep-merge). این به تیم‌های جداگانه اجازه می‌دهد قطعات سیاست مستقل مستقر کنند بدون ویرایش یک فایل مشترک. توجه این یک مکانیسم **settings.json** است، نه CLAUDE.md — این به مکان‌های فایل CLAUDE.md توضیح‌داده‌شده بالا اعمال نمی‌شود.
 
 قوانین مجوز (`allow`/`ask`/`deny`) متفاوت از سایر تنظیمات رفتار می‌کنند: آنها در سراسر scopeها merge می‌شوند به‌جای اینکه سطح بالاتر جای پایین‌تر را بگیرد.
+
+از v2.1.353، سه کلید استثنا هستند: `disableAllHooks`، `disableSkillShellExecution` و `"skipWebFetchPreflight": false` در تنظیمات کاربر شما بر `.claude/settings.json` یک پروژه برتری دارند، اما نه بر `.claude/settings.local.json` (بر پایهٔ changelog؛ مستندات تنظیمات هنوز این را نمی‌گویند).
 
 **پیکربندی خاص پلتفرم (v2.1.51+):**
 
@@ -1271,4 +1273,8 @@ Anthropic بیش از ۸۰٪ از system prompt خود Claude Code را برای
 - https://code.claude.com/docs/en/memory#how-claude-md-files-load
 - https://code.claude.com/docs/en/troubleshoot-install#fix-an-npm-12-install
 - https://code.claude.com/docs/en/best-practices
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-353
+- https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
 **مدل‌های سازگار**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

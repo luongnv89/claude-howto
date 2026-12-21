@@ -1329,7 +1329,7 @@ claude --plugin-dir ./path/to/plugin-directory
 
 ### Cập Nhật Một Plugin / Updating a Plugin
 
-Dùng dạng CLI — đây là dạng được ghi trong tài liệu tại [`plugin update`](https://code.claude.com/docs/en/plugins-reference) và cũng là dạng mà chính Claude Code hướng dẫn bạn khi có bản cập nhật:
+Dùng dạng CLI — đây là dạng được ghi trong tài liệu tại [`plugin update`](https://code.claude.com/docs/en/plugins/cli-reference#plugin-update) và cũng là dạng mà chính Claude Code hướng dẫn bạn khi có bản cập nhật:
 
 ```bash
 claude plugin update plugin-name
@@ -1483,7 +1483,7 @@ Nếu `claude plugin list` hiển thị `Version: unknown` cho một plugin lấ
 - https://code.claude.com/docs/en/plugins/loading#skills-directory-plugins-blocked-by-managed-settings
 - https://code.claude.com/docs/en/plugins/org#keep-skills-directory-plugins-loading
 - https://code.claude.com/docs/en/changelog#2-1-304
-- https://code.claude.com/docs/en/plugins/mods/events#change-or-refuse-a-settings-read
+- https://code.claude.com/docs/en/plugins/mods/events#settings-read-hook
 - https://code.claude.com/docs/en/plugins/mods/events#check-whether-a-tool-call-is-read-only
 - https://code.claude.com/docs/en/plugins/mods/gallery#draw-an-image-inside-tmux
 - https://code.claude.com/docs/en/plugins/mods/admin#know-what-happens-by-default
@@ -1497,7 +1497,7 @@ Nếu `claude plugin list` hiển thị `Version: unknown` cho một plugin lấ
 - https://code.claude.com/docs/en/plugins/cli-reference#advice-on-the-readme
 - https://code.claude.com/docs/en/plugins/create-marketplace#host-your-marketplace
 - https://code.claude.com/docs/en/plugins/mods/create#ask-claude-for-a-mod
-- https://code.claude.com/docs/en/plugins/mods/create#sessions-where-a-mod-claude-writes-cant-load
+- https://code.claude.com/docs/en/plugins/mods/create#sessions-that-cant-load
 - https://code.claude.com/docs/en/changelog#2-1-321
 - https://code.claude.com/docs/en/changelog#2-1-323
 - https://code.claude.com/docs/en/plugins/troubleshooting#language-server-doesnt-start
@@ -1507,4 +1507,5 @@ Nếu `claude plugin list` hiển thị `Version: unknown` cho một plugin lấ
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
+- https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -3037,7 +3037,7 @@ claude -r "Feature"    # Resume session by name/ID
 }
 ```
 
-Немає блоку `settings.json` для фонових завдань — функція керується змінною середовища `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`, а паралельність — `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (за замовчуванням `20`).
+Немає блоку `settings.json` для фонових завдань — функція керується змінною середовища `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`, а паралельність — `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (за замовчуванням `64`, або `32` за 4 ГБ пам'яті чи менше, починаючи з v2.1.349; раніше — `20`).
 
 **Дивіться**: [09-advanced-features/](09-advanced-features/) для повного посібника
 
@@ -3076,3 +3076,5 @@ claude -r "Feature"    # Resume session by name/ID
 - https://code.claude.com/docs/en/hooks#userpromptexpansion
 - https://code.claude.com/docs/en/headless#auto-approve-tools
 - https://code.claude.com/docs/en/permission-modes#which-mode-a-non-interactive-run-starts-in
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/changelog#2-1-349

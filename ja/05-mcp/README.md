@@ -244,6 +244,8 @@ sequenceDiagram
 
 Claude Code は MCP の `list_changed` 通知をサポートする。MCP サーバーが利用可能なツールを動的に追加・削除・変更すると、Claude Code は更新を受け取り、ツール一覧を自動的に調整する。再接続や再起動は不要である。
 
+**MCP イベント（パブリックベータ）：** サーバーはビルド完了などのイベントも提供でき、Claude はそれを購読し、届いたときに対応する。Pro、Max または Ultra プランでの claude.ai サインイン、ローカルの対話型ターミナルセッション、そして自分で追加したサーバーが必要である（claude.ai コネクタはまだサポートされていない）。`CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 claude` で Claude Code を起動し、購読できるイベントを Claude に尋ね、購読は `/tasks` で `x` を押して停止する。イベントのテキストにはプロンプトインジェクションが含まれる可能性があり、Claude はあなたの権限でそれに基づいて行動するため、信頼できるサーバーだけを購読すること。[MCP ドキュメント](https://code.claude.com/docs/en/mcp#mcp-events)はイベントに v2.1.345 以降が必要としており、changelog v2.1.349 はオプトインのベータとして告知している。
+
 ## MCP Apps
 
 MCP Apps は最初の公式 MCP 拡張で、MCP ツール呼び出しがチャットインターフェースに直接レンダリングされるインタラクティブな UI コンポーネントを返せるようにする。プレーンテキストのレスポンスではなく、MCP サーバーがリッチなダッシュボード、フォーム、データの可視化、マルチステップワークフローをチャット内に直接表示できる。会話を離れることなく、すべてがインラインで表示される。
@@ -1233,9 +1235,12 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/sub-agents
 - https://code.claude.com/docs/en/changelog#2-1-304
 - https://code.claude.com/docs/en/changelog#2-1-305
-- https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
+- https://code.claude.com/docs/en/mcp#tool-search-through-a-gateway
 - https://code.claude.com/docs/en/mcp#use-a-fixed-oauth-callback-port
 - https://code.claude.com/docs/en/changelog#2-1-341
 - https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool
 - https://code.claude.com/docs/en/changelog#2-1-346
+- https://code.claude.com/docs/en/mcp#mcp-events
+- https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/changelog#2-1-352
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

@@ -890,11 +890,11 @@ v2.1.210부터 Claude Code는 각 서브에이전트의 최종 보고서에서 �
 
 서브에이전트 확장(fan-out)에는 여전히 두 가지 제한이 적용되며, 둘 다 환경 변수로 설정합니다.
 
-- `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (v2.1.217) - **동시에** 실행되는 서브에이전트의 최대 수. 기본값: 20.
+- `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (v2.1.217) - **동시에** 실행되는 서브에이전트의 최대 수. 기본값: 64, 메모리가 4 GB 이하인 머신에서는 32(v2.1.349+; 그 전에는 20까지 낮을 수 있었음).
 - `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (v2.1.217) - 서브에이전트가 자체 서브에이전트를 생성할 때의 최대 **중첩 깊이**. **v2.1.219부터 기본값: 3**(v2.1.217–v2.1.218에서는 1). 중첩을 끄려면 `1`로 설정합니다([주요 동작](#주요-동작) 참고).
 
 ```bash
-export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=20
+export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=32
 export CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=5
 ```
 
@@ -1357,8 +1357,8 @@ graph TD
 
 ---
 
-**최종 업데이트**: 2026년 12월 12일
-**Claude Code 버전**: 2.1.346
+**최종 업데이트**: 2026년 12월 21일
+**Claude Code 버전**: 2.1.353
 **출처**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1384,15 +1384,18 @@ graph TD
 - https://code.claude.com/docs/en/sub-agents#which-subagents-run-in-the-background
 - https://code.claude.com/docs/en/agent-teams#have-teammates-plan-before-implementing
 - https://code.claude.com/docs/en/sub-agents#let-claude-wait-for-a-subagent
-- https://code.claude.com/docs/en/sub-agents#mcp-server-names-that-contain-a-double-underscore
+- https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent
 - https://code.claude.com/docs/en/agent-teams#permissions
 - https://code.claude.com/docs/en/changelog#2-1-309
 - https://code.claude.com/docs/en/changelog#2-1-304
-- https://code.claude.com/docs/en/vs-code#see-a-background-subagents-tool-calls
+- https://code.claude.com/docs/en/vs-code-guide#monitor-background-processes
 - https://code.claude.com/docs/en/model-config#effort-level-of-subagents-and-teammates
 - https://code.claude.com/docs/en/changelog#2-1-317
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
 - https://code.claude.com/docs/en/sub-agents#built-in-subagents
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/env-vars
+- https://code.claude.com/docs/en/changelog#2-1-349
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

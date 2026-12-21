@@ -886,11 +886,11 @@ graph TB
 
 دو محدودیت بر گسترش زیرایجنت‌ها هنوز اعمال می‌شود که هر دو با متغیر محیطی تنظیم می‌شوند:
 
-- `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (v2.1.217) - حداکثر تعداد زیرایجنت‌هایی که **به‌طور هم‌زمان** اجرا می‌شوند. پیش‌فرض: ۲۰.
+- `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` (v2.1.217) - حداکثر تعداد زیرایجنت‌هایی که **به‌طور هم‌زمان** اجرا می‌شوند. پیش‌فرض: ۶۴، یا ۳۲ روی ماشین‌هایی با ۴ گیگابایت حافظه یا کمتر (v2.1.349+؛ پیش از آن ممکن بود تا ۲۰ پایین باشد).
 - `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` (v2.1.217) - حداکثر **عمق تودرتویی** برای زیرایجنت‌هایی که خودشان زیرایجنت می‌سازند. **پیش‌فرض: ۳ از نسخه v2.1.219** (در v2.1.217–v2.1.218 مقدار ۱ بود). برای غیرفعال‌کردن تودرتویی آن را روی `1` تنظیم کنید (به [رفتارهای کلیدی](#رفتارهای-کلیدی) مراجعه کنید).
 
 ```bash
-export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=20
+export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=32
 export CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=5
 ```
 
@@ -1354,8 +1354,8 @@ graph TD
 
 ---
 
-**آخرین به‌روزرسانی**: ۱۲ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.346
+**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.353
 **منابع**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1381,21 +1381,24 @@ graph TD
 - https://code.claude.com/docs/en/sub-agents#which-subagents-run-in-the-background
 - https://code.claude.com/docs/en/agent-teams#have-teammates-plan-before-implementing
 - https://code.claude.com/docs/en/sub-agents#let-claude-wait-for-a-subagent
-- https://code.claude.com/docs/en/sub-agents#mcp-server-names-that-contain-a-double-underscore
+- https://code.claude.com/docs/en/sub-agents#scope-mcp-servers-to-a-subagent
 - https://code.claude.com/docs/en/agent-teams#permissions
 - https://code.claude.com/docs/en/changelog#2-1-309
 - https://code.claude.com/docs/en/changelog#2-1-304
-- https://code.claude.com/docs/en/vs-code#see-a-background-subagents-tool-calls
+- https://code.claude.com/docs/en/vs-code-guide#monitor-background-processes
 - https://code.claude.com/docs/en/changelog#2-1-312
 - https://code.claude.com/docs/en/agent-teams#assign-and-claim-tasks
 - https://code.claude.com/docs/en/best-practices#know-what-subagents-cost
 - https://code.claude.com/docs/en/changelog#2-1-316
 - https://code.claude.com/docs/en/sub-agents#choose-a-model
-- https://code.claude.com/docs/en/errors#a-command-line-deny-rule-cannot-be-handed-to-a-teammate-intact
+- https://code.claude.com/docs/en/errors#command-line-deny-rule-cannot-be-handed-to-a-teammate
 - https://code.claude.com/docs/en/model-config#effort-level-of-subagents-and-teammates
 - https://code.claude.com/docs/en/changelog#2-1-317
 - https://code.claude.com/docs/en/changelog#2-1-325
 - https://code.claude.com/docs/en/changelog#2-1-330
 - https://code.claude.com/docs/en/sub-agents#built-in-subagents
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
+- https://code.claude.com/docs/en/env-vars
+- https://code.claude.com/docs/en/changelog#2-1-349
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

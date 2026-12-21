@@ -70,10 +70,10 @@ For each incorrect answer:
 
 ---
 
-**Last Updated**: November 1, 2026
-**Claude Code Version**: 2.1.316
+**Last Updated**: December 21, 2026
+**Claude Code Version**: 2.1.353
 **Sources**:
-- https://code.claude.com/docs/en/mcp#tool-search-through-an-llm-gateway
+- https://code.claude.com/docs/en/mcp#tool-search-through-a-gateway
 - https://code.claude.com/docs/en/sub-agents#resume-subagents
 - https://code.claude.com/docs/en/permission-modes
 - https://code.claude.com/docs/en/changelog#2-1-311

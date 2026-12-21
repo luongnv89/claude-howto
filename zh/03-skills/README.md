@@ -100,7 +100,7 @@ description: 这个 skill 的用途，以及什么时候触发
 
 ## 字符串替换
 
-Skills 支持 `$ARGUMENTS`、`$0`、`$1` 等参数替换。
+Skills 支持 `$ARGUMENTS`、`$0`、`$1` 等参数替换。自 v2.1.347 起，`$N` 只取一位数字（`$0`–`$9`），所以像 `$20` 这样的价格不会再被参数覆盖；之后的参数请用 `$ARGUMENTS[10]` 及以上。紧跟在一两个大写字母后的 `$N`（如 `ID$1`）会保持原样，这种情况请用 `$ARGUMENTS[1]`（来自 changelog；skills 文档尚未说明）。
 
 ### 动态上下文注入
 
@@ -280,3 +280,5 @@ chmod +x ~/.claude/skills/*/scripts/*
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/hooks#hook-lifecycle
 - https://code.claude.com/docs/en/changelog#2-1-299
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/skills#pass-arguments-to-skills
