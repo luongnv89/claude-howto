@@ -11,7 +11,7 @@
 
 [![GitHub Stars](https://img.shields.io/github/stars/luongnv89/claude-howto?style=flat&color=gold)](https://github.com/luongnv89/claude-howto/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/luongnv89/claude-howto?style=flat)](https://github.com/luongnv89/claude-howto/network/members)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
 [![Version: 2.1.300 (partial)](https://img.shields.io/badge/version-2.1.300%20%28partial%29-brightgreen)](CHANGELOG.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-2.1+-purple)](https://code.claude.com)
 
@@ -565,7 +565,7 @@ claude --plugin-dir ./07-plugins/documentation
 - **Session Management**：`/resume`、`/rename`、`/fork`、`claude -c`、`claude -r`
 - **Configuration**：在 `~/.claude/settings.json` 中自定义行为
 
-完整配置请参见 [config-examples.json](09-advanced-features/config-examples.json)。
+完整配置请参见 [config-examples.json](../09-advanced-features/config-examples.json)。
 
 </details>
 
@@ -877,7 +877,7 @@ uv run scripts/build_epub.py
 
 ## 许可证
 
-MIT 许可证，详见 [LICENSE](LICENSE)。你可以自由使用、修改和分发，唯一要求是保留许可证声明。
+MIT 许可证，详见 [LICENSE](../LICENSE)。你可以自由使用、修改和分发，唯一要求是保留许可证声明。
 
 ---
 

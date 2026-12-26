@@ -5,6 +5,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import unquote
 
 IGNORE_DIRS = {
     ".venv",
@@ -21,6 +22,11 @@ IGNORE_FILES = {"README.backup.md"}
 # signs, ...). Python's \w does not match them, but GitHub keeps them in
 # heading ids.
 COMBINING_MARK_CATEGORIES = frozenset({"Mn", "Mc", "Me"})
+
+# Any Markdown link target, including images, JSON files, directories and
+# .md documents. Optional link titles ("...") are allowed after whitespace.
+LINK_TARGET_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
 
 def iter_md_files():
@@ -88,9 +94,18 @@ def main() -> int:
         # from documentation examples inside code fences.
         scannable = strip_code_blocks(content)
 
-        # Relative .md links must resolve and must stay within the repo root
-        for link_path in re.findall(r"\[[^\]]+\]\(([^)#]+\.md)[^)]*\)", scannable):
+        # Relative links (Markdown docs, images, JSON, directories, ...) must
+        # resolve and stay within the repo root. Ignore URLs, in-page anchors
+        # and root-relative paths (site URLs rather than local files).
+        for link_target in LINK_TARGET_RE.findall(scannable):
+            if SCHEME_RE.match(link_target) or link_target.startswith(("#", "/")):
+                continue
+            link_path = unquote(link_target.split("#", 1)[0].split("?", 1)[0])
+            if not link_path:
+                continue
             resolved = (file_path.parent / link_path).resolve()
+            # Links escaping the repo root are intentionally skipped (see
+            # scripts/tests/test_check_cross_references.py).
             if not resolved.is_relative_to(repo_root):
                 continue
             if not resolved.exists():

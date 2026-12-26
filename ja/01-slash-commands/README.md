@@ -424,7 +424,7 @@ sequenceDiagram
 ```
 
 **スクリーンショット:**
-![/pr](pr-slash-command.png)
+![/pr](../../01-slash-commands/pr-slash-command.png)
 
 ### 3. `/generate-api-docs` — API ドキュメント生成
 

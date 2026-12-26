@@ -174,3 +174,69 @@ def test_in_page_link_missing_combining_mark_is_reported(
 
     assert check_cross_references.main() == 1
     assert "broken anchor" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "link",
+    [
+        "missing.png",
+        "assets/missing.svg",
+        "09-advanced-features/config-examples.json",
+        "LICENSE",
+        "docs/",
+    ],
+)
+def test_broken_non_md_relative_links_are_reported(
+    repo: Path, capsys: pytest.CaptureFixture[str], link: str
+) -> None:
+    (repo / "README.md").write_text(f"# Doc\n\n![image]({link})\n")
+
+    assert check_cross_references.main() == 1
+    assert "broken cross-reference" in capsys.readouterr().out
+
+
+def test_valid_image_json_and_directory_links_pass(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (repo / "assets").mkdir()
+    (repo / "assets" / "diagram.svg").write_text("<svg/>")
+    (repo / "config.json").write_text("{}")
+    (repo / "docs").mkdir()
+    (repo / "docs" / "guide.md").write_text("# Guide")
+    (repo / "README.md").write_text(
+        "# Doc\n\n"
+        "![diagram](assets/diagram.svg)\n\n"
+        '[config](config.json "optional title")\n\n'
+        "[guide](docs/guide.md#guide)\n\n"
+        "[section](docs/#guide)\n"
+    )
+
+    assert check_cross_references.main() == 0
+    assert "broken cross-reference" not in capsys.readouterr().out
+
+
+def test_url_encoded_links_and_fragments_resolve(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (repo / "my image.png").write_bytes(b"PNG")
+    (repo / "README.md").write_text(
+        "# Doc\n\n![image](my%20image.png?raw=1#fragment)\n"
+    )
+
+    assert check_cross_references.main() == 0
+    assert "broken cross-reference" not in capsys.readouterr().out
+
+
+def test_external_urls_and_root_relative_paths_are_not_checked_as_files(
+    repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (repo / "README.md").write_text(
+        "# Doc\n\n"
+        "[site](https://example.com/missing.png)\n\n"
+        "[email](mailto:nobody@example.com)\n\n"
+        "[root](/assets/missing.png)\n\n"
+        "[anchor](#doc)\n"
+    )
+
+    assert check_cross_references.main() == 0
+    assert "broken cross-reference" not in capsys.readouterr().out
