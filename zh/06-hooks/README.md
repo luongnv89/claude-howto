@@ -227,7 +227,7 @@ LLM 评估该 prompt 并返回结构化决策（详见 [基于 Prompt 的 Hooks]
 - `"tool"` -- 要调用的该服务器上的工具名
 - `"input"` -- 传给工具的可选参数；字符串值支持来自 hook JSON 输入的 `${path}` 替换，例如 `"${tool_input.file_path}"`
 
-工具的参数来自 `input`（带 `${path}` 替换），而不是直接来自 hook 输入。配置 MCP 服务器见 [MCP 服务器配置](../05-mcp/README.md)。如果 Claude Code 无法读取工具的答案（例如来自 stdio 或 HTTP 服务器的超过 16 MiB 的答案），`PreToolUse` 的 `mcp_tool` hook 不会给出裁决，该工具调用将被拒绝（v2.1.321；更早的版本会跳过该 hook）。当 hook 的服务器未连接时，[hooks 文档](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)将其视为 hook 失败，除非 `onFailure` 为 `"block"`，否则动作照常执行；changelog v2.1.353 提到，`mcp_tool` hook 在其服务器的连接或会话丢失时，某些情况下现在会阻止其保护的动作，而 hook 上的 `"onFailure": "continue"` 会让动作继续。
+工具的参数来自 `input`（带 `${path}` 替换），而不是直接来自 hook 输入。配置 MCP 服务器见 [MCP 服务器配置](../05-mcp/README.md)。如果 Claude Code 无法读取工具的答案（例如来自 stdio 或 HTTP 服务器的超过 16 MiB 的答案），`PreToolUse` 的 `mcp_tool` hook 不会给出裁决，该工具调用将被拒绝（v2.1.321；更早的版本会跳过该 hook）。当 hook 的服务器未连接或其工具返回错误时，即视为 hook 失败，除非 `onFailure` 为 `"block"`，否则动作照常执行（[hooks 文档](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)）。自 v2.1.354 起，当服务器重启或连接反复中断时 hook 会重试，因此可能运行两次；若重试仍失败，`"onFailure": "block"` 会阻止动作（changelog）。
 
 ### Agent Hooks
 
@@ -429,7 +429,7 @@ command hook 在 `PostToolUse` 上返回 `"decision": "block"` 时，会把 `rea
 
 **附加输入字段：** `Stop` 和 `SubagentStop` hook 的 JSON 输入都包含 `last_assistant_message` 字段，内容是 Claude 或子代理停止前的最后一条消息。这对评估任务完成情况很有用。
 
-对于通过 `SubagentHandback` 工具汇报的子代理，[hooks 文档](https://code.claude.com/docs/en/hooks#subagentstop-input)说明 `last_assistant_message` 存放子代理的收尾文本，而不是交付的报告——后者由匹配 `SubagentHandback` 的 `PreToolUse` 或 `PostToolUse` hook 以 `tool_input.message` 形式收到。changelog v2.1.353 提到 `last_assistant_message` 现在存放该报告，且 `SubagentStop` hook 现在可以阻止这样的子代理（上限为 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 次）。
+对于通过 `SubagentHandback` 工具汇报的子代理，[hooks 文档](https://code.claude.com/docs/en/hooks#subagentstop-input)说明 `last_assistant_message` 存放子代理的收尾文本，而不是交付的报告——后者由匹配 `SubagentHandback` 的 `PreToolUse` 或 `PostToolUse` hook 以 `tool_input.message` 形式收到。changelog v2.1.353 提到 `last_assistant_message` 现在存放该报告，且 `SubagentStop` hook 现在可以阻止这样的子代理（上限为 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 次）。自 v2.1.354 起，`SubagentStop` hook 不能再阻止结构化输出，也无法在 `last_assistant_message` 中读取它（这是 v2.1.353 新增的能力）；请改用匹配 `StructuredOutput` 的 `PreToolUse` hook（changelog）。
 
 两者还收到 `background_tasks` 和 `session_crons` 数组，hook 因此能区分真正结束的会话与还在等待后台工作或定时任务唤醒的会话。每个 `background_tasks` 条目有 `type` 标签，如 `shell`、`subagent`、`monitor`、`workflow` 或 `MCP task`；自 v2.1.329 起，Monitor 的脚本标记为 `monitor` 而非 `shell`（changelog）。
 
@@ -749,7 +749,7 @@ hooks:
 | `agent_type` | Agent 名称（例如 `"Explore"` 或 `"security-reviewer"`）；仅在会话使用 `--agent` 或 hook 在子代理内触发时存在 |
 | `worktree` | agent 所在 git worktree 的路径（如在 worktree 中运行） |
 | `effort.level` | （v2.1.133+）hook 运行时的 effort 等级设置，包括 skill、子代理或 `ultrathink` 的等级：`low`、`medium`、`high`、`xhigh` 或 `max`。刚更改的等级可能在生效前就出现在这里 |
-| `model`、`context_window.context_window_size` | （v2.1.345）工具、权限和 Stop hook 还会收到这两个字段（源自 changelog；hooks 文档仅对 `SessionStart` hook 列出 `model`） |
+| `model`、`context_window.context_window_size` | （v2.1.345+）正在使用的模型 ID（在子代理内为子代理的模型）及其上下文窗口大小（以 token 计）。会出现在 `PreToolUse`、`PostToolUse`、`PermissionRequest`、`Stop` 和 `SubagentStop` 等事件中（[hooks 文档](https://code.claude.com/docs/en/hooks#common-input-fields)） |
 
 ### 退出码
 
@@ -778,7 +778,7 @@ hooks:
 }
 ```
 
-> **作用范围（v2.1.121+）：** `hookSpecificOutput.updatedToolOutput` 现在对**所有**工具生效，而不仅是 MCP 工具。挂在 `Bash`、`Edit`、`Read` 等工具上的 `PostToolUse` hook 可以在 Claude 看到之前改写工具输出——可用于抹除密钥、规范化 diff 或过滤嘈杂的命令输出。该值必须符合工具的输出结构——`Bash` 返回带 `stdout`、`stderr`、`interrupted` 和 `isImage` 的对象。当内置工具的值不匹配时，[hooks 文档](https://code.claude.com/docs/en/hooks#posttooluse-decision-control)说明 Claude 可能收到工具的原始返回而不是你的替换值；changelog v2.1.334 提到，对受管的 `PostToolUse` hook，Claude 会收到一个说明这一情况的错误。示例（去除 `Bash` 输出中的 ANSI 颜色码）：
+> **作用范围（v2.1.121+）：** `hookSpecificOutput.updatedToolOutput` 现在对**所有**工具生效，而不仅是 MCP 工具。挂在 `Bash`、`Edit`、`Read` 等工具上的 `PostToolUse` hook 可以在 Claude 看到之前改写工具输出——可用于抹除密钥、规范化 diff 或过滤嘈杂的命令输出。该值必须符合工具的输出结构——`Bash` 返回带 `stdout`、`stderr`、`interrupted` 和 `isImage` 的对象。当内置工具的值不匹配时，[hooks 文档](https://code.claude.com/docs/en/hooks#posttooluse-decision-control)说明 Claude 可能收到工具的原始返回而不是你的替换值；changelog v2.1.334 提到，对受管的 `PostToolUse` hook，Claude 会收到一个说明这一情况的错误。自 v2.1.354 起，当受管的 `PostToolUse` hook 改写失败的工具调用输出时，该调用仍保持错误状态，hook 无法将其变成成功（changelog）。示例（去除 `Bash` 输出中的 ANSI 颜色码）：
 >
 > ```json
 > {
@@ -1078,7 +1078,7 @@ import sys
 import tempfile
 
 # Configuration
-CONTEXT_LIMIT = 1000000  # 1M on Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Sonnet 4.6; 200000 on Haiku 4.5 (adjust for your model)
+CONTEXT_LIMIT = 1000000  # 1M on Opus/Sonnet 5.6, Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8; 200000 on Haiku 4.5 and on Sonnet 4.6 without [1m] (adjust for your model)
 USE_TIKTOKEN = False    # Set True if tiktoken is installed for better accuracy
 
 
@@ -1656,8 +1656,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**最后更新**: 2026 年 12 月 21 日
-**Claude Code 版本**: 2.1.353
+**最后更新**: 2026 年 12 月 26 日
+**Claude Code 版本**: 2.1.358
 **来源**:
 - https://code.claude.com/docs/en/hooks
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1713,4 +1713,5 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/settings-reference#disableallhooks
 - https://code.claude.com/docs/en/changelog#2-1-348
 - https://code.claude.com/docs/en/changelog#2-1-352
-**兼容模型**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+**兼容模型**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
