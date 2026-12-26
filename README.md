@@ -15,6 +15,8 @@
 [![Version](https://img.shields.io/badge/version-2.1.358-brightgreen)](CHANGELOG.md)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-2.1+-purple)](https://code.claude.com)
 
+Get updates when Claude Code changes → follow [@luongnv89](https://x.com/luongnv89) on X
+
 🌐 **Language / Ngôn ngữ / 语言 / Мова / 언어:** [English](README.md) | [Tiếng Việt](vi/README.md) | [中文](zh/README.md) | [Українська](uk/README.md) | [日本語](ja/README.md) | [한국어](ko/README.md) | [فارسی](fa/README.md)
 
 # Master Claude Code in a Weekend

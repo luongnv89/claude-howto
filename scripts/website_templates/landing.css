@@ -635,6 +635,12 @@ html.theme-anim body * {
   margin-bottom: 2.6rem;
 }
 
+.hero-follow {
+  margin: -1.4rem 0 2.2rem;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
