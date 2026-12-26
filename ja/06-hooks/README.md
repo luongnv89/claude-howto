@@ -1167,7 +1167,7 @@ open local-progress/index.html
 
 プラグインは `hooks/hooks.json` ファイルにフックを含めることができる。
 
-**ファイル：** `plugins/hooks/hooks.json`
+**ファイル：** `07-plugins/devops-automation/hooks/hooks.json`
 
 ```json
 {
@@ -1178,7 +1178,22 @@ open local-progress/index.html
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/validate.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/pre-deploy.js"],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/post-deploy.js"],
+            "timeout": 180
           }
         ]
       }

@@ -1432,7 +1432,7 @@ Use the **Export** button to save a snapshot as JSON, and **Import** to restore 
 
 Plugins can include hooks in their `hooks/hooks.json` file:
 
-**File:** `plugins/hooks/hooks.json`
+**File:** `07-plugins/devops-automation/hooks/hooks.json`
 
 ```json
 {
@@ -1443,7 +1443,22 @@ Plugins can include hooks in their `hooks/hooks.json` file:
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/validate.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/pre-deploy.js"],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/post-deploy.js"],
+            "timeout": 180
           }
         ]
       }
