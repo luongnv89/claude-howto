@@ -1132,7 +1132,7 @@ Ba lệnh tạo bản sao của cuộc hội thoại, và chúng khác nhau ở 
 /branch try-oauth-instead
 ```
 
-> **Lưu ý**: `/fork` và `/subtask` đã hoán đổi vai trò trong **v2.1.212**. Trước đó, `/fork` khởi chạy một tác nhân con được fork — hành vi mà giờ `/subtask` đảm nhận. Khi agent view bị tắt, `/subtask` không khả dụng và `/fork` giữ hành vi tác nhân con được fork.
+> **Lưu ý**: `/fork` và `/subtask` đã hoán đổi vai trò trong **v2.1.212**. Ngay trước đó, `/fork` khởi chạy một tác nhân con được fork — hành vi mà giờ `/subtask` đảm nhận. Khi agent view bị tắt, `/subtask` không khả dụng và `/fork` giữ hành vi tác nhân con được fork.
 
 Hoặc fork từ CLI:
 ```bash

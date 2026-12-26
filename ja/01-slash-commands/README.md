@@ -149,7 +149,7 @@
 - `/effort` がインタラクティブな矢印キースライダーを獲得し、`high` と `max` の間に新しい `xhigh` レベルを追加。Opus 4.7 プランではデフォルト思考量が `xhigh` に引き上げられた（v2.1.111）。デフォルトは Opus 4.8 では `high`（v2.1.154）、Opus 5 でも `high`（v2.1.219）、Opus 5.5 以降では `medium` である
 - 包括的なクラウドベースのマルチエージェントコードレビュー用に `/ultrareview` を追加（v2.1.111）。v2.1.223 で `/code-review ultra` が推奨の呼び出しとなり、`/ultrareview` はエイリアスとして残った
 - Bash／MCP ツール呼び出しを分析し、`.claude/settings.json` の許可リストで権限プロンプトを減らす `/fewer-permission-prompts` を追加（v2.1.111）
-- Opus 4.7 を利用する Max サブスクライバについて、Auto モードに `--enable-auto-mode` フラグが不要になった（v2.1.111）
+- Auto モードに `--enable-auto-mode` フラグが不要になり、Max サブスクライバも Opus 4.7 で Auto モードを利用できるようになった（v2.1.111）
 - `/schedule`、権限プロンプト、`/loop` のクラウド提案の表記が "routine" や "cloud schedule" ではなく "cloud scheduled task" になった。`/routines` は引き続き使える（v2.1.332）
 - リストのモデルが 25 個を超えると、`/model` に名前とモデル ID で絞り込める検索ボックスが付く。`s` と数字キーを使うには ↓ を押す（v2.1.334）
 - `/desktop` と `claude --desktop` が Windows Arm64 のコンピューター（v2.1.334）と Linux デスクトップ（v2.1.335）で動作するようになった

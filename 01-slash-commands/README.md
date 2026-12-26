@@ -165,7 +165,7 @@ These skills ship with Claude Code and are invoked like slash commands:
 - `/effort` gained interactive arrow-key slider and new `xhigh` level between `high` and `max`; default effort raised to `xhigh` for Opus 4.7 plans (v2.1.111). On Opus 4.8 the default is `high` (v2.1.154); Opus 5 also defaults to `high` (v2.1.219); Opus 5.5 and later default to `medium`
 - `/ultrareview` added for comprehensive cloud-based multi-agent code review (v2.1.111)
 - `/fewer-permission-prompts` added to analyze Bash/MCP tool calls and reduce permission prompts via an allowlist in `.claude/settings.json` (v2.1.111)
-- Auto mode no longer requires the `--enable-auto-mode` flag for Max subscribers on Opus 4.7 (v2.1.111)
+- Auto mode no longer requires the `--enable-auto-mode` flag, and it became available to Max subscribers on Opus 4.7 (v2.1.111)
 - `/goal` added — session-level completion condition that Claude works toward across turns; live overlay shows elapsed time, turn count, and token usage (v2.1.139)
 - `/scroll-speed` added — tune mouse-wheel scroll speed of the TUI live-preview pane; persists per-machine (v2.1.139)
 - `/reload-skills` added — re-scan skill directories without restarting the session (v2.1.152)

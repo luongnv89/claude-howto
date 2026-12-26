@@ -1134,7 +1134,7 @@ claude -r "auth-refactor" "finish this PR"
 /branch try-oauth-instead
 ```
 
-> **참고**: `/fork`와 `/subtask`는 **v2.1.212**에서 역할이 바뀌었습니다. 그 전에는 `/fork`가 포크된 서브에이전트를 시작했습니다(현재 `/subtask`가 담당하는 동작). 에이전트 보기가 꺼져 있으면 `/subtask`를 사용할 수 없으며 `/fork`가 포크된 서브에이전트 동작을 유지합니다.
+> **참고**: `/fork`와 `/subtask`는 **v2.1.212**에서 역할이 바뀌었습니다. 그 직전에는 `/fork`가 포크된 서브에이전트를 시작했습니다(현재 `/subtask`가 담당하는 동작). 에이전트 보기가 꺼져 있으면 `/subtask`를 사용할 수 없으며 `/fork`가 포크된 서브에이전트 동작을 유지합니다.
 
 또는 CLI에서 포크:
 ```bash
