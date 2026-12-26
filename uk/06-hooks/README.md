@@ -151,7 +151,7 @@ Claude Code підтримує чотири типи хуків:
 - `"server"` — ім'я налаштованого MCP-сервера
 - `"tool"` — ім'я інструмента, який слід викликати на цьому сервері
 
-Коли сервер хука не підключено, [документація хуків](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) вважає це збоєм хука, і дія виконується, якщо `onFailure` не має значення `"block"`; changelog v2.1.353 каже, що хуки `mcp_tool` тепер у деяких випадках блокують дію, яку захищають, коли з'єднання або сесію їхнього сервера втрачено, а `"onFailure": "continue"` на хуку дозволяє дії виконатися.
+Коли сервер хука не підключено або його інструмент повертає помилку, це вважається збоєм хука, і дія виконується, якщо `onFailure` не має значення `"block"` ([документація хуків](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). З v2.1.354 хук повторює спробу, коли його сервер перезапускається або з'єднання з ним раз у раз обривається, тож він може виконатися двічі, а `"onFailure": "block"` блокує дію, якщо повторна спроба не вдається (changelog).
 
 ### Prompt-хуки
 
@@ -330,7 +330,7 @@ Claude Code підтримує **35 подій хуків**:
 
 **Додаткове поле введення:** Обидва хуки `Stop` та `SubagentStop` отримують поле `last_assistant_message` у JSON-вході, що містить останнє повідомлення від Claude або субагента перед зупинкою. Це корисно для оцінки завершення завдання.
 
-Для субагента, який звітує через інструмент `SubagentHandback`, [документація хуків](https://code.claude.com/docs/en/hooks#subagentstop-input) каже, що `last_assistant_message` містить завершальний текст субагента, а не доставлений звіт, який хук `PreToolUse` або `PostToolUse` зі збігом на `SubagentHandback` отримує як `tool_input.message`. Changelog v2.1.353 каже, що `last_assistant_message` тепер містить цей звіт і що хуки `SubagentStop` тепер можуть блокувати такого субагента (до `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` разів).
+Для субагента, який звітує через інструмент `SubagentHandback`, [документація хуків](https://code.claude.com/docs/en/hooks#subagentstop-input) каже, що `last_assistant_message` містить завершальний текст субагента, а не доставлений звіт, який хук `PreToolUse` або `PostToolUse` зі збігом на `SubagentHandback` отримує як `tool_input.message`. Changelog v2.1.353 каже, що `last_assistant_message` тепер містить цей звіт і що хуки `SubagentStop` тепер можуть блокувати такого субагента (до `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` разів). З v2.1.354 хуки `SubagentStop` більше не можуть блокувати структурований вивід або читати його в `last_assistant_message`, що було додано у v2.1.353; натомість використовуйте хук `PreToolUse` зі збігом на `StructuredOutput` (changelog).
 
 Обидва хуки також отримують масиви `background_tasks` і `session_crons`, тож хук може відрізнити завершену сесію від тієї, що чекає, поки її розбудить фонова робота або заплановане завдання. Кожен запис `background_tasks` має мітку `type`, як-от `shell`, `subagent`, `monitor`, `workflow` або `MCP task`; з v2.1.329 скрипт Monitor позначається як `monitor`, а не `shell` (changelog).
 
@@ -525,7 +525,7 @@ hooks:
 | `agent_id` | Ідентифікатор агента, що запускає хук |
 | `agent_type` | Ім'я агента (наприклад, `"Explore"` або `"security-reviewer"`); присутнє лише тоді, коли сесія використовує `--agent` або хук спрацьовує всередині субагента |
 | `worktree` | Шлях до git worktree, якщо агент працює в ньому |
-| `model`, `context_window.context_window_size` | (v2.1.345) Хуки інструментів, дозволів і Stop також отримують ці два поля (за changelog; документація хуків наводить `model` лише для хуків `SessionStart`) |
+| `model`, `context_window.context_window_size` | (v2.1.345+) ID моделі, що використовується (всередині субагента — модель субагента), і її контекстне вікно в токенах. Присутні для таких подій, як `PreToolUse`, `PostToolUse`, `PermissionRequest`, `Stop` і `SubagentStop` ([документація хуків](https://code.claude.com/docs/en/hooks#common-input-fields)) |
 
 ### Коди виходу
 
@@ -811,7 +811,7 @@ import sys
 import tempfile
 
 # Конфігурація
-CONTEXT_LIMIT = 1000000  # 1M у Opus 5, Sonnet 5, Opus 4.8, Sonnet 4.6; 200000 у Haiku 4.5 (налаштуйте для вашої моделі)
+CONTEXT_LIMIT = 1000000  # 1M у Opus/Sonnet 5.6, Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8; 200000 у Haiku 4.5 та у Sonnet 4.6 без [1m] (налаштуйте для вашої моделі)
 USE_TIKTOKEN = False    # Встановіть True, якщо tiktoken встановлено для кращої точності
 
 
@@ -1260,4 +1260,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/hooks#subagentstop-input
 - https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
 - https://code.claude.com/docs/en/settings-reference#disableallhooks
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/hooks#common-input-fields
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

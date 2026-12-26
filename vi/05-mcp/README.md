@@ -182,6 +182,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 | Tính Năng | Mô Tả |
 |---------|-------------|
 | **OAuth tương tác** | Sử dụng `/mcp` để kích hoạt flow OAuth dựa trên trình duyệt |
+| **Lời nhắc đăng nhập** | Khi một server hoặc connector của claude.ai yêu cầu xác thực trong lúc gọi công cụ, Claude Code hiển thị lời nhắc đăng nhập (v2.1.349). Một lượt đăng nhập do Claude khởi động hoàn tất từ trình duyệt của bạn, và từ v2.1.354 Claude Code không còn hỏi thêm câu thứ hai (changelog) |
 | **OAuth client cấu hình sẵn** | OAuth client tích hợp sẵn cho các dịch vụ phổ biến như Notion, Stripe, v.v. (v2.1.30+) |
 | **Credentials cấu hình trước** | Các cờ `--client-id`, `--client-secret`, `--callback-port` cho thiết lập tự động. Khi không có `--callback-port`, Claude Code chọn một cổng ngẫu nhiên còn trống cho OAuth callback; hãy đặt cờ này khi server cần một redirect URI `http://localhost:PORT/callback` đã đăng ký trước. v2.1.341 đã thay đổi cách đăng nhập MCP chọn cổng cục bộ của nó, nên cũng hãy đặt cờ này nếu nhà cung cấp của bạn chỉ chấp nhận một cổng (changelog) |
 | **Lưu trữ token** | Token được lưu trữ an toàn trong system keychain của bạn |
@@ -228,6 +229,8 @@ MCP connector của Claude.ai cũng có sẵn trong chế độ `--print` (v2.1.
 ```bash
 claude mcp add --web notion https://mcp.notion.com/mcp
 ```
+
+Để gửi một file từ máy tính của bạn tới một connector có hỗ trợ truyền file, hãy yêu cầu Claude và nêu tên file, chẳng hạn `Attach ./reports/q3-summary.pdf to the ticket I opened today` (v2.1.333+). [Tài liệu MCP](https://code.claude.com/docs/en/mcp#send-files-to-a-connector) mô tả đây là bản beta cho các phiên cục bộ tương tác trong terminal hoặc VS Code; changelog v2.1.354 còn nêu cả ứng dụng desktop, nhưng không phải với `-p`. Theo changelog đó, Claude hỏi trước khi gửi file đầu tiên tới mỗi connector, và Claude cũng có thể lưu các file mà connector cung cấp, trong `connector-downloads` bên dưới `~/.claude/projects`. Trên gói Team và Enterprise, một owner phải bật tính năng này: changelog gọi cài đặt đó là **File transfers**, còn tài liệu gọi là **File uploads to connectors**.
 
 > **Lưu ý khi khởi động (v2.1.117+):** Kết nối đồng thời là mặc định khi cấu hình cả MCP server cục bộ lẫn của claude.ai (trước đây kết nối tuần tự), giúp giảm độ trễ khởi động khi dùng nhiều server.
 
@@ -1194,6 +1197,8 @@ MCPorter bổ sung cho cách tiếp cận thực thi code ở trên bằng cách
 - Đừng lưu dữ liệu nhạy cảm trong log
 - Đừng tắt các cơ chế xác thực
 
+Để chặn hoặc yêu cầu xác nhận một giá trị tham số của một công cụ MCP, hãy thêm một quy tắc deny hoặc ask dạng `mcp__<server>__<tool>(param:value)` vào một file settings (v2.1.352+), chẳng hạn `mcp__github__create_pull_request(repo:acme*)`. Quy tắc phải nêu một công cụ và một tham số: Claude Code bỏ qua các quy tắc tham số áp dụng cho cả một server hoặc cho một mẫu tên công cụ, và mọi quy tắc allow MCP có dấu ngoặc đơn ([tài liệu permissions](https://code.claude.com/docs/en/permissions#match-a-parameter-on-an-mcp-tool)).
+
 ### Thực Hành Tốt Nhất Về Cấu Hình
 
 1. **Quản lý phiên bản**: Giữ `.mcp.json` trong git nhưng dùng biến môi trường cho secret
@@ -1382,8 +1387,8 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 21 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.353
+**Cập Nhật Lần Cuối**: Ngày 26 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.358
 **Nguồn**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1433,4 +1438,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#mcp-events
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-352
-**Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/permissions#match-a-parameter-on-an-mcp-tool
+- https://code.claude.com/docs/en/mcp#send-files-to-a-connector
+- https://code.claude.com/docs/en/changelog#2-1-354
+**Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

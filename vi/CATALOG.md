@@ -82,7 +82,7 @@ Commands là các lệnh tắt do người dùng gọi thực hiện các hành 
 | `/stats` | Hiển thị thống kê session | Review metrics session |
 | `/statusline` | Cấu hình status line | Tùy chỉnh hiển thị trạng thái |
 | `/stickers` | Kiểm tra xem stickers Claude Code có sẵn không | Phần thưởng vui |
-| `/fast` | Bật/tắt mode output nhanh | Tăng tốc độ responses |
+| `/fast` | Bật/tắt mode output nhanh; trên Anthropic API, nó áp dụng cho **Fable 5.2** (v2.1.321+), **Opus 5.5** (mặc định của fast mode từ v2.1.280), và **Opus 5**, và chưa được phát hành chính thức cho Opus 5.6; trên Google Cloud, **Opus 5.6** cũng chạy nhanh (v2.1.354). Fast mode trên Opus 4.8 đã bị gỡ vào ngày 30 tháng 11 năm 2026; hãy chuyển sang Opus 5.5 | Tăng tốc độ responses |
 | `/terminal-setup` | Cấu hình tích hợp terminal | Thiết lập tính năng terminal |
 | `/upgrade` | Mở trang nâng cấp để chuyển sang gói cao hơn | Nâng cấp gói |
 
@@ -546,3 +546,5 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/cli-reference
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/changelog#2-1-354

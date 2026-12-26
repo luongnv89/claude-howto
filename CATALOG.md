@@ -90,7 +90,7 @@ Commands are user-invoked shortcuts that execute specific actions.
 | `/stats` | Shortcut alias that opens the stats tab of `/usage` (v2.1.118+) | Review session metrics |
 | `/statusline` | Configure status line | Customize status display |
 | `/stickers` | Check Claude Code sticker availability | Fun rewards |
-| `/fast` | Toggle fast output mode; applies to **Fable 5.2** (v2.1.321+), **Opus 5.5** (the default since v2.1.280), **Opus 5, and Opus 4.8** (Opus 4.8 fast mode is deprecated as of October 30, 2026 and will be removed on November 30, 2026; migrate to Opus 5.5) | Speed up responses |
+| `/fast` | Toggle fast output mode; on the Anthropic API it applies to **Fable 5.2** (v2.1.321+), **Opus 5.5** (the fast-mode default since v2.1.280), and **Opus 5**, and isn't generally available for Opus 5.6; on Google Cloud, **Opus 5.6** runs fast too (v2.1.354). Opus 4.8 fast mode was removed on November 30, 2026; switch to Opus 5.5 | Speed up responses |
 | `/terminal-setup` | Configure terminal integration | Setup terminal features |
 | `/undo` | Alias for `/rewind` (v2.1.108) | Same as `/rewind` |
 | `/upgrade` | Open the upgrade page to switch to a higher plan | Plan upgrades |
@@ -522,7 +522,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **Plugin LSP Support** | Language Server Protocol integration via plugins | Configure LSP servers in `plugin.json` for editor features |
 | **Managed Drop-ins** | Organization-managed drop-in configurations (v2.1.83) | Admin-configured via managed policies; auto-applied to all users |
 | **`claude plugin init`** | Scaffold a new plugin in `.claude/skills`; such plugins auto-load with no marketplace (v2.1.157) | Run `claude plugin init <name>` |
-| **Auto Mode on third-party providers** | Available by default on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, and signed-in Claude apps gateway sessions, where the supported models are Claude Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5 (v2.1.293+), and the Fable models (opt-in required v2.1.158–v2.1.206; removed in v2.1.207 — `CLAUDE_CODE_ENABLE_AUTO_MODE` is still accepted but has no effect) | `Shift+Tab` to cycle to it, or `--permission-mode auto` |
+| **Auto Mode on third-party providers** | Available by default on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, and signed-in Claude apps gateway sessions, where the supported models are Claude Opus 4.6 or later and Sonnet 4.6 or later (v2.1.328+ for Opus 4.6 and Sonnet 4.6), Haiku 5.5 (v2.1.293+), and the Fable models (opt-in required v2.1.158–v2.1.206; removed in v2.1.207 — `CLAUDE_CODE_ENABLE_AUTO_MODE` is still accepted but has no effect) | `Shift+Tab` to cycle to it, or `--permission-mode auto` |
 | **Immediate Dialog Commands** | `/permissions` can be opened while Claude is working (rule changes apply to the rest of the turn), and the `/add-dir`, `/autocompact`, `/theme`, `/help`, `/config`, and `/advisor` dialogs open mid-turn **in the fullscreen TUI** instead of queuing until Claude finishes responding (`/bug` already did this since v2.1.232) (v2.1.234) | Run one of these commands while Claude is working. See [Slash Commands](01-slash-commands/README.md) |
 | **`CLAUDE_CODE_PROJECT_DIR_NAME`** | Env var controlling per-project transcript directory naming (v2.1.234) | Set in your shell/env before launching Claude Code; ignored unless `CLAUDE_CONFIG_DIR` is also set. See [CLI](10-cli/README.md) |
 | **Goal Check-In Threshold** | While a `/goal` is active, Claude checks in with a status update if a background task makes no progress for 30+ minutes, instead of continuing silently; tune with `CLAUDE_CODE_GOAL_CHECKIN_MINUTES`, or set to `0` to disable (v2.1.234) | Set `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=<n>` alongside an active `/goal`. See [Slash Commands](01-slash-commands/README.md) |
@@ -593,8 +593,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -648,4 +648,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/env-vars#variables
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
 - https://code.claude.com/docs/en/changelog#2-1-347
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/changelog#2-1-354
+**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

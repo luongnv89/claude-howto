@@ -407,7 +407,7 @@ claude --permission-mode acceptEdits "refactor the auth module"
 claude --permission-mode auto "implement the feature"
 
 # Вправа 3: Керування розширеним мисленням
-# Запустіть /effort і виберіть рівень; Opus 5.5, Sonnet 5.5, Haiku 5.5 і моделі Fable завжди використовують розширене мислення
+# Запустіть /effort і виберіть рівень; Opus 5.5 і новіші, Sonnet 5.5 і новіші, Haiku 5.5 і моделі Fable завжди використовують розширене мислення
 # Alt+T (Option+T на macOS) перемикає мислення лише на моделях, що це дозволяють, напр. claude-opus-5
 
 # Вправа 4: Розширений процес з контрольними точками

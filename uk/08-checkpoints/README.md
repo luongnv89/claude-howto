@@ -245,6 +245,8 @@ Claude Code зберігає знімки для **100 найновіших ко
 - **Зовнішні зміни НЕ відстежуються** — Зміни, зроблені поза Claude Code (у редакторі, терміналі, іншій сесії тощо), зазвичай не фіксуються, якщо тільки вони не зачіпають файли, які Claude редагував у цій сесії, — тоді відновлення коду може їх перезаписати (попередження /rewind повідомляє про це з v2.1.311)
 - **Не заміна системі контролю версій** — Використовуйте git для постійних, аудитованих змін
 
+> **Оновлення v2.1.354**: `/rewind` залишає поточний режим дозволів, коли ви вибираєте промпт, надісланий до відновлення сесії (resume) або до `/branch`; промпт у режимі планування й далі вмикає режим планування (changelog).
+
 ## Усунення неполадок
 
 ### Відсутні контрольні точки
@@ -345,4 +347,5 @@ Claude Code зберігає знімки для **100 найновіших ко
 - https://code.claude.com/docs/en/checkpointing#bash-command-changes-not-tracked
 - https://code.claude.com/docs/en/checkpointing#external-changes-not-tracked
 - https://code.claude.com/docs/en/changelog#2-1-311
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

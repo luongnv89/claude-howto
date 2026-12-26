@@ -155,7 +155,7 @@ disable-model-invocation: true              # Тільки користувач 
 user-invocable: false                       # Приховати з меню слеш-команд
 allowed-tools: Read, Grep, Glob             # Попередньо схвалити ці інструменти (без запитів дозволу), поки працює навичка
 model: opus                                 # Конкретна модель
-effort: high                                # Рівень зусиль (low, medium, high, max)
+effort: high                                # Рівень зусиль (low, medium, high, xhigh, max)
 context: fork                               # Запуск в ізольованому субагенті
 agent: Explore                              # Тип агента (з context: fork)
 shell: bash                                 # Оболонка: bash (за замовч.) або powershell
@@ -178,8 +178,8 @@ paths: "src/api/**/*.ts"               # Glob-патерни, що обмежу�
 | `disable-model-invocation` | `true` = тільки користувач може викликати через `/name`. Claude ніколи не викличе автоматично. |
 | `user-invocable` | `false` = приховано з меню `/`. Тільки Claude може викликати автоматично. |
 | `allowed-tools` | Список інструментів через кому, які навичка може використовувати без запитів дозволу. |
-| `model` | Модель для ходу, коли ви запускаєте навичку через `/name`; приймає значення `/model` (наприклад, `opus`, `sonnet`) або `inherit`. Коли навичку запускає Claude, сесія зберігає свою модель; з v2.1.330 це стосується й субагентів, форків, компактизації та `/recap` (changelog). У режимі планування, у режимі auto або за обмежень моделей сесія теж може зберегти свою модель. З `context: fork` значення натомість задає модель відгалуженого субагента. |
-| `effort` | Перевизначення рівня зусиль: `low`, `medium`, `high` або `max`. |
+| `model` | Модель для ходу, коли ви запускаєте навичку через `/name`; приймає значення `/model` (наприклад, `opus`, `sonnet`) або `inherit`. Коли навичку запускає Claude, сесія зберігає свою модель; з v2.1.330 це стосується й субагентів, форків, компактизації та `/recap` (changelog). У режимі планування, у режимі auto або за обмежень моделей сесія теж може зберегти свою модель. З `context: fork` значення натомість задає модель відгалуженого субагента. З v2.1.354 в Amazon Bedrock, Agent Platform від Google Cloud і Microsoft Foundry значення `opus`, `sonnet` і `haiku` тут вказують на ту версію цієї родини моделей, яку використовує сесія (changelog). |
+| `effort` | Рівень зусиль до кінця поточного ходу (з `context: fork` — натомість рівень відгалуженого субагента). Перевизначає рівень зусиль сесії, але не змінну оточення `CLAUDE_CODE_EFFORT_LEVEL`. Значення: `low`, `medium`, `high`, `xhigh` або `max` — усі п'ять підтримуються на Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 і новіших, Sonnet 5.5 і новіших, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 та Opus 4.7. Рівень зусиль за замовчуванням — `high` на кожній моделі, що підтримує рівні зусиль, крім Fable 5.2, Opus 5.5 і новіших, Sonnet 5.5 і новіших та Haiku 5.5, де це `medium`, і Opus 4.7, де це `xhigh`. |
 | `context` | `fork` для запуску навички у відгалуженому контексті субагента з власним контекстним вікном. |
 | `agent` | Тип субагента при `context: fork` (наприклад, `Explore`, `Plan`, `general-purpose`). |
 | `shell` | Оболонка для підстановок `` !`command` `` та скриптів: `bash` (за замовч.) або `powershell`. |
@@ -831,4 +831,5 @@ chmod +x ~/.claude/skills/my-skill/scripts/*.py
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/skills#pass-arguments-to-skills
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

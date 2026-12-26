@@ -386,7 +386,7 @@ claude --permission-mode acceptEdits "refactor the auth module"
 claude --permission-mode auto "implement the feature"
 
 # تمرین ۳: کنترل تفکر گسترده
-# /effort را اجرا و یک سطح انتخاب کنید؛ Opus 5.5، Sonnet 5.5، Haiku 5.5 و مدل‌های Fable همیشه از تفکر گسترده استفاده می‌کنند
+# /effort را اجرا و یک سطح انتخاب کنید؛ Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5 و مدل‌های Fable همیشه از تفکر گسترده استفاده می‌کنند
 # Alt+T (در macOS: Option+T) فقط روی مدل‌هایی که اجازه می‌دهند، مثل claude-opus-5، تفکر را روشن/خاموش می‌کند
 
 # تمرین ۴: جریان کاری پیشرفته چک‌پوینت

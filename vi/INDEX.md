@@ -457,7 +457,7 @@ Các pattern và tham chiếu sử dụng giao diện dòng lệnh.
 - `claude` - Bắt đầu session tương tác
 - `claude -p "prompt"` - Mode headless/không-tương-tác
 - `claude --cloud "task"` - Khởi chạy cloud (web) session
-- `claude --model` - Chọn model (Sonnet 4.6, Opus 4.6)
+- `claude --model` - Chọn model (Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Opus 5, Sonnet 5, Sonnet 4.6, Opus 4.8, Haiku 5.5, Haiku 4.5)
 - `claude --permission-mode` - Đặt permission mode
 - `claude --remote-control` - Khởi chạy session có thể điều khiển thêm từ claude.ai hoặc ứng dụng Claude
 

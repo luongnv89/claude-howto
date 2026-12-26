@@ -632,7 +632,7 @@ graph TB
 | **Git サブディレクトリ** | `{ "source": "git-subdir", "url": "...", "path": "..." }` | `{ "source": "git-subdir", "url": "https://github.com/org/monorepo.git", "path": "packages/plugin" }` |
 | **npm** | `{ "source": "npm", "package": "..." }` | `{ "source": "npm", "package": "@acme/claude-plugin", "version": "^2.0" }` |
 
-GitHub および git ソースは、バージョンピン留め用に任意の `ref`（ブランチ / タグ）と `sha`（コミットハッシュ）フィールドをサポートする。
+GitHub および git ソースは、バージョンピン留め用に任意の `ref`（ブランチ / タグ）と `sha`（コミットハッシュ）フィールドをサポートする。v2.1.354 以降、**npm** ソースには npm 7 以降が必要である。`npm` のラッパーは `NODE_OPTIONS` を引き渡し、同じフォルダで動作し続ける必要がある（changelog）。
 
 **マーケットプレイス**のソース（`github` または `git`。`extraKnownMarketplaces` 内、またはマーケットプレイス追加時の `owner/repo@ref` として指定）も `ref` を受け付ける：ブランチ、タグ、またはブランチかタグ上にあるコミットの完全な小文字の SHA。SHA によるピン留めは、マーケットプレイスリファレンスによれば v2.1.324 以降が必要で（changelog では v2.1.325 に記載）、`claude-plugins-official` のような予約済みマーケットプレイス名では拒否される。それより前のバージョンのクライアントはこのピン留めをクローンできないため、この方法でピン留めしたマーケットプレイスはそこでは読み込まれなくなる。
 
@@ -1168,4 +1168,5 @@ claude plugin update plugin-name
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
+- https://code.claude.com/docs/en/changelog#2-1-354
 **対応モデル**: Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

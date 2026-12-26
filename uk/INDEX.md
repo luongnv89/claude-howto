@@ -492,7 +492,7 @@ documentation/
 - `claude` — Запуск інтерактивної сесії
 - `claude -p "prompt"` — Headless/неінтерактивний режим
 - `claude --cloud "task"` — Запуск хмарної (веб) сесії
-- `claude --model` — Вибір моделі (Sonnet 4.6, Opus 4.6)
+- `claude --model` — Вибір моделі (Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Opus 5, Sonnet 5, Sonnet 4.6, Opus 4.8, Haiku 5.5, Haiku 4.5)
 - `claude --permission-mode` — Встановлення режиму дозволів
 - `claude --remote-control` — Запуск сесії, якою також можна керувати з claude.ai або застосунку Claude
 

@@ -738,7 +738,7 @@ docs-helper       0.9.0     community  +610       Doc-style guide enforcement
 | **아카이브** (v2.1.224+) | `{ "source": "archive", "url": "..." }` | `{ "source": "archive", "url": "https://cdn.example.com/lint-plugin-1.2.0.zip", "sha256": "…" }` |
 | **명령어** (v2.1.229+) | `{ "source": "command", "command": "..." }` | `{ "source": "command", "command": "acme-plugin-resolver --print-dir" }` |
 
-GitHub 및 git 소스는 버전 고정을 위해 선택적으로 `ref`(브랜치/태그) 및 `sha`(커밋 해시) 필드를 지원합니다.
+GitHub 및 git 소스는 버전 고정을 위해 선택적으로 `ref`(브랜치/태그) 및 `sha`(커밋 해시) 필드를 지원합니다. v2.1.354부터 **npm** 소스에는 npm 7 이상이 필요하며, `npm`을 감싸는 래퍼는 `NODE_OPTIONS`를 그대로 전달하고 같은 폴더에 머물러야 합니다(변경 로그 기준).
 
 **마켓플레이스** 소스(`github` 또는 `git`, `extraKnownMarketplaces`에 지정하거나 마켓플레이스를 추가할 때 `owner/repo@ref` 형식으로 지정)도 `ref`를 받습니다. 값은 브랜치, 태그, 또는 브랜치나 태그에 있는 커밋의 전체 소문자 SHA입니다. SHA 고정에는 마켓플레이스 레퍼런스에 따르면 v2.1.324 이상이 필요하며(변경 로그에는 v2.1.325에 나와 있습니다), `claude-plugins-official` 같은 예약된 마켓플레이스 이름에는 거부됩니다. 그 이전 버전의 클라이언트는 이러한 고정을 클론할 수 없으므로, 이렇게 고정된 마켓플레이스는 그곳에서 로드되지 않게 됩니다.
 
@@ -1522,4 +1522,5 @@ git 소스 플러그인에 대해 `claude plugin list`가 `Version: unknown`을 
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
+- https://code.claude.com/docs/en/changelog#2-1-354
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

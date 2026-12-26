@@ -93,7 +93,7 @@
 | `/stats` | `/usage`의 통계 탭을 여는 단축 별칭 (v2.1.118+) | 세션 통계 확인 |
 | `/statusline` | 상태 표시줄 구성 | 상태 표시 사용자 지정 |
 | `/stickers` | Claude Code 스티커를 구할 수 있는지 확인 | 재미 요소 |
-| `/fast` | 빠른 출력 모드 전환. **Fable 5.2**(v2.1.321+), **Opus 5.5**(v2.1.280부터 기본값), **Opus 5, Opus 4.8**에 적용 | 응답 속도 향상 |
+| `/fast` | 빠른 출력 모드 전환. Anthropic API에서는 **Fable 5.2**(v2.1.321+), **Opus 5.5**(v2.1.280부터 빠른 모드 기본값), **Opus 5**에 적용되며, Opus 5.6에는 정식 출시(GA)되지 않음. Google Cloud에서는 **Opus 5.6**도 빠르게 실행됨(v2.1.354). Opus 4.8의 빠른 모드는 2026년 11월 30일에 제거되었으므로 Opus 5.5로 전환 | 응답 속도 향상 |
 | `/terminal-setup` | 터미널 연동 설정 | 터미널 기능 설정 |
 | `/undo` | `/rewind`의 별칭 (v2.1.108) | `/rewind`와 동일 |
 | `/upgrade` | 상위 플랜으로 전환하는 업그레이드 페이지 열기 | 플랜 업그레이드 |
@@ -525,7 +525,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **Plugin LSP Support** | 플러그인을 통한 Language Server Protocol 연동 | 에디터 기능을 위해 `plugin.json`에서 LSP 서버 구성 |
 | **Managed Drop-ins** | 조직에서 관리하는 Drop-in 구성 (v2.1.83) | 관리 정책으로 설정되며 모든 사용자에게 자동 적용 |
 | **`claude plugin init`** | `.claude/skills`에 새 플러그인 골격 생성. 마켓플레이스 없이 자동 로드됨 (v2.1.157) | `claude plugin init <name>` 실행 |
-| **Auto Mode on third-party providers** | Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry, 로그인한 Claude apps 게이트웨이 세션에서 기본적으로 사용 가능. 지원 모델은 Claude Sonnet 5 이상, Opus 4.7 이상, Haiku 5.5(v2.1.293+), Fable 모델 (v2.1.158–v2.1.206에서는 옵트인 필요, v2.1.207에서 제거 — `CLAUDE_CODE_ENABLE_AUTO_MODE`는 여전히 허용되지만 효과 없음) | `Shift+Tab`으로 순환 전환하거나 `--permission-mode auto` 사용 |
+| **Auto Mode on third-party providers** | Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry, 로그인한 Claude apps 게이트웨이 세션에서 기본적으로 사용 가능. 지원 모델은 Claude Opus 4.6 이상과 Sonnet 4.6 이상(Opus 4.6과 Sonnet 4.6은 v2.1.328+), Haiku 5.5(v2.1.293+), Fable 모델 (v2.1.158–v2.1.206에서는 옵트인 필요, v2.1.207에서 제거 — `CLAUDE_CODE_ENABLE_AUTO_MODE`는 여전히 허용되지만 효과 없음) | `Shift+Tab`으로 순환 전환하거나 `--permission-mode auto` 사용 |
 | **Immediate Dialog Commands** | Claude가 작업 중일 때도 `/permissions`를 열 수 있고(규칙 변경은 해당 턴의 나머지에 적용), `/add-dir`, `/autocompact`, `/theme`, `/help`, `/config`, `/advisor` 대화상자는 **전체 화면 TUI에서** Claude의 응답이 끝날 때까지 대기하지 않고 턴 중간에 열림(`/bug`는 v2.1.232부터 이미 이렇게 동작) (v2.1.234) | Claude가 작업 중일 때 이 명령어 중 하나 실행. [Slash Commands](01-slash-commands/README.md) 참고 |
 | **`CLAUDE_CODE_PROJECT_DIR_NAME`** | 프로젝트별 트랜스크립트 디렉터리 이름을 제어하는 환경 변수 (v2.1.234) | Claude Code 실행 전에 셸/환경에서 설정. `CLAUDE_CONFIG_DIR`도 설정하지 않으면 무시됨. [CLI](10-cli/README.md) 참고 |
 | **Goal Check-In Threshold** | `/goal`이 활성화된 동안 백그라운드 작업이 30분 이상 진척이 없으면, Claude가 조용히 계속하지 않고 상태 업데이트로 확인을 요청. `CLAUDE_CODE_GOAL_CHECKIN_MINUTES`로 조정하며 `0`으로 설정하면 비활성화 (v2.1.234) | 활성화된 `/goal`과 함께 `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=<n>` 설정. [Slash Commands](01-slash-commands/README.md) 참고 |
@@ -596,8 +596,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**최종 업데이트**: 2026년 12월 21일
-**Claude Code 버전**: 2.1.353
+**최종 업데이트**: 2026년 12월 26일
+**Claude Code 버전**: 2.1.358
 **출처**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -645,4 +645,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository
 - https://code.claude.com/docs/en/advisor
 - https://code.claude.com/docs/en/env-vars#variables
-**호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/changelog#2-1-354
+**호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

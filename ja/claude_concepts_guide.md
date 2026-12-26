@@ -3050,13 +3050,26 @@ claude -r "Feature"    # 名前 / ID でセッションを再開
 
 ## モデルと推論努力（Reasoning Effort）
 
-Claude Code は推論努力を調整可能な 3 モデルをサポートする：
+Claude Code は、適応型の推論努力を備えた次のモデルをサポートする：
 
 | モデル | コンテキストウィンドウ | 努力レベル | デフォルト努力（Claude Code） |
 |-------|----------------|---------------|------------------------------|
-| Claude Opus 4.7 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `xhigh`（Opus 4.7 リリース時、2026-04-16 以降） |
-| Claude Sonnet 4.6 | 1M トークン | `low`、`medium`、`high`、`max` | `high`（v2.1.117 で Pro/Max 加入者向けに `medium` から引き上げ） |
-| Claude Haiku 4.5 | 200K トークン | `low`、`medium`、`high` | `medium` |
+| Claude Fable 5.2 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `medium` — v2.1.321 以降のデフォルトの Fable モデル（Claude Code v2.1.321+ が必要） |
+| Claude Fable 5.1 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `high`（Claude Code v2.1.257+ が必要） |
+| Claude Fable 5 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `high` |
+| Claude Opus 5.6 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `medium` — v2.1.354 以降、ほとんどのプランとプロバイダーでデフォルトモデルかつデフォルトの Opus モデル。Enterprise プランは当面 Opus 5.5 のまま（Claude Code v2.1.354+ が必要） |
+| Claude Sonnet 5.6 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `medium` — v2.1.354 以降、ほとんどのプランとプロバイダーでデフォルトの Sonnet モデル（Claude Code v2.1.354+ が必要） |
+| Claude Opus 5.5 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `medium` — v2.1.280 から v2.1.354 の直前まで、デフォルトモデルかつデフォルトの Opus モデル。Enterprise では当面デフォルトのまま（Claude Code v2.1.280+ が必要） |
+| Claude Sonnet 5.5 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `medium` — v2.1.284 から v2.1.354 の直前まで、Anthropic API でのデフォルトの Sonnet モデル（Claude Code v2.1.284+ が必要） |
+| Claude Haiku 5.5 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `medium` — v2.1.293 以降、Anthropic API でのデフォルトの Haiku モデル（Claude Code v2.1.293+ が必要） |
+| Claude Opus 5 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `high` — v2.1.219 から v2.1.280 の直前まで、デフォルトの Opus モデル（Claude Code v2.1.219+ が必要） |
+| Claude Sonnet 5 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `high` — v2.1.197 から v2.1.280 の直前まで、Pro/Team Standard のデフォルトモデル（その後は Opus 5.5） |
+| Claude Opus 4.8 | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `high`（v2.1.154 以降） |
+| Claude Opus 4.7（レガシー） | 1M トークン（ネイティブ） | `low`、`medium`、`high`、`xhigh`、`max` | `xhigh`（Opus 4.7 リリース時、2026-04-16 以降） |
+| Claude Sonnet 4.6 | 200K トークン（`[1m]` 付きは 1M） | `low`、`medium`、`high`、`max` | `high`（v2.1.117 で Pro/Max 加入者向けに `medium` から引き上げ） |
+| Claude Haiku 4.5 | 200K トークン | —（努力レベル非対応） | — |
+
+> **注：** `xhigh` は Fable モデル、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 で使える。`max` は Fable モデル、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7/4.6、Sonnet 4.6 で使える（セッション限り）。Haiku 4.5 は努力レベルに対応していない。
 
 > **注：** v2.1.117 では、Opus 4.7 セッションで `/context` がネイティブの 1M ではなく 200K に対して計算されていたバグが修正された。Opus 4.7 で本来の 1M コンテキストを使うには v2.1.117 以降にアップグレードすること。
 
@@ -3101,5 +3114,7 @@ Claude Code は推論努力を調整可能な 3 モデルをサポートする�
 - https://code.claude.com/docs/en/model-config#adjust-effort-level
 - https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
 - https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/changelog#2-1-354
 
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

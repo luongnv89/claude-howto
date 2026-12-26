@@ -386,7 +386,7 @@ claude --permission-mode acceptEdits "refactor the auth module"
 claude --permission-mode auto "implement the feature"
 
 # Exercise 3: Control extended thinking
-# Run /effort and pick a level; Opus 5.5, Sonnet 5.5, Haiku 5.5 and the Fable models always use extended thinking
+# Run /effort and pick a level; Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5 and the Fable models always use extended thinking
 # Alt+T (Option+T on macOS) toggles thinking only on models that allow it, e.g. claude-opus-5
 
 # Exercise 4: Advanced checkpoint workflow

@@ -381,7 +381,7 @@ claude --permission-mode acceptEdits "refactor module auth"
 claude --permission-mode auto "triển khai tính năng"
 
 # Exercise 3: Điều khiển extended thinking
-# Chạy /effort và chọn mức; Opus 5.5, Sonnet 5.5, Haiku 5.5 và các model Fable luôn dùng extended thinking
+# Chạy /effort và chọn mức; Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5 và các model Fable luôn dùng extended thinking
 # Alt+T (Option+T trên macOS) chỉ bật/tắt thinking trên model cho phép, ví dụ claude-opus-5
 
 # Exercise 4: Workflow checkpoint nâng cao

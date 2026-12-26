@@ -588,7 +588,7 @@ graph TB
 | **Підкаталог Git** | `{ "source": "git-subdir", "url": "...", "path": "..." }` | `{ "source": "git-subdir", "url": "https://github.com/org/monorepo.git", "path": "packages/plugin" }` |
 | **npm** | `{ "source": "npm", "package": "..." }` | `{ "source": "npm", "package": "@acme/claude-plugin", "version": "^2.0" }` |
 
-Джерела GitHub та git підтримують необовʼязкові поля `ref` (гілка/тег) та `sha` (хеш коміту) для фіксації версій.
+Джерела GitHub та git підтримують необовʼязкові поля `ref` (гілка/тег) та `sha` (хеш коміту) для фіксації версій. Джерело **npm** з v2.1.354 потребує npm 7 або новішої версії; обгортка навколо `npm` має передавати далі `NODE_OPTIONS` і залишатися в тому самому каталозі (changelog).
 
 Джерело **маркетплейсу** (`github` або `git`, у `extraKnownMarketplaces` або як `owner/repo@ref` під час додавання маркетплейсу) також приймає `ref`: гілку, тег або повний SHA коміту малими літерами на гілці чи тезі. Фіксація за SHA потребує v2.1.324 або новішої версії згідно з довідкою з маркетплейсів (changelog наводить її у v2.1.325) і відхиляється для зарезервованої назви маркетплейсу, як-от `claude-plugins-official`. Клієнти до цієї версії не можуть клонувати таку фіксацію, тож маркетплейс, зафіксований у такий спосіб, перестає там завантажуватися.
 
@@ -1069,4 +1069,5 @@ claude plugin update plugin-name
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -231,6 +231,8 @@ Checkpoints có các hạn chế sau:
 - **Các thay đổi bên ngoài KHÔNG được theo dõi** - Các thay đổi được thực hiện bên ngoài Claude Code (trong editor của bạn, terminal, phiên khác, v.v.) thường không được ghi lại, trừ khi chúng chạm vào các file mà Claude đã chỉnh sửa trong phiên này — khi đó thao tác khôi phục code có thể ghi đè chúng (cảnh báo của /rewind nêu rõ điều này từ v2.1.311)
 - **Không phải thay thế cho kiểm soát phiên bản** - Sử dụng git cho các thay đổi vĩnh viễn, có thể kiểm tra trong codebase của bạn
 
+> **Cập nhật v2.1.354**: `/rewind` giữ nguyên chế độ quyền hiện tại khi bạn chọn một prompt từ trước một lần resume hoặc `/branch`; một prompt ở chế độ plan vẫn bật chế độ plan (changelog).
+
 ## Xử Lý Sự Cố / Troubleshooting
 
 ### Checkpoints Thiếu / Missing Checkpoints
@@ -315,4 +317,5 @@ Checkpoints cho phép bạn quay lại — nhưng làm thế nào bạn biết *
 - https://code.claude.com/docs/en/checkpointing#bash-command-changes-not-tracked
 - https://code.claude.com/docs/en/checkpointing#external-changes-not-tracked
 - https://code.claude.com/docs/en/changelog#2-1-311
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

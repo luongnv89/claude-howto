@@ -37,10 +37,10 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 | `/context` | 用彩色网格可视化上下文占用 |
 | `/copy [N]` | 将 assistant 回复复制到剪贴板；`w` 会写入文件 |
 | `/cost` | 查看 token 使用统计 |
-| `/desktop` | 继续在桌面应用中处理（别名：`/app`）。[Desktop 文档](https://code.claude.com/docs/en/desktop#coming-from-the-cli)说它需要 Claude 订阅，使用 API key 认证时不可用；changelog v2.1.347 说 `/desktop` 和 `claude --desktop` 现在也支持用 API key 或 Console 账号登录的用户，且 `/desktop` 在把会话复制到 Claude Desktop 前会先询问 |
+| `/desktop` | 继续在桌面应用中处理（别名：`/app`）。使用 Claude 订阅时，它会保存你的会话、在应用中打开它，然后退出。使用 Claude Console 账号或 API key 时，它会询问要在应用中打开什么，例如会话的副本或一个新会话；这需要 v2.1.347 或更高版本（已开启功能标志（feature flag）获取时，v2.1.339 或更高版本即可），并且不能通过 LLM 网关使用。在第三方提供商上或 Claude apps gateway 会话中不可用（[Desktop 文档](https://code.claude.com/docs/en/desktop#coming-from-the-cli)） |
 | `/diff` | 查看未提交更改的交互式 diff |
 | `/doctor` | 检查安装健康状态 |
-| `/effort [low\|medium\|high\|max\|auto]` | 设置推理强度；`max` 需要 Opus 4.6 |
+| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | 用方向键在交互式滑块上设置推理强度（effort 级别）。级别依次为 `low` → `medium` → `high` → `xhigh`（v2.1.111 新增）→ `max`。默认级别：Opus 5.5 及更高版本（自 v2.1.354 起，Opus 5.6 在大多数套餐和提供商上是默认模型）、Sonnet 5.5 及更高版本、Haiku 5.5 和 Fable 5.2 为 `medium`；Fable 5.1、Fable 5、Opus 5、Sonnet 5 和 Opus 4.8 为 `high`；Opus 4.7 为 `xhigh`。`xhigh` 需要 Fable 5.2、Fable 5.1、Fable 5、Opus 5.5 及更高版本、Sonnet 5.5 及更高版本、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8 或 Opus 4.7；`max` 可用于 Fable 5.2、Fable 5.1、Fable 5、Opus 5.5 及更高版本、Sonnet 5.5 及更高版本、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7/4.6 和 Sonnet 4.6。在 `/effort` 改为按模型分别保存级别之前保存的级别，不适用于新发布的模型，例如 Opus 5.5（v2.1.280）；你为 Opus 5.5 或 Sonnet 5.5 保存的级别也不会沿用到 Opus 5.6 或 Sonnet 5.6（v2.1.354，来自 changelog）。若只想在当前会话中上调或下调一级，按 `Shift+Up` 或 `Shift+Down`，也可以先按 `Ctrl+X`，再按 `=` 或 `-`（[使用条件](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)）。滑块上还有一个 **Ultracode** 开关（按 Tab，或运行 `/effort ultracode [on\|off]`）。它不是模型的 effort 级别：开启后，Claude 会编排动态工作流（dynamic workflows），使用的就是会话当前的 effort 级别。自 v2.1.284 起，它不再强制使用 `xhigh`，更改级别后也会保持开启；`/effort ultracode` 只在当前会话内有效，`ultracode` 设置则会让它持续生效。如果在 Claude 工作时运行 `/effort`，新级别从你的下一条消息开始生效；要在当前回合内切换，请在 Claude 运行工具调用时排队发送一条消息（例如 `keep going`） |
 | `/exit` | 退出 REPL（别名：`/quit`） |
 | `/export [filename]` | 将当前对话导出为文件或剪贴板内容 |
 | `/extra-usage` | 配置额外用量以应对速率限制 |
@@ -113,7 +113,7 @@ Claude Code 目前提供 55+ 个内置命令和约 20 个内置 Skills。你可�
 - `/fork` 与 `/subtask` 在 **v2.1.212** 互换了角色。`/fork` 现在是把对话复制到一个独立的后台会话；原来的 forked subagent 行为转移到了新命令 `/subtask`。历史：v2.1.77–v2.1.161 期间 `/fork` 是 `/branch` 的别名；v2.1.161–v2.1.211 期间它启动 forked subagent（即现在 `/subtask` 的行为）。关闭 agent view 时 `/subtask` 不可用，`/fork` 仍保留 forked subagent 行为
 - `/output-style` 曾被弃用（v2.1.73）并于 v2.1.91 移除，随后**在 v2.1.269 重新加回** — 在 v2.1.278 中它又是一个可用命令，并且在 headless 和 Remote Control 会话中都能工作。output styles 同样仍可通过 `/config` → Output style 或 `outputStyle` 设置使用
 - `/review` 成为 `/code-review` 的完整别名 —— 目标、effort 级别和标志完全相同（v2.1.223）。历史：它在 v2.1.186 首次迁移到 `/code-review medium` 引擎，但当时仅支持 PR
-- 新增 `/effort`，其中 `max` 级别需要 Opus 4.6
+- 新增 `/effort`，其中 `max` 级别最初仅限 Opus 4.6；现在支持 `max` 和 `xhigh` 的模型见上方命令表中的 `/effort` 行。Opus 5.5 及更高版本默认使用 `medium`
 - 新增 `/voice`，用于按住说话语音输入
 - 新增 `/schedule`，用于创建和管理定时任务
 - 新增 `/color`，用于自定义提示栏颜色
@@ -266,6 +266,8 @@ allowed-tools: Bash(git *)
 审查 @src/utils/helpers.js 中的实现
 比较 @src/old-version.js 和 @src/new-version.js
 ```
+
+自 v2.1.354 起，`@` 会略过一些指向项目外部的符号链接（symlink）。要引用其中某个链接，请为它所指向的文件添加一条 `Read` 允许规则（来自 changelog）。
 
 ## 插件命令
 
@@ -591,6 +593,8 @@ allowed-tools: Bash(npm *), Bash(git *)
 - https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
 **兼容模型**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 ---

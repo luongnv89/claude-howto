@@ -227,7 +227,7 @@ The `mcp_tool` type invokes a configured MCP tool directly; configuration refere
 - `"tool"` -- the tool name on that server to invoke
 - `"input"` -- optional arguments passed to the tool; string values support `${path}` substitution from the hook's JSON input, such as `"${tool_input.file_path}"`
 
-The tool's arguments come from `input` (with `${path}` substitution), not from the hook input directly. See [MCP server setup](../05-mcp/README.md) for configuring MCP servers. If Claude Code can't read the tool's answer (for example an answer over 16 MiB from a stdio or HTTP server), a `PreToolUse` `mcp_tool` hook gives no verdict and the tool call is refused (v2.1.321; earlier versions skipped the hook). When the hook's server isn't connected, the [hooks docs](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) count that as a hook failure, and the action goes ahead unless `onFailure` is `"block"`; changelog v2.1.353 says `mcp_tool` hooks now block the action they guard in some cases when their server's connection or session is lost, and that `"onFailure": "continue"` on the hook lets the action go ahead.
+The tool's arguments come from `input` (with `${path}` substitution), not from the hook input directly. See [MCP server setup](../05-mcp/README.md) for configuring MCP servers. If Claude Code can't read the tool's answer (for example an answer over 16 MiB from a stdio or HTTP server), a `PreToolUse` `mcp_tool` hook gives no verdict and the tool call is refused (v2.1.321; earlier versions skipped the hook). When the hook's server isn't connected or its tool returns an error, that counts as a hook failure, and the action goes ahead unless `onFailure` is `"block"` ([hooks docs](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). Since v2.1.354, the hook retries when its server restarts or its connection keeps dropping, so it may run twice, and `"onFailure": "block"` blocks the action if the retry fails (changelog).
 
 ### Agent Hooks
 
@@ -434,7 +434,7 @@ Run when Claude finishes responding (Stop) or a subagent completes (SubagentStop
 
 **Additional input field:** Both `Stop` and `SubagentStop` hooks receive a `last_assistant_message` field in their JSON input, containing the final message from Claude or the subagent before stopping. This is useful for evaluating task completion.
 
-For a subagent that reports through the `SubagentHandback` tool, the [hooks docs](https://code.claude.com/docs/en/hooks#subagentstop-input) say `last_assistant_message` holds the subagent's closing text, not the delivered report, which a `PreToolUse` or `PostToolUse` hook matched on `SubagentHandback` gets as `tool_input.message`. Changelog v2.1.353 says `last_assistant_message` now holds that report, and that `SubagentStop` hooks can now block such a subagent (up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times).
+For a subagent that reports through the `SubagentHandback` tool, the [hooks docs](https://code.claude.com/docs/en/hooks#subagentstop-input) say `last_assistant_message` holds the subagent's closing text, not the delivered report, which a `PreToolUse` or `PostToolUse` hook matched on `SubagentHandback` gets as `tool_input.message`. Changelog v2.1.353 says `last_assistant_message` now holds that report, and that `SubagentStop` hooks can now block such a subagent (up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times). Since v2.1.354, `SubagentStop` hooks can no longer block structured output or read it in `last_assistant_message`, which v2.1.353 had added; use a `PreToolUse` hook matched on `StructuredOutput` instead (changelog).
 
 Both also receive `background_tasks` and `session_crons` arrays, so a hook can tell a finished session from one that is waiting for background work or a scheduled task to wake it. Each `background_tasks` entry has a `type` label such as `shell`, `subagent`, `monitor`, `workflow` or `MCP task`; since v2.1.329 a Monitor's script is listed as `monitor`, not `shell` (changelog).
 
@@ -754,7 +754,7 @@ All hooks receive JSON input via stdin:
 | `agent_type` | Agent name (for example, `"Explore"` or `"security-reviewer"`); present only when the session uses `--agent` or the hook fires inside a subagent |
 | `worktree` | Path to the git worktree, if the agent is running in one |
 | `effort.level` | (v2.1.133+) Effort level setting when the hook runs, including a skill's, subagent's, or `ultrathink` level: `low`, `medium`, `high`, `xhigh`, or `max`. A level you just changed can show here before it starts |
-| `model`, `context_window.context_window_size` | (v2.1.345) Tool, permission and Stop hooks also receive these two fields (changelog-sourced; the hooks docs list `model` only for `SessionStart` hooks) |
+| `model`, `context_window.context_window_size` | (v2.1.345+) ID of the model in use (inside a subagent, the subagent's model) and its context window in tokens. Present for events such as `PreToolUse`, `PostToolUse`, `PermissionRequest`, `Stop`, and `SubagentStop` ([hooks docs](https://code.claude.com/docs/en/hooks#common-input-fields)) |
 
 ### Exit Codes
 
@@ -783,7 +783,7 @@ All hooks receive JSON input via stdin:
 }
 ```
 
-> **Scope (v2.1.121+):** `hookSpecificOutput.updatedToolOutput` is now honored for **all** tools, not just MCP tools. A `PostToolUse` hook on `Bash`, `Edit`, `Read`, etc. can rewrite the tool's output before Claude sees it — useful for redacting secrets, normalizing diffs, or filtering noisy command output. The value must match the tool's output shape — `Bash` returns an object with `stdout`, `stderr`, `interrupted`, and `isImage`. When a built-in tool's value doesn't match, the [hooks docs](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) say Claude can get what the tool returned instead of your replacement; changelog v2.1.334 says that for a managed `PostToolUse` hook, Claude gets an error that says so. Example (strip ANSI color codes from a `Bash` output):
+> **Scope (v2.1.121+):** `hookSpecificOutput.updatedToolOutput` is now honored for **all** tools, not just MCP tools. A `PostToolUse` hook on `Bash`, `Edit`, `Read`, etc. can rewrite the tool's output before Claude sees it — useful for redacting secrets, normalizing diffs, or filtering noisy command output. The value must match the tool's output shape — `Bash` returns an object with `stdout`, `stderr`, `interrupted`, and `isImage`. When a built-in tool's value doesn't match, the [hooks docs](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) say Claude can get what the tool returned instead of your replacement; changelog v2.1.334 says that for a managed `PostToolUse` hook, Claude gets an error that says so. Since v2.1.354, a failed tool call stays an error when a managed `PostToolUse` hook rewrites its output, so the hook can't turn it into a success (changelog). Example (strip ANSI color codes from a `Bash` output):
 >
 > ```json
 > {
@@ -1083,7 +1083,7 @@ import sys
 import tempfile
 
 # Configuration
-CONTEXT_LIMIT = 1000000  # 1M on Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Sonnet 4.6; 200000 on Haiku 4.5 (adjust for your model)
+CONTEXT_LIMIT = 1000000  # 1M on Opus/Sonnet 5.6, Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8; 200000 on Haiku 4.5 and on Sonnet 4.6 without [1m] (adjust for your model)
 USE_TIKTOKEN = False    # Set True if tiktoken is installed for better accuracy
 
 
@@ -1667,8 +1667,8 @@ Edit `~/.claude/settings.json` or `.claude/settings.json` with the hook configur
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/hooks
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -1724,4 +1724,5 @@ Edit `~/.claude/settings.json` or `.claude/settings.json` with the hook configur
 - https://code.claude.com/docs/en/settings-reference#disableallhooks
 - https://code.claude.com/docs/en/changelog#2-1-348
 - https://code.claude.com/docs/en/changelog#2-1-352
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

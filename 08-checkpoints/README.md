@@ -256,6 +256,8 @@ Checkpoints have the following limitations:
 
 > **v2.1.326 update**: on macOS, Linux and WSL, when the sandbox is on, `/rewind` leaves some files untouched and reports them as skipped. This comes from the changelog; the checkpointing docs don't list it yet.
 
+> **v2.1.354 update**: `/rewind` keeps the current permission mode when you pick a prompt from before a resume or `/branch`; a plan mode prompt still turns plan mode on (changelog).
+
 ## Troubleshooting
 
 ### Missing Checkpoints
@@ -345,8 +347,8 @@ Remember: checkpoints are not a replacement for git. Use checkpoints for rapid e
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/checkpointing
 - https://code.claude.com/docs/en/settings
@@ -367,4 +369,5 @@ Remember: checkpoints are not a replacement for git. Use checkpoints for rapid e
 - https://code.claude.com/docs/en/changelog#2-1-348
 - https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/changelog#2-1-347
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

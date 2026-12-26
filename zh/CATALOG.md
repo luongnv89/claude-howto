@@ -81,7 +81,7 @@
 | `/stats` | 显示会话统计 | 查看会话指标 |
 | `/statusline` | 配置状态栏 | 自定义状态显示 |
 | `/stickers` | 查看 Claude Code 贴纸是否可获取 | 趣味奖励 |
-| `/fast` | 切换快速输出模式 | 加快响应 |
+| `/fast` | 切换快速输出模式。在 Anthropic API 上适用于 **Fable 5.2**（v2.1.321+）、**Opus 5.5**（自 v2.1.280 起为快速模式的默认模型）和 **Opus 5**，未对 Opus 5.6 全面开放；在 Google Cloud 上，**Opus 5.6** 也可使用快速模式（v2.1.354）。Opus 4.8 的快速模式已于 2026 年 11 月 30 日移除；请改用 Opus 5.5 | 加快响应 |
 | `/terminal-setup` | 配置终端集成 | 设置终端特性 |
 | `/upgrade` | 打开升级页面以切换到更高套餐 | 套餐升级 |
 
@@ -554,3 +554,5 @@ claude --plugin-dir ./07-plugins/pr-review --plugin-dir ./07-plugins/devops-auto
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/cli-reference
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/changelog#2-1-354

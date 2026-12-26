@@ -227,7 +227,7 @@ LLM پرامپت را ارزیابی می‌کند و یک تصمیم ساختا
 - `"tool"` -- نام ابزاری روی آن سرور که فراخوانی می‌شود
 - `"input"` -- آرگومان‌های اختیاری که به ابزار داده می‌شود؛ مقادیر رشته‌ای از جایگذاری `${path}` از ورودی JSON هوک پشتیبانی می‌کنند، مانند `"${tool_input.file_path}"`
 
-آرگومان‌های ابزار از `input` می‌آیند (با جایگذاری `${path}`)، نه مستقیماً از ورودی هوک. برای پیکربندی سرورهای MCP به [راه‌اندازی سرور MCP](../05-mcp/README.md) مراجعه کنید. وقتی سرور هوک متصل نیست، [مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) آن را شکست هوک به حساب می‌آورد و اقدام انجام می‌شود مگر اینکه `onFailure` برابر `"block"` باشد؛ changelog v2.1.353 می‌گوید هوک‌های `mcp_tool` اکنون در برخی موارد، وقتی اتصال یا نشست سرورشان از دست برود، اقدامی را که از آن محافظت می‌کنند مسدود می‌کنند، و `"onFailure": "continue"` روی هوک اجازه می‌دهد اقدام انجام شود.
+آرگومان‌های ابزار از `input` می‌آیند (با جایگذاری `${path}`)، نه مستقیماً از ورودی هوک. برای پیکربندی سرورهای MCP به [راه‌اندازی سرور MCP](../05-mcp/README.md) مراجعه کنید. وقتی سرور هوک متصل نباشد یا ابزار آن خطا برگرداند، این شکست هوک به حساب می‌آید و اقدام انجام می‌شود مگر اینکه `onFailure` برابر `"block"` باشد ([مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). از v2.1.354، وقتی سرور هوک دوباره راه‌اندازی شود یا اتصال آن پی‌درپی قطع شود، هوک دوباره تلاش می‌کند، پس ممکن است دو بار اجرا شود، و اگر تلاش دوباره شکست بخورد، `"onFailure": "block"` اقدام را مسدود می‌کند (changelog).
 
 ### هوک‌های Agent
 
@@ -432,7 +432,7 @@ Claude Code از **۳۵ رویداد هوک** پشتیبانی می‌کند:
 
 **فیلد ورودی اضافی:** هر دو هوک `Stop` و `SubagentStop` در ورودی JSON خود فیلد `last_assistant_message` را دریافت می‌کنند که شامل پیام نهایی Claude یا زیرایجنت پیش از توقف است. این برای ارزیابی تکمیل وظیفه مفید است.
 
-برای زیرایجنتی که از طریق ابزار `SubagentHandback` گزارش می‌دهد، [مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#subagentstop-input) می‌گوید `last_assistant_message` متن پایانی زیرایجنت را نگه می‌دارد، نه گزارش تحویل‌داده‌شده را؛ هوک `PreToolUse` یا `PostToolUse` که روی `SubagentHandback` تطبیق داده شده، آن گزارش را به‌صورت `tool_input.message` می‌گیرد. changelog v2.1.353 می‌گوید `last_assistant_message` اکنون همان گزارش را نگه می‌دارد، و هوک‌های `SubagentStop` اکنون می‌توانند چنین زیرایجنتی را مسدود کنند (حداکثر `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` بار).
+برای زیرایجنتی که از طریق ابزار `SubagentHandback` گزارش می‌دهد، [مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#subagentstop-input) می‌گوید `last_assistant_message` متن پایانی زیرایجنت را نگه می‌دارد، نه گزارش تحویل‌داده‌شده را؛ هوک `PreToolUse` یا `PostToolUse` که روی `SubagentHandback` تطبیق داده شده، آن گزارش را به‌صورت `tool_input.message` می‌گیرد. changelog v2.1.353 می‌گوید `last_assistant_message` اکنون همان گزارش را نگه می‌دارد، و هوک‌های `SubagentStop` اکنون می‌توانند چنین زیرایجنتی را مسدود کنند (حداکثر `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` بار). از v2.1.354، هوک‌های `SubagentStop` دیگر نمی‌توانند خروجی ساختاریافته را مسدود کنند یا آن را در `last_assistant_message` بخوانند (قابلیتی که v2.1.353 افزوده بود)؛ به‌جای آن از یک هوک `PreToolUse` استفاده کنید که روی `StructuredOutput` تطبیق داده شده است (changelog).
 
 هر دو هوک آرایه‌های `background_tasks` و `session_crons` را هم دریافت می‌کنند، بنابراین هوک می‌تواند نشستی را که تمام شده از نشستی که منتظر است کار پس‌زمینه یا یک وظیفهٔ زمان‌بندی‌شده بیدارش کند تشخیص دهد. هر مدخل `background_tasks` یک برچسب `type` دارد، مانند `shell`، `subagent`، `monitor`، `workflow` یا `MCP task`؛ از نسخه 2.1.329 اسکریپت یک Monitor به‌صورت `monitor` فهرست می‌شود، نه `shell` (changelog).
 
@@ -752,7 +752,7 @@ hooks:
 | `agent_type` | نام ایجنت (مثلاً `"Explore"` یا `"security-reviewer"`)؛ فقط وقتی موجود است که نشست از `--agent` استفاده کند یا هوک درون یک زیرایجنت فعال شود |
 | `worktree` | مسیر worktree گیت، اگر ایجنت در یکی اجرا شود |
 | `effort.level` | (نسخه 2.1.133 به بعد) تنظیم سطح تلاش هنگام اجرای هوک، از جمله سطح یک مهارت، زیرایجنت یا `ultrathink`: `low`، `medium`، `high`، `xhigh` یا `max`. سطحی که همین حالا تغییر داده‌اید ممکن است پیش از آغاز شدنش اینجا نشان داده شود |
-| `model`، `context_window.context_window_size` | (نسخه 2.1.345) هوک‌های ابزار، مجوز و Stop نیز این دو فیلد را دریافت می‌کنند (برگرفته از changelog؛ مستندات هوک‌ها `model` را فقط برای هوک‌های `SessionStart` فهرست می‌کنند) |
+| `model`، `context_window.context_window_size` | (نسخه 2.1.345 به بعد) شناسهٔ مدلی که در حال استفاده است (درون یک زیرایجنت، مدل همان زیرایجنت) و پنجرهٔ زمینهٔ آن بر حسب توکن. برای رویدادهایی مانند `PreToolUse`، `PostToolUse`، `PermissionRequest`، `Stop` و `SubagentStop` وجود دارد ([مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#common-input-fields)) |
 
 ### کدهای خروج
 
@@ -781,7 +781,7 @@ hooks:
 }
 ```
 
-> **دامنه (نسخه 2.1.121 به بعد):** `hookSpecificOutput.updatedToolOutput` اکنون برای **همه** ابزارها اعمال می‌شود، نه فقط ابزارهای MCP. یک هوک `PostToolUse` روی `Bash`، `Edit`، `Read` و غیره می‌تواند خروجی ابزار را پیش از دیدن توسط Claude بازنویسی کند — مفید برای پوشاندن رازها، یکسان‌سازی diffها، یا فیلتر کردن خروجی پرنویز دستورات. مقدار باید با شکل خروجی ابزار مطابقت داشته باشد — `Bash` یک شیء با `stdout`، `stderr`، `interrupted` و `isImage` برمی‌گرداند. وقتی مقدار یک ابزار داخلی مطابقت نداشته باشد، [مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) می‌گویند Claude ممکن است به‌جای جایگزین شما همان چیزی را بگیرد که ابزار برگردانده است؛ changelog v2.1.334 می‌گوید برای یک هوک `PostToolUse` مدیریت‌شده، Claude خطایی دریافت می‌کند که همین را می‌گوید. مثال (حذف کدهای رنگ ANSI از خروجی `Bash`):
+> **دامنه (نسخه 2.1.121 به بعد):** `hookSpecificOutput.updatedToolOutput` اکنون برای **همه** ابزارها اعمال می‌شود، نه فقط ابزارهای MCP. یک هوک `PostToolUse` روی `Bash`، `Edit`، `Read` و غیره می‌تواند خروجی ابزار را پیش از دیدن توسط Claude بازنویسی کند — مفید برای پوشاندن رازها، یکسان‌سازی diffها، یا فیلتر کردن خروجی پرنویز دستورات. مقدار باید با شکل خروجی ابزار مطابقت داشته باشد — `Bash` یک شیء با `stdout`، `stderr`، `interrupted` و `isImage` برمی‌گرداند. وقتی مقدار یک ابزار داخلی مطابقت نداشته باشد، [مستندات هوک‌ها](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) می‌گویند Claude ممکن است به‌جای جایگزین شما همان چیزی را بگیرد که ابزار برگردانده است؛ changelog v2.1.334 می‌گوید برای یک هوک `PostToolUse` مدیریت‌شده، Claude خطایی دریافت می‌کند که همین را می‌گوید. از v2.1.354، وقتی یک هوک `PostToolUse` مدیریت‌شده خروجی یک فراخوانی ناموفق ابزار را بازنویسی کند، آن فراخوانی همچنان خطا می‌ماند، پس هوک نمی‌تواند آن را به موفقیت تبدیل کند (changelog). مثال (حذف کدهای رنگ ANSI از خروجی `Bash`):
 >
 > ```json
 > {
@@ -1081,7 +1081,7 @@ import sys
 import tempfile
 
 # پیکربندی
-CONTEXT_LIMIT = 1000000  # 1M on Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Sonnet 4.6; 200000 on Haiku 4.5 (adjust for your model)
+CONTEXT_LIMIT = 1000000  # 1M on Opus/Sonnet 5.6, Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8; 200000 on Haiku 4.5 and on Sonnet 4.6 without [1m] (adjust for your model)
 USE_TIKTOKEN = False    # Set True if tiktoken is installed for better accuracy
 
 
@@ -1711,4 +1711,5 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/hooks#subagentstop-input
 - https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
 - https://code.claude.com/docs/en/settings-reference#disableallhooks
+- https://code.claude.com/docs/en/changelog#2-1-354
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

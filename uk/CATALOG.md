@@ -84,7 +84,7 @@
 | `/stats` | Показати статистику сесії | Перегляд метрик сесії |
 | `/statusline` | Налаштувати рядок стану | Кастомізація відображення |
 | `/stickers` | Перевірити, чи доступні стікери Claude Code | Ігрові нагороди |
-| `/fast` | Перемкнути швидкий режим | Прискорення відповідей |
+| `/fast` | Перемкнути швидкий режим; в Anthropic API він діє для **Fable 5.2** (v2.1.321+), **Opus 5.5** (модель швидкого режиму за замовчуванням з v2.1.280) і **Opus 5**, а для Opus 5.6 там не є загальнодоступним; у Google Cloud **Opus 5.6** теж працює у швидкому режимі (v2.1.354). Швидкий режим для Opus 4.8 вилучено 30 листопада 2026; перейдіть на Opus 5.5 | Прискорення відповідей |
 | `/terminal-setup` | Налаштувати інтеграцію з терміналом | Налаштування терміналу |
 | `/upgrade` | Відкрити сторінку оновлення, щоб перейти на вищий тарифний план | Оновлення плану |
 
@@ -556,3 +556,5 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/cli-reference
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/changelog#2-1-354

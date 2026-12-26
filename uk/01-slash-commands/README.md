@@ -39,10 +39,10 @@
 | `/context` | Візуалізація використання контексту кольоровою сіткою |
 | `/copy [N]` | Скопіювати відповідь у буфер; `w` записує у файл |
 | `/cost` | Показати статистику використання токенів |
-| `/desktop` | Продовжити в десктопному застосунку (аліас: `/app`). [Документація Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) каже, що команда потребує підписки Claude і недоступна з автентифікацією через API key; changelog v2.1.347 каже, що `/desktop` і `claude --desktop` тепер працюють для тих, хто ввійшов з API key або обліковим записом Console, і що `/desktop` питає, перш ніж скопіювати вашу сесію в Claude Desktop |
+| `/desktop` | Продовжити в десктопному застосунку (аліас: `/app`). З підпискою Claude команда зберігає вашу сесію, відкриває її в застосунку й виходить із CLI. З обліковим записом Claude Console або API key вона питає, що відкрити в застосунку, наприклад копію вашої сесії чи нову сесію; для цього потрібна v2.1.347 або новіша (або v2.1.339 чи новіша з увімкненим отриманням feature flags), і через LLM-шлюз це недоступно. Команда недоступна на сторонньому провайдері та в сесії Claude apps gateway ([документація Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli)) |
 | `/diff` | Інтерактивний перегляд незакомічених змін |
 | `/doctor` | Діагностика стану встановлення |
-| `/effort [low\|medium\|high\|max\|auto]` | Встановити рівень зусиль. `max` потребує Opus 4.6 |
+| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | Встановити рівень зусиль на інтерактивному повзунку зі стрілками. Рівні: `low` → `medium` → `high` → `xhigh` (новий у v2.1.111) → `max`. За замовчуванням — `medium` на Opus 5.5 і новіших (Opus 5.6 — модель за замовчуванням у більшості планів і провайдерів з v2.1.354), Sonnet 5.5 і новіших, Haiku 5.5 та Fable 5.2, `high` на Fable 5.1, Fable 5, Opus 5, Sonnet 5 та Opus 4.8 і `xhigh` на Opus 4.7; `xhigh` потребує Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 або новішої, Sonnet 5.5 або новішої, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 чи Opus 4.7; `max` працює на Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 і новіших, Sonnet 5.5 і новіших, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 та Sonnet 4.6. Рівень, збережений до того, як `/effort` став окремим для кожної моделі, не застосовується до щойно випущених моделей, як-от Opus 5.5 (v2.1.280), а рівень, який ви зберегли для Opus 5.5 або Sonnet 5.5, не переноситься на Opus 5.6 чи Sonnet 5.6 (v2.1.354, changelog). Щоб змінити рівень на один крок лише для поточної сесії, натисніть `Shift+Up` або `Shift+Down`, або ж `Ctrl+X`, а потім `=` чи `-` ([вимоги](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)). Повзунок також має перемикач **Ultracode** (Tab або `/effort ultracode [on\|off]`) — це не рівень зусиль моделі: з ним Claude оркеструє динамічні воркфлови на тому рівні зусиль, на якому працює сесія. З v2.1.284 він більше не примушує `xhigh` і залишається ввімкненим, коли ви змінюєте рівень; `/effort ultracode` діє до кінця сесії, а налаштування `ultracode` робить його постійним. Якщо виконати команду, поки Claude працює, новий рівень почне діяти з вашого наступного повідомлення; щоб перемкнути його в межах поточного ходу, поставте в чергу повідомлення (наприклад, `keep going`), поки Claude виконує виклики інструментів |
 | `/exit` | Вийти з REPL (аліас: `/quit`) |
 | `/export [filename]` | Експортувати розмову у файл або буфер |
 | `/extra-usage` | Налаштування додаткового використання для лімітів |
@@ -120,7 +120,7 @@
 - `/fork` перейменовано на `/branch`, `/fork` залишено як аліас (v2.1.77)
 - `/output-style` застаріла (v2.1.73) і була видалена (v2.1.91), а потім **повернена у v2.1.269** — у v2.1.278 це знову робоча команда, що працює в headless- та Remote Control-сесіях. Стилі виводу так само лишаються доступними через `/config` → Output style або налаштування `outputStyle`; вбудовані: Default, Proactive, Explanatory, Learning, Concise (додано у v2.1.237)
 - `/review` став повним псевдонімом `/code-review` — ті самі цілі, рівні зусиль і прапорці (v2.1.223). Історія: спершу він перейшов на рушій `/code-review medium` у v2.1.186, залишаючись доступним лише для PR
-- Додано команду `/effort` з рівнем `max` для Opus 4.6
+- Додано команду `/effort` з рівнем `max` (спершу `max` працював лише на Opus 4.6)
 - Додано команду `/voice` для голосового вводу push-to-talk
 - Додано команду `/schedule` для запланованих завдань
 - Додано команду `/color` для кастомізації рядка промпту
@@ -282,6 +282,8 @@ Based on the above changes, create a single git commit.
 Review the implementation in @src/utils/helpers.js
 Compare @src/old-version.js with @src/new-version.js
 ```
+
+З v2.1.354 `@` пропускає деякі симлінки, що ведуть за межі проєкту. Щоб долучити такий симлінк, додайте правило дозволу `Read` для файлу, на який він веде (changelog).
 
 ## Команди плагінів
 
@@ -619,6 +621,8 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Частина серії посібників [Claude How To](../)*

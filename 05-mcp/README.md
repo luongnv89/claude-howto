@@ -182,7 +182,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 | Feature | Description |
 |---------|-------------|
 | **Interactive OAuth** | Use `/mcp` to trigger the browser-based OAuth flow |
-| **Sign-in prompts** | When a server or claude.ai connector asks for authentication during a tool call, Claude Code shows a sign-in prompt (v2.1.349). After you finish a sign-in from a link Claude gives you, Claude Code asks you to confirm, with No selected; sessions that can't ask send you to `/mcp` (v2.1.353, changelog) |
+| **Sign-in prompts** | When a server or claude.ai connector asks for authentication during a tool call, Claude Code shows a sign-in prompt (v2.1.349). A sign-in that Claude starts finishes from your browser, with no second question in Claude Code since v2.1.354 (changelog) |
 | **Pre-configured OAuth clients** | Built-in OAuth clients for common services like Notion, Stripe, and others (v2.1.30+) |
 | **Pre-configured credentials** | `--client-id`, `--client-secret`, `--callback-port` flags for automated setup. Without `--callback-port`, Claude Code picks a random available port for the OAuth callback; set it when the server needs a pre-registered `http://localhost:PORT/callback` redirect URI. v2.1.341 changed how MCP sign-in picks its local port, so also set it if your provider accepts only one port (changelog) |
 | **Token storage** | Tokens are stored securely in your system keychain |
@@ -229,6 +229,8 @@ To add a remote MCP server to your claude.ai account as a connector from your te
 ```bash
 claude mcp add --web notion https://mcp.notion.com/mcp
 ```
+
+To send a file from your computer to a connector that supports file transfers, ask Claude and name the file, such as `Attach ./reports/q3-summary.pdf to the ticket I opened today` (v2.1.333+). The [MCP docs](https://code.claude.com/docs/en/mcp#send-files-to-a-connector) describe this as a beta for interactive local sessions in the terminal or VS Code; changelog v2.1.354 also names the desktop app, but not `-p`. Per that changelog, Claude asks before the first file to each connector, and it can also save files that connectors offer, in `connector-downloads` under `~/.claude/projects`. On Team and Enterprise plans, an owner has to turn this on: the changelog calls the setting **File transfers**, and the docs call it **File uploads to connectors**.
 
 > **Startup note (v2.1.117+):** Concurrent connect is the default when both local and claude.ai MCP servers are configured (previously serial), reducing startup latency when multiple servers are in use.
 
@@ -1197,7 +1199,7 @@ MCPorter complements the code-execution approach described above by providing th
 - Don't cache sensitive data in logs
 - Don't disable authentication mechanisms
 
-To block or confirm one parameter value of an MCP tool, the [permissions docs](https://code.claude.com/docs/en/permissions#match-by-input-parameter) say to pass a deny rule with `--disallowedTools`, because a settings file skips any `mcp__` rule that has parentheses; changelog v2.1.352 says settings files now accept deny and ask rules on one parameter of an MCP tool, such as `mcp__github__create_pull_request(repo:acme*)`. Allow rules keep each tool's own syntax.
+To block or confirm one parameter value of an MCP tool, add a deny or ask rule in the form `mcp__<server>__<tool>(param:value)` to a settings file (v2.1.352+), such as `mcp__github__create_pull_request(repo:acme*)`. The rule must name one tool and a parameter: Claude Code skips parameter rules for a whole server or a tool pattern, and any MCP allow rule with parentheses ([permissions docs](https://code.claude.com/docs/en/permissions#match-a-parameter-on-an-mcp-tool)).
 
 ### Configuration Best Practices
 
@@ -1387,8 +1389,8 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1438,5 +1440,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#mcp-events
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-352
-- https://code.claude.com/docs/en/permissions#match-by-input-parameter
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/permissions#match-a-parameter-on-an-mcp-tool
+- https://code.claude.com/docs/en/mcp#send-files-to-a-connector
+- https://code.claude.com/docs/en/changelog#2-1-354
+**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

@@ -39,10 +39,10 @@
 | `/context` | コンテキスト使用量をカラーグリッドで可視化 |
 | `/copy [N]` | アシスタントの応答をクリップボードにコピー。`w` でファイル書き出し |
 | `/cost` | `/usage` のタイピング用エイリアス — コストタブを開く（v2.1.118+） |
-| `/desktop` | Desktop アプリで継続（エイリアス: `/app`）。[Desktop のドキュメント](https://code.claude.com/docs/en/desktop#coming-from-the-cli)は、Claude サブスクリプションが必要で API キー認証では使えないとしている。changelog v2.1.347 は、`/desktop` と `claude --desktop` が API キーまたは Console アカウントでサインインしたユーザーでも使えるようになり、`/desktop` はセッションを Claude Desktop にコピーする前に確認するとしている |
+| `/desktop` | Desktop アプリで継続（エイリアス: `/app`）。Claude サブスクリプションでは、セッションを保存してアプリで開き、CLI を終了する。Claude Console アカウントまたは API キーでは、アプリで何を開くか（セッションのコピーや新しいセッションなど）を尋ねる。これには v2.1.347 以降（フィーチャーフラグの取得が有効な場合は v2.1.339 以降）が必要で、LLM ゲートウェイ経由では利用できない。サードパーティプロバイダーと Claude apps gateway セッションでは利用できない（[Desktop のドキュメント](https://code.claude.com/docs/en/desktop#coming-from-the-cli)） |
 | `/diff` | 未コミット変更のインタラクティブ差分ビューア |
 | `/doctor` | インストール状態を診断 — Claude が応答中でも開ける。バンドルスキルであり、Claude がセットアップを点検して修正を提案し、確認後に適用する（読み取り専用の診断は `claude doctor`） |
-| `/effort [low\|medium\|high\|xhigh\|max\|auto]` | 矢印キーのスライダーで思考量を設定。レベル: `low` → `medium` → `high` → `xhigh`（v2.1.111 で追加）→ `max`。Opus 4.7 のデフォルトは `xhigh`、`max` は Opus 4.7 が必要 |
+| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | 矢印キーのスライダーで思考量を設定。レベル: `low` → `medium` → `high` → `xhigh`（v2.1.111 で追加）→ `max`。デフォルトは、Opus 5.5 以降（v2.1.354 以降、ほとんどのプランとプロバイダーで Opus 5.6 がデフォルトモデル）、Sonnet 5.5 以降、Haiku 5.5、Fable 5.2 では `medium`、Fable 5.1、Fable 5、Opus 5、Sonnet 5、Opus 4.8 では `high`、Opus 4.7 では `xhigh`。`xhigh` には Fable 5.2、Fable 5.1、Fable 5、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 のいずれかが必要。`max` は Fable 5.2、Fable 5.1、Fable 5、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7/4.6、Sonnet 4.6 で使える。`/effort` がモデルごとの設定になる前に保存したレベルは、Opus 5.5 のような新しくリリースされたモデルには適用されない（v2.1.280）。Opus 5.5 または Sonnet 5.5 用に保存したレベルも、Opus 5.6 や Sonnet 5.6 には引き継がれない（v2.1.354、changelog）。現在のセッションに限ってレベルを 1 段階動かすには、`Shift+Up` または `Shift+Down` を押すか、`Ctrl+X` に続けて `=` または `-` を押す（[要件](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)）。スライダーには **Ultracode** の切り替え（Tab、または `/effort ultracode [on\|off]`）もある。これはモデルの effort レベルではなく、セッションの effort レベルがどれであっても、そのレベルのまま Claude に動的ワークフロー（dynamic workflows）をオーケストレートさせるものである。v2.1.284 以降は `xhigh` を強制せず、レベルを変更してもオンのまま維持される。`/effort ultracode` はそのセッションの間だけ有効で、`ultracode` 設定を使うと永続化できる。Claude の作業中に実行した場合、新しいレベルは次のメッセージから適用される。現在のターンの中で切り替えるには、Claude がツール呼び出しを実行している間にメッセージ（`keep going` など）をキューに入れる |
 | `/exit` | REPL を終了（エイリアス: `/quit`） |
 | `/export [filename]` | 現在の会話をファイルまたはクリップボードにエクスポート |
 | `/extra-usage` | レート制限の追加使用量を設定 |
@@ -127,7 +127,7 @@
 - `/fork` を `/branch` に改名し、`/fork` はエイリアスとして残置（v2.1.77）
 - `/output-style` は削除（v2.1.91）された後、**v2.1.269 で再追加**され、v2.1.278 では再び利用可能なコマンドである。headless と Remote Control のセッションでも動作する。出力スタイル自体は `/config` または `outputStyle` 設定でも引き続き利用できる
 - `/review` が `/code-review` の完全なエイリアスになった — ターゲット、effort レベル、フラグはすべて同じ（v2.1.223）。履歴: v2.1.186 でまず `/code-review medium` エンジンに移行したが、当時は PR 専用だった
-- `/effort` コマンドを追加。`max` レベルは Opus 4.7 が必要（当初は Opus 4.6 限定）
+- `/effort` コマンドを追加。`max` レベルは Opus 4.6 以降で使える（当初は Opus 4.6 限定）
 - プッシュトゥトーク音声入力の `/voice` コマンドを追加
 - スケジュールタスクの作成／管理用の `/schedule` コマンドを追加
 - プロンプトバーをカスタマイズする `/color` コマンドを追加
@@ -145,7 +145,7 @@
 - セッションコンテキストのおさらいを手動で発火する `/recap` コマンドを追加（v2.1.108）
 - `/undo` を `/rewind` のエイリアスとして追加（v2.1.108）。現在も `/checkpoint` と並ぶ `/rewind` のエイリアスである
 - `/proactive` を `/loop` のエイリアスとして追加（v2.1.105）
-- `/effort` がインタラクティブな矢印キースライダーを獲得し、`high` と `max` の間に新しい `xhigh` レベルを追加。Opus 4.7 プランではデフォルト思考量が `xhigh` に引き上げられた（v2.1.111）
+- `/effort` がインタラクティブな矢印キースライダーを獲得し、`high` と `max` の間に新しい `xhigh` レベルを追加。Opus 4.7 プランではデフォルト思考量が `xhigh` に引き上げられた（v2.1.111）。デフォルトは Opus 4.8 では `high`（v2.1.154）、Opus 5 でも `high`（v2.1.219）、Opus 5.5 以降では `medium` である
 - 包括的なクラウドベースのマルチエージェントコードレビュー用に `/ultrareview` を追加（v2.1.111）。v2.1.223 で `/code-review ultra` が推奨の呼び出しとなり、`/ultrareview` はエイリアスとして残った
 - Bash／MCP ツール呼び出しを分析し、`.claude/settings.json` の許可リストで権限プロンプトを減らす `/fewer-permission-prompts` を追加（v2.1.111）
 - Opus 4.7 を利用する Max サブスクライバについて、Auto モードに `--enable-auto-mode` フラグが不要になった（v2.1.112）
@@ -319,6 +319,8 @@ Based on the above changes, create a single git commit.
 Review the implementation in @src/utils/helpers.js
 Compare @src/old-version.js with @src/new-version.js
 ```
+
+v2.1.354 以降、`@` はプロジェクトの外を指すシンボリックリンクの一部を除外する。そのようなリンクを添付するには、リンク先のファイルに対する `Read` の allow ルールを追加する（changelog）。
 
 ## プラグインコマンド
 
@@ -649,6 +651,8 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *[Claude How To](../) ガイドシリーズの一部*

@@ -186,6 +186,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 | Feature | Description |
 |---------|-------------|
 | **Interactive OAuth** | `/mcp`를 사용하여 브라우저 기반 OAuth 흐름을 트리거합니다. |
+| **Sign-in prompts** | 도구 호출 중에 서버나 claude.ai 커넥터가 인증을 요구하면 Claude Code가 로그인 프롬프트를 표시합니다(v2.1.349). Claude가 시작한 로그인은 브라우저에서 완료되며, v2.1.354부터는 Claude Code에서 두 번째 질문을 하지 않습니다(changelog) |
 | **Pre-configured OAuth clients** | Notion, Stripe 등 일반 서비스용 내장 OAuth 클라이언트 (v2.1.30 이상) |
 | **Pre-configured credentials** | 자동 설정을 위한 `--client-id`, `--client-secret`, `--callback-port` 플래그. `--callback-port`를 지정하지 않으면 Claude Code는 OAuth 콜백에 사용 가능한 임의의 포트를 고릅니다. 서버가 미리 등록된 `http://localhost:PORT/callback` 리디렉션 URI를 요구하면 이 플래그를 설정하세요. v2.1.341에서 MCP 로그인이 로컬 포트를 고르는 방식이 바뀌었으므로, 사용하는 제공자가 포트 하나만 허용하는 경우에도 설정하세요(changelog) |
 | **Token storage** | 토큰은 시스템 키체인에 안전하게 저장됩니다. |
@@ -231,6 +232,8 @@ Claude.ai MCP 커넥터는 `--print` 모드에서도 사용할 수 있습니다 
 ```bash
 claude mcp add --web notion https://mcp.notion.com/mcp
 ```
+
+파일 전송을 지원하는 커넥터로 컴퓨터의 파일을 보내려면, `Attach ./reports/q3-summary.pdf to the ticket I opened today`처럼 파일 이름을 지정해 Claude에게 요청하세요 (v2.1.333+). [MCP 문서](https://code.claude.com/docs/en/mcp#send-files-to-a-connector)는 이를 터미널 또는 VS Code의 대화형 로컬 세션을 위한 베타 기능으로 설명하며, 변경 로그 v2.1.354는 데스크톱 앱도 포함하지만 `-p`는 제외합니다. 이 변경 로그에 따르면 Claude는 각 커넥터에 첫 파일을 보내기 전에 확인을 요청하며, 커넥터가 제공하는 파일을 `~/.claude/projects` 아래의 `connector-downloads`에 저장할 수도 있습니다. Team 및 Enterprise 플랜에서는 소유자(owner)가 이 기능을 켜야 합니다. 이 설정을 변경 로그는 **File transfers**라고 부르고, 문서는 **File uploads to connectors**라고 부릅니다.
 
 > **시작 참고 사항 (v2.1.117 이상):** 로컬 및 claude.ai MCP 서버가 모두 구성된 경우 동시 연결이 기본값입니다 (이전에는 순차적). 이는 여러 서버를 사용할 때 시작 대기 시간을 줄여줍니다.
 
@@ -1419,4 +1422,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#mcp-events
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/mcp#send-files-to-a-connector
+- https://code.claude.com/docs/en/changelog#2-1-354
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

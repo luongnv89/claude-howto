@@ -734,7 +734,7 @@ Plugins can be sourced from multiple locations:
 | **Archive** (v2.1.224+) | `{ "source": "archive", "url": "..." }` | `{ "source": "archive", "url": "https://cdn.example.com/lint-plugin-1.2.0.zip", "sha256": "…" }` |
 | **Command** (v2.1.229+) | `{ "source": "command", "command": "..." }` | `{ "source": "command", "command": "acme-plugin-resolver --print-dir" }` |
 
-GitHub and git sources support optional `ref` (branch/tag) and `sha` (commit hash) fields for version pinning.
+GitHub and git sources support optional `ref` (branch/tag) and `sha` (commit hash) fields for version pinning. An **npm** source needs npm 7 or later since v2.1.354; a wrapper around `npm` has to pass on `NODE_OPTIONS` and stay in the same folder (changelog).
 
 A **marketplace** source (`github` or `git`, in `extraKnownMarketplaces` or as `owner/repo@ref` when you add the marketplace) also takes `ref`: a branch, a tag, or the full lowercase SHA of a commit on a branch or tag. A SHA pin needs v2.1.324 or later per the marketplace reference (the changelog lists it in v2.1.325) and is refused for a reserved marketplace name such as `claude-plugins-official`. Clients before that version can't clone such a pin, so a marketplace pinned this way stops loading there.
 
@@ -1435,8 +1435,8 @@ If `claude plugin list` shows `Version: unknown` for a git-sourced plugin, updat
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/plugins
 - https://code.claude.com/docs/en/plugins-reference
@@ -1521,4 +1521,5 @@ If `claude plugin list` shows `Version: unknown` for a git-sourced plugin, updat
 - https://code.claude.com/docs/en/changelog#2-1-352
 - https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-disable
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

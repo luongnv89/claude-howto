@@ -157,6 +157,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 | Функція | Опис |
 |---------|------|
 | **Інтерактивний OAuth** | Використовуйте `/mcp` для запуску OAuth-потоку через браузер |
+| **Запити на вхід** | Коли сервер або конектор claude.ai потребує автентифікації під час виклику інструмента, Claude Code показує запит на вхід (v2.1.349). Вхід, який починає Claude, завершується у вашому браузері, а з v2.1.354 Claude Code більше не ставить другого запитання (changelog) |
 | **Попередньо налаштовані OAuth-клієнти** | Вбудовані OAuth-клієнти для популярних сервісів: Notion, Stripe та інших (v2.1.30+) |
 | **Попередньо налаштовані облікові дані** | Прапорці `--client-id`, `--client-secret`, `--callback-port` для автоматизованого встановлення. Без `--callback-port` Claude Code вибирає випадковий вільний порт для зворотного виклику OAuth; задайте його, коли сервер потребує попередньо зареєстрованого URI перенаправлення `http://localhost:PORT/callback`. v2.1.341 змінила те, як вхід у MCP вибирає свій локальний порт, тож задайте його також, якщо ваш провайдер приймає лише один порт (changelog) |
 | **Зберігання токенів** | Токени зберігаються безпечно у системному keychain |
@@ -195,6 +196,8 @@ MCP-конектори Claude.ai також доступні в режимі `--
 ```bash
 claude mcp add --web notion https://mcp.notion.com/mcp
 ```
+
+Щоб надіслати файл зі свого комп'ютера конектору, який підтримує передавання файлів, попросіть про це Claude й назвіть файл, наприклад `Attach ./reports/q3-summary.pdf to the ticket I opened today` (v2.1.333+). [Документація MCP](https://code.claude.com/docs/en/mcp#send-files-to-a-connector) описує це як бету для інтерактивних локальних сесій у терміналі або VS Code; changelog v2.1.354 називає також десктопний застосунок, але не `-p`. Згідно з цим changelog, Claude питає перед першим файлом для кожного конектора, а також може зберігати файли, які пропонують конектори, у `connector-downloads` всередині `~/.claude/projects`. У планах Team та Enterprise це має ввімкнути власник організації (owner): changelog називає це налаштування **File transfers**, а документація — **File uploads to connectors**.
 
 Для вимкнення MCP-серверів Claude.ai у Claude Code встановіть змінну оточення `ENABLE_CLAUDEAI_MCP_SERVERS` у `false`:
 
@@ -1214,4 +1217,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#mcp-events
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/mcp#send-files-to-a-connector
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

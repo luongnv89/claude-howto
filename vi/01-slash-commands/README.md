@@ -37,10 +37,10 @@ Lệnh tích hợp sẵn là các lối tắt cho các hành động phổ biế
 | `/context` | Trực quan hóa việc sử dụng bối cảnh dưới dạng lưới màu |
 | `/copy [N]` | Sao chép phản hồi trợ lý vào clipboard; `w` ghi vào file |
 | `/cost` | Hiển thị thống kê sử dụng token |
-| `/desktop` | Tiếp tục trong ứng dụng Desktop (bí danh: `/app`). [Tài liệu Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) cho biết lệnh này cần gói đăng ký Claude và không dùng được khi xác thực bằng API key; changelog v2.1.347 cho biết `/desktop` và `claude --desktop` giờ hoạt động với người đăng nhập bằng API key hoặc tài khoản Console, và `/desktop` hỏi trước khi sao chép phiên của bạn sang Claude Desktop |
+| `/desktop` | Tiếp tục trong ứng dụng Desktop (bí danh: `/app`). Với gói đăng ký Claude, lệnh này lưu phiên của bạn, mở phiên đó trong ứng dụng rồi thoát. Với tài khoản Claude Console hoặc API key, nó hỏi bạn muốn mở gì trong ứng dụng, chẳng hạn một bản sao của phiên hoặc một phiên mới; cách này cần v2.1.347 trở lên (hoặc v2.1.339 trở lên khi bật việc lấy feature flag) và không khả dụng qua một LLM gateway. Lệnh này không khả dụng trên nhà cung cấp bên thứ ba hoặc trong phiên Claude apps gateway ([tài liệu Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli)) |
 | `/diff` | Trình xem diff tương tác cho các thay đổi chưa commit |
 | `/doctor` | Chẩn đoán tình trạng cài đặt |
-| `/effort [low\|medium\|high\|max\|auto]` | Đặt mức nỗ lực. `max` yêu cầu Opus 4.6 |
+| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | Đặt mức effort (nỗ lực) bằng thanh trượt tương tác dùng phím mũi tên. Các mức: `low` → `medium` → `high` → `xhigh` (mới trong v2.1.111) → `max`. Mặc định là `medium` trên Opus 5.5 trở lên (Opus 5.6 là mô hình mặc định trên hầu hết các gói và nhà cung cấp từ v2.1.354), Sonnet 5.5 trở lên, Haiku 5.5 và Fable 5.2, `high` trên Fable 5.1, Fable 5, Opus 5, Sonnet 5 và Opus 4.8, và `xhigh` trên Opus 4.7; `xhigh` cần Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 hoặc Opus 4.7; `max` hoạt động trên Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 và Sonnet 4.6. Một mức được lưu trước khi `/effort` chuyển sang lưu theo từng mô hình không áp dụng cho các mô hình mới phát hành như Opus 5.5 (v2.1.280), và một mức bạn đã lưu cho Opus 5.5 hoặc Sonnet 5.5 không được chuyển sang Opus 5.6 hoặc Sonnet 5.6 (v2.1.354, changelog). Để tăng hoặc giảm một mức chỉ trong phiên hiện tại, nhấn `Shift+Up` hoặc `Shift+Down`, hoặc `Ctrl+X` rồi `=` hoặc `-` ([yêu cầu](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)). Thanh trượt còn có nút bật/tắt **Ultracode** (Tab, hoặc `/effort ultracode [on\|off]`) — đây không phải một mức effort của mô hình: nó khiến Claude điều phối các workflow động ở bất kỳ mức effort nào mà phiên đang chạy. Từ v2.1.284, nó không còn ép `xhigh` và vẫn bật khi bạn đổi mức; `/effort ultracode` kéo dài trong phiên, còn cài đặt `ultracode` giữ nó bật lâu dài. Nếu bạn chạy lệnh khi Claude đang làm việc, mức mới bắt đầu từ tin nhắn tiếp theo của bạn; để đổi ngay trong lượt hiện tại, hãy xếp hàng một tin nhắn (chẳng hạn `keep going`) trong lúc Claude đang chạy các lời gọi công cụ |
 | `/exit` | Thoát khỏi REPL (bí danh: `/quit`) |
 | `/export [filename]` | Xuất cuộc hội thoại hiện tại sang file hoặc clipboard |
 | `/extra-usage` | Cấu hình sử dụng thêm cho giới hạn tốc độ |
@@ -116,7 +116,7 @@ Những skills này được gửi kèm với Claude Code và được gọi nh�
 - `/fork` và `/subtask` hoán đổi vai trò trong **v2.1.212**. `/fork` giờ sao chép cuộc hội thoại thành một phiên nền độc lập mới; hành vi subagent-được-fork mà nó từng có đã chuyển sang lệnh mới `/subtask`. Lịch sử: `/fork` là bí danh của `/branch` từ v2.1.77 đến v2.1.161; từ v2.1.161 đến v2.1.211 nó khởi chạy một subagent được fork (việc mà `/subtask` làm bây giờ). Khi tắt agent view, `/subtask` không khả dụng và `/fork` giữ hành vi subagent-được-fork
 - `/output-style` đã lỗi thời (v2.1.73) và bị xóa (v2.1.91), sau đó **được thêm lại ở v2.1.269** — nó là lệnh còn hoạt động trở lại trong v2.1.278, và chạy được trong phiên headless lẫn Remote Control. Output styles cũng vẫn có sẵn qua `/config` → Output style hoặc setting `outputStyle`; các bản tích hợp sẵn là Default, Proactive, Explanatory, Learning, và Concise (thêm ở v2.1.237)
 - `/review` trở thành bí danh đầy đủ của `/code-review` — cùng target, mức effort và flags (v2.1.223). Lịch sử: ban đầu nó chuyển sang engine `/code-review medium` trong v2.1.186 nhưng vẫn chỉ dùng cho PR
-- Lệnh `/effort` được thêm với mức `max` yêu cầu Opus 4.6
+- `/effort` có thêm thanh trượt tương tác dùng phím mũi tên và mức `xhigh` mới nằm giữa `high` và `max`; effort mặc định được nâng lên `xhigh` cho các gói dùng Opus 4.7 (v2.1.111). Trên Opus 4.8, mặc định là `high` (v2.1.154); Opus 5 cũng mặc định là `high` (v2.1.219); Opus 5.5 trở lên mặc định là `medium`
 - Lệnh `/voice` được thêm cho nhập liệu giọng nói push-to-talk
 - Lệnh `/schedule` được thêm để tạo/quản lý các tác vụ định kỳ
 - Lệnh `/color` được thêm để tùy chỉnh thanh prompt
@@ -276,6 +276,8 @@ Bao gồm nội dung file sử dụng `@`:
 Review the implementation in @src/utils/helpers.js
 Compare @src/old-version.js with @src/new-version.js
 ```
+
+Từ v2.1.354, `@` bỏ qua một số symlink dẫn ra ngoài dự án. Để đính kèm một symlink như vậy, hãy thêm một quy tắc allow `Read` cho file mà nó dẫn tới (changelog).
 
 ## Lệnh Plugin
 
@@ -600,6 +602,8 @@ Nếu cả hai tồn tại với cùng tên, **skill sẽ được ưu tiên**. 
 - https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Phần của series hướng dẫn [Claude How To](../)*
