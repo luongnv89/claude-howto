@@ -738,6 +738,55 @@ export SLACK_TEAM_ID="your_slack_team_id"
 claude mcp add --transport stdio filesystem -- npx @modelcontextprotocol/server-filesystem /home/user/projects
 ```
 
+### Example 5: Persistent Memory MCP (Claude-Mem)
+
+[Claude-Mem](https://github.com/thedotmack/claude-mem) adds persistent cross-session memory via MCP using 3-step progressive disclosure recall (`search` -> `timeline` -> `get_observations`) and strict per-project isolation.
+
+**Option A: Local `stdio` (zero API key):**
+
+Requires Node `20.19+` or `22.12+` and Bun `>=1.2.16` for local SQLite/FTS5 reads.
+
+```bash
+# Add local stdio server
+claude mcp add --transport stdio claude-mem -- npx -y claude-mem@17.18.1 mcp
+```
+
+Or add to `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "claude-mem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "claude-mem@17.18.1", "mcp"]
+    }
+  }
+}
+```
+
+**Option B: Hosted `http` (OAuth 2.1 PKCE + Dynamic Client Registration):**
+
+Connects to the hosted Streamable HTTP endpoint using Claude Code's built-in OAuth flow (`/mcp` or `claude mcp login claude-mem`) with no static API key:
+
+```bash
+# Add hosted OAuth HTTP server
+claude mcp add --transport http claude-mem https://cmem.ai/api/mcp
+```
+
+Or add to `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "claude-mem": {
+      "type": "http",
+      "url": "https://cmem.ai/api/mcp"
+    }
+  }
+}
+```
+
 ## MCP vs Memory: Decision Matrix
 
 ```mermaid
