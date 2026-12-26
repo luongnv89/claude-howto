@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tradinglookup": {
+      "type": "http",
+      "url": "https://tradinglookup.com/mcp",
+      "description": "Read-only CC BY 4.0 financial data MCP server (market hours, economic releases, CFD loss rates, prop-firm rule data)."
+    }
+  }
+}
