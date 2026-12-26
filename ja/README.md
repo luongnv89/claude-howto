@@ -571,7 +571,7 @@ claude --plugin-dir ./07-plugins/documentation
 - **セッション管理** — `/resume`、`/rename`、`/fork`、`claude -c`、`claude -r`
 - **設定** — `~/.claude/settings.json` で挙動をカスタマイズ
 
-完全な設定例は [config-examples.json](09-advanced-features/config-examples.json) を参照。
+完全な設定例は [config-examples.json](../09-advanced-features/config-examples.json) を参照。
 
 </details>
 

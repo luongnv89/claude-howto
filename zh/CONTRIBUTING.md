@@ -369,7 +369,7 @@ git diff
 
 ## 许可证
 
-为本项目贡献内容，即表示你同意你的贡献将按 MIT License 许可。详情见 [LICENSE](LICENSE) 文件。
+为本项目贡献内容，即表示你同意你的贡献将按 MIT License 许可。详情见 [LICENSE](../LICENSE) 文件。
 
 ## 有问题？
 

@@ -824,10 +824,10 @@ I organize my projects as:
 _私のテスト_
 Claude に新しいルールを保存するよう依頼する。
 
-![Ask Claude to save a new rule](memory-ask-claude.png)
+![Ask Claude to save a new rule](../../02-memory/memory-ask-claude.png)
 どこにも `Claude.md` ファイルを置いていなかったため、Claude はルールを保存しなかった。続いて Claude に保存場所の確認を依頼した。
 
-![Ask Claude to save a new rule](memory-saved.png)
+![Ask Claude to save a new rule](../../02-memory/memory-saved.png)
 
 ### 例 4: セッション中のメモリ更新
 
