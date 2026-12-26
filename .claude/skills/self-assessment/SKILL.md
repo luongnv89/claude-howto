@@ -200,16 +200,16 @@ Calculate per-topic scores from the 5 rounds. Each topic gets 0-2 points, except
 | Plugins | N/2 | [None/Basic/Proficient] | [Learn/Review/Mastered] |
 | CLI | N/2 | [None/Basic/Proficient] | [Learn/Review/Mastered] |
 
-**Mastery key:** 0 = None, 1 = Basic, 2 = Proficient
+**Mastery key:** 0 = None, the topic's maximum = Proficient, anything in between = Basic
 
 ### Strength Areas
-[List topics with score 2/2 — these are mastered]
+[List topics at their maximum score (2/2, Checkpoints 1/1, Advanced Features 3/3): these are mastered]
 
 ### Priority Gaps (Learn Next)
 [List topics with score 0 — these need attention first, ordered by dependency]
 
 ### Review Areas
-[List topics with score 1/2 — basics known but advanced features not yet used]
+[List topics scored above 0 but below their maximum: basics known but advanced features not yet used]
 
 ### Your Personalized Learning Path
 
@@ -229,16 +229,16 @@ Based on the assessment results, generate a learning path that is specific to th
 
 #### Rules for Path Generation
 
-1. **Skip mastered topics**: If a topic scored 2/2, do not include it in the path.
+1. **Skip mastered topics**: If a topic is at its maximum score (2/2, Checkpoints 1/1, Advanced Features 3/3), do not include it in the path.
 2. **Prioritize by dependency order**: Slash Commands before Skills, Memory before Subagents, etc. The dependency order is:
    - Slash Commands (no deps) -> Skills (depends on Slash Commands)
    - Memory (no deps) -> Subagents (depends on Memory)
-   - CLI Basics (no deps) -> CLI Mastery (depends on all)
+   - CLI: score 0 = CLI Basics (no deps); score 1 = CLI Mastery (depends on all other topics, so place it last)
    - Checkpoints (no deps)
    - Hooks (depends on Slash Commands)
    - MCP (no deps) -> Plugins (depends on MCP, Skills, Hooks)
-   - Advanced Features (depends on all previous)
-3. **For score 1/2 topics**: Recommend the "deep dive" — link to the specific advanced section they're missing.
+   - Advanced Features (depends on all of the above except CLI Mastery)
+3. **For topics scored above 0 but below their maximum**: Recommend the "deep dive" and link to the specific advanced section they're missing.
 4. **Estimate time**: Sum only the topics they need to learn/review.
 5. **Group into phases**: Organize remaining topics into logical phases of 2-3 topics each.
 
@@ -352,7 +352,7 @@ Use these specific recommendations when a topic is a gap:
 - Key exercise: Use planning mode to design a feature, then implement it
 - Done when: You can switch between planning and implementation modes fluently
 
-**Advanced Features (score 1 — review)**:
+**Advanced Features (score 1 or 2, review)**:
 - Focus on: Remote control (`claude --remote-control`, alias `--rc`), web sessions (`claude --cloud`; `--remote` is a deprecated alias), desktop handoff (`/desktop`), worktrees (`claude -w`), task lists (Ctrl+T), managed settings for enterprise
 - Done when: You can hand off sessions between CLI, web, and desktop
 
