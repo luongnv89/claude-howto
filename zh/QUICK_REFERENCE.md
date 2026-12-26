@@ -93,7 +93,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 
 # 权限模式（使用 --permission-mode 参数）
 # default          - 风险操作需要审批
-# acceptEdits      - 自动接受文件编辑，其他操作仍需审批
+# acceptEdits      - 自动批准文件编辑和部分文件系统命令
 # plan             - 只读分析，不做修改
 # dontAsk          - 只运行预先批准的工具，其余一律拒绝
 # auto             - 后台分类器自动决定权限

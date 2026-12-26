@@ -386,7 +386,7 @@ Permission modes 决定 Claude 可以直接执行哪些操作。
 ### 可用模式
 
 - `default`
-- `acceptEdits`
+- `acceptEdits`：自动批准文件编辑和部分文件系统命令。[权限模式文档](https://code.claude.com/docs/en/permission-modes#auto-approve-file-edits-with-acceptedits-mode)将 `mv` 列入自动批准的命令，但 v2.1.340 的更新日志指出，每次执行 `mv` 前都会询问，非交互式运行、后台任务和定时任务需要相应的允许规则。
 - `plan`
 - `auto`
 - `dontAsk`

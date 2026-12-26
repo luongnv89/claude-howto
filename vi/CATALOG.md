@@ -117,7 +117,7 @@ Claude Code hỗ trợ 6 permission modes điều khiển cách tool use đượ
 | Mode | Mô Tả | Khi Nào Dùng |
 |------|-------------|-------------|
 | `default` | Hỏi cho mỗi tool call | Tự xem xét mọi hành động. Từ v2.1.283, auto là chế độ khởi đầu tích hợp sẵn cho session terminal tương tác và VS Code |
-| `acceptEdits` | Tự động chấp nhận edits file, hỏi cho các khác | Workflows chỉnh sửa tin cậy |
+| `acceptEdits` | Tự động phê duyệt chỉnh sửa file và [một số lệnh hệ thống file](09-advanced-features/README.md#các-chế-độ-quyền-có-sẵn) | Workflows chỉnh sửa tin cậy |
 | `plan` | Nghiên cứu và đề xuất kế hoạch; không sửa mã nguồn cho đến khi bạn phê duyệt | Lập kế hoạch và khám phá |
 | `auto` | Tất cả hành động, có kiểm tra từ bộ phân loại an toàn nền | Tác vụ dài, giảm số lần nhắc quyền |
 | `bypassPermissions` | Bỏ qua tất cả kiểm tra permissions | CI/CD, môi trường headless |

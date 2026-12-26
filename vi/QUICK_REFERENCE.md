@@ -93,7 +93,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 
 # Chế độ quyền (sử dụng cờ --permission-mode)
 # default        - Hỏi phê duyệt cho các hành động rủi ro
-# acceptEdits    - Tự động chấp nhận chỉnh sửa file, hỏi cho các hành động khác
+# acceptEdits    - Tự động phê duyệt chỉnh sửa file và một số lệnh hệ thống file
 # plan           - Chỉ đọc phân tích, không sửa đổi
 # dontAsk        - Chỉ các tool đã phê duyệt trước được chạy; mọi thứ khác bị từ chối
 # auto           - Bộ phân loại nền quyết định quyền tự động
