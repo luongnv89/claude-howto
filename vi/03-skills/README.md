@@ -729,7 +729,7 @@ Nếu Claude sử dụng skill của bạn khi bạn không muốn:
 
 ### Claude Không Thấy Tất Cả Skills
 
-Các mô tả Skill được tải ở **2% của cửa sổ bối cảnh** (fallback: **16,000 ký tự**). Chạy `/context` để kiểm tra các cảnh báo về các skills bị loại bỏ. Ghi đè ngân sách với biến môi trường `SLASH_COMMAND_TOOL_CHAR_BUDGET`.
+Các mô tả Skill được tải ở **1% của cửa sổ bối cảnh** (fallback: **8,000 ký tự**). Chạy `/context` để kiểm tra các cảnh báo về các skills bị loại bỏ. Ghi đè ngân sách với biến môi trường `SLASH_COMMAND_TOOL_CHAR_BUDGET`.
 
 ## Cân Nhắc Bảo Mật
 

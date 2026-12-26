@@ -229,7 +229,7 @@ LLM이 프롬프트를 평가하고 구조화된 결정을 반환합니다(자�
 - `"tool"` -- 해당 서버에서 호출할 도구 이름
 - `"input"` -- 도구에 전달할 선택적 인수입니다. 문자열 값은 `"${tool_input.file_path}"`처럼 훅의 JSON 입력에서 가져오는 `${path}` 치환을 지원합니다
 
-도구의 인수는 훅 입력에서 직접 오는 것이 아니라 `input`(`${path}` 치환 포함)에서 옵니다. MCP 서버 구성 방법은 [MCP 서버 설정](../05-mcp/README.md)을 참고하십시오. 훅의 서버가 연결되어 있지 않거나 도구가 오류를 반환하면 훅 실패로 간주되며, `onFailure`가 `"block"`이 아닌 한 동작이 진행됩니다([훅 문서](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). v2.1.354부터는 서버가 다시 시작되거나 연결이 계속 끊기면 훅이 다시 시도하므로 두 번 실행될 수 있으며, 재시도가 실패하면 `"onFailure": "block"`이 동작을 차단합니다(변경 로그 기준).
+도구의 인수는 훅 입력에서 직접 오는 것이 아니라 `input`(`${path}` 치환 포함)에서 옵니다. MCP 서버 구성 방법은 [MCP 서버 설정](../05-mcp/README.md)을 참고하십시오. Claude Code가 도구의 응답을 읽을 수 없으면(예: stdio 또는 HTTP 서버에서 온 16 MiB 초과 응답) `PreToolUse` `mcp_tool` 훅은 판정을 내리지 않으며 도구 호출이 거부됩니다(v2.1.321; 이전 버전에서는 훅을 건너뛰었습니다). 훅의 서버가 연결되어 있지 않거나 도구가 오류를 반환하면 훅 실패로 간주되며, `onFailure`가 `"block"`이 아닌 한 동작이 진행됩니다([훅 문서](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). v2.1.354부터는 서버가 다시 시작되거나 연결이 계속 끊기면 훅이 다시 시도하므로 두 번 실행될 수 있으며, 재시도가 실패하면 `"onFailure": "block"`이 동작을 차단합니다(변경 로그 기준).
 
 ### 에이전트 훅
 

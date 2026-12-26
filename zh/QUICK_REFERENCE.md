@@ -200,7 +200,7 @@ chmod +x ~/.claude/hooks/*.sh
 # - 安全扫描：security-scan.sh
 
 # 用 Auto Mode 实现全自动工作流
-claude --enable-auto-mode -p "重构并测试 auth 模块"
+claude --permission-mode auto -p "重构并测试 auth 模块"
 # 或者用 Shift+Tab 在模式间切换
 ```
 
@@ -233,7 +233,7 @@ claude -p "运行所有测试并生成报告"
 claude -p "运行测试" --permission-mode dontAsk
 
 # 使用 Auto Mode 实现完全自治的 CI 任务
-claude --enable-auto-mode -p "运行测试并修复失败项"
+claude --permission-mode auto -p "运行测试并修复失败项"
 
 # 结合 hooks 做自动化
 # 参见 09-advanced-features/README.md
@@ -391,7 +391,7 @@ claude --plugin-dir ./07-plugins/pr-review
 
 | 功能 | 说明 | 用法 |
 |------|------|------|
-| **Auto Mode** | 通过后台分类器实现完全自治 | `--enable-auto-mode` 参数，`Shift+Tab` 切换模式 |
+| **Auto Mode** | 通过后台分类器实现完全自治 | `Shift+Tab` 切换模式，或 `--permission-mode auto` |
 | **Channels** | Discord 和 Telegram 集成 | `--channels` 参数，Discord / Telegram bot |
 | **Voice Dictation** | 对 Claude 说出命令和上下文 | `/voice` 命令 |
 | **Hooks（35 个事件）** | 扩展后的 hook 系统，包含 5 类 | command、http、mcp_tool、prompt、agent hook 类型 |
@@ -453,7 +453,7 @@ echo $GITHUB_PERSONAL_ACCESS_TOKEN
 | 事件自动化 | Hook（35 个事件、5 类） | `06-hooks/pre-commit.sh` |
 | 完整方案 | Plugin（+ LSP 支持） | `07-plugins/pr-review/` |
 | 安全实验 | Checkpoint | `08-checkpoints/checkpoint-examples.md` |
-| 完全自治 | Auto Mode | `--enable-auto-mode` 或 `Shift+Tab` |
+| 完全自治 | Auto Mode | `--permission-mode auto` 或 `Shift+Tab` |
 | 聊天集成 | Channels | `--channels`（Discord、Telegram） |
 | CI/CD 流水线 | CLI | `10-cli/README.md` |
 

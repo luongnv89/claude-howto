@@ -64,7 +64,7 @@ graph TD
 | `--teleport` | 将 web session 恢复到本地 | `claude --teleport` |
 | `--teammate-mode` | agent team 显示模式 | `claude --teammate-mode tmux` |
 | `--bare` | 极简模式，跳过 hooks、skills、plugins、MCP、自动记忆和 `CLAUDE.md` | `claude --bare` |
-| `--enable-auto-mode` | 解锁 auto permission mode | `claude --enable-auto-mode` |
+| `--permission-mode auto` | 以 auto permission mode 启动（取代自 v2.1.111 起已移除的 `--enable-auto-mode` 参数） | `claude --permission-mode auto` |
 | `--channels` | 订阅 MCP channel 插件。每一项必须写成 `plugin:<name>@<marketplace>` 的带标签形式；仅写名称会被拒绝 | `claude --channels plugin:discord@my-marketplace` |
 | `--chrome` / `--no-chrome` | 启用 / 禁用 Chrome 浏览器集成 | `claude --chrome` |
 | `--effort` | 设置推理强度 | `claude --effort high` |
@@ -174,7 +174,6 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--dangerously-skip-permissions` | 跳过所有权限提示 | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | 以指定权限模式启动 | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | 用于权限处理的 MCP tool | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
-| `--enable-auto-mode` | 解锁 auto permission mode | `claude --enable-auto-mode` |
 
 > **一个值承载一个列表**：向 `--allowedTools` 或 `--tools` 传入多个工具名时，请把它们写成一个逗号分隔的值，正如 [headless 文档](https://code.claude.com/docs/en/headless#auto-approve-tools)中 `--allowedTools "Read,Edit,Bash"` 的示例（changelog 2.1.333：某些以多个值传入的列表会导致启动中止；请把列表放进一个值中。[CLI 参考](https://code.claude.com/docs/en/cli-reference#cli-flags)自己的 `--allowedTools` 示例仍然传入多个值。）请把提示词放在这些标志之前，与 headless 文档的做法一致；写在列表选项之后的提示词可能会被丢弃（已在 2.1.326 修复）。
 
@@ -226,17 +225,17 @@ claude -p --json-schema '{"type":"object","properties":{"bugs":{"type":"array"}}
 
 | 参数 | 说明 | 示例 |
 |------|-------------|---------|
-| `--working-directory` | 设置工作目录 | `claude --working-directory /path/to/project` |
 | `--add-dir` | 追加额外工作目录。自 v2.1.326 起，在本地终端会话中，它（以及 `/add-dir`）会为你尚未信任的文件夹显示信任提示，而 `claude --bg` 会拒绝这样的文件夹（来自 changelog） | `claude --add-dir /path/to/other/project` |
 
 ### 多目录示例
 
 ```bash
-# 在多个项目目录中协作
-claude --working-directory ~/projects/app --add-dir ~/projects/shared
+# 在多个项目目录中协作（先进入主项目目录，再启动 claude）
+cd ~/projects/app
+claude --add-dir ~/projects/shared
 
 # 加载自定义设置
-claude --working-directory ./backend --add-dir ./frontend
+claude --settings '{"model":"opus","verbose":true}' "complex task"
 ```
 
 ## MCP 配置
@@ -244,8 +243,7 @@ claude --working-directory ./backend --add-dir ./frontend
 | 参数 | 说明 | 示例 |
 |------|-------------|---------|
 | `--mcp-config` | 从文件加载 MCP 配置 | `claude --mcp-config ./mcp.json` |
-| `--mcp` | 启用 / 配置 MCP 服务 | `claude --mcp github` |
-| `--mcp-list` | 列出可用 MCP 配置 | `claude --mcp-list` |
+| `--strict-mcp-config` | 仅使用指定的 MCP 配置 | `claude --strict-mcp-config --mcp-config ./mcp.json` |
 
 ### MCP 示例
 
@@ -254,17 +252,15 @@ claude --working-directory ./backend --add-dir ./frontend
 claude --mcp-config ./configs/github-mcp.json
 
 # 严格模式，只允许指定的 server
-claude --mcp-config ./configs/strict-mcp.json --mcp github
+claude --strict-mcp-config --mcp-config ./configs/strict-mcp.json
 ```
 
 ## 会话管理
 
 | 参数 | 说明 | 示例 |
 |------|-------------|---------|
-| `--session` | 指定会话名称 | `claude --session feature-auth` |
-| `--new-session` | 强制开启新会话 | `claude --new-session` |
-| `--resume-last` | 恢复最近一次会话 | `claude --resume-last` |
-| `--fork-session` | 从当前会话分叉 | `claude --fork-session` |
+| `--session-id` | 使用指定的会话 ID（UUID） | `claude --session-id "550e8400-e29b-41d4-a716-446655440000"` |
+| `--fork-session` | 恢复会话时创建新会话 | `claude --resume abc123 --fork-session` |
 | `--allow-account-switch` | 如果带 `--resume` 或 `--continue` 的 `claude -p` 因 `This session was started with` 消息而停止，则以你当前的登录身份继续该会话（v2.1.341+）。这种针对其他账号或 API key 的会话的停止正在逐步推出；自 v2.1.348 起，在 Claude 套餐上开始的对话要改用 Console API key 继续之前，`claude -p` 也会停止，`--fork-session` 是另一种继续的方式；`CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` 同样能让运行继续，并且自 v2.1.339 起会关闭交互式的 "This session belongs to another account" 对话框（来自 changelog） | `claude -p --continue --allow-account-switch "query"` |
 
 ### 会话示例
@@ -277,7 +273,7 @@ claude --continue
 claude --resume feature-auth
 
 # 为实验分叉会话
-claude --fork-session
+claude --resume feature-auth --fork-session "尝试另一种方案"
 
 # 指定会话 ID
 claude --resume 123456789
@@ -287,21 +283,19 @@ claude --resume 123456789
 
 ```bash
 # 分叉会话尝试不同方案
-claude --fork-session "尝试另一种实现"
+claude --resume abc123 --fork-session "尝试另一种实现"
 
 # 带自定义消息分叉
-claude --fork-session --session "experiment-a"
+claude -r "feature-auth" --fork-session "用不同的架构测试"
 ```
 
 ## 高级特性
 
 | 参数 | 说明 | 示例 |
 |------|-------------|---------|
-| `--disable-auto-checkpoints` | 禁用自动 checkpoint | `claude --disable-auto-checkpoints` |
-| `--enable-auto-checkpoints` | 启用自动 checkpoint | `claude --enable-auto-checkpoints` |
-| `--interactive` | 强制交互模式 | `claude --interactive` |
-| `--dry-run` | 仅模拟执行 | `claude --dry-run "review code"` |
-| `--unsafe` | 允许更多自动化操作 | `claude --unsafe` |
+| `--ide` | 如果 IDE 可用，则自动连接 | `claude --ide` |
+| `--max-turns` | 限制 agent 轮数（非交互模式） | `claude -p --max-turns 3 "query"` |
+| `--debug` | 启用调试模式，可按类别过滤（过滤器仅在 `=` 形式下生效） | `claude --debug=api,mcp` |
 
 ### 高级示例
 
@@ -433,14 +427,14 @@ rg -n "TODO|FIXME" . | claude -p "按优先级分类这些待办"
 ### 3. 多会话工作流
 
 ```bash
-# 启动特性分支会话
-claude --session feature-auth
+# 启动特性分支会话，并为其命名
+claude -n feature-auth
 
 # 之后继续该会话
 claude --resume feature-auth
 
 # 分叉尝试另一种方案
-claude --fork-session
+claude --resume feature-auth --fork-session "try OAuth instead"
 
 # 在不同特性会话之间切换
 claude --resume feature-auth
@@ -576,9 +570,6 @@ CLAUDE_CODE_EFFORT_LEVEL=medium claude --model opus
 | `ANTHROPIC_API_KEY` | API key |
 | `ANTHROPIC_MODEL` | 覆盖默认模型 |
 | `CLAUDE_CODE_EFFORT_LEVEL` | 设置推理强度（`low`、`medium`、`high`、`xhigh` 或 `max`），优先于 `--effort` 和 `/effort`；各模型支持的级别和默认级别见上文 |
-| `CLAUDE_WORKING_DIRECTORY` | 默认工作目录 |
-| `CLAUDE_OUTPUT_FORMAT` | 默认输出格式 |
-| `CLAUDE_MCP_CONFIG` | 默认 MCP 配置 |
 
 ## 快速参考
 
@@ -611,7 +602,8 @@ claude --permission-mode plan -p "review this codebase"
 claude --model opus -p --output-format json "analyze architecture"
 
 # 自定义工作目录 + MCP
-claude --working-directory ./backend --mcp-config ./mcp.json
+cd ./backend
+claude --mcp-config ./mcp.json
 ```
 
 ## 故障排查
@@ -631,7 +623,7 @@ claude --working-directory ./backend --mcp-config ./mcp.json
 ### 找不到会话
 
 - 确认会话名称或 ID 正确
-- 先运行 `claude --list-sessions`（如果你的版本支持）
+- 运行不带参数的 `claude --resume`（或在会话中使用 `/resume`），从选择器中查找可用会话
 - 检查当前账号是否一致
 
 ### 输出格式问题

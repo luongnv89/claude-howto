@@ -7,7 +7,7 @@
       "description": "Configuration for active development work",
       "config": {
         "general": {
-          "model": "claude-sonnet-4-5",
+          "model": "claude-sonnet-5",
           "temperature": 0.7
         },
         "planning": {
@@ -35,7 +35,7 @@
       "description": "Configuration for reviewing code without modifications",
       "config": {
         "general": {
-          "model": "claude-sonnet-4-5",
+          "model": "claude-sonnet-5",
           "temperature": 0.3
         },
         "permissions": {
@@ -56,7 +56,7 @@
       "description": "Configuration for learning and experimentation",
       "config": {
         "general": {
-          "model": "claude-sonnet-4-5",
+          "model": "claude-sonnet-5",
           "temperature": 0.5
         },
         "permissions": {
@@ -82,7 +82,7 @@
       "description": "Configuration for production operations with safety checks",
       "config": {
         "general": {
-          "model": "claude-opus-4",
+          "model": "claude-opus-5",
           "temperature": 0.1
         },
         "permissions": {
@@ -109,7 +109,7 @@
       "description": "Configuration for automated CI/CD operations",
       "config": {
         "general": {
-          "model": "claude-sonnet-4-5",
+          "model": "claude-sonnet-5",
           "temperature": 0
         },
         "permissions": {
@@ -136,7 +136,7 @@
       "description": "Configuration for security-focused code analysis",
       "config": {
         "general": {
-          "model": "claude-opus-4",
+          "model": "claude-opus-5",
           "temperature": 0.2
         },
         "permissions": {
@@ -158,7 +158,7 @@
       "description": "Configuration for performance analysis and optimization",
       "config": {
         "general": {
-          "model": "claude-sonnet-4-5",
+          "model": "claude-sonnet-5",
           "temperature": 0.4
         },
         "planning": {
@@ -180,7 +180,7 @@
       "description": "Configuration for collaborative development",
       "config": {
         "general": {
-          "model": "claude-sonnet-4-5",
+          "model": "claude-sonnet-5",
           "temperature": 0.6
         },
         "permissions": {
@@ -207,7 +207,7 @@
       "description": "Configuration for major refactoring work",
       "config": {
         "general": {
-          "model": "claude-opus-4",
+          "model": "claude-opus-5",
           "temperature": 0.3
         },
         "planning": {
@@ -233,7 +233,7 @@
       "description": "Configuration for autonomous work with auto mode safety checks",
       "config": {
         "general": {
-          "model": "claude-sonnet-4-6",
+          "model": "claude-sonnet-5",
           "temperature": 0.5
         },
         "permissions": {
@@ -255,7 +255,7 @@
       "description": "Configuration for writing documentation",
       "config": {
         "general": {
-          "model": "claude-sonnet-4-5",
+          "model": "claude-sonnet-5",
           "temperature": 0.7
         },
         "permissions": {

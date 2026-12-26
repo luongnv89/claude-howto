@@ -52,7 +52,7 @@ Claude Code の高度な機能は、プランニング、推論、自動化、�
 - **拡張思考**：複雑な問題に対する深い推論を行う
 - **オートモード**：バックグラウンドの安全分類器が各アクションを実行前にレビューする
 - **バックグラウンドタスク**：会話をブロックせずに長時間処理を実行する
-- **コードモード**（実験的機能、デフォルトはオフ）：Claude が 1 ステップで複数のツール呼び出しを行う JavaScript を書く。シェルまたはユーザー設定で `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` を設定すると有効になる（プロジェクト設定では有効にできない）。v2.1.323+、対話型のターミナルセッション、Claude サブスクリプション、Console アカウント、または v2.1.331 以降なら Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry などのクラウドプロバイダ（ゲートウェイは不可）、および Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2、またはそれ以降のモデルのいずれかが必要。OpenTelemetry のトレースをオンにしている場合は v2.1.333+ が必要で、また Anthropic への直接接続での `apiKeyHelper` など、一部の設定があると起動できない — [Code Mode](https://code.claude.com/docs/en/code-mode) を参照。[Code Mode のドキュメント](https://code.claude.com/docs/en/code-mode#code-mode-limitations)では Remote Control は利用不可とされ、セッションをバックグラウンドセッションに切り替えることはできず、`/fork` でバックグラウンドのコピーを開始することもできないとしている。一方 changelog v2.1.339 では、Code Mode に Remote Control、`/background`、`/fork` を追加したとしている
+- **コードモード**（実験的機能、デフォルトはオフ）：Claude が 1 ステップで複数のツール呼び出しを行う JavaScript を書く。シェルまたはユーザー設定で `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` を設定すると有効になる（プロジェクト設定では有効にできない）。v2.1.323+、対話型のターミナルセッション、Claude サブスクリプション、Console アカウント、または v2.1.331 以降なら Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry などのクラウドプロバイダ（ゲートウェイと Claude for Government は不可）、および Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2、またはそれ以降のモデルのいずれかが必要。OpenTelemetry のトレースをオンにしている場合は v2.1.333+ が必要で、また Anthropic への直接接続での `apiKeyHelper` など、一部の設定があると起動できない — [Code Mode](https://code.claude.com/docs/en/code-mode) を参照。[Code Mode のドキュメント](https://code.claude.com/docs/en/code-mode#code-mode-limitations)では Remote Control は利用不可とされ、セッションをバックグラウンドセッションに切り替えることはできず、`/fork` でバックグラウンドのコピーを開始することもできないとしている。一方 changelog v2.1.339 では、Code Mode に Remote Control、`/background`、`/fork` を追加したとしている
 - **権限モード**：Claude が実行可能な操作を制御する（`default`、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`）
 - **プリントモード**：自動化や CI/CD のために Claude Code を非対話で実行する（`claude -p`）
 - **セッション管理**：複数の作業セッションを管理する
@@ -945,7 +945,9 @@ claude -p --no-session-persistence "one-off analysis"
 |---------|-------------|
 | `/resume` | ID または名前で会話を再開する |
 | `/rename` | 現在のセッションに名前を付ける |
-| `/fork` | 現在のセッションを新規ブランチとしてフォークする |
+| `/fork [prompt]` | 会話を新しい独立したバックグラウンドセッションにコピーし、こちらではそのまま作業を続ける（v2.1.212+） |
+| `/subtask <task>` | 会話全体を引き継ぐフォークされたサブエージェントを起動し、結果をこちらに報告させる（v2.1.212+） |
+| `/branch [name]` | この時点の会話のコピーに切り替える。元の会話は保持される |
 | `claude -c` | 直近の会話を継続する |
 | `claude -r "session"` | 名前または ID でセッションを再開する |
 
@@ -968,15 +970,31 @@ claude -r "auth-refactor" "finish this PR"
 
 > **v2.1.354 アップデート：** デスクトップアプリや別のターミナルで開いたままの会話をターミナルで再開すると、Claude Code は通知を表示する。両者は互いの作業を参照できないためである（changelog）。
 
-### セッションのフォーク
+### セッションのフォークとブランチ
 
-別アプローチを試したいが元のセッションを失いたくないとき、セッションをフォークする：
+会話のコピーを作るコマンドは 3 つあり、違いは*コピーがどこで動くか*である：
+
+`/subtask <task>` は、会話全体を引き継ぐフォークされたサブエージェントを起動し、自分が作業を続けている間にタスクを進めさせる。`claude agents` に独自の行を持ち、完了すると結果が自分の会話に返る：
 
 ```
-/fork
+/subtask Investigate why the auth tests are flaky
 ```
 
-CLI からも実行できる：
+`/fork [prompt]` は、代わりに会話を新しい**バックグラウンドセッション**にコピーする。コピーはそれまでのすべての内容を持って始まり、独立して動く。この会話には何も返らない：
+
+```
+/fork Try the OAuth approach end to end
+```
+
+任せるのではなく自分でコピーに切り替えるには、`/branch [name]` を使う。元の会話は保持され、`/resume` で戻れる：
+
+```
+/branch try-oauth-instead
+```
+
+> **注：** `/fork` と `/subtask` は **v2.1.212** で役割が入れ替わった。v2.1.161 より前の `/fork` は `/branch` のエイリアスで、v2.1.161 から v2.1.211 まではフォークされたサブエージェントを起動していた（現在は `/subtask` が担う動作）。エージェントビューをオフにすると `/subtask` は利用できず、`/fork` はフォークされたサブエージェントの動作を維持する。
+
+CLI からは、セッションを新しいコピーとして再開できる：
 ```bash
 claude --resume auth-refactor --fork-session "try OAuth instead"
 ```
