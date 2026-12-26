@@ -1062,6 +1062,15 @@ class TestLanding:
         assert copy_status is not None
         assert copy_status.get("role") == "status"
         assert copy_status.get("aria-live") == "polite"
+        # The follow line sits in the hero, between the CTA buttons and the stats
+        follow = soup.select_one(".hero .hero-cta + .hero-follow:has(+ .hero-stats)")
+        assert follow is not None
+        assert follow.get_text().strip() == (
+            "Get updates when Claude Code changes → follow @luongnv89 on X"
+        )
+        follow_link = follow.select_one('a[href="https://x.com/luongnv89"]')
+        assert follow_link is not None
+        assert follow_link.get_text() == "@luongnv89"
         # Lesson anchors resolve into the module page
         assert "01-slash-commands/index.html#advanced-usage" in index_html
         # Landing assets are copied and referenced alongside the site CSS
