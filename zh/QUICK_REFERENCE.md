@@ -102,7 +102,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 # 会话管理
 /resume                # 恢复之前的对话
 /rename "name"         # 命名当前会话
-/fork                  # 分叉当前会话
+/fork [prompt]         # 把对话复制到新的后台会话，并继续在这里工作
 claude -c              # 继续最近的对话
 claude -r "session"    # 按名称/ID 恢复会话
 ```

@@ -3008,7 +3008,7 @@ Claude Code може інтегруватися з браузером Chrome д�
 ```bash
 /resume                # Resume a previous conversation
 /rename "Feature"      # Name the current session
-/fork                  # Fork into a new session
+/fork [prompt]         # Copy the conversation into a new background session; keep working here
 claude -c              # Continue most recent conversation
 claude -r "Feature"    # Resume session by name/ID
 ```

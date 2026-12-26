@@ -68,7 +68,7 @@ graph TD
 | `--teleport` | Відновити веб-сесію локально | `claude --teleport` |
 | `--teammate-mode` | Режим відображення Agent Teams | `claude --teammate-mode tmux` |
 | `--bare` | Мінімальний режим (без хуків, навичок, плагінів, MCP, auto memory, CLAUDE.md) | `claude --bare` |
-| `--enable-auto-mode` | Розблокувати auto permission mode | `claude --enable-auto-mode` |
+| `--permission-mode auto` | Почати в режимі дозволів auto (замінює прапорець `--enable-auto-mode`, видалений у v2.1.111) | `claude --permission-mode auto` |
 | `--channels` | Підписка на MCP channel plugins. Кожен запис має бути позначений як `plugin:<name>@<marketplace>`; голі імена відхиляються | `claude --channels plugin:discord@my-marketplace` |
 | `--chrome` / `--no-chrome` | Увімкнути/вимкнути інтеграцію з браузером Chrome | `claude --chrome` |
 | `--effort` | Встановити рівень зусиль мислення | `claude --effort high` |
@@ -178,7 +178,6 @@ claude -p --system-prompt-file ./prompts/code-reviewer.txt "review main.py"
 | `--dangerously-skip-permissions` | Пропустити всі запити дозволів | `claude --dangerously-skip-permissions` |
 | `--permission-mode` | Починати у вказаному режимі дозволів | `claude --permission-mode auto` |
 | `--permission-prompt-tool` | MCP-інструмент для обробки дозволів | `claude -p --mcp-config ./mcp.json --permission-prompt-tool mcp__permissions__approve "query"` |
-| `--enable-auto-mode` | Розблокувати auto permission mode | `claude --enable-auto-mode` |
 
 > **Одне значення на список**: передавайте кілька назв інструментів у `--allowedTools` або `--tools` одним значенням через кому, як показує [документація headless-режиму](https://code.claude.com/docs/en/headless#auto-approve-tools) з `--allowedTools "Read,Edit,Bash"` (changelog 2.1.333: деякі списки, передані кількома значеннями, зупиняють запуск; передавайте список одним значенням. Власний приклад `--allowedTools` у [довіднику CLI](https://code.claude.com/docs/en/cli-reference#cli-flags) досі передає кілька значень.) Ставте промпт перед цими прапорцями, як це робить документація headless-режиму: промпт, набраний після опції-списку, міг загубитися (виправлено у 2.1.326).
 
@@ -319,7 +318,7 @@ claude -r "feature-auth" --fork-session "test with different architecture"
 | `--enable-lsp-logging` | Увімкнути детальне логування LSP | `claude --enable-lsp-logging` |
 | `--betas` | Beta-заголовки для API-запитів | `claude --betas interleaved-thinking` |
 | `--plugin-dir` | Завантажити плагіни з каталогу (повторюваний) | `claude --plugin-dir ./my-plugin` |
-| `--enable-auto-mode` | Розблокувати auto permission mode | `claude --enable-auto-mode` |
+| `--permission-mode auto` | Почати в режимі дозволів auto | `claude --permission-mode auto` |
 | `--effort` | Встановити рівень зусиль мислення | `claude --effort high` |
 | `--bare` | Мінімальний режим (без хуків, навичок, плагінів, MCP, auto memory, CLAUDE.md) | `claude --bare` |
 | `--channels` | Підписка на MCP channel plugins (позначені як `plugin:<name>@<marketplace>`) | `claude --channels plugin:discord@my-marketplace` |
@@ -764,7 +763,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (моделі 
 | `CLAUDE_CODE_NEW_INIT` | Використовувати новий потік ініціалізації |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | Модель для виконання субагентів |
 | `CLAUDE_CODE_PLUGIN_SEED_DIR` | Каталог для seed-файлів плагінів |
-| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | Змінні оточення для видалення з підпроцесів |
+| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | Задайте `1`, щоб прибрати облікові дані з оточення підпроцесів, які запускає Claude Code, як-от команди Bash, хуки та stdio MCP-сервери. Розпізнає облікові дані за назвою змінної або її значенням; токени GitHub і налаштування проксі залишає на місці |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | Перевизначити відсоток автокомпакції |
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Таймаут простою потоку в мілісекундах; задане вами значення підвищується щонайменше до `300000` (5 хвилин). З v2.1.347 очікування першої відповіді на власних базових URL, шлюзах, у Bedrock, Vertex і Foundry закінчується через 5 хвилин (раніше — від 5 до 6); щоб чекати довше, збільште цю змінну. З v2.1.354 запити до Bedrock із вимкненими бета-функціями (betas) або після невдалого потоку чекають до 15 хвилин і роблять менше повторних спроб, якщо не задано `CLAUDE_CODE_RETRY_WATCHDOG`; якщо задати цій змінній `300000`, це скасовується (changelog) |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | Бюджет символів для інструментів слеш-команд |
@@ -803,7 +802,7 @@ claude -p --output-format json "query"
 | Швидке код-рев'ю | `cat file \| claude -p "review"` |
 | Структурований вивід | `claude -p --output-format json "query"` |
 | Безпечне дослідження | `claude --permission-mode plan` |
-| Автономність з безпекою | `claude --enable-auto-mode --permission-mode auto` |
+| Автономність з безпекою | `claude --permission-mode auto` |
 | CI/CD інтеграція | `claude -p --max-turns 3 --output-format json` |
 | Відновлення роботи | `claude -r "session-name"` |
 | Кастомна модель | `claude --model opus "complex task"` |

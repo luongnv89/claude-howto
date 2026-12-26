@@ -790,7 +790,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable モデ�
 | `CLAUDE_CODE_NEW_INIT` | 新しい初期化フローを使用 |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | サブエージェント実行用モデル |
 | `CLAUDE_CODE_PLUGIN_SEED_DIR` | プラグインシードファイル用ディレクトリ |
-| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | サブプロセスから取り除く環境変数 |
+| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | `1` に設定すると、Claude Code が起動するサブプロセス（Bash コマンド、フック、stdio MCP サーバーなど）の環境から認証情報を取り除く。認証情報は変数名または値で判別し、GitHub トークンとプロキシ設定はそのまま残す |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | 自動コンパクションのパーセンテージを上書き |
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | ストリームのアイドルタイムアウト（ミリ秒）。設定した値は、少なくとも `300000`（5 分）に引き上げられる。v2.1.347 以降、カスタムのベース URL、ゲートウェイ、Bedrock、Vertex、Foundry では、最初の応答を待つ時間は 5 分で終わる（以前は 5〜6 分）。より長く待つにはこの変数の値を大きくする。v2.1.354 以降、ベータをオフにした Bedrock リクエストと、ストリームが失敗した後の Bedrock リクエストは、`CLAUDE_CODE_RETRY_WATCHDOG` が設定されていない限り、最大 15 分待ち、再試行の回数を減らす。この変数を `300000` に設定すると元に戻る（changelog） |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | スラッシュコマンドツールの文字数予算 |

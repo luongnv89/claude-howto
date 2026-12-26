@@ -921,7 +921,7 @@ worktree 场景下依然可以配合工具和 hooks 自动化流程。
 
 #### 子进程和流式处理
 
-- `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`
+- `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` — 设为 `1` 时，从 Claude Code 启动的子进程（如 Bash 命令、hooks 和 stdio MCP 服务器）的环境中移除凭据；按变量名或变量值识别凭据，GitHub token 和代理设置会保留
 - `CLAUDE_STREAM_IDLE_TIMEOUT_MS`
 
 ### 配置管理命令

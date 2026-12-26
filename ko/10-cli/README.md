@@ -930,7 +930,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models,
 | `CLAUDE_CODE_NEW_INIT` | 새로운 초기화 흐름을 사용합니다 |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | 서브에이전트 실행을 위한 모델 |
 | `CLAUDE_CODE_PLUGIN_SEED_DIR` | 플러그인 시드 파일 디렉터리 |
-| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | 서브프로세스에서 제거할 환경 변수 |
+| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | `1`로 설정하면 Claude Code가 시작하는 서브프로세스(Bash 명령어, 훅, stdio MCP 서버 등)의 환경에서 자격 증명을 제거합니다. 자격 증명은 변수 이름 또는 값으로 식별하며, GitHub 토큰과 프록시 설정은 그대로 둡니다 |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | 자동 압축 백분율을 재정의합니다 |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | 자동 압축 창, `100000`부터 `1000000` 토큰까지. v2.1.304부터 `200k`처럼 `k`/`M` 접미사를 받으며(이전 버전은 `200k`를 200으로 읽고 100K로 고정), 범위를 벗어난 값에 경고합니다 |
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | 스트림 유휴 시간 초과 (밀리초). 설정한 값은 최소 `300000`(5분)으로 올려집니다. v2.1.347부터 사용자 지정 base URL, 게이트웨이, Bedrock, Vertex, Foundry에서 첫 응답을 기다리는 시간은 5분에 끝나며(이전에는 5~6분), 더 오래 기다리려면 이 변수의 값을 높이십시오. v2.1.354부터 베타가 꺼져 있거나 스트림이 실패한 뒤에 보내는 Bedrock 요청은 `CLAUDE_CODE_RETRY_WATCHDOG`가 설정되어 있지 않으면 최대 15분까지 기다리고 재시도 횟수를 줄입니다. 이 변수를 `300000`으로 설정하면 이 변경을 되돌립니다 (변경 로그 기준) |

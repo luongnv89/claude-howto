@@ -1142,7 +1142,7 @@ To switch into a copy yourself rather than delegating at all, use `/branch [name
 /branch try-oauth-instead
 ```
 
-> **Note**: `/fork` and `/subtask` swapped roles in **v2.1.212**. Before v2.1.161 `/fork` was an alias for `/branch`; from v2.1.161 to v2.1.211 it started a forked subagent — the behavior now carried by `/subtask`. When agent view is turned off, `/subtask` is unavailable and `/fork` retains the forked-subagent behavior.
+> **Note**: `/fork` and `/subtask` swapped roles in **v2.1.212**. Before that, `/fork` started a forked subagent — the behavior now carried by `/subtask`. When agent view is turned off, `/subtask` is unavailable and `/fork` retains the forked-subagent behavior.
 
 Or fork from the CLI:
 ```bash
@@ -2586,7 +2586,9 @@ export CLAUDE_CODE_PLUGIN_SEED_DIR=./my-plugins
 export CLAUDE_CODE_NEW_INIT=1
 
 # Subprocess and streaming
-export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
+# Strip credentials (matched by variable name or value) from the subprocesses Claude Code starts,
+# such as Bash commands, hooks, and stdio MCP servers; GitHub tokens and proxy settings stay in place
+export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
 export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10 minutes; values below 300000 are raised to 300000
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model

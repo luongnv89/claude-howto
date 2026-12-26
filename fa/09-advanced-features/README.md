@@ -1132,7 +1132,7 @@ claude -r "auth-refactor" "finish this PR"
 /branch try-oauth-instead
 ```
 
-> **توجه**: `/fork` و `/subtask` در **v2.1.212** نقش‌هایشان را عوض کردند. پیش از v2.1.161، `/fork` نام مستعار `/branch` بود؛ از v2.1.161 تا v2.1.211 یک زیرایجنت فورک‌شده راه‌اندازی می‌کرد — رفتاری که اکنون `/subtask` آن را دارد. وقتی نمای ایجنت خاموش باشد، `/subtask` در دسترس نیست و `/fork` رفتار زیرایجنت فورک‌شده را حفظ می‌کند.
+> **توجه**: `/fork` و `/subtask` در **v2.1.212** نقش‌هایشان را عوض کردند. پیش از آن، `/fork` یک زیرایجنت فورک‌شده راه‌اندازی می‌کرد — رفتاری که اکنون `/subtask` آن را دارد. وقتی نمای ایجنت خاموش باشد، `/subtask` در دسترس نیست و `/fork` رفتار زیرایجنت فورک‌شده را حفظ می‌کند.
 
 یا از CLI فورک کنید:
 ```bash
@@ -2564,7 +2564,9 @@ export CLAUDE_CODE_PLUGIN_SEED_DIR=./my-plugins
 export CLAUDE_CODE_NEW_INIT=1
 
 # زیرفرایند و استریم
-export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
+# حذف اطلاعات احراز هویت (بر اساس نام یا مقدار متغیر) از محیط زیرفرایندهایی که Claude Code اجرا می‌کند،
+# مانند دستورهای Bash، هوک‌ها و سرورهای MCP از نوع stdio؛ توکن‌های GitHub و تنظیمات پروکسی باقی می‌مانند
+export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
 export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # ۱۰ دقیقه؛ مقدارهای کمتر از 300000 به 300000 بالا برده می‌شوند
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model
