@@ -74,13 +74,15 @@ log_decision() {
 # destructive and rarely intentional in an automated context.
 
 BLOCKED_PATTERNS=(
-  # Anchor `rm -rf /` so `/` must be followed by whitespace or end of line,
-  # otherwise substring matching would falsely flag e.g. `rm -rf /tmp/foo`.
-  "rm -rf /([[:space:]]|$)"
+  # Anchor `rm -rf /` so `/` must be followed by whitespace, `*`, a command
+  # separator or end of line, otherwise substring matching would falsely flag
+  # e.g. `rm -rf /tmp/foo`. The command is still JSON-encoded, so a newline is
+  # `\n` and a quoted `"/"` is `\"/\"`.
+  'rm -(rf|fr) (/([*;&|[:space:]]|\\[nt]|$)|\\"/\\")'
   "rm -rf \*"
   "dd if=/dev/zero"
   "dd if=/dev/random"
-  ":\(\)\{:\|:&\};:"  # Fork bomb (regex metachars escaped)
+  ':[[:space:]]*\(\)[[:space:]]*\{[[:space:]]*:[[:space:]]*\|[[:space:]]*:[[:space:]]*&[[:space:]]*\}[[:space:]]*;[[:space:]]*:'  # Fork bomb (regex metachars escaped)
   "mkfs\."           # Filesystem format
   "format c:"        # Windows disk format
 )
