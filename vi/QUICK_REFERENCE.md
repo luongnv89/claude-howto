@@ -102,7 +102,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 # Quản lý phiên
 /resume                # Tiếp tục cuộc hội thoại trước
 /rename "name"         # Đặt tên cho phiên hiện tại
-/fork                  # Fork phiên hiện tại
+/fork [prompt]         # Sao chép cuộc hội thoại sang một phiên nền mới; tiếp tục làm việc ở đây
 claude -c              # Tiếp tục cuộc hội thoại gần nhất
 claude -r "session"    # Tiếp tục phiên theo tên/ID
 ```
@@ -200,7 +200,7 @@ chmod +x ~/.claude/hooks/*.sh
 # - Quét bảo mật: security-scan.sh
 
 # Chế độ Tự Động cho workflow hoàn toàn tự chủ
-claude --enable-auto-mode -p "Refactor và test module auth"
+claude --permission-mode auto -p "Refactor và test module auth"
 # Hoặc chuyển đổi chế độ tương tác với Shift+Tab
 ```
 
@@ -233,7 +233,7 @@ claude -p "Chạy tất cả tests và tạo báo cáo"
 claude -p "Chạy tests" --permission-mode dontAsk
 
 # Với Chế độ Tự Động cho tác vụ CI hoàn toàn tự chủ
-claude --enable-auto-mode -p "Chạy tests và sửa lỗi thất bại"
+claude --permission-mode auto -p "Chạy tests và sửa lỗi thất bại"
 
 # Với hooks để tự động hóa
 # Xem 09-advanced-features/README.md
@@ -391,7 +391,7 @@ claude --plugin-dir ./07-plugins/pr-review
 
 | Tính Năng | Mô Tả | Cách Sử Dụng |
 |---------|-------------|-------|
-| **Chế Độ Tự Động** | Vận hành hoàn toàn tự chủ với bộ phân loại nền | Cờ `--enable-auto-mode`, `Shift+Tab` để chuyển đổi chế độ |
+| **Chế Độ Tự Động** | Vận hành hoàn toàn tự chủ với bộ phân loại nền | Cờ `--permission-mode auto`, `Shift+Tab` để chuyển đổi chế độ |
 | **Kênh** | Tích hợp Discord và Telegram | Cờ `--channels`, bot Discord/Telegram |
 | **Nhập Liệu Giọng Nói** | Nói lệnh và bối cảnh cho Claude | Lệnh `/voice` |
 | **Hooks (35 sự kiện)** | Hệ thống hook mở rộng với 5 loại | Các loại hook command, http, mcp_tool, prompt, agent |
@@ -453,7 +453,7 @@ echo $GITHUB_PERSONAL_ACCESS_TOKEN
 | Tự động hóa sự kiện | Hook (35 sự kiện, 5 loại) | `06-hooks/pre-commit.sh` |
 | Giải pháp hoàn chỉnh | Plugin (+ hỗ trợ LSP) | `07-plugins/pr-review/` |
 | Thử nghiệm an toàn | Checkpoint | `08-checkpoints/checkpoint-examples.md` |
-| Hoàn toàn tự chủ | Chế Độ Tự Động | `--enable-auto-mode` hoặc `Shift+Tab` |
+| Hoàn toàn tự chủ | Chế Độ Tự Động | `--permission-mode auto` hoặc `Shift+Tab` |
 | Tích hợp chat | Kênh | `--channels` (Discord, Telegram) |
 | Pipeline CI/CD | CLI | `10-cli/README.md` |
 

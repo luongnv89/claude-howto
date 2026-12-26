@@ -992,7 +992,7 @@ claude -r "auth-refactor" "finish this PR"
 /branch try-oauth-instead
 ```
 
-> **注：** `/fork` と `/subtask` は **v2.1.212** で役割が入れ替わった。v2.1.161 より前の `/fork` は `/branch` のエイリアスで、v2.1.161 から v2.1.211 まではフォークされたサブエージェントを起動していた（現在は `/subtask` が担う動作）。エージェントビューをオフにすると `/subtask` は利用できず、`/fork` はフォークされたサブエージェントの動作を維持する。
+> **注：** `/fork` と `/subtask` は **v2.1.212** で役割が入れ替わった。その直前の `/fork` は、フォークされたサブエージェントを起動していた（現在は `/subtask` が担う動作）。エージェントビューをオフにすると `/subtask` は利用できず、`/fork` はフォークされたサブエージェントの動作を維持する。
 
 CLI からは、セッションを新しいコピーとして再開できる：
 ```bash
@@ -2008,7 +2008,9 @@ export CLAUDE_CODE_PLUGIN_SEED_DIR=./my-plugins
 export CLAUDE_CODE_NEW_INIT=1
 
 # Subprocess and streaming
-export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
+# Claude Code が起動するサブプロセス（Bash コマンド、フック、stdio MCP サーバーなど）の環境から認証情報を取り除く
+# （変数名または値で判別）。GitHub トークンとプロキシ設定はそのまま残る
+export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
 export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10 分。300000 未満の値は 300000 に引き上げられる
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model

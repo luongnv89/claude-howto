@@ -927,7 +927,7 @@ Từ khóa "ultrathink" trong prompt kích hoạt suy luận sâu; khi được 
 | `CLAUDE_CODE_NEW_INIT` | Dùng luồng khởi tạo mới |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | Mô hình để thực thi tác nhân con |
 | `CLAUDE_CODE_PLUGIN_SEED_DIR` | Thư mục chứa file seed của plugin |
-| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | Các biến môi trường cần xóa khỏi tiến trình con |
+| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | Đặt thành `1` để xóa thông tin xác thực khỏi môi trường của các tiến trình con mà Claude Code khởi chạy, như lệnh Bash, hook và MCP server stdio. Nhận diện thông tin xác thực theo tên biến hoặc giá trị; giữ nguyên token GitHub và cài đặt proxy |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | Ghi đè tỷ lệ phần trăm tự động compact |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | Cửa sổ tự động compact, từ `100000` đến `1000000` token. Nhận hậu tố `k`/`M` như `200k` từ v2.1.304 (các phiên bản trước đọc `200k` thành 200 và kẹp về 100K) và cảnh báo khi giá trị ngoài phạm vi |
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Timeout khi stream rảnh, tính bằng mili giây; giá trị bạn đặt được nâng lên ít nhất `300000` (5 phút). Từ v2.1.347, thời gian chờ phản hồi đầu tiên trên base URL tùy chỉnh, gateway, Bedrock, Vertex và Foundry kết thúc ở 5 phút (trước là 5 đến 6); tăng biến này để chờ lâu hơn. Từ v2.1.354, các request Bedrock khi tắt beta hoặc sau một stream thất bại chờ tối đa 15 phút và thử lại ít hơn, trừ khi `CLAUDE_CODE_RETRY_WATCHDOG` được đặt; đặt biến này thành `300000` sẽ hoàn tác điều đó (changelog) |

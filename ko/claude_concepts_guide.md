@@ -1381,7 +1381,7 @@ Claude Code는 웹 자동화 작업을 위해 Chrome 브라우저와 통합할 �
 ```bash
 /resume                # 이전 대화 재개
 /rename "Feature"      # 현재 세션 이름 지정
-/fork                  # 새 세션으로 분기
+/fork [prompt]         # 대화를 새 백그라운드 세션으로 복사하고 여기서 계속 작업
 claude -c              # 가장 최근 대화 이어 가기
 claude -r "Feature"    # 이름/ID로 세션 재개
 ```

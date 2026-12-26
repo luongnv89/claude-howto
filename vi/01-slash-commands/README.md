@@ -113,7 +113,7 @@ Những skills này được gửi kèm với Claude Code và được gọi nh�
 
 ### Thay Đổi Gần Đây
 
-- `/fork` và `/subtask` hoán đổi vai trò trong **v2.1.212**. `/fork` giờ sao chép cuộc hội thoại thành một phiên nền độc lập mới; hành vi subagent-được-fork mà nó từng có đã chuyển sang lệnh mới `/subtask`. Lịch sử: `/fork` là bí danh của `/branch` từ v2.1.77 đến v2.1.161; từ v2.1.161 đến v2.1.211 nó khởi chạy một subagent được fork (việc mà `/subtask` làm bây giờ). Khi tắt agent view, `/subtask` không khả dụng và `/fork` giữ hành vi subagent-được-fork
+- `/fork` và `/subtask` hoán đổi vai trò trong **v2.1.212**. `/fork` giờ sao chép cuộc hội thoại thành một phiên nền độc lập mới; hành vi subagent-được-fork mà nó từng có đã chuyển sang lệnh mới `/subtask`. Khi tắt agent view, `/subtask` không khả dụng và `/fork` giữ hành vi subagent-được-fork
 - `/output-style` đã lỗi thời (v2.1.73) và bị xóa (v2.1.91), sau đó **được thêm lại ở v2.1.269** — nó là lệnh còn hoạt động trở lại trong v2.1.278, và chạy được trong phiên headless lẫn Remote Control. Output styles cũng vẫn có sẵn qua `/config` → Output style hoặc setting `outputStyle`; các bản tích hợp sẵn là Default, Proactive, Explanatory, Learning, và Concise (thêm ở v2.1.237)
 - `/review` trở thành bí danh đầy đủ của `/code-review` — cùng target, mức effort và flags (v2.1.223). Lịch sử: ban đầu nó chuyển sang engine `/code-review medium` trong v2.1.186 nhưng vẫn chỉ dùng cho PR
 - `/effort` có thêm thanh trượt tương tác dùng phím mũi tên và mức `xhigh` mới nằm giữa `high` và `max`; effort mặc định được nâng lên `xhigh` cho các gói dùng Opus 4.7 (v2.1.111). Trên Opus 4.8, mặc định là `high` (v2.1.154); Opus 5 cũng mặc định là `high` (v2.1.219); Opus 5.5 trở lên mặc định là `medium`

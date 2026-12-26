@@ -940,7 +940,7 @@ The "ultrathink" keyword in prompts activates deep reasoning; typed in the termi
 | `CLAUDE_CODE_NEW_INIT` | Use new initialization flow |
 | `CLAUDE_CODE_SUBAGENT_MODEL` | Model for subagent execution |
 | `CLAUDE_CODE_PLUGIN_SEED_DIR` | Directory for plugin seed files |
-| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | Env vars to scrub from subprocesses |
+| `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | Set to `1` to strip credentials from the environments of the subprocesses Claude Code starts, such as Bash commands, hooks, and stdio MCP servers. Recognizes a credential by its variable name or its value; leaves GitHub tokens and proxy settings in place |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | Override auto-compaction percentage |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW` | Auto-compact window, from `100000` to `1000000` tokens. Accepts `k`/`M` suffixes such as `200k` since v2.1.304 (earlier versions read `200k` as 200 and clamped to 100K) and warns on out-of-range values |
 | `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | Stream idle timeout in milliseconds; a value you set is raised to at least `300000` (5 minutes). Since v2.1.347, the wait for a first response on custom base URLs, gateways, Bedrock, Vertex and Foundry ends at 5 minutes (was 5 to 6); raise this variable to wait longer. Since v2.1.354, Bedrock requests with betas off or after a failed stream wait up to 15 minutes and retry less, unless `CLAUDE_CODE_RETRY_WATCHDOG` is set; setting this variable to `300000` undoes that (changelog) |

@@ -106,7 +106,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 # セッション管理
 /resume                # 過去の会話を再開
 /rename "name"         # 現在のセッションに名前を付ける
-/fork                  # 現在のセッションをフォーク
+/fork [prompt]         # 会話を新しいバックグラウンドセッションにコピーし、こちらで作業を続ける
 claude -c              # 直近の会話を継続
 claude -r "session"    # 名前 / ID でセッションを再開
 ```
@@ -204,7 +204,7 @@ chmod +x ~/.claude/hooks/*.sh
 # - セキュリティスキャン: security-scan.sh
 
 # 完全自律ワークフローのための Auto Mode
-claude --enable-auto-mode -p "Refactor and test the auth module"
+claude --permission-mode auto -p "Refactor and test the auth module"
 # あるいは Shift+Tab で対話的にモードを切替
 ```
 
@@ -237,7 +237,7 @@ claude -p "Run all tests and generate report"
 claude -p "Run tests" --permission-mode dontAsk
 
 # 完全自律 CI タスクのための Auto Mode
-claude --enable-auto-mode -p "Run tests and fix failures"
+claude --permission-mode auto -p "Run tests and fix failures"
 
 # 自動化のためのフックつき
 # 09-advanced-features/README.md を参照
@@ -395,7 +395,7 @@ claude --plugin-dir ./07-plugins/pr-review
 
 | 機能 | 説明 | 使い方 |
 |---------|-------------|-------|
-| **Auto Mode** | バックグラウンド分類器による完全自律動作 | `--enable-auto-mode` フラグ、`Shift+Tab` でモード切替 |
+| **Auto Mode** | バックグラウンド分類器による完全自律動作 | `--permission-mode auto` フラグ、`Shift+Tab` でモード切替 |
 | **チャンネル** | Discord と Telegram 統合 | `--channels` フラグ、Discord / Telegram ボット |
 | **音声入力** | コマンドとコンテキストを Claude に音声で伝える | `/voice` コマンド |
 | **フック (35 イベント)** | 5 種類に拡張されたフックシステム | command、http、mcp_tool、prompt、agent の各フック種別 |
@@ -456,7 +456,7 @@ echo $GITHUB_PERSONAL_ACCESS_TOKEN
 | イベント自動化 | フック (35 イベント、5 種類) | `06-hooks/pre-commit.sh` |
 | 完全ソリューション | プラグイン (+ LSP サポート) | `07-plugins/pr-review/` |
 | 安全な実験 | チェックポイント | `08-checkpoints/checkpoint-examples.md` |
-| 完全自律 | Auto Mode | `--enable-auto-mode` または `Shift+Tab` |
+| 完全自律 | Auto Mode | `--permission-mode auto` または `Shift+Tab` |
 | チャット連携 | チャンネル | `--channels`（Discord、Telegram） |
 | CI/CD パイプライン | CLI | `10-cli/README.md` |
 

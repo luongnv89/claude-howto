@@ -916,7 +916,7 @@ claude -r "auth-refactor" "finish this PR"
 /branch try-oauth-instead
 ```
 
-> **Примітка**: `/fork` і `/subtask` помінялися ролями у **v2.1.212**. До v2.1.161 `/fork` був аліасом `/branch`; з v2.1.161 до v2.1.211 він запускав форкнутого субагента — цю поведінку тепер має `/subtask`. Коли agent view вимкнено, `/subtask` недоступна, а `/fork` зберігає поведінку форкнутого субагента.
+> **Примітка**: `/fork` і `/subtask` помінялися ролями у **v2.1.212**. Безпосередньо перед цим `/fork` запускав форкнутого субагента — цю поведінку тепер має `/subtask`. Коли agent view вимкнено, `/subtask` недоступна, а `/fork` зберігає поведінку форкнутого субагента.
 
 Або відновіть сесію як нову копію з CLI:
 ```bash
@@ -1834,7 +1834,9 @@ export CLAUDE_CODE_PLUGIN_SEED_DIR=./my-plugins
 export CLAUDE_CODE_NEW_INIT=1
 
 # Підпроцеси та стрімінг
-export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
+# Прибрати облікові дані (розпізнаються за назвою змінної або значенням) з оточення підпроцесів, які запускає
+# Claude Code, як-от команди Bash, хуки та stdio MCP-сервери; токени GitHub і налаштування проксі залишаються
+export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
 export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10 хвилин; значення, менші за 300000, підвищуються до 300000
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model

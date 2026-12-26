@@ -3013,7 +3013,7 @@ Claude Code は Chrome ブラウザと連携できる。Web ページのナビ�
 ```bash
 /resume                # 過去の会話を再開
 /rename "Feature"      # 現在のセッションに名前を付ける
-/fork                  # 新セッションへフォーク
+/fork [prompt]         # 会話を新しいバックグラウンドセッションにコピーし、こちらで作業を続ける
 claude -c              # 直近の会話を継続
 claude -r "Feature"    # 名前 / ID でセッションを再開
 ```

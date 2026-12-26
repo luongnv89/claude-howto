@@ -1132,7 +1132,7 @@ Ba lệnh tạo bản sao của cuộc hội thoại, và chúng khác nhau ở 
 /branch try-oauth-instead
 ```
 
-> **Lưu ý**: `/fork` và `/subtask` đã hoán đổi vai trò trong **v2.1.212**. Trước v2.1.161, `/fork` là alias của `/branch`; từ v2.1.161 đến v2.1.211 nó khởi chạy một tác nhân con được fork — hành vi mà giờ `/subtask` đảm nhận. Khi agent view bị tắt, `/subtask` không khả dụng và `/fork` giữ hành vi tác nhân con được fork.
+> **Lưu ý**: `/fork` và `/subtask` đã hoán đổi vai trò trong **v2.1.212**. Ngay trước đó, `/fork` khởi chạy một tác nhân con được fork — hành vi mà giờ `/subtask` đảm nhận. Khi agent view bị tắt, `/subtask` không khả dụng và `/fork` giữ hành vi tác nhân con được fork.
 
 Hoặc fork từ CLI:
 ```bash
@@ -2566,7 +2566,9 @@ export CLAUDE_CODE_PLUGIN_SEED_DIR=./my-plugins
 export CLAUDE_CODE_NEW_INIT=1
 
 # Tiến trình con và streaming
-export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
+# Xóa thông tin xác thực (nhận diện theo tên biến hoặc giá trị) khỏi môi trường của các tiến trình con mà Claude Code
+# khởi chạy, như lệnh Bash, hook và MCP server stdio; token GitHub và cài đặt proxy vẫn được giữ nguyên
+export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
 export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10 phút; giá trị dưới 300000 được nâng lên 300000
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model

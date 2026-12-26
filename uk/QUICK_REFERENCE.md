@@ -115,7 +115,7 @@ claude --plugin-dir ./07-plugins/pr-review \
 # Управління сесіями
 /resume                # Відновити попередню розмову
 /rename "name"         # Назвати поточну сесію
-/fork                  # Розгалужити поточну сесію
+/fork [prompt]         # Скопіювати розмову в нову фонову сесію й продовжити працювати тут
 claude -c              # Продовжити останню розмову
 claude -r "session"    # Відновити сесію за назвою/ID
 ```
@@ -218,7 +218,7 @@ chmod +x ~/.claude/hooks/*.sh
 # - Сканування безпеки: security-scan.sh
 
 # Auto Mode для повністю автономних процесів
-claude --enable-auto-mode -p "Refactor and test the auth module"
+claude --permission-mode auto -p "Refactor and test the auth module"
 # Або циклічна зміна режимів інтерактивно з Shift+Tab
 ```
 
@@ -254,7 +254,7 @@ claude -p "Run all tests and generate report"
 claude -p "Run tests" --permission-mode dontAsk
 
 # З Auto Mode для повністю автономних CI-завдань
-claude --enable-auto-mode -p "Run tests and fix failures"
+claude --permission-mode auto -p "Run tests and fix failures"
 
 # З хуками для автоматизації
 # Див. 09-advanced-features/README.md
@@ -423,7 +423,7 @@ claude --plugin-dir ./07-plugins/pr-review
 
 | Функція | Опис | Використання |
 |---------|------|-------------|
-| **Auto Mode** | Повністю автономна робота з фоновим класифікатором | Прапорець `--enable-auto-mode`, `Shift+Tab` для зміни режимів |
+| **Auto Mode** | Повністю автономна робота з фоновим класифікатором | Прапорець `--permission-mode auto`, `Shift+Tab` для зміни режимів |
 | **Канали** | Інтеграція з Discord та Telegram | Прапорець `--channels`, боти Discord/Telegram |
 | **Голосовий ввід** | Голосові команди та контекст для Claude | Команда `/voice` |
 | **Хуки (35 подій)** | Розширена система хуків з 5 типами | Типи: command, http, mcp_tool, prompt, agent |
@@ -487,7 +487,7 @@ echo $GITHUB_PERSONAL_ACCESS_TOKEN
 | Автоматизація подій | Хук (35 подій, 5 типів) | `06-hooks/pre-commit.sh` |
 | Комплексне рішення | Плагін (+ LSP) | `07-plugins/pr-review/` |
 | Безпечний експеримент | Контрольна точка | `08-checkpoints/checkpoint-examples.md` |
-| Повна автономія | Auto Mode | `--enable-auto-mode` або `Shift+Tab` |
+| Повна автономія | Auto Mode | `--permission-mode auto` або `Shift+Tab` |
 | Чат-інтеграції | Канали | `--channels` (Discord, Telegram) |
 | CI/CD-пайплайн | CLI | `10-cli/README.md` |
 

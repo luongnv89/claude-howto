@@ -315,7 +315,7 @@ claude --ide "review this diff"
 
 | 参数 | 说明 | 示例 |
 |------|-------------|---------|
-| `--agents` | 通过 JSON 定义自定义 subagents | `claude --agents ./agents.json` |
+| `--agents` | 通过 JSON 定义自定义 subagents | `claude --agents '{"reviewer":{"description":"Reviews code","prompt":"You are a code reviewer"}}'` |
 | `--agent` | 指定当前会话使用的 agent | `claude --agent reviewer` |
 
 ### Subagents JSON 格式
@@ -378,11 +378,11 @@ claude --agents '{
   }
 }' "audit this codebase for security issues"
 
-# 从文件加载 agents
-claude --agents ./configs/agents.json
+# 从文件加载 agents（交互式会话只接受内联 JSON）
+claude --agents "$(cat ./configs/agents.json)" "review the auth module"
 
-# 与其他参数组合
-claude --agents ./configs/agents.json --model opus
+# 与其他参数组合（文件路径只能与 -p 一起使用，需要 v2.1.281+）
+claude -p "analyze performance" --agents ./configs/agents.json --model opus
 ```
 
 ### Subagent 优先级
@@ -447,15 +447,13 @@ claude --resume feature-payment
 # 将 agents 配置保存到文件
 cat > agents.json <<'JSON'
 {
-  "agents": [
-    {"name":"reviewer","description":"review code"},
-    {"name":"tester","description":"write tests"}
-  ]
+  "reviewer": {"description": "review code", "prompt": "You are a code reviewer"},
+  "tester": {"description": "write tests", "prompt": "You write tests"}
 }
 JSON
 
-# 在会话中使用这些 agent
-claude --agents ./agents.json --agent reviewer
+# 在会话中使用这些 agent（交互式会话只接受内联 JSON）
+claude --agents "$(cat agents.json)" --agent reviewer
 ```
 
 ### 5. 批处理

@@ -1134,7 +1134,7 @@ claude -r "auth-refactor" "finish this PR"
 /branch try-oauth-instead
 ```
 
-> **참고**: `/fork`와 `/subtask`는 **v2.1.212**에서 역할이 바뀌었습니다. v2.1.161 이전에는 `/fork`가 `/branch`의 별칭이었고, v2.1.161부터 v2.1.211까지는 포크된 서브에이전트를 시작했습니다(현재 `/subtask`가 담당하는 동작). 에이전트 보기가 꺼져 있으면 `/subtask`를 사용할 수 없으며 `/fork`가 포크된 서브에이전트 동작을 유지합니다.
+> **참고**: `/fork`와 `/subtask`는 **v2.1.212**에서 역할이 바뀌었습니다. 그 직전에는 `/fork`가 포크된 서브에이전트를 시작했습니다(현재 `/subtask`가 담당하는 동작). 에이전트 보기가 꺼져 있으면 `/subtask`를 사용할 수 없으며 `/fork`가 포크된 서브에이전트 동작을 유지합니다.
 
 또는 CLI에서 포크:
 ```bash
@@ -2541,7 +2541,9 @@ export CLAUDE_CODE_PLUGIN_SEED_DIR=./my-plugins
 export CLAUDE_CODE_NEW_INIT=1
 
 # 하위 프로세스 및 스트리밍
-export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
+# Claude Code가 시작하는 하위 프로세스(Bash 명령어, 훅, stdio MCP 서버 등)의 환경에서 자격 증명을 제거
+# (변수 이름 또는 값으로 식별). GitHub 토큰과 프록시 설정은 그대로 유지
+export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
 export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10분; 300000보다 작은 값은 300000으로 올려짐
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model
