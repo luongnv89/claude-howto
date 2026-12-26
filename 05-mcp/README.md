@@ -1382,6 +1382,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - [MCP Protocol Specification](https://modelcontextprotocol.io/specification)
 - [MCP GitHub Repository](https://github.com/modelcontextprotocol/servers)
 - [Available MCP Servers](https://github.com/modelcontextprotocol/servers)
+- [LogBrew Hosted MCP Server](https://docs.logbrew.co/guides/mcp) - Hosted MCP server at `https://logbrew.co/mcp` for querying production errors, logs, distributed traces, and product events from coding agents
 - [MCPorter](https://github.com/steipete/mcporter) — TypeScript runtime & CLI for calling MCP servers without boilerplate
 - [Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) — Anthropic's engineering blog on solving context bloat
 - [Claude Code CLI Reference](https://code.claude.com/docs/en/cli-reference)
