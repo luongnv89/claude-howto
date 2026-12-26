@@ -550,7 +550,7 @@ claude --model opusplan "design and implement the caching layer"
 /fast
 ```
 
-> **Opus 5.6 和 Sonnet 5.6（v2.1.354）**：自 v2.1.354 起，在大多数套餐和提供商上，`opus` 指 Opus 5.6（`claude-opus-5-6`），`sonnet` 指 Sonnet 5.6（`claude-sonnet-5-6`）；两者都有 1M 上下文窗口，默认 effort 为 `medium`（[模型配置文档](https://code.claude.com/docs/en/model-config#model-aliases)）。请使用 v2.1.354 或更高版本。Enterprise 套餐暂时仍使用 Opus 5.5。要换回 Opus 5.5，运行 `/model claude-opus-5-5`。你为 Opus 5.5 或 Sonnet 5.5 保存的 effort 级别或自动压缩（auto-compact）窗口不会沿用过来（来自 changelog）。如果 `CLAUDE_CODE_EXTRA_BODY` 把 thinking 设为 `disabled` 或 `between_tools`，Sonnet 5.6 会报错（来自 changelog）。
+> **Opus 5.6 和 Sonnet 5.6（v2.1.354）**：自 v2.1.354 起，在大多数套餐和提供商上，`opus` 指 Opus 5.6（`claude-opus-5-6`），`sonnet` 指 Sonnet 5.6（`claude-sonnet-5-6`）；两者都有 1M 上下文窗口，默认 effort 为 `medium`（[模型配置文档](https://code.claude.com/docs/en/model-config#model-aliases)）。请使用 v2.1.354 或更高版本。Enterprise 套餐暂时仍使用 Opus 5.5。要换回 Opus 5.5，运行 `/model claude-opus-5-5`。你为 Opus 5.5 或 Sonnet 5.5 保存的 effort 级别或自动压缩（auto-compact）窗口不会沿用过来（来自 changelog）。如果 `CLAUDE_CODE_EXTRA_BODY` 把 thinking 设为 `disabled` 或 `between_tools`，Sonnet 5.6 会报错；请去掉该设置，或固定使用接受 `between_tools` 的 Sonnet 5.5（来自 changelog）。
 
 ### Effort 级别（Opus 5 / Sonnet 5 / Opus 4.8 / Opus 4.7）
 

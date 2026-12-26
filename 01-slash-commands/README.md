@@ -193,7 +193,7 @@ These skills ship with Claude Code and are invoked like slash commands:
 
 > **New in v2.1.139**
 
-Use `/goal` to register a completion condition for the current session. Claude works toward it across turns, and an overlay panel shows elapsed time, turn count, and tokens used. Clear it with `/goal clear`. Works in interactive mode, `claude -p`, and Remote Control. To bound a run, add a limit to the condition, such as `or stop after 20 turns` ([goal docs](https://code.claude.com/docs/en/goal#write-an-effective-condition)); since v2.1.354, Claude Code says when only that limit ended the goal, so the work may be unfinished (changelog).
+Use `/goal` to register a completion condition for the current session. Claude works toward it across turns, and an overlay panel shows elapsed time, turn count, and tokens used. Clear it with `/goal clear`. Works in interactive mode, `claude -p`, and Remote Control. To bound a run, add a limit to the condition, such as `or stop after 20 turns` ([goal docs](https://code.claude.com/docs/en/goal#write-an-effective-condition)); since v2.1.354, Claude Code says when only that limit ended the goal, so the work may be unfinished ([goal docs](https://code.claude.com/docs/en/goal#when-a-goal-ends-at-a-limit-in-its-condition); version from the changelog).
 
 ```
 User: /goal Migrate the payments service from REST to gRPC and get the integration tests passing.

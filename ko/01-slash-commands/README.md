@@ -196,7 +196,7 @@
 
 > **v2.1.139에 새로 추가**
 
-`/goal`을 사용하여 현재 세션의 완료 조건을 등록하십시오. Claude는 여러 턴에 걸쳐 이를 달성하기 위해 작업하며, 오버레이 패널에 경과 시간, 턴 수, 사용된 토큰이 표시됩니다. `/goal clear`로 지울 수 있습니다. 대화형 모드, `claude -p`, 원격 제어에서 작동합니다. 실행에 한도를 두려면 조건에 `or stop after 20 turns` 같은 제한을 추가하십시오 ([goal 문서](https://code.claude.com/docs/en/goal#write-an-effective-condition)). v2.1.354부터는 목표가 그 제한 때문에만 끝난 경우 Claude Code가 이를 알려 주며, 이때는 작업이 완료되지 않았을 수 있습니다 (변경 로그 기준).
+`/goal`을 사용하여 현재 세션의 완료 조건을 등록하십시오. Claude는 여러 턴에 걸쳐 이를 달성하기 위해 작업하며, 오버레이 패널에 경과 시간, 턴 수, 사용된 토큰이 표시됩니다. `/goal clear`로 지울 수 있습니다. 대화형 모드, `claude -p`, 원격 제어에서 작동합니다. 실행에 한도를 두려면 조건에 `or stop after 20 turns` 같은 제한을 추가하십시오 ([goal 문서](https://code.claude.com/docs/en/goal#write-an-effective-condition)). v2.1.354부터는 목표가 그 제한 때문에만 끝난 경우 Claude Code가 이를 알려 주며, 이때는 작업이 완료되지 않았을 수 있습니다 ([goal 문서](https://code.claude.com/docs/en/goal#when-a-goal-ends-at-a-limit-in-its-condition), 버전은 변경 로그 기준).
 
 ```
 User: /goal Migrate the payments service from REST to gRPC and get the integration tests passing.

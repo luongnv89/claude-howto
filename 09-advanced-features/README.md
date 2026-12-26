@@ -2238,7 +2238,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.allowWrite` | Paths allowed for write access |
 | `sandbox.filesystem.allowRead` | Paths allowed for read access |
 | `sandbox.filesystem.denyRead` | Paths denied for read access |
-| `sandbox.filesystem.ask` | (v2.1.354) Paths you approve before sandboxed commands use them: when a blocked command's error names the path, you see a permission prompt after Claude finishes responding. An entry is a path, or an object with `path` and an optional `access: "write"` (blocks only writes), `reason` (text for the prompt), or `yesLasts: "session"` (removes the choice to save your approval for later sessions) ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
+| `sandbox.filesystem.ask` | (v2.1.354) Paths you approve before sandboxed commands use them: when a blocked command's error names the path, you see a permission prompt after Claude finishes responding. An entry is a path, or an object with `path` and an optional `access: "write"` (blocks only writes), `reason` (text for the prompt), or `yesLasts: "session"` (removes the choice to save your approval for later sessions). `reason` is ignored in project and local settings, and `claude -p` blocks the path without a prompt ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
 | `sandbox.network.allowedDomains` | Domains Bash-launched processes are allowed to reach (supports `*.` wildcard) |
 | `sandbox.network.deniedDomains` | Domains to block even when `allowedDomains` wildcard would otherwise permit them (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) Deny non-allowlisted hosts for sandboxed commands without prompting |

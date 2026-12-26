@@ -193,7 +193,7 @@
 
 > **جدید در v2.1.139**
 
-از `/goal` برای ثبت یک شرط تکمیل برای نشست فعلی استفاده کنید. Claude در طول نوبت‌ها به‌سوی آن کار می‌کند، و یک پنل overlay زمان سپری‌شده، تعداد نوبت و tokenهای استفاده‌شده را نشان می‌دهد. با `/goal clear` آن را پاک کنید. در حالت تعاملی، `claude -p` و Remote Control کار می‌کند. برای محدود کردن یک اجرا، حدی به شرط اضافه کنید، مانند `or stop after 20 turns` ([مستندات goal](https://code.claude.com/docs/en/goal#write-an-effective-condition))؛ از v2.1.354، وقتی فقط همان حد به هدف پایان داده باشد Claude Code این را می‌گوید، پس ممکن است کار ناتمام مانده باشد (changelog).
+از `/goal` برای ثبت یک شرط تکمیل برای نشست فعلی استفاده کنید. Claude در طول نوبت‌ها به‌سوی آن کار می‌کند، و یک پنل overlay زمان سپری‌شده، تعداد نوبت و tokenهای استفاده‌شده را نشان می‌دهد. با `/goal clear` آن را پاک کنید. در حالت تعاملی، `claude -p` و Remote Control کار می‌کند. برای محدود کردن یک اجرا، حدی به شرط اضافه کنید، مانند `or stop after 20 turns` ([مستندات goal](https://code.claude.com/docs/en/goal#write-an-effective-condition))؛ از v2.1.354، وقتی فقط همان حد به هدف پایان داده باشد Claude Code این را می‌گوید، پس ممکن است کار ناتمام مانده باشد ([مستندات goal](https://code.claude.com/docs/en/goal#when-a-goal-ends-at-a-limit-in-its-condition)؛ نسخه از changelog).
 
 ```
 User: /goal Migrate the payments service from REST to gRPC and get the integration tests passing.

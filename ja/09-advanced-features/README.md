@@ -1746,7 +1746,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.allowWrite` | 書き込みを許可するパス |
 | `sandbox.filesystem.allowRead` | 読み取りを許可するパス |
 | `sandbox.filesystem.denyRead` | 読み取りを拒否するパス |
-| `sandbox.filesystem.ask` | （v2.1.354）サンドボックス内のコマンドが使う前に承認するパス。ブロックされたコマンドのエラーがそのパスを示すと、Claude の応答が終わった後に権限プロンプトが表示される。エントリはパス、またはオブジェクトで指定する。オブジェクトには `path` と、任意で `access: "write"`（書き込みだけをブロックする）、`reason`（プロンプトに表示するテキスト）、`yesLasts: "session"`（承認を以降のセッション用に保存する選択肢をなくす）を含める（[設定リファレンス](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)） |
+| `sandbox.filesystem.ask` | （v2.1.354）サンドボックス内のコマンドが使う前に承認するパス。ブロックされたコマンドのエラーがそのパスを示すと、Claude の応答が終わった後に権限プロンプトが表示される。エントリはパス、またはオブジェクトで指定する。オブジェクトには `path` と、任意で `access: "write"`（書き込みだけをブロックする）、`reason`（プロンプトに表示するテキスト）、`yesLasts: "session"`（承認を以降のセッション用に保存する選択肢をなくす）を含める。`reason` はプロジェクト設定とローカル設定では無視され、`claude -p` はプロンプトを出さずにそのパスをブロックする（[設定リファレンス](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)） |
 | `sandbox.network.allowedDomains` | Bash 起動プロセスからアクセスを許可するドメイン（`*.` ワイルドカード対応） |
 | `sandbox.network.deniedDomains` | `allowedDomains` のワイルドカードで許可されてもブロックするドメイン（v2.1.113 以降） |
 | `sandbox.enableWeakerNetworkIsolation` | macOS で弱いネットワーク隔離を有効化 |

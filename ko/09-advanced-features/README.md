@@ -2199,7 +2199,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.allowWrite` | 쓰기 액세스 허용 경로 |
 | `sandbox.filesystem.allowRead` | 읽기 액세스 허용 경로 |
 | `sandbox.filesystem.denyRead` | 읽기 액세스 거부 경로 |
-| `sandbox.filesystem.ask` | (v2.1.354) 샌드박스 명령어가 사용하기 전에 사용자가 승인하는 경로입니다. 차단된 명령어의 오류에 이 경로가 나오면 Claude가 응답을 마친 뒤 권한 프롬프트가 표시됩니다. 항목은 경로이거나, `path`와 함께 선택적으로 `access: "write"`(쓰기만 차단), `reason`(프롬프트에 표시할 텍스트), `yesLasts: "session"`(이후 세션을 위해 승인을 저장하는 선택지를 제거)을 지정하는 객체입니다([설정 참조](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
+| `sandbox.filesystem.ask` | (v2.1.354) 샌드박스 명령어가 사용하기 전에 사용자가 승인하는 경로입니다. 차단된 명령어의 오류에 이 경로가 나오면 Claude가 응답을 마친 뒤 권한 프롬프트가 표시됩니다. 항목은 경로이거나, `path`와 함께 선택적으로 `access: "write"`(쓰기만 차단), `reason`(프롬프트에 표시할 텍스트), `yesLasts: "session"`(이후 세션을 위해 승인을 저장하는 선택지를 제거)을 지정하는 객체입니다. `reason`은 프로젝트 및 로컬 설정에서 무시되며, `claude -p`는 프롬프트 없이 해당 경로를 차단합니다([설정 참조](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
 | `sandbox.network.allowedDomains` | Bash로 시작된 프로세스가 도달할 수 있는 도메인 ( `*.` 와일드카드 지원) |
 | `sandbox.network.deniedDomains` | `allowedDomains` 와일드카드가 허용하더라도 차단할 도메인 (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) 샌드박스 명령어에 대해 허용 목록에 없는 호스트를 프롬프트 없이 거부 |
