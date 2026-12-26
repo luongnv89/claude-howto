@@ -169,7 +169,7 @@ You checked **N/8** items.
 
 ### Your Personalized Learning Path
 
-[Output the level-specific learning path — see Step 4]
+[Output the level path; see "Quick Assessment path" in Step 4]
 ```
 
 #### 3B: For Deep Assessment
@@ -227,7 +227,16 @@ Calculate per-topic scores from the 5 rounds. Each topic gets 0-2 points, except
 
 Based on the assessment results, generate a learning path that is specific to the user's gaps. Do NOT just repeat the generic level path — adapt it.
 
-#### Rules for Path Generation
+#### Quick Assessment path
+
+Quick Assessment has no per-topic scores, so the score-based rules below do not apply. Read the user's level section in [LEARNING-ROADMAP.md](../../../LEARNING-ROADMAP.md) and build the path from its milestones:
+- Level 1: Milestones 1A and 1B
+- Level 2: Milestones 2A and 2B
+- Level 3: Milestones 3A and 3B
+
+Put any unchecked items from earlier levels first, and leave out items the user checked. If the user checked nothing, output all of Level 1.
+
+#### Rules for Path Generation (Deep Assessment)
 
 1. **Skip mastered topics**: If a topic scored 2/2, do not include it in the path.
 2. **Prioritize by dependency order**: Slash Commands before Skills, Memory before Subagents, etc. The dependency order is:
@@ -399,7 +408,7 @@ If **Retake assessment**: Go back to Step 1.
 Treat as 0 points for that round's topics. Continue to next round.
 
 ### User selects no items in any round
-Assign Level 1: Beginner. Encourage starting from the beginning. Output the full Level 1 path.
+Assign Level 1: Beginner. Encourage starting from the beginning. Output the full Level 1 path (Milestones 1A and 1B in [LEARNING-ROADMAP.md](../../../LEARNING-ROADMAP.md)).
 
 ### User wants to retake
 Re-run from Step 1 with a fresh assessment.
