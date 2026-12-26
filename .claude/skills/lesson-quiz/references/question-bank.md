@@ -439,7 +439,7 @@
 - **Question**: A hook script exits with code 2. What happens?
 - **Options**: A) Non-blocking warning shown | B) Blocking error — stderr is shown as an error to Claude, tool use is prevented | C) Hook is retried | D) Session ends
 - **Correct**: B
-- **Explanation**: Exit code 0 = success/continue, exit code 2 = blocking error (stderr shown as error), any other non-zero = non-blocking error (a `<hook name> hook error` notice with the first line of stderr appears in the transcript, and the action goes ahead). Since v2.1.295, setting `"onFailure": "block"` on a command or HTTP hook (and, since v2.1.328, on an `mcp_tool` hook) makes such failures block like exit 2. The hooks docs say an `mcp_tool` hook whose server isn't connected blocks only with `"onFailure": "block"`; changelog v2.1.353 says `mcp_tool` hooks now block the action in some cases when their server's connection or session is lost, and `"onFailure": "continue"` lets it go ahead.
+- **Explanation**: Exit code 0 = success/continue, exit code 2 = blocking error (stderr shown as error), any other non-zero = non-blocking error (a `<hook name> hook error` notice with the first line of stderr appears in the transcript, and the action goes ahead). Since v2.1.295, setting `"onFailure": "block"` on a command or HTTP hook (and, since v2.1.328, on an `mcp_tool` hook) makes such failures block like exit 2. An `mcp_tool` hook whose server isn't connected, or whose tool returns an error, counts as a failure too, so the action goes ahead unless `onFailure` is `"block"`. Since v2.1.354, the hook first retries when its server restarts or its connection keeps dropping, so it may run twice (changelog).
 - **Review**: Exit codes section
 
 ### Q3
@@ -707,7 +707,7 @@
 - **Question**: On a model where thinking can be turned off (for example Sonnet 5), how do you toggle extended thinking on or off during a session?
 - **Options**: A) Type `/effort max` | B) Press `Option+T` (macOS) or `Alt+T` | C) Include "ultrathink" in prompt | D) It's always enabled and cannot be toggled
 - **Correct**: B
-- **Explanation**: Option+T (macOS) or Alt+T toggles extended thinking on/off for the session. (`Ctrl+O` toggles verbose mode to show/hide the reasoning text.) On Opus 5.5 (the default model since v2.1.280), Sonnet 5.5 (what the `sonnet` alias resolves to on the Anthropic API since v2.1.284), Haiku 5.5 (what the `haiku` alias resolves to on the Anthropic API since v2.1.293), and the Fable models, thinking can't be turned off: the toggle, `alwaysThinkingEnabled` and `MAX_THINKING_TOKENS=0` have no effect there. For one-off deep reasoning, include "ultrathink" in your prompt; for session-level control, use the `/effort` command.
+- **Explanation**: Option+T (macOS) or Alt+T toggles extended thinking on/off for the session. (`Ctrl+O` toggles verbose mode to show/hide the reasoning text.) On Opus 5.5 and later (Opus 5.6 is the default model on most plans and providers since v2.1.354), Sonnet 5.5 and later (the `sonnet` alias resolves to Sonnet 5.6 on most plans and providers since v2.1.354), Haiku 5.5 (what the `haiku` alias resolves to on the Anthropic API since v2.1.293), and the Fable models, thinking can't be turned off: the toggle, `alwaysThinkingEnabled` and `MAX_THINKING_TOKENS=0` have no effect there. For one-off deep reasoning, include "ultrathink" in your prompt; for session-level control, use the `/effort` command.
 - **Review**: Extended Thinking section
 
 ### Q5
@@ -715,7 +715,7 @@
 - **Question**: Does the "ultrathink" keyword trigger deep reasoning?
 - **Options**: A) Yes, it triggers deep reasoning for one response without changing session settings | B) No, it's treated as regular prompt text | C) Yes, but only on Opus 4.6 | D) Yes, and it permanently changes the effort level
 - **Correct**: A
-- **Explanation**: Including "ultrathink" in your prompt adds an in-context instruction for the model to reason more on that turn, without changing your session effort setting. Since v2.1.311, typed in the interactive terminal on Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (v2.1.321+), or Fable 5.1 through Anthropic's API, it also runs that turn at `xhigh` effort, and the word shows in rainbow colors when it can (the VS Code extension does the same since v2.1.316). The model-config docs say the word can't raise a turn on Amazon Bedrock, Google Cloud's Agent Platform or a Claude apps gateway; changelog v2.1.347 says `ultrathink` now runs its turn at xhigh there with newer models. Typed while Claude is working, it raises the rest of that turn. `CLAUDE_CODE_DISABLE_ULTRATHINK` turns the keyword off (v2.1.316). Use `/effort max` for session-level deep reasoning.
+- **Explanation**: Including "ultrathink" in your prompt adds an in-context instruction for the model to reason more on that turn, without changing your session effort setting. Typed in the terminal (v2.1.311+), VS Code or a local session in the desktop app's Code tab (both v2.1.316+) on Opus 5.5 or later, Sonnet 5.5 or later, Haiku 5.5, or Fable 5.1 or later, it also runs that turn at `xhigh` effort, and the word shows in rainbow colors when it can. On Amazon Bedrock, Google Cloud's Agent Platform and a Claude apps gateway, raising the turn needs v2.1.347 or later. Typed while Claude is working, it raises the rest of that turn. `CLAUDE_CODE_DISABLE_ULTRATHINK` turns the keyword off (v2.1.316). Use `/effort max` for session-level deep reasoning.
 - **Review**: Extended Thinking section
 
 ### Q6
@@ -731,7 +731,7 @@
 - **Question**: What does the Task List feature (Ctrl+T) provide?
 - **Options**: A) A list of running background processes | B) A persistent to-do list that survives context compaction, shareable via `CLAUDE_CODE_TASK_LIST_ID` | C) A history of past sessions | D) A queue of pending tool calls
 - **Correct**: B
-- **Explanation**: The Task List (Ctrl+T) is persistent across context compactions and can be shared across sessions via named task directories using `CLAUDE_CODE_TASK_LIST_ID`. It fills only in sessions that have the task-tracking tools, which, outside background and cloud sessions, Claude Code provides by default only on Opus 4.7, Sonnet 4.6, Haiku 4.5, and earlier models; on Opus 5.5, Sonnet 5.5, Haiku 5.5, and the Fable models it stays empty unless you opt in, for example with `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` (v2.1.233+).
+- **Explanation**: The Task List (Ctrl+T) is persistent across context compactions and can be shared across sessions via named task directories using `CLAUDE_CODE_TASK_LIST_ID`. It fills only in sessions that have the task-tracking tools, which, outside background and cloud sessions, Claude Code provides by default only on Opus 4.7, Sonnet 4.6, Haiku 4.5, and earlier models; on Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, and the Fable models it stays empty unless you opt in, for example with `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` (v2.1.233+).
 - **Review**: Task List section
 
 ### Q8
@@ -844,8 +844,8 @@
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/hooks
 - https://code.claude.com/docs/en/skills
@@ -888,3 +888,5 @@
 - https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/skills#inject-dynamic-context
 - https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/model-config#model-aliases

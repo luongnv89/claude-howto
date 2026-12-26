@@ -182,6 +182,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 | ویژگی | توضیح |
 |---------|-------------|
 | **OAuth تعاملی** | برای راه‌اندازی جریان OAuth مبتنی بر مرورگر از `/mcp` استفاده کنید |
+| **درخواست‌های ورود** | وقتی یک سرور یا کانکتور claude.ai هنگام فراخوانی یک ابزار احراز هویت بخواهد، Claude Code یک درخواست ورود نشان می‌دهد (v2.1.349). ورودی که Claude آغاز می‌کند از مرورگر شما کامل می‌شود و از v2.1.354 دیگر پرسش دومی در Claude Code ندارد (changelog) |
 | **کلاینت‌های OAuth از پیش پیکربندی‌شده** | کلاینت‌های OAuth داخلی برای سرویس‌های رایج مانند Notion، Stripe و دیگران (v2.1.30+) |
 | **اعتبارنامه‌های از پیش پیکربندی‌شده** | پرچم‌های `--client-id`، `--client-secret` و `--callback-port` برای راه‌اندازی خودکار. بدون `--callback-port`، Claude Code یک پورت آزاد تصادفی برای callback در OAuth انتخاب می‌کند؛ وقتی سرور به یک redirect URI از پیش ثبت‌شدهٔ `http://localhost:PORT/callback` نیاز دارد، آن را تنظیم کنید. v2.1.341 نحوهٔ انتخاب پورت محلی را در ورود MCP تغییر داد، پس اگر ارائه‌دهندهٔ شما فقط یک پورت را می‌پذیرد نیز آن را تنظیم کنید (changelog) |
 | **ذخیره‌سازی توکن** | توکن‌ها به‌صورت امن در زنجیرهٔ کلید سیستم شما ذخیره می‌شوند |
@@ -228,6 +229,8 @@ URL باید از `https://` استفاده کند. این گزینه به Claud
 ```bash
 claude mcp add --web notion https://mcp.notion.com/mcp
 ```
+
+برای فرستادن یک فایل از رایانهٔ خود به کانکتوری که از انتقال فایل پشتیبانی می‌کند، از Claude بخواهید و فایل را نام ببرید، مانند `Attach ./reports/q3-summary.pdf to the ticket I opened today` (v2.1.333+). [مستندات MCP](https://code.claude.com/docs/en/mcp#send-files-to-a-connector) این را یک بتا برای نشست‌های محلی تعاملی در ترمینال یا VS Code معرفی می‌کند؛ changelog v2.1.354 از اپ دسکتاپ هم نام می‌برد، اما نه از `-p`. طبق همان changelog، Claude پیش از فرستادن نخستین فایل به هر کانکتور می‌پرسد، و می‌تواند فایل‌هایی را هم که کانکتورها ارائه می‌دهند در `connector-downloads` زیر `~/.claude/projects` ذخیره کند. در طرح‌های Team و Enterprise، یک مالک (owner) باید این قابلیت را روشن کند: changelog این تنظیم را **File transfers** می‌نامد و مستندات آن را **File uploads to connectors** می‌نامد.
 
 > **نکتهٔ شروع (v2.1.117+):** وقتی هم سرورهای MCP محلی و هم claude.ai پیکربندی شده باشند، اتصال هم‌زمان حالت پیش‌فرض است (پیش‌تر سریالی بود) و تأخیر شروع را هنگام استفاده از چندین سرور کاهش می‌دهد.
 
@@ -1195,6 +1198,8 @@ MCPorter رویکرد اجرای کد که در بالا توضیح داده ش�
 - داده‌های حساس را در گزارش‌ها کش نکنید
 - سازوکارهای احراز هویت را غیرفعال نکنید
 
+برای مسدود کردن یا تأیید گرفتن دربارهٔ یک مقدار پارامتر در یک ابزار MCP، یک قاعدهٔ deny یا ask به شکل `mcp__<server>__<tool>(param:value)` به یک فایل تنظیمات اضافه کنید (v2.1.352+)، مانند `mcp__github__create_pull_request(repo:acme*)`. قاعده باید یک ابزار و یک پارامتر را نام ببرد: Claude Code قاعده‌های پارامتری مربوط به یک سرور کامل یا یک الگوی نام ابزار، و هر قاعدهٔ allow در MCP را که پرانتز دارد، نادیده می‌گیرد ([مستندات مجوزها](https://code.claude.com/docs/en/permissions#match-a-parameter-on-an-mcp-tool)).
+
 ### بهترین شیوه‌های پیکربندی
 
 1. **کنترل نسخه**: `.mcp.json` را در git نگه دارید اما برای اسرار از متغیرهای محیطی استفاده کنید
@@ -1383,8 +1388,8 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 
 ---
 
-**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.353
+**آخرین به‌روزرسانی**: ۲۶ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.358
 **منابع**:
 - https://code.claude.com/docs/en/mcp
 - https://code.claude.com/docs/en/managed-mcp
@@ -1434,4 +1439,7 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#mcp-events
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-352
-**مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5
+- https://code.claude.com/docs/en/permissions#match-a-parameter-on-an-mcp-tool
+- https://code.claude.com/docs/en/mcp#send-files-to-a-connector
+- https://code.claude.com/docs/en/changelog#2-1-354
+**مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.6، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.6، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

@@ -155,7 +155,7 @@ disable-model-invocation: true              # ユーザーのみ呼び出し可
 user-invocable: false                       # スラッシュメニューから非表示
 allowed-tools: Read, Grep, Glob             # スキル実行中はこれらのツールを事前承認（許可プロンプトなし）
 model: opus                                 # 使用するモデルの指定
-effort: high                                # 努力レベルの上書き（low, medium, high, max）
+effort: high                                # 努力レベルの上書き（low, medium, high, xhigh, max）
 context: fork                               # 隔離されたサブエージェントで実行
 agent: Explore                              # エージェントタイプ（context: fork と併用）
 shell: bash                                 # コマンドのシェル: bash（既定）または powershell
@@ -178,8 +178,8 @@ paths: "src/api/**/*.ts"               # スキルの発火を制限する glob 
 | `disable-model-invocation` | `true` = ユーザーのみが `/name` で呼び出せる。Claude は自動呼び出ししない。 |
 | `user-invocable` | `false` = `/` メニューから非表示。Claude のみが自動呼び出し可能。 |
 | `allowed-tools` | 許可プロンプトなしでスキルが利用可能なツールのカンマ区切りリスト。 |
-| `model` | `/name` でスキルを実行したときのそのターンのモデル。`/model` の値（例: `opus`, `sonnet`）または `inherit` を指定できる。Claude がスキルを実行する場合、セッションは自身のモデルを維持し、v2.1.330 以降はサブエージェント、フォーク、圧縮、`/recap` もセッションのモデルのまま動作する（changelog）。プランモード、オートモード、またはモデル制限がある場合も、セッションが自身のモデルを維持することがある。`context: fork` の場合は、代わりにフォーク済みサブエージェントのモデルを設定する。 |
-| `effort` | 現在のターンの残りに適用される努力レベル（`CLAUDE_CODE_EFFORT_LEVEL` は上書きしない）: `low`, `medium`, `high`, `max`。 |
+| `model` | `/name` でスキルを実行したときのそのターンのモデル。`/model` の値（例: `opus`, `sonnet`）または `inherit` を指定できる。Claude がスキルを実行する場合、セッションは自身のモデルを維持し、v2.1.330 以降はサブエージェント、フォーク、圧縮、`/recap` もセッションのモデルのまま動作する（changelog）。プランモード、オートモード、またはモデル制限がある場合も、セッションが自身のモデルを維持することがある。`context: fork` の場合は、代わりにフォーク済みサブエージェントのモデルを設定する。v2.1.354 以降、Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry では、ここに指定した `opus`、`sonnet`、`haiku` は、そのファミリーのうちセッションが使うバージョンになる（changelog）。 |
+| `effort` | 現在のターンの残りに適用される努力レベル（`context: fork` の場合は、代わりにフォーク済みサブエージェントの努力レベル）。セッションの努力レベルは上書きするが、環境変数 `CLAUDE_CODE_EFFORT_LEVEL` は上書きしない。値は `low`, `medium`, `high`, `xhigh`, `max`。5 つすべてに対応するのは Fable 5.2、Fable 5.1、Fable 5、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 である。既定の努力レベルは、努力レベルに対応するすべてのモデルで `high` だが、Fable 5.2、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5 は `medium`、Opus 4.7 は `xhigh` が既定である。 |
 | `context` | `fork` を指定するとスキルを独自のコンテキストウィンドウを持つフォーク済みサブエージェントコンテキストで実行する。 |
 | `agent` | `context: fork` の際のサブエージェントタイプ（例: `Explore`, `Plan`, `general-purpose`）。 |
 | `shell` | `` !`command` `` 置換とスクリプトに使うシェル: `bash`（既定）または `powershell`。 |
@@ -848,4 +848,5 @@ chmod +x ~/.claude/skills/my-skill/scripts/*.py
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/skills#pass-arguments-to-skills
+- https://code.claude.com/docs/en/changelog#2-1-354
 **対応モデル**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

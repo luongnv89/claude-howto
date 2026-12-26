@@ -229,7 +229,7 @@ LLM이 프롬프트를 평가하고 구조화된 결정을 반환합니다(자�
 - `"tool"` -- 해당 서버에서 호출할 도구 이름
 - `"input"` -- 도구에 전달할 선택적 인수입니다. 문자열 값은 `"${tool_input.file_path}"`처럼 훅의 JSON 입력에서 가져오는 `${path}` 치환을 지원합니다
 
-도구의 인수는 훅 입력에서 직접 오는 것이 아니라 `input`(`${path}` 치환 포함)에서 옵니다. MCP 서버 구성 방법은 [MCP 서버 설정](../05-mcp/README.md)을 참고하십시오. 훅의 서버가 연결되어 있지 않으면 [훅 문서](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)는 이를 훅 실패로 간주하며, `onFailure`가 `"block"`이 아닌 한 동작이 진행됩니다. changelog v2.1.353에 따르면 이제 `mcp_tool` 훅은 서버의 연결이나 세션이 끊기면 일부 경우에 자신이 보호하는 동작을 차단하며, 훅에 `"onFailure": "continue"`를 설정하면 동작이 진행됩니다.
+도구의 인수는 훅 입력에서 직접 오는 것이 아니라 `input`(`${path}` 치환 포함)에서 옵니다. MCP 서버 구성 방법은 [MCP 서버 설정](../05-mcp/README.md)을 참고하십시오. 훅의 서버가 연결되어 있지 않거나 도구가 오류를 반환하면 훅 실패로 간주되며, `onFailure`가 `"block"`이 아닌 한 동작이 진행됩니다([훅 문서](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). v2.1.354부터는 서버가 다시 시작되거나 연결이 계속 끊기면 훅이 다시 시도하므로 두 번 실행될 수 있으며, 재시도가 실패하면 `"onFailure": "block"`이 동작을 차단합니다(변경 로그 기준).
 
 ### 에이전트 훅
 
@@ -434,7 +434,7 @@ Claude가 응답을 마칠 때(Stop) 또는 서브에이전트가 완료될 때(
 
 **추가 입력 필드:** `Stop`과 `SubagentStop` 훅은 모두 JSON 입력에서 `last_assistant_message` 필드를 받으며, 여기에는 멈추기 전 Claude 또는 서브에이전트의 마지막 메시지가 들어 있습니다. 작업 완료를 평가할 때 유용합니다.
 
-`SubagentHandback` 도구로 보고하는 서브에이전트의 경우, [훅 문서](https://code.claude.com/docs/en/hooks#subagentstop-input)에 따르면 `last_assistant_message`에는 전달된 보고서가 아니라 서브에이전트의 마무리 텍스트가 들어 있으며, 보고서는 `SubagentHandback`에 매칭된 `PreToolUse` 또는 `PostToolUse` 훅이 `tool_input.message`로 받습니다. changelog v2.1.353에 따르면 이제 `last_assistant_message`에 그 보고서가 들어 있고, `SubagentStop` 훅이 이러한 서브에이전트를 차단할 수 있습니다(최대 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`회).
+`SubagentHandback` 도구로 보고하는 서브에이전트의 경우, [훅 문서](https://code.claude.com/docs/en/hooks#subagentstop-input)에 따르면 `last_assistant_message`에는 전달된 보고서가 아니라 서브에이전트의 마무리 텍스트가 들어 있으며, 보고서는 `SubagentHandback`에 매칭된 `PreToolUse` 또는 `PostToolUse` 훅이 `tool_input.message`로 받습니다. changelog v2.1.353에 따르면 이제 `last_assistant_message`에 그 보고서가 들어 있고, `SubagentStop` 훅이 이러한 서브에이전트를 차단할 수 있습니다(최대 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP`회). v2.1.354부터 `SubagentStop` 훅은 더 이상 구조화된 출력을 차단하거나 `last_assistant_message`에서 읽을 수 없습니다. 이는 v2.1.353에서 추가된 동작이었으며, 대신 `StructuredOutput`에 매칭된 `PreToolUse` 훅을 사용하십시오(변경 로그 기준).
 
 두 훅은 `background_tasks`와 `session_crons` 배열도 받으므로, 훅은 끝난 세션과 백그라운드 작업이나 예약된 작업이 깨워 주기를 기다리는 세션을 구분할 수 있습니다. 각 `background_tasks` 항목에는 `shell`, `subagent`, `monitor`, `workflow`, `MCP task` 같은 `type` 레이블이 있으며, v2.1.329부터 Monitor의 스크립트는 `shell`이 아니라 `monitor`로 표시됩니다(changelog).
 
@@ -754,7 +754,7 @@ hooks:
 | `agent_type` | 에이전트 이름(예: `"Explore"` 또는 `"security-reviewer"`)입니다. 세션이 `--agent`를 사용하거나 훅이 서브에이전트 안에서 실행될 때만 존재합니다 |
 | `worktree` | 에이전트가 git 워크트리에서 실행 중인 경우 해당 워크트리 경로 |
 | `effort.level` | (v2.1.133+) 활성 effort 수준: `low`, `medium`, `high`, `xhigh`, `max` |
-| `model`, `context_window.context_window_size` | (v2.1.345) 도구, 권한, Stop 훅도 이 두 필드를 받습니다 (변경 로그 기준이며, 훅 문서에는 `model`이 `SessionStart` 훅에만 나열되어 있음) |
+| `model`, `context_window.context_window_size` | (v2.1.345+) 사용 중인 모델의 ID(서브에이전트 안에서는 서브에이전트의 모델)와 그 컨텍스트 창 크기(토큰 단위)입니다. `PreToolUse`, `PostToolUse`, `PermissionRequest`, `Stop`, `SubagentStop` 같은 이벤트에 존재합니다([훅 문서](https://code.claude.com/docs/en/hooks#common-input-fields)) |
 
 ### 종료 코드
 
@@ -783,7 +783,7 @@ hooks:
 }
 ```
 
-> **범위(v2.1.121+):** 이제 `hookSpecificOutput.updatedToolOutput`은 MCP 도구뿐 아니라 **모든** 도구에서 적용됩니다. `Bash`, `Edit`, `Read` 등에 대한 `PostToolUse` 훅은 Claude가 보기 전에 도구 출력을 재작성할 수 있으므로, 비밀 정보 마스킹, diff 정규화, 시끄러운 명령어 출력 필터링에 유용합니다. 값은 도구의 출력 형태와 일치해야 합니다. `Bash`는 `stdout`, `stderr`, `interrupted`, `isImage`를 가진 객체를 반환합니다. 내장 도구의 값이 형태와 맞지 않으면, [훅 문서](https://code.claude.com/docs/en/hooks#posttooluse-decision-control)에 따르면 Claude가 대체 값 대신 도구가 반환한 원래 출력을 받을 수 있습니다. 변경 로그 v2.1.334는 관리형 `PostToolUse` 훅의 경우 Claude가 그렇다고 알리는 오류를 받는다고 기재합니다. 예시(`Bash` 출력에서 ANSI 색상 코드 제거):
+> **범위(v2.1.121+):** 이제 `hookSpecificOutput.updatedToolOutput`은 MCP 도구뿐 아니라 **모든** 도구에서 적용됩니다. `Bash`, `Edit`, `Read` 등에 대한 `PostToolUse` 훅은 Claude가 보기 전에 도구 출력을 재작성할 수 있으므로, 비밀 정보 마스킹, diff 정규화, 시끄러운 명령어 출력 필터링에 유용합니다. 값은 도구의 출력 형태와 일치해야 합니다. `Bash`는 `stdout`, `stderr`, `interrupted`, `isImage`를 가진 객체를 반환합니다. 내장 도구의 값이 형태와 맞지 않으면, [훅 문서](https://code.claude.com/docs/en/hooks#posttooluse-decision-control)에 따르면 Claude가 대체 값 대신 도구가 반환한 원래 출력을 받을 수 있습니다. 변경 로그 v2.1.334는 관리형 `PostToolUse` 훅의 경우 Claude가 그렇다고 알리는 오류를 받는다고 기재합니다. v2.1.354부터는 관리형 `PostToolUse` 훅이 실패한 도구 호출의 출력을 재작성해도 그 호출은 오류로 유지되므로, 훅이 이를 성공으로 바꿀 수 없습니다(변경 로그 기준). 예시(`Bash` 출력에서 ANSI 색상 코드 제거):
 >
 > ```json
 > {
@@ -1081,7 +1081,7 @@ import sys
 import tempfile
 
 # 구성
-CONTEXT_LIMIT = 1000000  # Opus 5, Sonnet 5, Opus 4.8, Sonnet 4.6은 1M, Haiku 4.5는 200000 (사용 모델에 맞게 조정)
+CONTEXT_LIMIT = 1000000  # Opus/Sonnet 5.6, Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8은 1M, Haiku 4.5와 [1m] 없는 Sonnet 4.6은 200000 (사용 모델에 맞게 조정)
 USE_TIKTOKEN = False    # 정확도를 높이려면 tiktoken 설치 후 True로 설정
 
 
@@ -1704,4 +1704,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/hooks#subagentstop-input
 - https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
 - https://code.claude.com/docs/en/settings-reference#disableallhooks
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/hooks#common-input-fields
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

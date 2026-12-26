@@ -39,7 +39,7 @@ Use these specific recommendations when a topic is a gap. Paths are relative to 
 - Done when: A hook blocks dangerous commands before execution
 
 **Hooks (score 1 — review)**:
-- Focus on: All 35 hook events (including PreSkillShellCommand, Interrupt, PostToolUseFailure, StopFailure, TaskCreated, CwdChanged, FileChanged, PostCompact, Elicitation, ElicitationResult, Setup, UserPromptExpansion, MessageDisplay, PreModelSwitch, PostModelSwitch — the last two added in v2.1.251), 5 hook types (command, http, mcp_tool, prompt, agent — agent hooks are experimental and may change), hooks in SKILL.md frontmatter (they persist for the session after invocation; subagent-frontmatter hooks end with the subagent), HTTP hooks with allowedEnvVars, `onFailure: "block"` to block the action when a command or HTTP hook (v2.1.295+) or an `mcp_tool` hook (v2.1.328+) fails (since v2.1.353, per the changelog, an `mcp_tool` hook also blocks in some cases when its server's connection or session is lost; `"onFailure": "continue"` lets the action go ahead — the hooks docs don't describe this yet), `CLAUDE_ENV_FILE` for SessionStart, Setup, CwdChanged and FileChanged
+- Focus on: All 35 hook events (including PreSkillShellCommand, Interrupt, PostToolUseFailure, StopFailure, TaskCreated, CwdChanged, FileChanged, PostCompact, Elicitation, ElicitationResult, Setup, UserPromptExpansion, MessageDisplay, PreModelSwitch, PostModelSwitch — the last two added in v2.1.251), 5 hook types (command, http, mcp_tool, prompt, agent — agent hooks are experimental and may change), hooks in SKILL.md frontmatter (they persist for the session after invocation; subagent-frontmatter hooks end with the subagent), HTTP hooks with allowedEnvVars, `onFailure: "block"` to block the action when a command or HTTP hook (v2.1.295+) or an `mcp_tool` hook (v2.1.328+) fails (since v2.1.354, per the changelog, an `mcp_tool` hook retries, so it may run twice, when its server restarts or its connection keeps dropping, and `"onFailure": "block"` blocks the action if the retry fails), `CLAUDE_ENV_FILE` for SessionStart, Setup, CwdChanged and FileChanged
 - Done when: You can create a prompt-based Stop hook and a hook in a skill's frontmatter (and you know it stays registered for the rest of the session)
 
 **MCP (score 0)**:
@@ -70,7 +70,7 @@ Use these specific recommendations when a topic is a gap. Paths are relative to 
 
 **Advanced Features (score 0)**:
 - Tutorial: [09-advanced-features/](../../../../09-advanced-features/)
-- Focus on: Planning mode (/plan or Shift+Tab), permission modes (6 types: manual — config value `default`, shown as Manual since v2.1.200 — acceptEdits, plan, auto, dontAsk, bypassPermissions; from February 16, 2027 auto mode requires server-side safety checks, which need v2.1.345+), extended thinking (Alt+T/Option+T toggle — no effect on Opus 5.5 (the default model), Sonnet 5.5, Haiku 5.5, or the Fable models, where thinking stays on), and the `ultrathink` keyword, which runs that turn at `xhigh` effort on Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and Fable 5.1 in the terminal (v2.1.311+) and VS Code (v2.1.316+) through Anthropic's API, not on Bedrock per the model-config docs, though changelog v2.1.347 says it now runs at xhigh on Bedrock, Google Cloud and the Claude apps gateway with newer models (Fable 5.2 needs v2.1.321+)
+- Focus on: Planning mode (/plan or Shift+Tab), permission modes (6 types: manual — config value `default`, shown as Manual since v2.1.200 — acceptEdits, plan, auto, dontAsk, bypassPermissions; from February 16, 2027 auto mode requires server-side safety checks, which need v2.1.345+), extended thinking (Alt+T/Option+T toggle — no effect on Opus 5.5 and later (Opus 5.6 is the default model on most plans and providers since v2.1.354), Sonnet 5.5 and later, Haiku 5.5, or the Fable models, where thinking stays on), and the `ultrathink` keyword, which runs that turn at `xhigh` effort on Opus 5.5 or later, Sonnet 5.5 or later, Haiku 5.5, and Fable 5.1 or later in the terminal (v2.1.311+), VS Code and the desktop app's Code tab (both v2.1.316+), including on Amazon Bedrock, Google Cloud's Agent Platform and a Claude apps gateway since v2.1.347
 - Key exercise: Use planning mode to design a feature, then implement it
 - Done when: You can switch between planning and implementation modes fluently
 
@@ -100,8 +100,8 @@ Use these specific recommendations when a topic is a gap. Paths are relative to 
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/hooks
 - https://code.claude.com/docs/en/memory
@@ -138,3 +138,5 @@ Use these specific recommendations when a topic is a gap. Paths are relative to 
 - https://code.claude.com/docs/en/skills#inject-dynamic-context
 - https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers
 - https://code.claude.com/docs/en/auto-mode-classifier-billing#when-the-fallback-ends
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/model-config#model-aliases

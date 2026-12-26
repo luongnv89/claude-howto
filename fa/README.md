@@ -210,7 +210,7 @@ cp -r 03-skills/code-review-specialist ~/.claude/skills/
 ۱۱ تا ۱۳ ساعت برای مسیر کامل. اما در ۱۵ دقیقه ارزش فوری دریافت می‌کنید — فقط یک قالب دستور اسلش را کپی و امتحان کنید.
 
 **آیا می‌توانم با Claude Sonnet / Haiku / Opus از این استفاده کنم؟**
-بله. همه قالب‌ها با Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5 و Claude Haiku 4.5 کار می‌کنند.
+بله. همه قالب‌ها با Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.6، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.6، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5 و Claude Haiku 4.5 کار می‌کنند.
 
 **آیا می‌توانم مشارکت کنم؟**
 قطعاً. به [CONTRIBUTING.md](CONTRIBUTING.md) برای راهنمایی‌ها مراجعه کنید. از مثال‌های جدید، رفع اشکال، بهبود مستندات و قالب‌های جامعه استقبال می‌کنیم.

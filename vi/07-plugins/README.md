@@ -734,7 +734,7 @@ Plugins có thể được lấy từ nhiều vị trí:
 | **Archive** (v2.1.224+) | `{ "source": "archive", "url": "..." }` | `{ "source": "archive", "url": "https://cdn.example.com/lint-plugin-1.2.0.zip", "sha256": "…" }` |
 | **Command** (v2.1.229+) | `{ "source": "command", "command": "..." }` | `{ "source": "command", "command": "acme-plugin-resolver --print-dir" }` |
 
-Các nguồn GitHub và git hỗ trợ các trường tùy chọn `ref` (nhánh/tag) và `sha` (hash commit) để version pinning.
+Các nguồn GitHub và git hỗ trợ các trường tùy chọn `ref` (nhánh/tag) và `sha` (hash commit) để version pinning. Từ v2.1.354, nguồn **npm** cần npm 7 trở lên; một wrapper bọc `npm` phải truyền tiếp `NODE_OPTIONS` và ở lại cùng thư mục (changelog).
 
 Một nguồn **marketplace** (`github` hoặc `git`, trong `extraKnownMarketplaces` hoặc dưới dạng `owner/repo@ref` khi bạn thêm marketplace) cũng nhận `ref`: một nhánh, một tag, hoặc SHA đầy đủ viết thường của một commit trên một nhánh hoặc tag. Ghim bằng SHA cần v2.1.324 trở lên theo marketplace reference (changelog liệt kê nó ở v2.1.325) và bị từ chối với một tên marketplace dành riêng như `claude-plugins-official`. Các client trước phiên bản đó không thể clone một bản ghim như vậy, nên một marketplace được ghim theo cách này sẽ ngừng tải ở đó.
 
@@ -1508,4 +1508,5 @@ Nếu `claude plugin list` hiển thị `Version: unknown` cho một plugin lấ
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

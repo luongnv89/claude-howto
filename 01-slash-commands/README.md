@@ -43,14 +43,14 @@ Built-in commands are shortcuts for common actions. There are **60+ built-in com
 | `/context` | Visualize context usage as colored grid. Shows an explicit warning when usage is over the context window limit (v2.1.216). Since v2.1.319 Claude reads only the table, not the grid, and at the terminal that table stays short: each of its lists keeps its 10 largest rows, and MCP tools that load on demand share one row per server until they're called. |
 | `/copy [N]` | Copy assistant response to clipboard; `w` writes to file |
 | `/cost` | Typing-shortcut alias for `/usage` — opens the cost tab (v2.1.118+) |
-| `/desktop` | Continue in Desktop app (alias: `/app`). The [Desktop docs](https://code.claude.com/docs/en/desktop#coming-from-the-cli) say it needs a Claude subscription and isn't available with API key authentication; changelog v2.1.347 says `/desktop` and `claude --desktop` now work for people signed in with an API key or a Console account, and that `/desktop` asks before it copies your session to Claude Desktop |
+| `/desktop` | Continue in Desktop app (alias: `/app`). With a Claude subscription, it saves your session, opens it in the app, and exits. With a Claude Console account or an API key, it asks what to open in the app, such as a copy of your session or a new session; that needs v2.1.347 or later (or v2.1.339 or later with feature-flag fetching on) and isn't available through an LLM gateway. It isn't available on a third-party provider or in a Claude apps gateway session ([Desktop docs](https://code.claude.com/docs/en/desktop#coming-from-the-cli)) |
 | `/diff` | Interactive diff viewer for uncommitted changes. In fullscreen rendering it instead opens a diff panel beside the conversation that stays open while you keep working — it lists changed files with added/removed line counts and refreshes every time Claude edits a file or runs a shell command; run `/diff` again or click `✕` to close it (v2.1.260+). The classic renderer opens the viewer in place of the prompt. Since v2.1.352 it shows a tab for each of the session's repositories, such as one added with `/add-dir`, and works in a session started in a folder that holds several repositories (changelog) |
-| `/doctor` | Diagnose installation health — openable while Claude is responding; a bundled skill: Claude checks your setup and proposes fixes it applies after you confirm (`claude doctor` runs read-only diagnostics); on Pro, Max, Ultra, Team, and Enterprise plans the checkup also proposes the changes `/usage` recommends (v2.1.305; skipped while Remote Control is connected); `/doctor prompt-audit` (also `/checkup prompt-audit`) audits CLAUDE.md files, skills, agents, and commands for prompting patterns written for older models (v2.1.283) |
-| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | Set effort level via interactive arrow-key slider. Levels: `low` → `medium` → `high` → `xhigh` (new in v2.1.111) → `max`. Default is `medium` on Opus 5.5 (the default model since v2.1.280), Sonnet 5.5, Haiku 5.5, and Fable 5.2, `high` on Fable 5.1, Fable 5, Opus 5, Sonnet 5, and Opus 4.8, and `xhigh` on Opus 4.7; `xhigh` needs Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, or Opus 4.7; `max` works on Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 and Sonnet 4.6. A level saved before `/effort` became per-model doesn't apply to newly released models such as Opus 5.5 (v2.1.280). The slider also has an **Ultracode** toggle (Tab, or `/effort ultracode [on\|off]`) — not a model effort level: it has Claude orchestrate dynamic workflows at whichever effort level the session runs at. Since v2.1.284 it no longer forces `xhigh` and stays on when you change the level; `/effort ultracode` lasts for the session, and the `ultracode` setting makes it persist. Run while Claude is working, the new level starts with your next message; to switch within the current turn, queue a message (such as `keep going`) while Claude is running tool calls |
+| `/doctor` | Diagnose installation health — openable while Claude is responding; a bundled skill: Claude checks your setup and proposes fixes it applies after you confirm (`claude doctor` runs read-only diagnostics); on Pro, Max, Ultra, Team, and Enterprise plans the checkup also proposes the changes `/usage` recommends (v2.1.305; skipped while Remote Control is connected); `/doctor prompt-audit` (also `/checkup prompt-audit`) audits CLAUDE.md files, skills, agents, and commands for prompting patterns written for older models (v2.1.283); since v2.1.354 it also checks saved memories and finds writing-style rules, such as "sacrifice grammar", that make Claude's writing worse (changelog) |
+| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | Set effort level via interactive arrow-key slider. Levels: `low` → `medium` → `high` → `xhigh` (new in v2.1.111) → `max`. Default is `medium` on Opus 5.5 and later (Opus 5.6 is the default model on most plans and providers since v2.1.354), Sonnet 5.5 and later, Haiku 5.5, and Fable 5.2, `high` on Fable 5.1, Fable 5, Opus 5, Sonnet 5, and Opus 4.8, and `xhigh` on Opus 4.7; `xhigh` needs Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 or later, Sonnet 5.5 or later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, or Opus 4.7; `max` works on Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 and Sonnet 4.6. A level saved before `/effort` became per-model doesn't apply to newly released models such as Opus 5.5 (v2.1.280), and a level you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over to Opus 5.6 or Sonnet 5.6 (v2.1.354, changelog). To move one level for the current session only, press `Shift+Up` or `Shift+Down`, or `Ctrl+X` and then `=` or `-` ([requirements](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)). The slider also has an **Ultracode** toggle (Tab, or `/effort ultracode [on\|off]`) — not a model effort level: it has Claude orchestrate dynamic workflows at whichever effort level the session runs at. Since v2.1.284 it no longer forces `xhigh` and stays on when you change the level; `/effort ultracode` lasts for the session, and the `ultracode` setting makes it persist. Run while Claude is working, the new level starts with your next message; to switch within the current turn, queue a message (such as `keep going`) while Claude is running tool calls |
 | `/exit` | Exit the REPL (alias: `/quit`) |
 | `/export [filename]` | Export the current conversation to a file or clipboard |
 | `/usage-credits` | Configure extra usage for rate limits (renamed from `/extra-usage` in v2.1.144; `/extra-usage` still works as an alias) |
-| `/fast [on\|off]` | Toggle fast mode. Applies to Fable 5.2 (v2.1.321+), Opus 5.5 (the fast-mode default since v2.1.280), Opus 5, and Opus 4.8. Fast mode on Opus 4.8 is deprecated as of October 30, 2026 and will be removed on November 30, 2026; after that, fast requests on Opus 4.8 return an error instead of falling back to standard speed, so switch to Opus 5.5 to keep the speedup (v2.1.316) |
+| `/fast [on\|off]` | Toggle fast mode. On the Anthropic API it applies to Fable 5.2 (v2.1.321+), Opus 5.5 (the fast-mode default since v2.1.280), and Opus 5. It isn't generally available for Opus 5.6 there: with fast mode on, new terminal, VS Code and Agent SDK sessions start on Opus 5.5 ([fast mode docs](https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode)). Opus 5.6 runs fast on Google Cloud's Agent Platform and Claude Models on Google Cloud (v2.1.354). Fast mode on Opus 4.8 was removed on November 30, 2026: fast requests on Opus 4.8 now return an error, so switch to Opus 5.5 to keep the speedup, or run `/fast off` to stay on Opus 4.8 at standard speed |
 | `/feedback` | Submit feedback. Since v2.1.141, can attach recent sessions (last 24h or 7d) so reports spanning more than one session include context. As of v2.1.178, `/bug` requires a description before it can be submitted. |
 | `/focus` | Toggle focus view (added v2.1.110; replaces `Ctrl+O` for focus toggle) |
 | `/goal <statement>` | Register a session-level completion condition; Claude keeps working until the goal is met. `/goal clear` removes it. Active goal appears in the status line, with a live overlay panel showing elapsed time, turn count, and token usage (added v2.1.139). |
@@ -162,7 +162,7 @@ These skills ship with Claude Code and are invoked like slash commands:
 - `/recap` command added to manually trigger session context recap (v2.1.108)
 - `/undo` added as alias for `/rewind` (v2.1.108); it remains an alias of `/rewind`, alongside `/checkpoint`
 - `/proactive` added as alias for `/loop` (v2.1.105)
-- `/effort` gained interactive arrow-key slider and new `xhigh` level between `high` and `max`; default effort raised to `xhigh` for Opus 4.7 plans (v2.1.111). On Opus 4.8 the default is `high` (v2.1.154); Opus 5 also defaults to `high` (v2.1.219)
+- `/effort` gained interactive arrow-key slider and new `xhigh` level between `high` and `max`; default effort raised to `xhigh` for Opus 4.7 plans (v2.1.111). On Opus 4.8 the default is `high` (v2.1.154); Opus 5 also defaults to `high` (v2.1.219); Opus 5.5 and later default to `medium`
 - `/ultrareview` added for comprehensive cloud-based multi-agent code review (v2.1.111)
 - `/fewer-permission-prompts` added to analyze Bash/MCP tool calls and reduce permission prompts via an allowlist in `.claude/settings.json` (v2.1.111)
 - Auto mode no longer requires the `--enable-auto-mode` flag for Max subscribers on Opus 4.7 (v2.1.112)
@@ -193,7 +193,7 @@ These skills ship with Claude Code and are invoked like slash commands:
 
 > **New in v2.1.139**
 
-Use `/goal` to register a completion condition for the current session. Claude works toward it across turns, and an overlay panel shows elapsed time, turn count, and tokens used. Clear it with `/goal clear`. Works in interactive mode, `claude -p`, and Remote Control.
+Use `/goal` to register a completion condition for the current session. Claude works toward it across turns, and an overlay panel shows elapsed time, turn count, and tokens used. Clear it with `/goal clear`. Works in interactive mode, `claude -p`, and Remote Control. To bound a run, add a limit to the condition, such as `or stop after 20 turns` ([goal docs](https://code.claude.com/docs/en/goal#write-an-effective-condition)); since v2.1.354, Claude Code says when only that limit ended the goal, so the work may be unfinished ([goal docs](https://code.claude.com/docs/en/goal#when-a-goal-ends-at-a-limit-in-its-condition); version from the changelog).
 
 ```
 User: /goal Migrate the payments service from REST to gRPC and get the integration tests passing.
@@ -370,6 +370,8 @@ Include file contents using `@`:
 Review the implementation in @src/utils/helpers.js
 Compare @src/old-version.js with @src/new-version.js
 ```
+
+Since v2.1.354, `@` leaves out some symlinks that lead outside the project. To attach one, add a `Read` allow rule for the file that it leads to (changelog).
 
 ## Plugin Commands
 
@@ -668,8 +670,8 @@ If both exist with the same name, the **skill takes precedence**. Remove one or 
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/output-styles
 - https://code.claude.com/docs/en/skills
@@ -738,6 +740,10 @@ If both exist with the same name, the **skill takes precedence**. Remove one or 
 - https://code.claude.com/docs/en/changelog#2-1-348
 - https://code.claude.com/docs/en/changelog#2-1-352
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
+- https://code.claude.com/docs/en/goal#write-an-effective-condition
+**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *Part of the [Claude How To](../) guide series*

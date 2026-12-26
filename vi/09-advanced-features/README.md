@@ -53,7 +53,7 @@ Các tính năng nâng cao trong Claude Code mở rộng khả năng cốt lõi 
 - **Tư Duy Mở Rộng**: Suy luận sâu cho các vấn đề phức tạp
 - **Chế Độ Auto**: Bộ phân loại an toàn chạy nền review từng hành động trước khi thực thi
 - **Tác Vụ Nền**: Chạy các thao tác dài mà không chặn cuộc hội thoại
-- **Code Mode** (thử nghiệm, tắt mặc định): Claude viết JavaScript thực hiện nhiều lời gọi công cụ trong một bước. Bật nó bằng `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` trong shell hoặc cài đặt người dùng (cài đặt dự án không bật được); nó cần v2.1.323+, một phiên terminal tương tác, gói đăng ký Claude, tài khoản Console hoặc, từ v2.1.331, một nhà cung cấp cloud chẳng hạn như Amazon Bedrock, Google Cloud's Agent Platform hoặc Microsoft Foundry (không phải gateway), và Opus 5.5, Sonnet 5.5, Haiku 5.5 hoặc Fable 5.2. Khi bật tracing OpenTelemetry, nó cần v2.1.333+, và một số cài đặt khiến nó không khởi động được, chẳng hạn như `apiKeyHelper` trên kết nối trực tiếp tới Anthropic — xem [Code Mode](https://code.claude.com/docs/en/code-mode). [Tài liệu Code Mode](https://code.claude.com/docs/en/code-mode#code-mode-limitations) liệt kê Remote Control là không khả dụng và ghi rằng bạn không thể chuyển phiên thành phiên nền và `/fork` không thể khởi động một bản sao chạy nền; changelog v2.1.339 ghi rằng nó đã thêm Remote Control, `/background` và `/fork` vào Code Mode
+- **Code Mode** (thử nghiệm, tắt mặc định): Claude viết JavaScript thực hiện nhiều lời gọi công cụ trong một bước. Bật nó bằng `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` trong shell hoặc cài đặt người dùng (cài đặt dự án không bật được); nó cần v2.1.323+, một phiên terminal tương tác, gói đăng ký Claude, tài khoản Console hoặc, từ v2.1.331, một nhà cung cấp cloud chẳng hạn như Amazon Bedrock, Google Cloud's Agent Platform hoặc Microsoft Foundry (không phải gateway hoặc Claude for Government), và Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 hoặc một model mới hơn. Khi bật tracing OpenTelemetry, nó cần v2.1.333+, và một số cài đặt khiến nó không khởi động được, chẳng hạn như `apiKeyHelper` trên kết nối trực tiếp tới Anthropic — xem [Code Mode](https://code.claude.com/docs/en/code-mode). [Tài liệu Code Mode](https://code.claude.com/docs/en/code-mode#code-mode-limitations) liệt kê Remote Control là không khả dụng và ghi rằng bạn không thể chuyển phiên thành phiên nền và `/fork` không thể khởi động một bản sao chạy nền; changelog v2.1.339 ghi rằng nó đã thêm Remote Control, `/background` và `/fork` vào Code Mode
 - **Chế Độ Quyền**: Kiểm soát những gì Claude được làm (`manual` — trước đây là `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **Chế Độ Print**: Chạy Claude Code không tương tác cho tự động hóa và CI/CD (`claude -p`)
 - **Quản Lý Phiên**: Quản lý nhiều phiên làm việc
@@ -226,11 +226,11 @@ Tư duy mở rộng là quá trình suy luận có chủ đích, từng bước,
 ### Kích Hoạt Tư Duy Mở Rộng
 
 **Phím tắt**:
-- `Option + T` (macOS) / `Alt + T` (Windows/Linux) - Bật/tắt tư duy mở rộng. Trên Opus 5.5 (model mặc định từ v2.1.280), Sonnet 5.5, Haiku 5.5 và các model Fable, không thể tắt tư duy — phím bật/tắt, `alwaysThinkingEnabled` và `MAX_THINKING_TOKENS=0` không có tác dụng ở đó.
+- `Option + T` (macOS) / `Alt + T` (Windows/Linux) - Bật/tắt tư duy mở rộng. Trên Opus 5.5 trở lên (Opus 5.6 là model mặc định trên hầu hết các gói và nhà cung cấp từ v2.1.354), Sonnet 5.5 trở lên, Haiku 5.5 và các model Fable, không thể tắt tư duy — phím bật/tắt, `alwaysThinkingEnabled` và `MAX_THINKING_TOKENS=0` không có tác dụng ở đó.
 
 **Kích hoạt tự động**:
-- Bật mặc định cho mọi model (Opus 5.5, Sonnet 5.5, Haiku 5.5, các model Fable, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Sonnet 4.6, Haiku 4.5)
-- Opus 5 / Opus 4.8: Suy luận thích ứng với các mức effort: `low` (○), `medium` (◐), `high` (●), `xhigh`, `max`. Mặc định là `medium` trên Fable 5.2, Opus 5.5 (model mặc định từ v2.1.280), Sonnet 5.5 và Haiku 5.5, `high` trên Fable 5.1, Fable 5, Opus 5 (v2.1.219), Sonnet 5, Opus 4.8 (v2.1.154), Opus 4.6 và Sonnet 4.6, và `xhigh` trên Opus 4.7. `xhigh` có trên các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 và Opus 4.7 (lùi về `high` trên Opus 4.6 / Sonnet 4.6). `max` hoạt động trên các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 và Sonnet 4.6 (chỉ trong phiên). Haiku 4.5 không có mức effort. Opus 5, Opus 4.8 và Opus 4.7 có cửa sổ ngữ cảnh gốc 1M token (bản sửa ngữ cảnh 1M có từ v2.1.117 — trước đó, `/context` đếm sai Opus 4.7 theo cửa sổ 200K và kích hoạt autocompact sớm). Từ v2.1.129, `/context` chỉ hiển thị phần trực quan trong UI; phần ASCII không còn lọt vào ngữ cảnh hội thoại (tiết kiệm ~1.6k token mỗi lần gọi), nên bạn có thể gọi `/context` thoải mái.
+- Bật mặc định cho mọi model (Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, các model Fable, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Sonnet 4.6, Haiku 4.5)
+- Opus 5 / Opus 4.8: Suy luận thích ứng với các mức effort: `low` (○), `medium` (◐), `high` (●), `xhigh`, `max`. Mặc định là `medium` trên Fable 5.2, Opus 5.5 trở lên (Opus 5.6 là model mặc định trên hầu hết các gói và nhà cung cấp từ v2.1.354; các gói Enterprise tạm thời vẫn ở Opus 5.5), Sonnet 5.5 trở lên và Haiku 5.5, `high` trên Fable 5.1, Fable 5, Opus 5 (v2.1.219), Sonnet 5, Opus 4.8 (v2.1.154), Opus 4.6 và Sonnet 4.6, và `xhigh` trên Opus 4.7. `xhigh` có trên các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 và Opus 4.7 (lùi về `high` trên Opus 4.6 / Sonnet 4.6). `max` hoạt động trên các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 và Sonnet 4.6 (chỉ trong phiên). Haiku 4.5 không có mức effort. Opus 5, Opus 4.8 và Opus 4.7 có cửa sổ ngữ cảnh gốc 1M token (bản sửa ngữ cảnh 1M có từ v2.1.117 — trước đó, `/context` đếm sai Opus 4.7 theo cửa sổ 200K và kích hoạt autocompact sớm). Từ v2.1.129, `/context` chỉ hiển thị phần trực quan trong UI; phần ASCII không còn lọt vào ngữ cảnh hội thoại (tiết kiệm ~1.6k token mỗi lần gọi), nên bạn có thể gọi `/context` thoải mái.
 - Người dùng Pro/Max trên Opus 4.6 / Sonnet 4.6: effort mặc định được nâng từ `medium` lên `high` trong v2.1.117.
 - Các model khác: Ngân sách cố định tới 31.999 token
 
@@ -244,9 +244,9 @@ Tư duy mở rộng là quá trình suy luận có chủ đích, từng bước,
 export MAX_THINKING_TOKENS=1024
 ```
 
-**Mức effort** (hỗ trợ trên các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6 và Sonnet 4.6 — không có trên Haiku 4.5):
+**Mức effort** (hỗ trợ trên các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6 và Sonnet 4.6 — không có trên Haiku 4.5):
 ```bash
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○), medium (◐), high (●), xhigh (các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), hoặc max — mặc định là high trên Opus 5 và Opus 4.8
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○), medium (◐), high (●), xhigh (các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), hoặc max — mặc định là medium trên Opus 5.5 trở lên, high trên Opus 5 và Opus 4.8
 ```
 
 **Cờ CLI**:
@@ -259,7 +259,7 @@ claude --effort high "complex architectural review"
 /effort high
 ```
 
-> **Lưu ý:** Từ khóa "ultrathink" trong prompt kích hoạt chế độ suy luận sâu. Từ v2.1.311, khi gõ trong terminal tương tác, nó còn chạy lượt đó ở effort `xhigh` trên Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (v2.1.321+) và Fable 5.1 qua API của Anthropic (từ này chuyển sang màu cầu vồng khi có hiệu lực; nếu gõ trong lúc Claude đang làm việc, nó nâng mức cho phần còn lại của lượt đó; VS Code từ v2.1.316). Trên Bedrock hoặc các model khác, hãy đặt mức effort thay thế: [tài liệu cấu hình model](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning) ghi rằng từ này không thể nâng mức một lượt trên Amazon Bedrock, Google Cloud's Agent Platform hay một Claude apps gateway; changelog v2.1.347 ghi rằng `ultrathink` giờ chạy lượt của nó ở mức xhigh ở đó với các model mới hơn. `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) tắt từ khóa này. Các mức effort `low`, `medium`, `high` và `max` được hỗ trợ trên các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6 và Sonnet 4.6 (Haiku 4.5 không có). `xhigh` có trên các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 và Opus 4.7. Effort mặc định là `medium` trên Fable 5.2, Opus 5.5, Sonnet 5.5 và Haiku 5.5, `high` trên Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8 (và Opus 4.6 / Sonnet 4.6) và `xhigh` trên Opus 4.7. Khác với Opus 4.8 và Opus 4.7 (vốn cố định effort mặc định ở lần chạy đầu), Opus 5 không giữ như vậy — mức bạn đã đặt trước đó được giữ lại. Thanh trượt `/effort` còn có nút bật/tắt **Ultracode** (Tab, hoặc `/effort ultracode [on|off]`), nhưng đây **không** phải mức effort của model — nó khiến Claude điều phối các workflow động ở bất kỳ mức effort nào phiên đang chạy. Từ v2.1.284, nó không còn ép `xhigh` và vẫn bật khi bạn đổi mức; `--effort ultracode` và `effortLevel: "ultracode"` của Agent SDK vẫn đặt `xhigh`.
+> **Lưu ý:** Từ khóa "ultrathink" trong prompt kích hoạt chế độ suy luận sâu. Khi gõ trong terminal (v2.1.311+), VS Code hoặc một phiên cục bộ trong tab Code của ứng dụng desktop (cả hai từ v2.1.316), nó còn chạy lượt đó ở effort `xhigh` trên Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5 và Fable 5.1 trở lên (từ này chuyển sang màu cầu vồng khi có hiệu lực; nếu gõ trong lúc Claude đang làm việc, nó nâng mức cho phần còn lại của lượt đó). Trên Amazon Bedrock, Google Cloud's Agent Platform và một Claude apps gateway, việc nâng mức cho lượt cần v2.1.347 trở lên; trên các model khác, hãy đặt mức effort thay thế ([tài liệu cấu hình model](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning)). `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) tắt từ khóa này. Các mức effort `low`, `medium`, `high` và `max` được hỗ trợ trên các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6 và Sonnet 4.6 (Haiku 4.5 không có). `xhigh` có trên các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 và Opus 4.7. Effort mặc định là `medium` trên Fable 5.2, Opus 5.5 trở lên, Sonnet 5.5 trở lên và Haiku 5.5, `high` trên Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8 (và Opus 4.6 / Sonnet 4.6) và `xhigh` trên Opus 4.7. Claude Code lưu mức bạn chọn theo từng model, nên mỗi model giữ mức riêng của nó; một mức hoặc cửa sổ auto-compact bạn đã lưu cho Opus 5.5 hoặc Sonnet 5.5 không được chuyển sang Opus 5.6 hoặc Sonnet 5.6 (v2.1.354, changelog). Thanh trượt `/effort` còn có nút bật/tắt **Ultracode** (Tab, hoặc `/effort ultracode [on|off]`), nhưng đây **không** phải mức effort của model — nó khiến Claude điều phối các workflow động ở bất kỳ mức effort nào phiên đang chạy. Từ v2.1.284, nó không còn ép `xhigh` và vẫn bật khi bạn đổi mức; `--effort ultracode` và `effortLevel: "ultracode"` của Agent SDK vẫn đặt `xhigh`.
 
 ### Cơ Chế Dự Phòng Của Bộ Phân Loại An Toàn Trên Opus 5
 
@@ -364,13 +364,13 @@ Tư duy mở rộng được kiểm soát qua biến môi trường, phím tắt
 # Đặt ngân sách token cho tư duy
 export MAX_THINKING_TOKENS=16000
 
-# Đặt mức effort (các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6): low (○), medium (◐), high (●), xhigh (các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), hoặc max — mặc định là high trên Opus 5 và Opus 4.8
+# Đặt mức effort (các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6): low (○), medium (◐), high (●), xhigh (các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), hoặc max — mặc định là medium trên Opus 5.5 trở lên, high trên Opus 5 và Opus 4.8
 export CLAUDE_CODE_EFFORT_LEVEL=high
 ```
 
 Bật/tắt trong phiên bằng `Alt+T` / `Option+T`, đặt effort bằng `/effort`, hoặc cấu hình qua `/config`.
 
-> **System prompt gọn (v2.1.154):** System prompt gọn giờ là **mặc định** cho mọi model ngoại trừ Haiku 4.5, Sonnet 5, Opus 4.7 và các model cũ hơn trong các dòng đó (Haiku 5.5 và Sonnet 5.5 cũng dùng nó), giúp giảm lượng token nền trên Opus 5 và Opus 4.8.
+> **System prompt gọn (v2.1.154):** System prompt gọn giờ là **mặc định** cho mọi model ngoại trừ Haiku 4.5, Sonnet 5, Opus 4.7 và các model cũ hơn trong các dòng đó (Haiku 5.5, Sonnet 5.5 trở lên cũng dùng nó), giúp giảm lượng token nền trên Opus 5 và Opus 4.8.
 
 ---
 
@@ -847,13 +847,13 @@ Chế độ quyền kiểm soát những hành động Claude có thể thực h
 
 > **Lưu ý**: Chế độ quyền `default` được đổi tên thành **Manual** trong v2.1.200 (trên CLI, `--help`, VS Code và JetBrains), và một huy hiệu ⏸ màu xám xuất hiện ở chân trang khi chế độ này đang bật (v2.1.203). Cả `--permission-mode manual` và `--permission-mode default` đều hoạt động, cũng như `"defaultMode": "manual"` và `"defaultMode": "default"` trong cài đặt. Lưu ý khóa cài đặt là `permissions.defaultMode` — không có khóa `permissions.mode`, nên các ví dụ bên dưới dùng cách viết chuẩn.
 
-Chuyển vòng qua các chế độ bằng `Shift+Tab` trong CLI. Đặt mặc định bằng cờ `--permission-mode` hoặc cài đặt `permissions.defaultMode`. Khi chưa cấu hình chế độ quyền nào, các phiên terminal tương tác và VS Code khởi động ở chế độ auto trên mọi gói và nhà cung cấp từ v2.1.284 (v2.1.283 chỉ làm vậy trên các nhà cung cấp bên thứ ba như Bedrock, Google Cloud's Agent Platform và Foundry, hoặc khi tắt telemetry); `permissions.defaultMode` vẫn ghi đè điều này. Khi cờ `--permission-mode`, một tệp cài đặt hoặc mặc định này chọn `auto` nhưng chế độ auto không khả dụng cho phiên, phiên sẽ khởi động ở chế độ Manual, vốn hỏi trước; v2.1.323 đã sửa lỗi `--permission-mode auto` và cài đặt `defaultMode: auto` khởi động một phiên như vậy ở chế độ có thể cho phép nhiều hơn. Từ v2.1.302, một lượt chạy `claude -p` hoặc Agent SDK không đặt chế độ quyền sẽ khởi động ở chế độ Manual (giá trị cấu hình `default`) và từ chối các lời gọi công cụ cần phê duyệt; hãy truyền `--permission-mode` (ví dụ `auto` hoặc `acceptEdits`) hoặc `--allowedTools`.
+Chuyển vòng qua các chế độ bằng `Shift+Tab` trong CLI. Đặt mặc định bằng cờ `--permission-mode` hoặc cài đặt `permissions.defaultMode`. Khi chưa cấu hình chế độ quyền nào, các phiên terminal tương tác và VS Code khởi động ở chế độ auto trên mọi gói và nhà cung cấp từ v2.1.284 (v2.1.283 chỉ làm vậy trên các nhà cung cấp bên thứ ba như Bedrock, Google Cloud's Agent Platform và Foundry, hoặc khi tắt telemetry); `permissions.defaultMode` vẫn ghi đè điều này. Trên Amazon Bedrock, điều đó bao gồm cả các phiên terminal và VS Code mà v2.1.354 đã chuyển sang Sonnet 5.6; để ngăn việc này, đặt `disableAutoMode` thành `"disable"` (changelog). Khi cờ `--permission-mode`, một tệp cài đặt hoặc mặc định này chọn `auto` nhưng chế độ auto không khả dụng cho phiên, phiên sẽ khởi động ở chế độ Manual, vốn hỏi trước; v2.1.323 đã sửa lỗi `--permission-mode auto` và cài đặt `defaultMode: auto` khởi động một phiên như vậy ở chế độ có thể cho phép nhiều hơn. Từ v2.1.302, một lượt chạy `claude -p` hoặc Agent SDK không đặt chế độ quyền sẽ khởi động ở chế độ Manual (giá trị cấu hình `default`) và từ chối các lời gọi công cụ cần phê duyệt; hãy truyền `--permission-mode` (ví dụ `auto` hoặc `acceptEdits`) hoặc `--allowedTools`.
 
 > **Chế độ plan nhường lệnh shell cho bộ phân loại (v2.1.218)**: Khi [chế độ auto](#chế-độ-auto) khả dụng và cài đặt `useAutoModeDuringPlan` đang bật — mặc định là bật — bộ phân loại sẽ review các lệnh shell trong khi lập kế hoạch thay vì hỏi bạn. Lệnh được phê duyệt sẽ chạy, lệnh bị từ chối sẽ bị chặn. Chế độ plan vẫn chặn ghi file vô điều kiện.
 
 Từ v2.1.160, ngay cả `acceptEdits` cũng hỏi trước khi ghi các file khởi động shell (`.zshenv`, `.zlogin`, `.bash_login`, `~/.config/git/`) và các cấu hình build có thể thực thi code (`.npmrc`, `.yarnrc*`, `bunfig.toml`, `.bazelrc`, `.pre-commit-config.yaml`, `.devcontainer/`, …), vốn có thể dẫn đến việc thực thi lệnh ngoài ý muốn.
 
-> **`--dangerously-skip-permissions` mở rộng phạm vi đường dẫn (v2.1.121, v2.1.126)**: Cờ CLI `--dangerously-skip-permissions` (và chế độ `bypassPermissions` tương đương) giờ bỏ qua prompt cho việc ghi vào một danh sách cho phép rộng hơn nhiều — `.claude/skills/`, `.claude/agents/`, `.claude/commands/`, `.claude/`, `.git/`, `.vscode/` và các file cấu hình shell. Các lệnh xóa thảm họa (`rm -rf /`, v.v.) vẫn hỏi trong chế độ này — từ v2.1.281, prompt trong terminal chờ 2 phút rồi từ chối lệnh kèm gợi ý viết lại để các phiên không giám sát tiếp tục chạy, và từ v2.1.309 ứng dụng Desktop và VS Code từ chối ngay kèm gợi ý đó, trừ khi một hook `PermissionRequest` cho phép (`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1` tắt thời gian chờ trong terminal và khiến panel VS Code hỏi thay vì từ chối). Chế độ auto xử lý các lệnh xóa đường dẫn quan trọng này theo cùng cách — prompt 2 phút trong terminal, từ chối ngay ở nơi khác — và chỉ gửi chúng cho bộ phân loại khi biến đó được đặt. Các lệnh bị gắn cờ `Dangerous rm operation not ruled out` (shell có thể đọc chúng khác với cách chúng được phân tích) cũng được xử lý như vậy, và không rule allow `Bash(*)`, cơ chế tự cho phép của sandbox hay `"allow"` của `PreToolUse` nào phê duyệt được chúng. Từ v2.1.311, khởi động Claude Code với `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1` trong môi trường khởi chạy (bị bỏ qua trong khối `env` của cài đặt) cho phép các lệnh xóa này chạy không cần hỏi ngay trong chế độ `bypassPermissions` — không áp dụng trong plan mode, panel VS Code hay Desktop, và không áp dụng khi có một hook `PermissionRequest`, một rule deny hoặc ask trên Bash, Edit hoặc Read, hay một `--permission-prompt-tool`. Từ v2.1.304, lệnh `rm` đệ quy trên đường dẫn ổ đĩa được mount như `/Volumes/USB` hoặc `/mnt/c/Users` của WSL cũng được xử lý tương tự kể cả khi có rule allow cho `rm`; khởi động Claude Code với `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT=1` để tắt prompt đó (khối `env` trong cài đặt bị bỏ qua). Hãy coi cờ này là công cụ sắc bén hơn trước; chỉ dùng nó trong các sandbox dùng một lần.
+> **`--dangerously-skip-permissions` mở rộng phạm vi đường dẫn (v2.1.121, v2.1.126)**: Cờ CLI `--dangerously-skip-permissions` (và chế độ `bypassPermissions` tương đương) giờ bỏ qua prompt cho việc ghi vào một danh sách cho phép rộng hơn nhiều — `.claude/skills/`, `.claude/agents/`, `.claude/commands/`, `.claude/`, `.git/`, `.vscode/` và các file cấu hình shell. Các lệnh xóa thảm họa (`rm -rf /`, v.v.) vẫn hỏi trong chế độ này — từ v2.1.281, prompt trong terminal chờ 2 phút rồi từ chối lệnh kèm gợi ý viết lại để các phiên không giám sát tiếp tục chạy, và từ v2.1.309 ứng dụng Desktop và VS Code từ chối ngay kèm gợi ý đó, trừ khi một hook `PermissionRequest` cho phép (`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1` tắt thời gian chờ trong terminal và khiến panel VS Code hỏi thay vì từ chối). Chế độ auto xử lý các lệnh xóa đường dẫn quan trọng này theo cùng cách — prompt 2 phút trong terminal, từ chối ngay ở nơi khác — và chỉ gửi chúng cho bộ phân loại khi biến đó được đặt. Các lệnh bị gắn cờ `Dangerous rm operation not ruled out` (shell có thể đọc chúng khác với cách chúng được phân tích) cũng được xử lý như vậy, và không rule allow `Bash(*)`, cơ chế tự cho phép của sandbox hay `"allow"` của `PreToolUse` nào phê duyệt được chúng. Từ v2.1.358, chế độ auto trên Windows kiểm tra một lệnh `rm` trong Git Bash mà đích không được viết rõ, chẳng hạn `cd out && rm -rf *`, thay vì hỏi hoặc từ chối (changelog). Từ v2.1.311, khởi động Claude Code với `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1` trong môi trường khởi chạy (bị bỏ qua trong khối `env` của cài đặt) cho phép các lệnh xóa này chạy không cần hỏi ngay trong chế độ `bypassPermissions` — không áp dụng trong plan mode, panel VS Code hay Desktop, và không áp dụng khi có một hook `PermissionRequest`, một rule deny hoặc ask trên Bash, Edit hoặc Read, hay một `--permission-prompt-tool`. Từ v2.1.304, lệnh `rm` đệ quy trên đường dẫn ổ đĩa được mount như `/Volumes/USB` hoặc `/mnt/c/Users` của WSL cũng được xử lý tương tự kể cả khi có rule allow cho `rm`; khởi động Claude Code với `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT=1` để tắt prompt đó (khối `env` trong cài đặt bị bỏ qua). Hãy coi cờ này là công cụ sắc bén hơn trước; chỉ dùng nó trong các sandbox dùng một lần.
 
 > **Phát hiện shell trên Windows (v2.1.120, v2.1.126)**: Git for Windows / Git Bash không còn bắt buộc. Khi không có Git Bash, Claude Code dùng PowerShell làm công cụ shell. Từ v2.1.126, PowerShell là shell *chính* khi công cụ PowerShell được bật, và việc phát hiện bao gồm PowerShell 7 cài qua Microsoft Store, MSI không có PATH, hoặc dưới dạng `.NET global tool`.
 
@@ -1107,6 +1107,8 @@ claude -r "auth-refactor" "finish this PR"
 > **Cập nhật v2.1.212**: Gõ `/resume` (không có đối số) trong agent view giờ mở bộ chọn các phiên trước đó — bao gồm cả các phiên đã bị xóa khỏi danh sách hiển thị — và tiếp tục phiên được chọn dưới dạng phiên nền.
 
 > **Cập nhật v2.1.304**: Trên gói Pro, Max và Ultra, việc tiếp tục một cuộc hội thoại đã lâu không hoạt động mà sẽ dùng một phần đáng kể giới hạn sử dụng 5 giờ của bạn sẽ hiển thị hộp thoại **Resume this conversation?**: vẫn tiếp tục, hoặc bắt đầu cuộc hội thoại mới (Claude vẫn có thể tra cứu cuộc hội thoại trước nếu bạn nhắc tới).
+
+> **Cập nhật v2.1.354**: Khi bạn tiếp tục một cuộc hội thoại trong terminal trong lúc nó vẫn đang mở trong ứng dụng desktop hoặc một terminal khác, Claude Code hiển thị một thông báo, vì hai bên không thể thấy công việc của nhau (changelog).
 
 ### Fork và Phân Nhánh Phiên
 
@@ -1671,6 +1673,8 @@ Tắt tự động cuộn qua `/config` hoặc `settings.json`:
 }
 ```
 
+Từ v2.1.354, trừ trên nhà cung cấp bên thứ ba, iTerm2 3.7.9 trở lên hiển thị hình thu nhỏ của ảnh ở chế độ toàn màn hình, nhưng không phải trong tmux (`CLAUDE_CODE_IMAGE_THUMBNAILS=0` tắt chúng), và chuột cuộn ngang các bảng và khối code rộng (`CLAUDE_CODE_HORIZONTAL_SCROLL=0` cho chúng xuống dòng thay vì cuộn) (changelog).
+
 ### Chế Độ Tập Trung
 
 Lệnh `/focus` bật/tắt chế độ tập trung — một giao diện không xao nhãng chỉ hiển thị đầu ra liên quan nhất. `Ctrl+O` giờ chỉ chuyển đổi giữa transcript bình thường và chi tiết (chế độ tập trung là `/focus`).
@@ -1980,7 +1984,7 @@ Chuyển phiên CLI hiện tại sang Ứng dụng Desktop:
 /desktop
 ```
 
-`/desktop`, và `claude --desktop` từ shell của bạn, cần gói đăng ký Claude và hoạt động trên macOS, Windows và Linux bên ngoài WSL. Windows trên Arm64 cần v2.1.334+, còn Linux cần v2.1.335+ và một môi trường desktop đồ họa; trên Linux, chúng không khả dụng trong Docker, qua SSH hoặc trong một phiên nền. Cả hai đều không hoạt động trên Amazon Bedrock, Google Cloud's Agent Platform hay Microsoft Foundry. [Tài liệu desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) ghi rằng cả hai đều không hoạt động với xác thực bằng API key; changelog v2.1.347 ghi rằng nó đã thêm `/desktop` và `claude --desktop` cho người dùng đăng nhập bằng API key hoặc tài khoản Console, và rằng `/desktop` hỏi trước khi sao chép phiên của bạn sang Claude Desktop.
+`/desktop`, và `claude --desktop` từ shell của bạn, hoạt động trên macOS, Windows và Linux bên ngoài WSL. Với gói đăng ký Claude, `/desktop` lưu phiên của bạn, mở phiên đó trong ứng dụng rồi thoát. Với tài khoản Claude Console hoặc API key, nó hỏi bạn muốn mở gì trong ứng dụng, chẳng hạn một bản sao của phiên hoặc một phiên mới; khi đó cả hai lệnh cần v2.1.347 trở lên (hoặc v2.1.339 trở lên khi bật việc lấy feature flag) và không khả dụng qua một LLM gateway. Windows trên Arm64 cần v2.1.334+, còn Linux cần v2.1.335+ và một môi trường desktop đồ họa; trên Linux, chúng không khả dụng trong Docker, qua SSH hoặc trong một phiên nền. Cả hai đều không hoạt động trên một nhà cung cấp bên thứ ba, chẳng hạn Amazon Bedrock, Google Cloud's Agent Platform hay Microsoft Foundry, hoặc trong một phiên Claude apps gateway ([tài liệu desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli)).
 
 ### Tính năng cốt lõi
 
@@ -2220,6 +2224,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.allowWrite` | Các đường dẫn được phép ghi |
 | `sandbox.filesystem.allowRead` | Các đường dẫn được phép đọc |
 | `sandbox.filesystem.denyRead` | Các đường dẫn bị từ chối đọc |
+| `sandbox.filesystem.ask` | (v2.1.354) Các đường dẫn bạn phê duyệt trước khi lệnh trong sandbox dùng chúng: khi lỗi của một lệnh bị chặn nêu tên đường dẫn đó, bạn thấy một lời nhắc quyền sau khi Claude trả lời xong. Một mục là một đường dẫn, hoặc một object có `path` và tùy chọn `access: "write"` (chỉ chặn ghi), `reason` (văn bản cho lời nhắc), hoặc `yesLasts: "session"` (bỏ lựa chọn lưu phê duyệt của bạn cho các phiên sau). `reason` bị bỏ qua trong cài đặt dự án và cài đặt cục bộ, và `claude -p` chặn đường dẫn mà không hiện lời nhắc ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
 | `sandbox.network.allowedDomains` | Các domain mà tiến trình do Bash khởi chạy được phép truy cập (hỗ trợ wildcard `*.`) |
 | `sandbox.network.deniedDomains` | Các domain bị chặn kể cả khi wildcard trong `allowedDomains` lẽ ra cho phép (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) Từ chối các host không nằm trong danh sách cho phép đối với lệnh trong sandbox mà không hỏi |
@@ -2266,7 +2271,7 @@ Wildcard cho mọi thứ trên `example.com` đi qua, nhưng `deniedDomains` v�
 
 > **Lưu ý** (v2.1.243): prompt xin quyền của công cụ Bash trong sandbox **không còn liệt kê các host mạng được phép**. Claude chỉ đơn giản thử gửi yêu cầu, và bạn phê duyệt từng host mới khi nó xuất hiện — nên đừng mong prompt hiển thị danh sách cho phép ngay từ đầu. Cùng bản phát hành này cũng không còn bỏ qua chi tiết vi phạm mạng khi lệnh bị chặn tình cờ thoát với mã `0`, nên một lần thành công trông có vẻ im lặng giờ vẫn báo cáo những gì đã bị chặn.
 
-> **Phê duyệt một trang bị chặn (v2.1.349, v2.1.353)**: [tài liệu sandbox](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains) ghi rằng ở chế độ Manual và `acceptEdits`, bạn được hỏi về một host bạn chưa cho phép, và lựa chọn **Yes** của prompt **Network request outside of sandbox** cho phép host đó trong phiên; changelog v2.1.349 ghi rằng một lệnh tới một trang bạn chưa cho phép giờ thất bại ngay lập tức và một thẻ sẽ hỏi sau lượt: `Ctrl+X O` cho phép trang đó trong phiên này, `Ctrl+X Y` cho phép luôn, và Claude thử lại. Changelog v2.1.353 rút gọn thẻ đó còn hai dòng dưới lệnh gọi bị chặn, thêm `Ctrl+X D` để từ chối và chuyển sang prompt tiếp theo, và chấm dứt quyền "always allow" của một trang ngay khi bạn xóa rule của nó trong `/permissions`.
+> **Phê duyệt một trang bị chặn (v2.1.349–v2.1.354)**: [tài liệu sandbox](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains) ghi rằng ở chế độ Manual và `acceptEdits`, bạn được hỏi về một host bạn chưa cho phép, và lựa chọn **Yes** của prompt **Network request outside of sandbox** cho phép host đó trong phiên; changelog v2.1.349 ghi rằng một lệnh tới một trang bạn chưa cho phép giờ thất bại ngay lập tức và một thẻ sẽ hỏi sau lượt: `Ctrl+X O` cho phép trang đó trong phiên này, `Ctrl+X Y` cho phép luôn, và Claude thử lại. Changelog v2.1.353 rút gọn thẻ đó còn hai dòng dưới lệnh gọi bị chặn, thêm `Ctrl+X D` để từ chối và chuyển sang prompt tiếp theo, và chấm dứt quyền "always allow" của một trang ngay khi bạn xóa rule của nó trong `/permissions`. Changelog v2.1.354 cho phép bạn nhấp vào một lựa chọn để trả lời prompt sandbox ở chế độ toàn màn hình, và bỏ dòng **Sandbox blocked** phía trên ô nhập: các trang bị chặn hiển thị bên dưới lệnh đã bị chặn, và thông báo rằng một lệnh chạy nền đã kết thúc cho biết số lượng của chúng.
 
 ### Thông Tin Xác Thực Bị Ẩn Theo Mặc Định (v2.1.341)
 
@@ -2377,7 +2382,7 @@ Từ v2.1.83, quản trị viên có thể triển khai nhiều file cài đặt
 |---------|-------------|
 | `permissions.disableBypassPermissionsMode` | Đặt thành `"disable"` để ngăn người dùng bật bypass permissions |
 | `availableModels` | Giới hạn những model người dùng có thể chọn |
-| `enforceAvailableModels` | (v2.1.175) Khi `true`, danh sách cho phép `availableModels` *cũng* ràng buộc model **Default** — nếu model mặc định được cấu hình không nằm trong danh sách, Claude Code lùi về model được phép đầu tiên. Cài đặt user và project không còn có thể mở rộng danh sách `availableModels` được quản lý. |
+| `enforceAvailableModels` | (v2.1.175) Khi `true`, danh sách cho phép `availableModels` *cũng* ràng buộc model **Default** — nếu model mặc định được cấu hình không nằm trong danh sách, Claude Code lùi về model đầu tiên trong danh sách mà người dùng có thể dùng. Từ v2.1.354, một mặc định Opus 5.6 hoặc Sonnet 5.6 bị loại trừ sẽ chuyển sang phiên bản 5.5 thay vào đó, nếu danh sách cho phép ([tài liệu](https://code.claude.com/docs/en/model-config#enforce-the-allowlist-for-the-default-model)). Cài đặt user và project không còn có thể mở rộng danh sách `availableModels` được quản lý. |
 | `allowedChannelPlugins` | Kiểm soát những channel plugin nào được phép |
 | `autoMode.environment` | Cấu hình hạ tầng tin cậy cho chế độ auto |
 | `workflowSizeGuideline` | (v2.1.219) Đặt [hướng dẫn kích thước workflow động](#workflow-động) mang tính tư vấn. Đọc được từ mọi file cài đặt, không chỉ cài đặt được quản lý; khi một file đặt nó, dòng **Dynamic workflow size** bị ẩn khỏi `/config` |
@@ -2528,7 +2533,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 # Cấu hình tư duy
 export MAX_THINKING_TOKENS=16000
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), hoặc max — mặc định là high trên Opus 5 và Opus 4.8 (hỗ trợ trên các model Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6)
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), hoặc max — mặc định là medium trên Opus 5.5 trở lên, high trên Opus 5 và Opus 4.8 (hỗ trợ trên các model Fable, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6)
 
 # Bật/tắt tính năng
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1    # Tắt bộ nhớ tự động (không tạo hay nạp file bộ nhớ tự động nào)
@@ -2563,7 +2568,7 @@ export CLAUDE_CODE_NEW_INIT=1
 # Tiến trình con và streaming
 export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
-export CLAUDE_STREAM_IDLE_TIMEOUT_MS=30000
+export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10 phút; giá trị dưới 300000 được nâng lên 300000
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model
 export SLASH_COMMAND_TOOL_CHAR_BUDGET=50000
 
@@ -2613,7 +2618,7 @@ export CLAUDE_CODE_GZIP_REQUEST_BODIES=0                    # (v2.1.300) Tắt n
 export CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS=0                 # (v2.1.300) Chỉnh sửa file artifact bằng công cụ file, rồi publish như một bước riêng, thay vì chỉnh sửa ngay trong lúc publish.
 
 # Các biến mới hơn (v2.1.301-v2.1.302)
-export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-4-6  # model của bộ phân loại chế độ auto phía client (v2.1.302); bị bỏ qua với Opus 5, Sonnet 5.5, Opus 5.5 hoặc model bị chính sách của bạn loại trừ; hoạt động trong cài đặt được quản lý cho các phiên Claude Desktop trên nhà cung cấp bên thứ ba từ v2.1.323 (có hiệu lực khi Claude Desktop có phiên bản đó)
+export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-4-6  # model của bộ phân loại chế độ auto phía client (v2.1.302); bị bỏ qua với Opus 5 trở lên, Sonnet 5.5 trở lên, hoặc model bị chính sách của bạn loại trừ; hoạt động trong cài đặt được quản lý cho các phiên Claude Desktop trên nhà cung cấp bên thứ ba từ v2.1.323 (có hiệu lực khi Claude Desktop có phiên bản đó)
 export CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS=3600000  # ngừng chờ các lần đặt lại giới hạn sử dụng còn xa (v2.1.301)
 
 # Các biến mới hơn (v2.1.304-v2.1.310) — đặt trong shell khởi chạy
@@ -2845,8 +2850,8 @@ claude --teammate-mode in-process
 
 ---
 
-**Cập Nhật Lần Cuối**: Ngày 21 tháng 12 năm 2026
-**Phiên Bản Claude Code**: 2.1.353
+**Cập Nhật Lần Cuối**: Ngày 26 tháng 12 năm 2026
+**Phiên Bản Claude Code**: 2.1.358
 **Nguồn**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2996,4 +3001,8 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled https://code.claude.com/docs/en/changelog#2-1-352
 - https://code.claude.com/docs/en/hooks#disable-or-remove-hooks https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning https://code.claude.com/docs/en/changelog#2-1-347
-**Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/changelog#2-1-358
+- https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask
+- https://code.claude.com/docs/en/model-config#enforce-the-allowlist-for-the-default-model
+**Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

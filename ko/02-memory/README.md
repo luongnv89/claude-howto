@@ -506,7 +506,7 @@ sequenceDiagram
 - **위치**: `~/.claude/projects/<project>/memory/`
 - **시작점**: `MEMORY.md`는 자동 메모리 디렉터리의 주요 파일 역할을 합니다
 - **주제 파일**: 메모리 하나당 하나씩 두는 선택적 추가 파일 (예: `prefers-pnpm.md`, `release-checklist.md`)
-- **로드 동작**: 세션 시작 시 `MEMORY.md`의 첫 200줄 (또는 첫 25KB 중 먼저 도달하는 것)이 컨텍스트에 로드됩니다. 주제 파일은 시작 시가 아니라 필요할 때 로드됩니다.
+- **로드 동작**: 세션 시작 시 `MEMORY.md`의 첫 200줄 (또는 첫 25KB 중 먼저 도달하는 것)이 컨텍스트에 로드됩니다. 주제 파일은 시작 시가 아니라 필요할 때 로드됩니다. v2.1.354부터는 `MEMORY.md`가 두 한도 중 하나라도 넘으면 시작 시 Claude Code가 경고하고 `/status`에도 한 줄로 표시됩니다 (변경 로그 기준).
 - **읽기/쓰기**: Claude는 사용자의 환경 설정, 피드백, 프로젝트 컨텍스트를 학습하면서 세션 중에 메모리 파일을 읽고 씁니다
 - **프런트매터**: YAML 프런트매터로 시작하는 파일에는 `modified` 필드가 추가됩니다 — Claude Code가 파일을 쓸 때마다 기록하는 ISO 8601 타임스탬프입니다 (v2.1.214)
 
@@ -1275,4 +1275,5 @@ Opus 5 또는 Fable 5를 대상으로 하는 기존 CLAUDE.md 파일에서 검�
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
+- https://code.claude.com/docs/en/changelog#2-1-354
 **호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

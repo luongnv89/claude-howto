@@ -465,7 +465,7 @@ documentation/
 - `claude` — 対話セッションを開始
 - `claude -p "prompt"` — ヘッドレス / 非対話モード
 - `claude --cloud "task"` — クラウド（Web）セッションを開始
-- `claude --model` — モデル選択（Sonnet 4.6、Opus 4.7、Haiku 4.5）
+- `claude --model` — モデル選択（Fable 5.2、Fable 5.1、Fable 5、Opus 5.6、Sonnet 5.6、Opus 5.5、Sonnet 5.5、Opus 5、Sonnet 5、Sonnet 4.6、Opus 4.8、Haiku 5.5、Haiku 4.5）
 - `claude --permission-mode` — 権限モードの設定
 - `claude --remote-control` — claude.ai や Claude アプリからも操作できるセッションを開始
 

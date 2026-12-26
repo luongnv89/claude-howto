@@ -408,7 +408,7 @@ claude --plugin-dir ./07-plugins/pr-review
 | **حافظه خودکار** | ذخیره خودکار حافظه از گفت‌وگوها | Claude یادداشت‌ها را در `~/.claude/projects/<project>/memory/MEMORY.md` ذخیره می‌کند؛ با `/memory` مدیریت کنید |
 | **AGENTS.md** *(v2.1.277)* | فایل زمینه پروژه بین‌ابزاری، که وقتی `CLAUDE.md` در دایرکتوری کاری یا بالاتر از آن وجود ندارد به‌عنوان دستورالعمل پروژه خوانده می‌شود | تغییر حالت با **Project instructions** در `/config`. [AGENTS.md](02-memory/README.md#agentsmd) را ببینید |
 | **worktreeهای گیت** | فضاهای کاری مجزا برای توسعه موازی | `claude --worktree <name>` (یا `-w`) |
-| **انتخاب مدل** | جابه‌جایی بین Fable 5.2، Fable 5.1، Fable 5، Opus 5.5، Opus 5، Sonnet 5.5، Sonnet 5، Sonnet 4.6، Opus 4.8، Haiku 5.5 و Haiku 4.5 | `/model` (`sonnet` روی API آنتروپیک به Sonnet 5.5 تبدیل می‌شود، v2.1.284+) — از v2.1.153 انتخاب به‌عنوان پیش‌فرض نشست‌های جدید ذخیره می‌شود؛ برای فقط-این-نشست `s` را بزنید |
+| **انتخاب مدل** | جابه‌جایی بین Fable 5.2، Fable 5.1، Fable 5، Opus 5.6، Opus 5.5، Opus 5، Sonnet 5.6، Sonnet 5.5، Sonnet 5، Sonnet 4.6، Opus 4.8، Haiku 5.5 و Haiku 4.5 | `/model` (در بیشتر طرح‌ها و ارائه‌دهندگان، `opus` به Opus 5.6 و `sonnet` به Sonnet 5.6 تبدیل می‌شود، v2.1.354+) — از v2.1.153 انتخاب به‌عنوان پیش‌فرض نشست‌های جدید ذخیره می‌شود؛ برای فقط-این-نشست `s` را بزنید |
 | **تیم‌های ایجنت** | هماهنگی چند ایجنت روی وظایف | فعال‌سازی با متغیر محیطی `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` (آزمایشی) |
 | **گردش کارهای پویا** *(v2.1.154)* | هماهنگ‌سازی چندایجنت قطعی؛ از v2.1.219 راهنمای اندازه پیش‌فرض متوسط است (هدف: کمتر از ۱۰ ایجنت) | `/workflows` برای مشاهده اجراها؛ از Claude بخواهید یکی بسازد؛ اندازه را با **Dynamic workflow size** در `/config` تغییر دهید |
 | **وظایف زمان‌بندی‌شده (محدود به نشست)** | وظایف تکرارشونده با `/loop` درون یک نشست | `/loop 5m /command` یا ابزار CronCreate |
@@ -557,4 +557,6 @@ echo $GITHUB_PERSONAL_ACCESS_TOKEN
 - https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
 - https://code.claude.com/docs/en/env-vars#variables
 - https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/changelog#2-1-354
 **مدل‌های سازگار**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

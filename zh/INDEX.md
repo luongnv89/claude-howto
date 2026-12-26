@@ -455,7 +455,7 @@ documentation/
 - `claude` - 启动交互式会话
 - `claude -p "prompt"` - 无头/非交互模式
 - `claude --cloud "task"` - 启动云端（Web）会话
-- `claude --model` - 选择模型（Sonnet 4.6、Opus 4.6）
+- `claude --model` - 选择模型（Fable 5.2、Fable 5.1、Fable 5、Opus 5.6、Sonnet 5.6、Opus 5.5、Sonnet 5.5、Opus 5、Sonnet 5、Sonnet 4.6、Opus 4.8、Haiku 5.5、Haiku 4.5）
 - `claude --permission-mode` - 设置权限模式
 - `claude --remote-control` - 启动一个也能从 claude.ai 或 Claude 应用控制的会话
 

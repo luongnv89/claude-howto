@@ -480,7 +480,7 @@ documentation/
 - `claude` - شروع نشست تعاملی
 - `claude -p "prompt"` - حالت بدون رابط / غیرتعاملی
 - `claude --cloud "task"` - شروع نشست ابری (وب)
-- `claude --model` - انتخاب مدل (Fable 5.2، Fable 5.1، Fable 5، Opus 5.5، Sonnet 5.5، Opus 5، Sonnet 5، Sonnet 4.6، Opus 4.8، Haiku 5.5، Haiku 4.5)
+- `claude --model` - انتخاب مدل (Fable 5.2، Fable 5.1، Fable 5، Opus 5.6، Sonnet 5.6، Opus 5.5، Sonnet 5.5، Opus 5، Sonnet 5، Sonnet 4.6، Opus 4.8، Haiku 5.5، Haiku 4.5)
 - `claude --permission-mode` - تعیین حالت مجوز
 - `claude --remote-control` - شروع نشستی که می‌توانید از claude.ai یا اپلیکیشن Claude هم کنترلش کنید
 

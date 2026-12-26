@@ -390,7 +390,7 @@ claude --permission-mode acceptEdits "refactor the auth module"
 claude --permission-mode auto "implement the feature"
 
 # 演習 3: 拡張思考を制御
-# /effort を実行してレベルを選ぶ。Opus 5.5、Sonnet 5.5、Haiku 5.5 と Fable モデルは常に拡張思考を使う
+# /effort を実行してレベルを選ぶ。Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5 と Fable モデルは常に拡張思考を使う
 # Alt+T (macOS は Option+T) は claude-opus-5 など、思考をオフにできるモデルでのみ切り替わる
 
 # 演習 4: 高度なチェックポイントワークフロー

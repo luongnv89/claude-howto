@@ -484,7 +484,7 @@ documentation/
 - `claude` - 대화형 세션 시작
 - `claude -p "prompt"` - 헤드리스/비대화형 모드
 - `claude --cloud "task"` - 클라우드(웹) 세션 시작
-- `claude --model` - 모델 선택 (Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Opus 5, Sonnet 5, Sonnet 4.6, Opus 4.8, Haiku 5.5, Haiku 4.5)
+- `claude --model` - 모델 선택 (Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Opus 5, Sonnet 5, Sonnet 4.6, Opus 4.8, Haiku 5.5, Haiku 4.5)
 - `claude --permission-mode` - 권한 모드 설정
 - `claude --remote-control` - claude.ai 또는 Claude 앱에서도 조작할 수 있는 세션 시작
 

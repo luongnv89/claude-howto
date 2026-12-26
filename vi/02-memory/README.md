@@ -426,7 +426,7 @@ Auto memory là một thư mục liên tục nơi Claude tự động lưu các 
 - **Vị trí**: `~/.claude/projects/<project>/memory/`
 - **Điểm vào**: `MEMORY.md` phục vụ như file chính trong thư mục auto memory
 - **Files chủ đề**: Các file bổ sung tùy chọn, mỗi file một mục nhớ (ví dụ: `prefers-pnpm.md`, `release-checklist.md`)
-- **Hành vi tải**: 200 dòng đầu tiên của `MEMORY.md` được tải vào system prompt khi bắt đầu phiên. Các file chủ đề được tải theo yêu cầu, không phải khi khởi động.
+- **Hành vi tải**: 200 dòng đầu tiên của `MEMORY.md` (hoặc 25KB đầu tiên, tùy giới hạn nào đến trước) được tải vào bối cảnh khi bắt đầu phiên. Các file chủ đề được tải theo yêu cầu, không phải khi khởi động. Từ v2.1.354, Claude Code cảnh báo khi khởi động, và `/status` hiển thị một dòng, khi `MEMORY.md` vượt quá một trong hai giới hạn (changelog).
 - **Đọc/ghi**: Claude đọc và ghi các file bộ nhớ trong các phiên khi nó học được sở thích, phản hồi của bạn và bối cảnh dự án
 
 ### Kiến Trúc Auto Memory
@@ -1179,4 +1179,5 @@ Claude sẽ nhắc bạn chọn file bộ nhớ nào để cập nhật.
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

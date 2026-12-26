@@ -734,7 +734,7 @@ docs-helper       0.9.0     community  +610       Doc-style guide enforcement
 | **آرشیو** (v2.1.224+) | `{ "source": "archive", "url": "..." }` | `{ "source": "archive", "url": "https://cdn.example.com/lint-plugin-1.2.0.zip", "sha256": "…" }` |
 | **فرمان** (v2.1.229+) | `{ "source": "command", "command": "..." }` | `{ "source": "command", "command": "acme-plugin-resolver --print-dir" }` |
 
-منابع GitHub و git از فیلدهای اختیاری `ref` (شاخه/برچسب) و `sha` (هش کامیت) برای پین کردن نسخه پشتیبانی می‌کنند.
+منابع GitHub و git از فیلدهای اختیاری `ref` (شاخه/برچسب) و `sha` (هش کامیت) برای پین کردن نسخه پشتیبانی می‌کنند. یک منبع **npm** از v2.1.354 به npm 7 یا بالاتر نیاز دارد؛ اسکریپت پوششی (wrapper) دور `npm` باید `NODE_OPTIONS` را به آن منتقل کند و در همان پوشه بماند (changelog).
 
 یک منبع **مارکت‌پلیس** (`github` یا `git`، در `extraKnownMarketplaces` یا به شکل `owner/repo@ref` هنگام افزودن مارکت‌پلیس) نیز `ref` می‌پذیرد: یک شاخه، یک برچسب، یا SHA کامل با حروف کوچکِ کامیتی روی یک شاخه یا برچسب. پین با SHA طبق مرجع مارکت‌پلیس به v2.1.324 یا بالاتر نیاز دارد (changelog آن را در v2.1.325 فهرست می‌کند) و برای نام مارکت‌پلیس رزروشده‌ای مانند `claude-plugins-official` رد می‌شود. کلاینت‌های پیش از آن نسخه نمی‌توانند چنین پینی را clone کنند، بنابراین مارکت‌پلیسی که این‌گونه پین شده در آن‌ها دیگر بارگذاری نمی‌شود.
 
@@ -1508,4 +1508,5 @@ claude plugin update plugin-name
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-json-result
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
+- https://code.claude.com/docs/en/changelog#2-1-354
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

@@ -53,7 +53,7 @@ Advanced features in Claude Code extend the core capabilities with planning, rea
 - **Extended Thinking**: Deep reasoning for complex problems
 - **Auto Mode**: Background safety classifier reviews each action before execution
 - **Background Tasks**: Run long operations without blocking the conversation
-- **Code Mode** (experimental, off by default): Claude writes JavaScript that makes several tool calls in one step. Turn it on with `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in your shell or user settings (project settings can't); it needs v2.1.323+, an interactive terminal session, a Claude subscription, a Console account or, from v2.1.331, a cloud provider such as Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry (not a gateway or Claude for Government), and Opus 5.5, Sonnet 5.5, Haiku 5.5 or Fable 5.2. With OpenTelemetry tracing on, it needs v2.1.333+, and some settings keep it from starting, such as an API key helper on a direct connection to Anthropic — see [Code Mode](https://code.claude.com/docs/en/code-mode). The [Code Mode docs](https://code.claude.com/docs/en/code-mode#code-mode-limitations) list Remote Control as unavailable and say you can't turn the session into a background session and `/fork` can't start a background copy; changelog v2.1.339 says it added Remote Control, `/background` and `/fork` to Code Mode
+- **Code Mode** (experimental, off by default): Claude writes JavaScript that makes several tool calls in one step. Turn it on with `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` in your shell or user settings (project settings can't); it needs v2.1.323+, an interactive terminal session, a Claude subscription, a Console account or, from v2.1.331, a cloud provider such as Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry (not a gateway or Claude for Government), and Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 or a later model. With OpenTelemetry tracing on, it needs v2.1.333+, and some settings keep it from starting, such as an API key helper on a direct connection to Anthropic — see [Code Mode](https://code.claude.com/docs/en/code-mode). The [Code Mode docs](https://code.claude.com/docs/en/code-mode#code-mode-limitations) list Remote Control as unavailable and say you can't turn the session into a background session and `/fork` can't start a background copy; changelog v2.1.339 says it added Remote Control, `/background` and `/fork` to Code Mode
 - **Permission Modes**: Control what Claude can do (`manual` — formerly `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **Print Mode**: Run Claude Code non-interactively for automation and CI/CD (`claude -p`)
 - **Session Management**: Manage multiple work sessions
@@ -226,11 +226,11 @@ Extended thinking is a deliberate, step-by-step reasoning process where Claude:
 ### Activating Extended Thinking
 
 **Keyboard shortcut**:
-- `Option + T` (macOS) / `Alt + T` (Windows/Linux) - Toggle extended thinking. On Opus 5.5 (the default model since v2.1.280), Sonnet 5.5, Haiku 5.5, and the Fable models, thinking can't be turned off — the toggle, `alwaysThinkingEnabled`, and `MAX_THINKING_TOKENS=0` have no effect there.
+- `Option + T` (macOS) / `Alt + T` (Windows/Linux) - Toggle extended thinking. On Opus 5.5 and later (Opus 5.6 is the default model on most plans and providers since v2.1.354), Sonnet 5.5 and later, Haiku 5.5, and the Fable models, thinking can't be turned off — the toggle, `alwaysThinkingEnabled`, and `MAX_THINKING_TOKENS=0` have no effect there.
 
 **Automatic activation**:
-- Enabled by default for all models (Opus 5.5, Sonnet 5.5, Haiku 5.5, the Fable models, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Sonnet 4.6, Haiku 4.5)
-- Opus 5 / Opus 4.8: Adaptive reasoning with effort levels: `low` (○), `medium` (◐), `high` (●), `xhigh`, `max`. The default is `medium` on Fable 5.2, Opus 5.5 (the default model since v2.1.280), Sonnet 5.5, and Haiku 5.5, `high` on Fable 5.1, Fable 5, Opus 5 (v2.1.219), Sonnet 5, Opus 4.8 (v2.1.154), Opus 4.6, and Sonnet 4.6, and `xhigh` on Opus 4.7. `xhigh` is available on Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, and Opus 4.7 (it falls back to `high` on Opus 4.6 / Sonnet 4.6). `max` works on Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, and Opus 4.8/4.7/4.6 and Sonnet 4.6 (session-only). Haiku 4.5 has no effort levels. Opus 5, Opus 4.8, and Opus 4.7 have a 1M-token native context window (1M context fix landed in v2.1.117 — before that, `/context` miscounted Opus 4.7 against a 200K window and triggered premature autocompact). Since v2.1.129, `/context` shows its visualization in-UI only; the ASCII viz no longer leaks into the conversation context (~1.6k tokens saved per call), so `/context` is safe to invoke freely.
+- Enabled by default for all models (Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, the Fable models, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Sonnet 4.6, Haiku 4.5)
+- Opus 5 / Opus 4.8: Adaptive reasoning with effort levels: `low` (○), `medium` (◐), `high` (●), `xhigh`, `max`. The default is `medium` on Fable 5.2, Opus 5.5 and later (Opus 5.6 is the default model on most plans and providers since v2.1.354; Enterprise plans stay on Opus 5.5 for now), Sonnet 5.5 and later, and Haiku 5.5, `high` on Fable 5.1, Fable 5, Opus 5 (v2.1.219), Sonnet 5, Opus 4.8 (v2.1.154), Opus 4.6, and Sonnet 4.6, and `xhigh` on Opus 4.7. `xhigh` is available on Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, and Opus 4.7 (it falls back to `high` on Opus 4.6 / Sonnet 4.6). `max` works on Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, and Opus 4.8/4.7/4.6 and Sonnet 4.6 (session-only). Haiku 4.5 has no effort levels. Opus 5, Opus 4.8, and Opus 4.7 have a 1M-token native context window (1M context fix landed in v2.1.117 — before that, `/context` miscounted Opus 4.7 against a 200K window and triggered premature autocompact). Since v2.1.129, `/context` shows its visualization in-UI only; the ASCII viz no longer leaks into the conversation context (~1.6k tokens saved per call), so `/context` is safe to invoke freely.
 - Pro/Max subscribers on Opus 4.6 / Sonnet 4.6: default effort was raised from `medium` to `high` in v2.1.117.
 - Other models: Fixed budget up to 31,999 tokens
 
@@ -244,9 +244,9 @@ Extended thinking is a deliberate, step-by-step reasoning process where Claude:
 export MAX_THINKING_TOKENS=1024
 ```
 
-**Effort level** (supported on the Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, and Sonnet 4.6 — not Haiku 4.5):
+**Effort level** (supported on the Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, and Sonnet 4.6 — not Haiku 4.5):
 ```bash
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○), medium (◐), high (●), xhigh (Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is high on Opus 5 and Opus 4.8
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○), medium (◐), high (●), xhigh (Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is medium on Opus 5.5 and later, high on Opus 5 and Opus 4.8
 ```
 
 **CLI flag**:
@@ -259,7 +259,7 @@ claude --effort high "complex architectural review"
 /effort high
 ```
 
-> **Note:** The keyword "ultrathink" in prompts activates deep reasoning mode. Since v2.1.311, typed in the interactive terminal it also runs that turn at `xhigh` effort on Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (v2.1.321+), and Fable 5.1 through Anthropic's API (the word turns rainbow when it can; typed while Claude works, it raises the rest of that turn; VS Code since v2.1.316). On Bedrock or other models, set the effort level instead: the [model configuration docs](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning) say the word can't raise a turn on Amazon Bedrock, Google Cloud's Agent Platform or a Claude apps gateway; changelog v2.1.347 says `ultrathink` now runs its turn at xhigh there with newer models. `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) turns the keyword off. Effort levels `low`, `medium`, `high`, and `max` are supported on the Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, and Sonnet 4.6 (Haiku 4.5 has none). `xhigh` is available on the Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, and Opus 4.7. The default effort is `medium` on Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5, `high` on Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8 (and Opus 4.6 / Sonnet 4.6) and `xhigh` on Opus 4.7. Unlike Opus 4.8 and Opus 4.7, which pin their default effort on first run, Opus 5 has no such hold — a level you previously set carries over. The `/effort` slider also has an **Ultracode** toggle (Tab, or `/effort ultracode [on|off]`), which is **not** a model effort level — it has Claude orchestrate dynamic workflows at whichever effort level the session runs at. Since v2.1.284 it no longer forces `xhigh` and stays on when you change the level; `--effort ultracode` and the Agent SDK's `effortLevel: "ultracode"` still set `xhigh`.
+> **Note:** The keyword "ultrathink" in prompts activates deep reasoning mode. Typed in the terminal (v2.1.311+), VS Code or a local session in the desktop app's Code tab (both v2.1.316+), it also runs that turn at `xhigh` effort on Opus 5.5 or later, Sonnet 5.5 or later, Haiku 5.5, and Fable 5.1 or later (the word turns rainbow when it can; typed while Claude works, it raises the rest of that turn). On Amazon Bedrock, Google Cloud's Agent Platform and a Claude apps gateway, raising the turn needs v2.1.347 or later; on other models, set the effort level instead ([model configuration docs](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning)). `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) turns the keyword off. Effort levels `low`, `medium`, `high`, and `max` are supported on the Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, and Sonnet 4.6 (Haiku 4.5 has none). `xhigh` is available on the Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, and Opus 4.7. The default effort is `medium` on Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5, `high` on Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8 (and Opus 4.6 / Sonnet 4.6) and `xhigh` on Opus 4.7. Claude Code saves the level you pick per model, so each model keeps its own; a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over to Opus 5.6 or Sonnet 5.6 (v2.1.354, changelog). The `/effort` slider also has an **Ultracode** toggle (Tab, or `/effort ultracode [on|off]`), which is **not** a model effort level — it has Claude orchestrate dynamic workflows at whichever effort level the session runs at. Since v2.1.284 it no longer forces `xhigh` and stays on when you change the level; `--effort ultracode` and the Agent SDK's `effortLevel: "ultracode"` still set `xhigh`.
 
 ### Safety-Classifier Fallback on Opus 5
 
@@ -364,13 +364,13 @@ Extended thinking is controlled via environment variables, keyboard shortcuts, a
 # Set thinking token budget
 export MAX_THINKING_TOKENS=16000
 
-# Set effort level (Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6): low (○), medium (◐), high (●), xhigh (Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is high on Opus 5 and Opus 4.8
+# Set effort level (Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6): low (○), medium (◐), high (●), xhigh (Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is medium on Opus 5.5 and later, high on Opus 5 and Opus 4.8
 export CLAUDE_CODE_EFFORT_LEVEL=high
 ```
 
 Toggle during a session with `Alt+T` / `Option+T`, set effort with `/effort`, or configure via `/config`.
 
-> **Lean system prompt (v2.1.154):** The lean system prompt is now the **default** for all models except Haiku 4.5, Sonnet 5, Opus 4.7, and earlier models in those families (Haiku 5.5 and Sonnet 5.5 use it too), reducing baseline token overhead on Opus 5 and Opus 4.8.
+> **Lean system prompt (v2.1.154):** The lean system prompt is now the **default** for all models except Haiku 4.5, Sonnet 5, Opus 4.7, and earlier models in those families (Haiku 5.5, Sonnet 5.5 and later use it too), reducing baseline token overhead on Opus 5 and Opus 4.8.
 
 ---
 
@@ -853,13 +853,13 @@ Permission modes control what actions Claude can take without explicit approval.
 
 > **Note**: The `default` permission mode was renamed to **Manual** in v2.1.200 (across the CLI, `--help`, VS Code, and JetBrains), and a grey ⏸ badge appears in the footer while it is active (v2.1.203). Both `--permission-mode manual` and `--permission-mode default` work, as do `"defaultMode": "manual"` and `"defaultMode": "default"` in settings. Note that the settings key is `permissions.defaultMode` — there is no `permissions.mode` key, so the examples below use the canonical spelling.
 
-Cycle through modes with `Shift+Tab` in the CLI. Set a default with the `--permission-mode` flag or the `permissions.defaultMode` setting. When no permission mode is configured, interactive terminal and VS Code sessions start in auto mode on every plan and provider since v2.1.284 (v2.1.283 did this only on third-party providers such as Bedrock, Google Cloud's Agent Platform, and Foundry, or with telemetry off); `permissions.defaultMode` still overrides it. When the `--permission-mode` flag, a settings file, or this default selects `auto` but auto mode isn't available to the session, the session starts in Manual mode, which asks first; v2.1.323 fixed `--permission-mode auto` and a settings `defaultMode: auto` starting such a session in a mode that could allow more. Since v2.1.302, a `claude -p` or Agent SDK run with no permission mode set starts in Manual mode (config value `default`) and denies tool calls that need approval; pass `--permission-mode` (for example `auto` or `acceptEdits`) or `--allowedTools`.
+Cycle through modes with `Shift+Tab` in the CLI. Set a default with the `--permission-mode` flag or the `permissions.defaultMode` setting. When no permission mode is configured, interactive terminal and VS Code sessions start in auto mode on every plan and provider since v2.1.284 (v2.1.283 did this only on third-party providers such as Bedrock, Google Cloud's Agent Platform, and Foundry, or with telemetry off); `permissions.defaultMode` still overrides it. On Amazon Bedrock, that includes the terminal and VS Code sessions that v2.1.354 moved to Sonnet 5.6; to stop it, set `disableAutoMode` to `"disable"` (changelog). When the `--permission-mode` flag, a settings file, or this default selects `auto` but auto mode isn't available to the session, the session starts in Manual mode, which asks first; v2.1.323 fixed `--permission-mode auto` and a settings `defaultMode: auto` starting such a session in a mode that could allow more. Since v2.1.302, a `claude -p` or Agent SDK run with no permission mode set starts in Manual mode (config value `default`) and denies tool calls that need approval; pass `--permission-mode` (for example `auto` or `acceptEdits`) or `--allowedTools`.
 
 > **Plan mode defers shell commands to the classifier (v2.1.218)**: When [auto mode](#auto-mode) is available and the `useAutoModeDuringPlan` setting is on — which it is by default — the classifier reviews shell commands during planning instead of prompting you. Approved commands run, and rejected ones are blocked. Plan mode still blocks file writes unconditionally. From February 16, 2027, in v2.1.348 or later, permission prompts can replace that review on cloud providers such as Bedrock, on a Claude apps gateway, when you turn off feature-flag fetching, and in VS Code with telemetry off; read-only commands and commands an allow rule approves still run without asking, and entering plan mode directly from auto mode isn't affected ([Permission prompts in plan mode](https://code.claude.com/docs/en/permission-modes#permission-prompts-in-plan-mode)). Since v2.1.347, plan mode also asks you more often before it plans when what you want is unclear (changelog).
 
 As of v2.1.160, even `acceptEdits` prompts before writing shell-startup files (`.zshenv`, `.zlogin`, `.bash_login`, `~/.config/git/`) and code-executing build configs (`.npmrc`, `.yarnrc*`, `bunfig.toml`, `.bazelrc`, `.pre-commit-config.yaml`, `.devcontainer/`, …), which could otherwise lead to unintended command execution.
 
-> **`--dangerously-skip-permissions` extended path coverage (v2.1.121, v2.1.126)**: The `--dangerously-skip-permissions` CLI flag (and equivalent `bypassPermissions` mode) now bypasses prompts for writes to a much broader allowlist — `.claude/skills/`, `.claude/agents/`, `.claude/commands/`, `.claude/`, `.git/`, `.vscode/`, and shell config files. Catastrophic removal commands (`rm -rf /`, etc.) still prompt in this mode — since v2.1.281 the terminal prompt waits 2 minutes, then denies the command with a rewrite hint so unattended sessions keep going, and since v2.1.309 the Desktop app and VS Code deny it at once with that hint unless a `PermissionRequest` hook allows it (`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1` turns the terminal timeout off and makes the VS Code panel ask instead). Auto mode handles these critical-path removals the same way — a 2-minute prompt in the terminal, an immediate denial elsewhere — and sends them to the classifier only when that variable is set. Commands flagged `Dangerous rm operation not ruled out` (the shell may read them differently than they were parsed) get the same handling, and no `Bash(*)` allow rule, sandbox auto-allow, or `PreToolUse` `"allow"` approves them. Since v2.1.311, starting Claude Code with `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1` in the launch environment (ignored in a settings `env` block) lets these removals run with no prompt in `bypassPermissions` mode itself — not in plan mode, the VS Code panel, or Desktop, and not while a `PermissionRequest` hook, a deny or ask rule on Bash, Edit, or Read, or a `--permission-prompt-tool` applies. Since v2.1.304 a recursive `rm` of a mounted drive path such as `/Volumes/USB` or WSL's `/mnt/c/Users` gets the same treatment even with an `rm` allow rule; start Claude Code with `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT=1` to turn that prompt off (a settings `env` block is ignored). Treat the flag as a sharper tool than before; use it only in throwaway sandboxes.
+> **`--dangerously-skip-permissions` extended path coverage (v2.1.121, v2.1.126)**: The `--dangerously-skip-permissions` CLI flag (and equivalent `bypassPermissions` mode) now bypasses prompts for writes to a much broader allowlist — `.claude/skills/`, `.claude/agents/`, `.claude/commands/`, `.claude/`, `.git/`, `.vscode/`, and shell config files. Catastrophic removal commands (`rm -rf /`, etc.) still prompt in this mode — since v2.1.281 the terminal prompt waits 2 minutes, then denies the command with a rewrite hint so unattended sessions keep going, and since v2.1.309 the Desktop app and VS Code deny it at once with that hint unless a `PermissionRequest` hook allows it (`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1` turns the terminal timeout off and makes the VS Code panel ask instead). Auto mode handles these critical-path removals the same way — a 2-minute prompt in the terminal, an immediate denial elsewhere — and sends them to the classifier only when that variable is set. Commands flagged `Dangerous rm operation not ruled out` (the shell may read them differently than they were parsed) get the same handling, and no `Bash(*)` allow rule, sandbox auto-allow, or `PreToolUse` `"allow"` approves them. Since v2.1.358, auto mode on Windows checks an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing (changelog). Since v2.1.311, starting Claude Code with `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1` in the launch environment (ignored in a settings `env` block) lets these removals run with no prompt in `bypassPermissions` mode itself — not in plan mode, the VS Code panel, or Desktop, and not while a `PermissionRequest` hook, a deny or ask rule on Bash, Edit, or Read, or a `--permission-prompt-tool` applies. Since v2.1.304 a recursive `rm` of a mounted drive path such as `/Volumes/USB` or WSL's `/mnt/c/Users` gets the same treatment even with an `rm` allow rule; start Claude Code with `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT=1` to turn that prompt off (a settings `env` block is ignored). Treat the flag as a sharper tool than before; use it only in throwaway sandboxes.
 
 > **Hard `rm` refusal (v2.1.347, changelog)**: on macOS, Linux and WSL, Claude Code now refuses to `rm` your home folder, the whole disk or a top-level system folder, even inside a script (not on self-hosted runners or with a temporary config folder). On Windows, since v2.1.348, it refuses an `rm` of your home folder typed directly in a Git Bash command. The check changes Claude's `PATH`: if Bazel 8 or earlier rebuilds as you and Claude take turns, set `--action_env=PATH=<your PATH>` and `--host_action_env=PATH=<your PATH>` in its config. The [critical paths docs](https://code.claude.com/docs/en/permission-modes#critical-paths) don't describe this refusal yet.
 
@@ -1117,6 +1117,8 @@ claude -r "auth-refactor" "finish this PR"
 > **v2.1.212 update**: Typing `/resume` (with no arguments) in the agent view now opens a picker of past sessions — including sessions removed from the visible list — and resumes the chosen one as a background session.
 
 > **v2.1.304 update**: On Pro, Max, and Ultra plans, resuming a long inactive conversation that would use a noticeable share of your 5-hour usage limit shows a **Resume this conversation?** dialog: resume anyway, or start a new conversation (Claude can still look up the earlier one if you refer to it).
+
+> **v2.1.354 update**: When you resume a conversation in a terminal while it's still open in the desktop app or another terminal, Claude Code shows a notice, because the two can't see each other's work (changelog).
 
 ### Forking and Branching Sessions
 
@@ -1683,7 +1685,7 @@ Disable auto-scroll via `/config` or `settings.json`:
 }
 ```
 
-In fullscreen, `Shift+Left` at an empty prompt shows a cursor in the conversation to select text from, and `Ctrl+]` opens the link under it (v2.1.348+, [keybindings](https://code.claude.com/docs/en/keybindings#scroll-actions)). Since v2.1.353, except on third-party providers, fullscreen also shows image thumbnails in Ghostty and kitty (`CLAUDE_CODE_IMAGE_THUMBNAILS=0` turns them off), dims the transcript behind dialogs such as `/model` (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`), and shows invisible characters as `U+` codes, which copied text includes (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`) (changelog).
+In fullscreen, `Shift+Left` at an empty prompt shows a cursor in the conversation to select text from, and `Ctrl+]` opens the link under it (v2.1.348+, [keybindings](https://code.claude.com/docs/en/keybindings#scroll-actions)). Since v2.1.353, except on third-party providers, fullscreen also shows image thumbnails in Ghostty and kitty (`CLAUDE_CODE_IMAGE_THUMBNAILS=0` turns them off), dims the transcript behind dialogs such as `/model` (`CLAUDE_CODE_DIM_BEHIND_DIALOGS=0`), and shows invisible characters as `U+` codes, which copied text includes (`CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS=0`) (changelog). Since v2.1.354, also except on third-party providers, iTerm2 3.7.9 and later shows the thumbnails too, but not in tmux, and the mouse scrolls wide tables and code blocks sideways (`CLAUDE_CODE_HORIZONTAL_SCROLL=0` wraps them instead) (changelog).
 
 ### Focus View
 
@@ -1996,7 +1998,7 @@ Transfer your current CLI session to the Desktop App:
 /desktop
 ```
 
-`/desktop`, and `claude --desktop` from your shell, need a Claude subscription and work on macOS, Windows, and Linux outside WSL. Windows on Arm64 needs v2.1.334+, and Linux needs v2.1.335+ and a graphical desktop; on Linux they aren't available in Docker, over SSH, or in a background session. Neither works on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. The [desktop docs](https://code.claude.com/docs/en/desktop#coming-from-the-cli) say neither works with API key authentication; changelog v2.1.347 says it added `/desktop` and `claude --desktop` for people signed in with an API key or a Console account, and that `/desktop` asks before it copies your session to Claude Desktop.
+`/desktop`, and `claude --desktop` from your shell, work on macOS, Windows, and Linux outside WSL. With a Claude subscription, `/desktop` saves your session, opens it in the app, and exits. With a Claude Console account or an API key, it asks what to open in the app, such as a copy of your session or a new session; both commands then need v2.1.347 or later (or v2.1.339 or later with feature-flag fetching on) and aren't available through an LLM gateway. Windows on Arm64 needs v2.1.334+, and Linux needs v2.1.335+ and a graphical desktop; on Linux they aren't available in Docker, over SSH, or in a background session. Neither works on a third-party provider, such as Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry, or in a Claude apps gateway session ([desktop docs](https://code.claude.com/docs/en/desktop#coming-from-the-cli)).
 
 ### Core features
 
@@ -2236,6 +2238,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.allowWrite` | Paths allowed for write access |
 | `sandbox.filesystem.allowRead` | Paths allowed for read access |
 | `sandbox.filesystem.denyRead` | Paths denied for read access |
+| `sandbox.filesystem.ask` | (v2.1.354) Paths you approve before sandboxed commands use them: when a blocked command's error names the path, you see a permission prompt after Claude finishes responding. An entry is a path, or an object with `path` and an optional `access: "write"` (blocks only writes), `reason` (text for the prompt), or `yesLasts: "session"` (removes the choice to save your approval for later sessions). `reason` is ignored in project and local settings, and `claude -p` blocks the path without a prompt ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
 | `sandbox.network.allowedDomains` | Domains Bash-launched processes are allowed to reach (supports `*.` wildcard) |
 | `sandbox.network.deniedDomains` | Domains to block even when `allowedDomains` wildcard would otherwise permit them (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) Deny non-allowlisted hosts for sandboxed commands without prompting |
@@ -2285,7 +2288,7 @@ The wildcard lets everything on `example.com` through, but `deniedDomains` still
 
 > **Note** (v2.1.243): the sandboxed Bash tool's permission prompt **no longer lists the allowed network hosts**. Claude simply attempts the request, and you approve each new host as it comes up — so do not expect the prompt to show you the allowlist up front. The same release also stopped dropping network-violation details when the blocked command happens to exit `0`, so a silent-looking success now still reports what was blocked.
 
-> **Approving a blocked site (v2.1.349, v2.1.353)**: the [sandbox docs](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains) say that in Manual and `acceptEdits` modes you're asked about a host you haven't allowed, and the **Network request outside of sandbox** prompt's **Yes** allows it for the session; changelog v2.1.349 says a command to a site you haven't allowed now fails at once and a card asks after the turn: `Ctrl+X O` allows the site for this session, `Ctrl+X Y` always, and Claude retries. Changelog v2.1.353 shortens that card to two lines under the blocked call, adds `Ctrl+X D` to deny it and go on to the next prompt, and ends a site's "always allow" as soon as you delete its rule in `/permissions`.
+> **Approving a blocked site (v2.1.349–v2.1.354)**: the [sandbox docs](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains) say that in Manual and `acceptEdits` modes you're asked about a host you haven't allowed, and the **Network request outside of sandbox** prompt's **Yes** allows it for the session; changelog v2.1.349 says a command to a site you haven't allowed now fails at once and a card asks after the turn: `Ctrl+X O` allows the site for this session, `Ctrl+X Y` always, and Claude retries. Changelog v2.1.353 shortens that card to two lines under the blocked call, adds `Ctrl+X D` to deny it and go on to the next prompt, and ends a site's "always allow" as soon as you delete its rule in `/permissions`. Changelog v2.1.354 lets you click a choice to answer a sandbox prompt in fullscreen, and removes the **Sandbox blocked** line above the input: blocked sites show under the command that was blocked, and the notice that a background command ended gives their number.
 
 ### Credentials Hidden by Default (v2.1.341)
 
@@ -2396,7 +2399,7 @@ Since v2.1.83, administrators can deploy multiple managed settings files into a 
 |---------|-------------|
 | `permissions.disableBypassPermissionsMode` | Set to `"disable"` to prevent users from enabling bypass permissions |
 | `availableModels` | Restrict which models users can select |
-| `enforceAvailableModels` | (v2.1.175) When `true`, the `availableModels` allowlist *also* constrains the **Default** model — if the configured default is not in the list, Claude Code falls back to the first allowed model. User and project settings can no longer widen a managed `availableModels` list. |
+| `enforceAvailableModels` | (v2.1.175) When `true`, the `availableModels` allowlist *also* constrains the **Default** model — if the configured default is not in the list, Claude Code falls back to the first listed model that the user can use. Since v2.1.354, an excluded Opus 5.6 or Sonnet 5.6 default switches to version 5.5 instead, if the list permits it ([docs](https://code.claude.com/docs/en/model-config#enforce-the-allowlist-for-the-default-model)). User and project settings can no longer widen a managed `availableModels` list. |
 | `allowedChannelPlugins` | Control which channel plugins are permitted |
 | `autoMode.environment` | Configure trusted infrastructure for auto mode |
 | `workflowSizeGuideline` | (v2.1.219) Set the advisory [dynamic workflow size guideline](#dynamic-workflows). Readable from any settings file, not just managed settings; while one sets it, the **Dynamic workflow size** row is hidden from `/config` |
@@ -2550,7 +2553,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 # Thinking configuration
 export MAX_THINKING_TOKENS=16000
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is high on Opus 5 and Opus 4.8 (supported on Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6)
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is medium on Opus 5.5 and later, high on Opus 5 and Opus 4.8 (supported on Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6)
 
 # Feature toggles
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1    # Disable auto memory (no auto memory files are created or loaded)
@@ -2585,7 +2588,7 @@ export CLAUDE_CODE_NEW_INIT=1
 # Subprocess and streaming
 export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
-export CLAUDE_STREAM_IDLE_TIMEOUT_MS=30000
+export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10 minutes; values below 300000 are raised to 300000
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model
 export SLASH_COMMAND_TOOL_CHAR_BUDGET=50000
 
@@ -2635,7 +2638,7 @@ export CLAUDE_CODE_GZIP_REQUEST_BODIES=0                    # (v2.1.300) Turn of
 export CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS=0                 # (v2.1.300) Edit artifact files with file tools, then publish as a separate step, instead of in-publish edits.
 
 # Newer variables (v2.1.301-v2.1.302)
-export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-4-6  # client-side auto mode classifier model (v2.1.302); ignored for Opus 5, Sonnet 5.5, Opus 5.5 or a model your policy excludes; works in managed settings for Claude Desktop sessions on third-party providers since v2.1.323 (takes effect once Claude Desktop includes that version)
+export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-4-6  # client-side auto mode classifier model (v2.1.302); ignored for Opus 5 or later, Sonnet 5.5 or later, or a model your policy excludes; works in managed settings for Claude Desktop sessions on third-party providers since v2.1.323 (takes effect once Claude Desktop includes that version)
 export CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS=3600000  # stop waiting on far-off usage-limit resets (v2.1.301)
 
 # Newer variables (v2.1.304-v2.1.310) — set in the launching shell
@@ -2885,8 +2888,8 @@ For more information about Claude Code and related features:
 
 ---
 
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -3052,4 +3055,8 @@ For more information about Claude Code and related features:
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-352
 - https://code.claude.com/docs/en/changelog#2-1-353
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/changelog#2-1-358
+- https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask
+- https://code.claude.com/docs/en/model-config#enforce-the-allowlist-for-the-default-model
+**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

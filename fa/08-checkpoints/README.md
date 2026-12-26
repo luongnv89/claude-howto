@@ -256,6 +256,8 @@ Claude Code عکس‌ها را برای **۱۰۰ چک‌پوینت آخر** نگ
 
 > **به‌روزرسانی v2.1.326**: در macOS، Linux و WSL، وقتی سندباکس روشن است، `/rewind` برخی فایل‌ها را دست‌نخورده رها می‌کند و گزارش می‌کند که آن‌ها را نادیده گرفته است. این نکته برگرفته از changelog است؛ مستندات checkpointing هنوز آن را فهرست نکرده‌اند.
 
+> **به‌روزرسانی v2.1.354**: وقتی پرامپتی را انتخاب کنید که به پیش از یک ازسرگیری نشست یا `/branch` برمی‌گردد، `/rewind` حالت مجوز فعلی را نگه می‌دارد؛ پرامپت حالت برنامه‌ریزی همچنان حالت برنامه‌ریزی را روشن می‌کند (changelog).
+
 ## عیب‌یابی
 
 ### چک‌پوینت‌های گم‌شده
@@ -359,4 +361,5 @@ Claude Code عکس‌ها را برای **۱۰۰ چک‌پوینت آخر** نگ
 - https://code.claude.com/docs/en/checkpointing#external-changes-not-tracked
 - https://code.claude.com/docs/en/changelog#2-1-311
 - https://code.claude.com/docs/en/checkpointing#rewind-and-summarize
+- https://code.claude.com/docs/en/changelog#2-1-354
 **مدل‌های سازگار**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

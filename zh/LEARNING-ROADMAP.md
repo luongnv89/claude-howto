@@ -390,7 +390,7 @@ claude --permission-mode acceptEdits "refactor the auth module"
 claude --permission-mode auto "implement the feature"
 
 # 练习 3：控制 extended thinking
-# 运行 /effort 选择级别；Opus 5.5、Sonnet 5.5、Haiku 5.5 和 Fable 系列模型始终使用 extended thinking
+# 运行 /effort 选择级别；Opus 5.5 及更高版本、Sonnet 5.5 及更高版本、Haiku 5.5 和 Fable 系列模型始终使用 extended thinking
 # Alt+T（macOS 上是 Option+T）只在允许关闭思考的模型上切换，例如 claude-opus-5
 
 # 练习 4：高级 checkpoint 工作流

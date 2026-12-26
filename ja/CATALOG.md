@@ -88,7 +88,7 @@
 | `/stats` | `/usage` の stats タブを開くエイリアス（v2.1.118+） | セッション指標の確認 |
 | `/statusline` | ステータスラインを設定 | ステータス表示のカスタマイズ |
 | `/stickers` | Claude Code ステッカーが入手可能か確認 | 楽しいご褒美 |
-| `/fast` | 高速出力モード切替 | 応答の高速化 |
+| `/fast` | 高速出力モード切替。Anthropic API では **Fable 5.2**（v2.1.321+）、**Opus 5.5**（v2.1.280 以降の高速モードのデフォルト）、**Opus 5** に適用され、Opus 5.6 では一般提供されていない。Google Cloud では **Opus 5.6** も高速で動作する（v2.1.354）。Opus 4.8 の高速モードは 2026 年 11 月 30 日に削除されたため、Opus 5.5 に切り替える | 応答の高速化 |
 | `/terminal-setup` | ターミナル統合を設定 | ターミナル機能のセットアップ |
 | `/undo` | `/rewind` のエイリアス（v2.1.108） | `/rewind` と同じ |
 | `/upgrade` | アップグレードページを開いて上位プランに切り替え | プランのアップグレード |
@@ -568,4 +568,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/ultrareview#pricing-and-free-runs
 - https://code.claude.com/docs/en/feature-availability#ultra-plan
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/changelog#2-1-354
 **互換モデル**：Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

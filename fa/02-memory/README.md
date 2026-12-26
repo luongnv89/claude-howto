@@ -502,7 +502,7 @@ sequenceDiagram
 - **مکان**: `~/.claude/projects/<project>/memory/`
 - **Entrypoint**: `MEMORY.md` به‌عنوان فایل اصلی در دایرکتوری حافظه خودکار خدمت می‌کند
 - **فایل‌های موضوعی**: فایل‌های اختیاری اضافی، یکی به‌ازای حافظه (مثلاً `prefers-pnpm.md`, `release-checklist.md`)
-- **رفتار بارگذاری**: اولین ۲۰۰ خط `MEMORY.md` (یا اولین ۲۵KB، هرکدام اول بیاید) در شروع نشست در زمینه بارگذاری می‌شود. فایل‌های موضوعی هنگام تقاضا بارگذاری می‌شوند، نه در راه‌اندازی.
+- **رفتار بارگذاری**: اولین ۲۰۰ خط `MEMORY.md` (یا اولین ۲۵KB، هرکدام اول بیاید) در شروع نشست در زمینه بارگذاری می‌شود. فایل‌های موضوعی هنگام تقاضا بارگذاری می‌شوند، نه در راه‌اندازی. از v2.1.354، وقتی `MEMORY.md` از یکی از این دو حد بگذرد، Claude Code در راه‌اندازی هشدار می‌دهد و `/status` یک خط نشان می‌دهد (changelog).
 - **خواندن/نوشتن**: Claude فایل‌های حافظه را در طول نشست‌ها می‌خواند و می‌نویسد وقتی ترجیحات، بازخورد و زمینه پروژه شما را یاد می‌گیرد
 - **Frontmatter**: فایل‌هایی که با YAML frontmatter شروع می‌شوند یک فیلد `modified` می‌گیرند — یک timestamp ISO 8601 که Claude Code هر بار که فایل را می‌نویسد ثبت می‌کند (v2.1.214)
 
@@ -1277,4 +1277,5 @@ Anthropic بیش از ۸۰٪ از system prompt خود Claude Code را برای
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
+- https://code.claude.com/docs/en/changelog#2-1-354
 **مدل‌های سازگار**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

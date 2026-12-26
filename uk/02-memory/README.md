@@ -417,7 +417,7 @@ Auto memory — це постійний каталог, куди Claude авто
 - **Розташування**: `~/.claude/projects/<project>/memory/`
 - **Точка входу**: `MEMORY.md` — головний файл у каталозі auto memory
 - **Тематичні файли**: необов'язкові додаткові файли, по одному на кожен запис пам'яті (наприклад, `prefers-pnpm.md`, `release-checklist.md`)
-- **Поведінка завантаження**: перші 200 рядків `MEMORY.md` (або перші 25 КБ — що менше) завантажуються в контекст на початку сесії. Тематичні файли завантажуються за потребою, не при запуску.
+- **Поведінка завантаження**: перші 200 рядків `MEMORY.md` (або перші 25 КБ — що менше) завантажуються в контекст на початку сесії. Тематичні файли завантажуються за потребою, не при запуску. З v2.1.354 Claude Code попереджає під час запуску, а `/status` показує окремий рядок, коли `MEMORY.md` перевищує будь-яке з цих двох обмежень (changelog).
 - **Читання/запис**: Claude читає та записує файли пам'яті під час сесій, дізнаючись ваші вподобання, відгуки та контекст проєкту
 
 ### Архітектура Auto Memory
@@ -1179,4 +1179,5 @@ Claude запропонує обрати, який файл пам'яті оно
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

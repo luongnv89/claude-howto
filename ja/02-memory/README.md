@@ -467,7 +467,7 @@ sequenceDiagram
 - **場所**: `~/.claude/projects/<project>/memory/`
 - **エントリポイント**: `MEMORY.md` が自動メモリディレクトリのメインファイルとして機能する
 - **トピックファイル**: メモリごとに 1 つのオプションファイル（例: `prefers-pnpm.md`、`release-checklist.md`）
-- **ロード挙動**: セッション開始時に `MEMORY.md` の最初の 200 行（または最初の 25KB のうち先に達したほう）がコンテキストにロードされる。トピックファイルは起動時ではなくオンデマンドでロードされる
+- **ロード挙動**: セッション開始時に `MEMORY.md` の最初の 200 行（または最初の 25KB のうち先に達したほう）がコンテキストにロードされる。トピックファイルは起動時ではなくオンデマンドでロードされる。v2.1.354 以降、`MEMORY.md` がどちらかの上限を超えていると、Claude Code は起動時に警告し、`/status` にもそのことを示す行が表示される（changelog）
 - **読み書き**: Claude はユーザーの好み、フィードバック、プロジェクトの文脈を学びながら、セッション中にメモリファイルを読み書きする
 
 ### 自動メモリのアーキテクチャ
@@ -1232,4 +1232,5 @@ Claude はどのメモリファイルを更新するかを尋ねる。
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/settings-reference#disableskillshellexecution
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

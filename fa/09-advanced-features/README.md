@@ -53,7 +53,7 @@
 - **تفکر گسترده**: استدلال عمیق برای مسائل پیچیده
 - **حالت خودکار**: طبقه‌بند ایمنی پس‌زمینه هر اقدام را پیش از اجرا بازبینی می‌کند
 - **وظایف پس‌زمینه**: اجرای عملیات طولانی بدون مسدود کردن گفتگو
-- **حالت کد** (آزمایشی، به‌صورت پیش‌فرض خاموش): Claude کد JavaScript می‌نویسد که چند فراخوانی ابزار را در یک گام انجام می‌دهد. آن را با `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` در شل یا تنظیمات کاربر خود روشن کنید (تنظیمات پروژه نمی‌تواند)؛ به v2.1.323+، یک نشست ترمینال تعاملی، اشتراک Claude، حساب Console یا، از v2.1.331، یک ارائه‌دهندهٔ ابری مانند Amazon Bedrock، Agent Platform در Google Cloud یا Microsoft Foundry (نه gateway) و Opus 5.5، Sonnet 5.5، Haiku 5.5 یا Fable 5.2 نیاز دارد. با روشن بودن ردیابی (tracing) OpenTelemetry به v2.1.333+ نیاز دارد، و برخی تنظیمات مانع راه‌اندازی آن می‌شوند، مانند `apiKeyHelper` روی اتصال مستقیم به Anthropic — [Code Mode](https://code.claude.com/docs/en/code-mode) را ببینید. [مستندات Code Mode](https://code.claude.com/docs/en/code-mode#code-mode-limitations) کنترل از راه دور (Remote Control) را در دسترس‌نبودنی فهرست می‌کنند و می‌گویند نمی‌توانید نشست را به نشست پس‌زمینه تبدیل کنید و `/fork` نمی‌تواند یک نسخهٔ پس‌زمینه راه بیندازد؛ changelog v2.1.339 می‌گوید Remote Control، `/background` و `/fork` را به Code Mode افزوده است
+- **حالت کد** (آزمایشی، به‌صورت پیش‌فرض خاموش): Claude کد JavaScript می‌نویسد که چند فراخوانی ابزار را در یک گام انجام می‌دهد. آن را با `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` در شل یا تنظیمات کاربر خود روشن کنید (تنظیمات پروژه نمی‌تواند)؛ به v2.1.323+، یک نشست ترمینال تعاملی، اشتراک Claude، حساب Console یا، از v2.1.331، یک ارائه‌دهندهٔ ابری مانند Amazon Bedrock، Agent Platform در Google Cloud یا Microsoft Foundry (نه gateway) و Opus 5.5، Sonnet 5.5، Haiku 5.5، Fable 5.2 یا یک مدل جدیدتر نیاز دارد. با روشن بودن ردیابی (tracing) OpenTelemetry به v2.1.333+ نیاز دارد، و برخی تنظیمات مانع راه‌اندازی آن می‌شوند، مانند `apiKeyHelper` روی اتصال مستقیم به Anthropic — [Code Mode](https://code.claude.com/docs/en/code-mode) را ببینید. [مستندات Code Mode](https://code.claude.com/docs/en/code-mode#code-mode-limitations) کنترل از راه دور (Remote Control) را در دسترس‌نبودنی فهرست می‌کنند و می‌گویند نمی‌توانید نشست را به نشست پس‌زمینه تبدیل کنید و `/fork` نمی‌تواند یک نسخهٔ پس‌زمینه راه بیندازد؛ changelog v2.1.339 می‌گوید Remote Control، `/background` و `/fork` را به Code Mode افزوده است
 - **حالت‌های مجوز**: کنترل اینکه Claude چه کاری می‌تواند انجام دهد (`manual` — پیش‌تر `default`، `acceptEdits`، `plan`، `auto`، `dontAsk`، `bypassPermissions`)
 - **حالت چاپ**: اجرای غیرتعاملی Claude Code برای خودکارسازی و CI/CD (`claude -p`)
 - **مدیریت نشست**: مدیریت چندین نشست کاری
@@ -226,11 +226,11 @@ claude --model opusplan "طراحی و پیاده‌سازی API جدید"
 ### فعال‌سازی تفکر گسترده
 
 **میان‌بر صفحه‌کلید**:
-- `Option + T` (مک) / `Alt + T` (ویندوز/لینوکس) - جابه‌جایی تفکر گسترده. روی Opus 5.5 (مدل پیش‌فرض از v2.1.280)، Sonnet 5.5، Haiku 5.5 و مدل‌های Fable، تفکر نمی‌تواند خاموش شود — کلید جابه‌جایی، `alwaysThinkingEnabled` و `MAX_THINKING_TOKENS=0` روی آن‌ها اثری ندارند.
+- `Option + T` (مک) / `Alt + T` (ویندوز/لینوکس) - جابه‌جایی تفکر گسترده. روی Opus 5.5 و بالاتر (Opus 5.6 از v2.1.354 در بیشتر طرح‌ها و ارائه‌دهندگان مدل پیش‌فرض است)، Sonnet 5.5 و بالاتر، Haiku 5.5 و مدل‌های Fable، تفکر نمی‌تواند خاموش شود — کلید جابه‌جایی، `alwaysThinkingEnabled` و `MAX_THINKING_TOKENS=0` روی آن‌ها اثری ندارند.
 
 **فعال‌سازی خودکار**:
-- به‌طور پیش‌فرض برای همه مدل‌ها فعال است (Opus 5.5، Sonnet 5.5، Haiku 5.5، مدل‌های Fable، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Sonnet 4.6، Haiku 4.5)
-- Opus 5 / Opus 4.8: استدلال تطبیقی با سطوح تلاش: `low` (○)، `medium` (◐)، `high` (●)، `xhigh`، `max`. پیش‌فرض `medium` روی Fable 5.2، Opus 5.5 (مدل پیش‌فرض از v2.1.280)، Sonnet 5.5 و Haiku 5.5، `high` روی Fable 5.1، Fable 5، Opus 5 (v2.1.219)، Sonnet 5، Opus 4.8 (v2.1.154)، Opus 4.6 و Sonnet 4.6، و `xhigh` روی Opus 4.7 است. `xhigh` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 و Opus 4.7 در دسترس است (روی Opus 4.6 / Sonnet 4.6 به `high` برمی‌گردد). `max` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5 و Opus 4.8/4.7/4.6 و Sonnet 4.6 کار می‌کند (فقط همان نشست). Haiku 4.5 هیچ سطح تلاشی ندارد. Opus 5، Opus 4.8 و Opus 4.7 یک پنجره زمینه بومی ۱ میلیون توکنی دارند (اصلاح زمینه ۱M در v2.1.117 اعمال شد — پیش از آن، `/context` پنجره Opus 4.7 را ۲۰۰K اشتباه می‌شمرد و فشرده‌سازی خودکار زودهنگام را راه می‌انداخت). از v2.1.129، `/context` تجسم خود را فقط درون رابط کاربری نشان می‌دهد؛ تجسم ASCII دیگر به زمینه گفتگو نشت نمی‌کند (حدود ۱.۶ هزار توکن صرفه‌جویی در هر فراخوانی)، بنابراین فراخوانی `/context` آزادانه بی‌خطر است.
+- به‌طور پیش‌فرض برای همه مدل‌ها فعال است (Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، مدل‌های Fable، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Sonnet 4.6، Haiku 4.5)
+- Opus 5 / Opus 4.8: استدلال تطبیقی با سطوح تلاش: `low` (○)، `medium` (◐)، `high` (●)، `xhigh`، `max`. پیش‌فرض `medium` روی Fable 5.2، Opus 5.5 و بالاتر (Opus 5.6 از v2.1.354 در بیشتر طرح‌ها و ارائه‌دهندگان مدل پیش‌فرض است؛ طرح‌های Enterprise فعلاً روی Opus 5.5 می‌مانند)، Sonnet 5.5 و بالاتر، و Haiku 5.5، `high` روی Fable 5.1، Fable 5، Opus 5 (v2.1.219)، Sonnet 5، Opus 4.8 (v2.1.154)، Opus 4.6 و Sonnet 4.6، و `xhigh` روی Opus 4.7 است. `xhigh` روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 و Opus 4.7 در دسترس است (روی Opus 4.6 / Sonnet 4.6 به `high` برمی‌گردد). `max` روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5 و Opus 4.8/4.7/4.6 و Sonnet 4.6 کار می‌کند (فقط همان نشست). Haiku 4.5 هیچ سطح تلاشی ندارد. Opus 5، Opus 4.8 و Opus 4.7 یک پنجره زمینه بومی ۱ میلیون توکنی دارند (اصلاح زمینه ۱M در v2.1.117 اعمال شد — پیش از آن، `/context` پنجره Opus 4.7 را ۲۰۰K اشتباه می‌شمرد و فشرده‌سازی خودکار زودهنگام را راه می‌انداخت). از v2.1.129، `/context` تجسم خود را فقط درون رابط کاربری نشان می‌دهد؛ تجسم ASCII دیگر به زمینه گفتگو نشت نمی‌کند (حدود ۱.۶ هزار توکن صرفه‌جویی در هر فراخوانی)، بنابراین فراخوانی `/context` آزادانه بی‌خطر است.
 - مشترکان Pro/Max روی Opus 4.6 / Sonnet 4.6: تلاش پیش‌فرض در v2.1.117 از `medium` به `high` افزایش یافت.
 - سایر مدل‌ها: بودجه ثابت تا ۳۱٬۹۹۹ توکن
 
@@ -244,9 +244,9 @@ claude --model opusplan "طراحی و پیاده‌سازی API جدید"
 export MAX_THINKING_TOKENS=1024
 ```
 
-**سطح تلاش** (پشتیبانی‌شده روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6 و Sonnet 4.6 — نه Haiku 4.5):
+**سطح تلاش** (پشتیبانی‌شده روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6 و Sonnet 4.6 — نه Haiku 4.5):
 ```bash
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○)، medium (◐)، high (●)، xhigh (مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7)، یا max — پیش‌فرض روی Opus 5 و Opus 4.8 برابر high است
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○)، medium (◐)، high (●)، xhigh (مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7)، یا max — پیش‌فرض روی Opus 5.5 و بالاتر برابر medium و روی Opus 5 و Opus 4.8 برابر high است
 ```
 
 **پرچم CLI**:
@@ -259,7 +259,7 @@ claude --effort high "بازبینی پیچیده معماری"
 /effort high
 ```
 
-> **نکته:** کلیدواژه «ultrathink» در پرامپت‌ها حالت استدلال عمیق را فعال می‌کند. از v2.1.311، اگر در ترمینال تعاملی تایپ شود، آن نوبت را نیز روی Opus 5.5، Sonnet 5.5، Haiku 5.5، Fable 5.2 (v2.1.321+) و Fable 5.1 از طریق Anthropic API با تلاش `xhigh` اجرا می‌کند (وقتی ممکن باشد واژه رنگین‌کمانی می‌شود؛ اگر هنگام کار Claude تایپ شود، بقیهٔ همان نوبت را بالا می‌برد؛ در VS Code از v2.1.316). روی Bedrock یا مدل‌های دیگر، به‌جای آن سطح تلاش را تنظیم کنید: [مستندات پیکربندی مدل](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning) می‌گویند این واژه روی Amazon Bedrock، Agent Platform در Google Cloud یا یک gateway برنامه‌های Claude نمی‌تواند سطح یک نوبت را بالا ببرد؛ changelog v2.1.347 می‌گوید `ultrathink` اکنون در آن‌جا با مدل‌های جدیدتر نوبت خود را با xhigh اجرا می‌کند. `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) این کلیدواژه را خاموش می‌کند. سطوح تلاش `low`، `medium`، `high` و `max` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6 و Sonnet 4.6 پشتیبانی می‌شوند (Haiku 4.5 هیچ‌کدام را ندارد). `xhigh` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 و Opus 4.7 در دسترس است. تلاش پیش‌فرض روی Fable 5.2، Opus 5.5، Sonnet 5.5 و Haiku 5.5 برابر `medium`، روی Fable 5.1، Fable 5، Opus 5، Sonnet 5، Opus 4.8 (و Opus 4.6 / Sonnet 4.6) برابر `high` و روی Opus 4.7 برابر `xhigh` است. برخلاف Opus 4.8 و Opus 4.7 که تلاش پیش‌فرض خود را در نخستین اجرا ثابت می‌کنند، Opus 5 چنین قفلی ندارد — سطحی که پیش‌تر تنظیم کرده‌اید باقی می‌ماند. لغزنده `/effort` همچنین یک کلید **Ultracode** دارد (Tab، یا `/effort ultracode [on|off]`)، که **نه** یک سطح تلاش مدل است — با آن، Claude گردش‌کارهای پویا را در همان سطح تلاشی که نشست در آن اجرا می‌شود هماهنگ می‌کند. از v2.1.284 دیگر `xhigh` را تحمیل نمی‌کند و با تغییر سطح روشن می‌ماند؛ `--effort ultracode` و `effortLevel: "ultracode"` در Agent SDK همچنان `xhigh` را تنظیم می‌کنند.
+> **نکته:** کلیدواژه «ultrathink» در پرامپت‌ها حالت استدلال عمیق را فعال می‌کند. اگر در ترمینال (v2.1.311+)، VS Code یا یک نشست محلی در تب Code اپلیکیشن دسکتاپ (هر دو v2.1.316+) تایپ شود، آن نوبت را نیز روی Opus 5.5 یا بالاتر، Sonnet 5.5 یا بالاتر، Haiku 5.5 و Fable 5.1 یا بالاتر با تلاش `xhigh` اجرا می‌کند (وقتی ممکن باشد واژه رنگین‌کمانی می‌شود؛ اگر هنگام کار Claude تایپ شود، بقیهٔ همان نوبت را بالا می‌برد). روی Amazon Bedrock، Agent Platform در Google Cloud و یک gateway برنامه‌های Claude، بالا بردن سطح نوبت به v2.1.347 یا بالاتر نیاز دارد؛ روی مدل‌های دیگر، به‌جای آن سطح تلاش را تنظیم کنید ([مستندات پیکربندی مدل](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning)). `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) این کلیدواژه را خاموش می‌کند. سطوح تلاش `low`، `medium`، `high` و `max` روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6 و Sonnet 4.6 پشتیبانی می‌شوند (Haiku 4.5 هیچ‌کدام را ندارد). `xhigh` روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 و Opus 4.7 در دسترس است. تلاش پیش‌فرض روی Fable 5.2، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، و Haiku 5.5 برابر `medium`، روی Fable 5.1، Fable 5، Opus 5، Sonnet 5، Opus 4.8 (و Opus 4.6 / Sonnet 4.6) برابر `high` و روی Opus 4.7 برابر `xhigh` است. Claude Code سطحی را که انتخاب می‌کنید برای هر مدل جداگانه ذخیره می‌کند، پس هر مدل سطح خودش را نگه می‌دارد؛ سطح تلاش یا پنجرهٔ فشرده‌سازی خودکاری که برای Opus 5.5 یا Sonnet 5.5 ذخیره کرده‌اید به Opus 5.6 یا Sonnet 5.6 منتقل نمی‌شود (v2.1.354، changelog). لغزنده `/effort` همچنین یک کلید **Ultracode** دارد (Tab، یا `/effort ultracode [on|off]`)، که **نه** یک سطح تلاش مدل است — با آن، Claude گردش‌کارهای پویا را در همان سطح تلاشی که نشست در آن اجرا می‌شود هماهنگ می‌کند. از v2.1.284 دیگر `xhigh` را تحمیل نمی‌کند و با تغییر سطح روشن می‌ماند؛ `--effort ultracode` و `effortLevel: "ultracode"` در Agent SDK همچنان `xhigh` را تنظیم می‌کنند.
 
 ### بازگشت طبقه‌بند ایمنی روی Opus 5
 
@@ -364,13 +364,13 @@ Claude: بگذارید این تصمیم معماری را با دقت بررس�
 # تنظیم بودجه توکن تفکر
 export MAX_THINKING_TOKENS=16000
 
-# تنظیم سطح تلاش (مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6، Sonnet 4.6): low (○)، medium (◐)، high (●)، xhigh (مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7)، یا max — پیش‌فرض روی Opus 5 و Opus 4.8 برابر high است
+# تنظیم سطح تلاش (مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6، Sonnet 4.6): low (○)، medium (◐)، high (●)، xhigh (مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7)، یا max — پیش‌فرض روی Opus 5.5 و بالاتر برابر medium و روی Opus 5 و Opus 4.8 برابر high است
 export CLAUDE_CODE_EFFORT_LEVEL=high
 ```
 
 در طول یک نشست با `Alt+T` / `Option+T` جابه‌جا کنید، تلاش را با `/effort` تنظیم کنید، یا از طریق `/config` پیکربندی کنید.
 
-> **پرامپت سیستمی سبک (v2.1.154):** پرامپت سیستمی سبک اکنون **پیش‌فرض** همه مدل‌هاست به‌جز Haiku 4.5، Sonnet 5، Opus 4.7 و مدل‌های پیشین در آن خانواده‌ها (Haiku 5.5 و Sonnet 5.5 هم از آن استفاده می‌کنند)، که سربار پایه توکن را روی Opus 5 و Opus 4.8 کاهش می‌دهد.
+> **پرامپت سیستمی سبک (v2.1.154):** پرامپت سیستمی سبک اکنون **پیش‌فرض** همه مدل‌هاست به‌جز Haiku 4.5، Sonnet 5، Opus 4.7 و مدل‌های پیشین در آن خانواده‌ها (Haiku 5.5، و نیز Sonnet 5.5 و بالاتر، هم از آن استفاده می‌کنند)، که سربار پایه توکن را روی Opus 5 و Opus 4.8 کاهش می‌دهد.
 
 ---
 
@@ -847,13 +847,13 @@ export CLAUDE_CODE_DISABLE_CRON=1
 
 > **توجه**: حالت مجوز `default` در v2.1.200 به **Manual** تغییر نام یافت (در CLI، `--help`، VS Code و JetBrains)، و نشان خاکستری ⏸ هنگام فعال بودن آن در نوار پایین نمایش داده می‌شود (v2.1.203). هم `--permission-mode manual` و هم `--permission-mode default` کار می‌کنند، همان‌طور که `"defaultMode": "manual"` و `"defaultMode": "default"` در تنظیمات. توجه کنید که کلید تنظیمات `permissions.defaultMode` است — کلید `permissions.mode` وجود ندارد، بنابراین نمونه‌های زیر از املای متعارف استفاده می‌کنند.
 
-با `Shift+Tab` در CLI بین حالت‌ها بچرخید. یک پیش‌فرض را با پرچم `--permission-mode` یا تنظیم `permissions.defaultMode` تعیین کنید. وقتی هیچ حالت مجوزی پیکربندی نشده باشد، نشست‌های تعاملی ترمینال و VS Code از v2.1.284 روی هر طرح و ارائه‌دهنده در حالت خودکار شروع می‌شوند (v2.1.283 این کار را فقط روی ارائه‌دهندگان شخص ثالث مانند Bedrock، Agent Platform در Google Cloud و Foundry، یا با تلومتری خاموش انجام می‌داد)؛ `permissions.defaultMode` همچنان آن را بازنویسی می‌کند. وقتی پرچم `--permission-mode`، یک فایل تنظیمات یا همین پیش‌فرض `auto` را انتخاب کند اما حالت خودکار برای نشست در دسترس نباشد، نشست در حالت Manual شروع می‌شود که ابتدا می‌پرسد؛ v2.1.323 مشکل شروع چنین نشستی با `--permission-mode auto` و تنظیم `defaultMode: auto` در حالتی را که می‌توانست اجازهٔ بیشتری بدهد رفع کرد. از v2.1.302، یک اجرای `claude -p` یا Agent SDK که هیچ حالت مجوزی تنظیم نکرده باشد در حالت Manual (مقدار تنظیمات `default`) شروع می‌شود و فراخوانی‌های ابزاری که به تأیید نیاز دارند را رد می‌کند؛ `--permission-mode` (مثلاً `auto` یا `acceptEdits`) یا `--allowedTools` را بدهید.
+با `Shift+Tab` در CLI بین حالت‌ها بچرخید. یک پیش‌فرض را با پرچم `--permission-mode` یا تنظیم `permissions.defaultMode` تعیین کنید. وقتی هیچ حالت مجوزی پیکربندی نشده باشد، نشست‌های تعاملی ترمینال و VS Code از v2.1.284 روی هر طرح و ارائه‌دهنده در حالت خودکار شروع می‌شوند (v2.1.283 این کار را فقط روی ارائه‌دهندگان شخص ثالث مانند Bedrock، Agent Platform در Google Cloud و Foundry، یا با تلومتری خاموش انجام می‌داد)؛ `permissions.defaultMode` همچنان آن را بازنویسی می‌کند. روی Amazon Bedrock، این شامل آن نشست‌های ترمینال و VS Code هم می‌شود که v2.1.354 آن‌ها را به Sonnet 5.6 منتقل کرد؛ برای جلوگیری از آن، `disableAutoMode` را روی `"disable"` تنظیم کنید (changelog). وقتی پرچم `--permission-mode`، یک فایل تنظیمات یا همین پیش‌فرض `auto` را انتخاب کند اما حالت خودکار برای نشست در دسترس نباشد، نشست در حالت Manual شروع می‌شود که ابتدا می‌پرسد؛ v2.1.323 مشکل شروع چنین نشستی با `--permission-mode auto` و تنظیم `defaultMode: auto` در حالتی را که می‌توانست اجازهٔ بیشتری بدهد رفع کرد. از v2.1.302، یک اجرای `claude -p` یا Agent SDK که هیچ حالت مجوزی تنظیم نکرده باشد در حالت Manual (مقدار تنظیمات `default`) شروع می‌شود و فراخوانی‌های ابزاری که به تأیید نیاز دارند را رد می‌کند؛ `--permission-mode` (مثلاً `auto` یا `acceptEdits`) یا `--allowedTools` را بدهید.
 
 > **حالت برنامه دستورهای شل را به طبقه‌بند واگذار می‌کند (v2.1.218)**: وقتی [حالت خودکار](#حالت-خودکار) در دسترس است و تنظیم `useAutoModeDuringPlan` روشن است — که به‌طور پیش‌فرض روشن است — طبقه‌بند در طول برنامه‌ریزی دستورهای شل را بررسی می‌کند به‌جای اینکه از شما بپرسد. دستورهای تأییدشده اجرا می‌شوند و دستورهای ردشده مسدود می‌شوند. حالت برنامه همچنان نوشتن فایل را بدون قید و شرط مسدود می‌کند.
 
 از v2.1.160، حتی `acceptEdits` پیش از نوشتن فایل‌های راه‌اندازی شل (`.zshenv`، `.zlogin`، `.bash_login`، `~/.config/git/`) و پیکربندی‌های ساخت کد-اجراکننده (`.npmrc`، `.yarnrc*`، `bunfig.toml`، `.bazelrc`، `.pre-commit-config.yaml`، `.devcontainer/`، …) پرامپت می‌پرسد، که در غیر این صورت می‌توانست به اجرای ناخواستهٔ دستور منجر شود.
 
-> **پوشش مسیر گسترده‌تر `--dangerously-skip-permissions` (v2.1.121، v2.1.126)**: پرچم CLI `--dangerously-skip-permissions` (و حالت معادل `bypassPermissions`) اکنون پرامپت‌ها را برای نوشتن در فهرست مجاز بسیار گسترده‌تری دور می‌زند — `.claude/skills/`، `.claude/agents/`، `.claude/commands/`، `.claude/`، `.git/`، `.vscode/` و فایل‌های پیکربندی شل. دستورهای حذف فاجعه‌بار (`rm -rf /` و مانند آن) همچنان در این حالت پرامپت می‌پرسند — از v2.1.281 پرامپت ترمینال ۲ دقیقه صبر می‌کند، سپس دستور را با یک راهنمای بازنویسی رد می‌کند تا نشست‌های بدون نظارت ادامه یابند، و از v2.1.309 اپ دسکتاپ و VS Code بی‌درنگ آن را با همان راهنما رد می‌کنند، مگر اینکه یک هوک `PermissionRequest` اجازه دهد (`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1` مهلت زمانی ترمینال را خاموش می‌کند و باعث می‌شود پنل VS Code به‌جای آن بپرسد). حالت خودکار این حذف‌های مسیر بحرانی را به همین شکل بررسی می‌کند — پرامپت ۲ دقیقه‌ای در ترمینال، رد فوری در جاهای دیگر — و فقط وقتی آن متغیر تنظیم شده باشد آن‌ها را به طبقه‌بند می‌فرستد. دستورهایی که با `Dangerous rm operation not ruled out` علامت خورده‌اند (ممکن است شل آن‌ها را متفاوت از نحوهٔ تجزیه‌شان بخواند) همین رفتار را می‌گیرند، و هیچ قاعدهٔ مجاز `Bash(*)`، مجوز خودکار سندباکس یا `"allow"` در `PreToolUse` آن‌ها را تأیید نمی‌کند. از v2.1.311، اجرای Claude Code با `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1` در محیط راه‌اندازی (در بلوک `env` تنظیمات نادیده گرفته می‌شود) اجازه می‌دهد این حذف‌ها در خود حالت `bypassPermissions` بدون پرامپت اجرا شوند — نه در حالت برنامه‌ریزی، پنل VS Code یا دسکتاپ، و نه وقتی یک هوک `PermissionRequest`، یک قاعدهٔ deny یا ask روی Bash، Edit یا Read، یا یک `--permission-prompt-tool` اعمال می‌شود. از v2.1.304 یک `rm` بازگشتی روی مسیر یک درایو mount‌شده مثل `/Volumes/USB` یا `/mnt/c/Users` در WSL همین رفتار را می‌گیرد، حتی با یک قاعدهٔ مجاز `rm`؛ برای خاموش‌کردن آن پرامپت، Claude Code را با `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT=1` اجرا کنید (بلوک `env` در تنظیمات نادیده گرفته می‌شود). این پرچم را ابزاری تیزتر از قبل بدانید؛ فقط در سندباکس‌های یک‌بارمصرف از آن استفاده کنید.
+> **پوشش مسیر گسترده‌تر `--dangerously-skip-permissions` (v2.1.121، v2.1.126)**: پرچم CLI `--dangerously-skip-permissions` (و حالت معادل `bypassPermissions`) اکنون پرامپت‌ها را برای نوشتن در فهرست مجاز بسیار گسترده‌تری دور می‌زند — `.claude/skills/`، `.claude/agents/`، `.claude/commands/`، `.claude/`، `.git/`، `.vscode/` و فایل‌های پیکربندی شل. دستورهای حذف فاجعه‌بار (`rm -rf /` و مانند آن) همچنان در این حالت پرامپت می‌پرسند — از v2.1.281 پرامپت ترمینال ۲ دقیقه صبر می‌کند، سپس دستور را با یک راهنمای بازنویسی رد می‌کند تا نشست‌های بدون نظارت ادامه یابند، و از v2.1.309 اپ دسکتاپ و VS Code بی‌درنگ آن را با همان راهنما رد می‌کنند، مگر اینکه یک هوک `PermissionRequest` اجازه دهد (`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1` مهلت زمانی ترمینال را خاموش می‌کند و باعث می‌شود پنل VS Code به‌جای آن بپرسد). حالت خودکار این حذف‌های مسیر بحرانی را به همین شکل بررسی می‌کند — پرامپت ۲ دقیقه‌ای در ترمینال، رد فوری در جاهای دیگر — و فقط وقتی آن متغیر تنظیم شده باشد آن‌ها را به طبقه‌بند می‌فرستد. دستورهایی که با `Dangerous rm operation not ruled out` علامت خورده‌اند (ممکن است شل آن‌ها را متفاوت از نحوهٔ تجزیه‌شان بخواند) همین رفتار را می‌گیرند، و هیچ قاعدهٔ مجاز `Bash(*)`، مجوز خودکار سندباکس یا `"allow"` در `PreToolUse` آن‌ها را تأیید نمی‌کند. از v2.1.358، حالت خودکار در Windows یک `rm` در Git Bash را که هدفش به‌صراحت نوشته نشده، مانند `cd out && rm -rf *`، به‌جای پرسیدن یا رد کردن بررسی می‌کند (changelog). از v2.1.311، اجرای Claude Code با `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1` در محیط راه‌اندازی (در بلوک `env` تنظیمات نادیده گرفته می‌شود) اجازه می‌دهد این حذف‌ها در خود حالت `bypassPermissions` بدون پرامپت اجرا شوند — نه در حالت برنامه‌ریزی، پنل VS Code یا دسکتاپ، و نه وقتی یک هوک `PermissionRequest`، یک قاعدهٔ deny یا ask روی Bash، Edit یا Read، یا یک `--permission-prompt-tool` اعمال می‌شود. از v2.1.304 یک `rm` بازگشتی روی مسیر یک درایو mount‌شده مثل `/Volumes/USB` یا `/mnt/c/Users` در WSL همین رفتار را می‌گیرد، حتی با یک قاعدهٔ مجاز `rm`؛ برای خاموش‌کردن آن پرامپت، Claude Code را با `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT=1` اجرا کنید (بلوک `env` در تنظیمات نادیده گرفته می‌شود). این پرچم را ابزاری تیزتر از قبل بدانید؛ فقط در سندباکس‌های یک‌بارمصرف از آن استفاده کنید.
 
 > **تشخیص شل در ویندوز (v2.1.120، v2.1.126)**: Git for Windows / Git Bash دیگر لازم نیست. وقتی Git Bash وجود ندارد، Claude Code از PowerShell به‌عنوان ابزار شل استفاده می‌کند. از v2.1.126، وقتی ابزار PowerShell فعال باشد، PowerShell شل *اصلی* است و تشخیص شامل PowerShell 7 نصب‌شده از Microsoft Store، MSI بدون PATH، یا به‌عنوان یک `.NET global tool` می‌شود.
 
@@ -1107,6 +1107,8 @@ claude -r "auth-refactor" "finish this PR"
 > **به‌روزرسانی v2.1.212**: تایپ `/resume` (بدون آرگومان) در نمای ایجنت اکنون یک انتخاب‌گر از نشست‌های گذشته باز می‌کند — از جمله نشست‌هایی که از فهرست قابل مشاهده حذف شده‌اند — و نشست انتخاب‌شده را به‌صورت یک نشست پس‌زمینه از سر می‌گیرد.
 
 > **به‌روزرسانی v2.1.304**: در طرح‌های Pro، Max و Ultra، از سرگیری یک گفتگوی طولانی بی‌کار که بخش محسوسی از محدودیت مصرف ۵ ساعتهٔ شما را مصرف می‌کند یک گفتگوی **Resume this conversation?** نشان می‌دهد: یا ادامه بدهید، یا یک گفتگوی جدید شروع کنید (اگر به قبلی اشاره کنید Claude هنوز می‌تواند آن را ببیند).
+
+> **به‌روزرسانی v2.1.354**: وقتی گفتگویی را در یک ترمینال از سر می‌گیرید در حالی که هنوز در اپلیکیشن دسکتاپ یا ترمینال دیگری باز است، Claude Code اعلانی نشان می‌دهد، چون این دو نمی‌توانند کار یکدیگر را ببینند (changelog).
 
 ### فورک کردن و شاخه‌بندی نشست‌ها
 
@@ -1980,7 +1982,7 @@ claude --teleport
 /desktop
 ```
 
-`/desktop`، و `claude --desktop` از شل شما، به اشتراک Claude نیاز دارند و روی macOS، Windows و Linux بیرون از WSL کار می‌کنند. Windows روی Arm64 به v2.1.334+ نیاز دارد، و Linux به v2.1.335+ و یک دسکتاپ گرافیکی؛ روی Linux این دو در Docker، از طریق SSH یا در یک نشست پس‌زمینه در دسترس نیستند. هیچ‌کدام روی Amazon Bedrock، Agent Platform در Google Cloud یا Microsoft Foundry کار نمی‌کند. [مستندات دسکتاپ](https://code.claude.com/docs/en/desktop#coming-from-the-cli) می‌گویند هیچ‌کدام با احراز هویت کلید API کار نمی‌کند؛ changelog v2.1.347 می‌گوید `/desktop` و `claude --desktop` را برای کسانی که با کلید API یا حساب Console وارد شده‌اند افزوده است، و `/desktop` پیش از کپی کردن نشست شما به Claude Desktop می‌پرسد.
+`/desktop`، و `claude --desktop` از شل شما، روی macOS، Windows و Linux بیرون از WSL کار می‌کنند. با اشتراک Claude، `/desktop` نشست شما را ذخیره می‌کند، آن را در اپلیکیشن باز می‌کند و خارج می‌شود. با حساب Claude Console یا کلید API، می‌پرسد چه چیزی را در اپلیکیشن باز کند، مثلاً یک کپی از نشست شما یا یک نشست جدید؛ در این حالت هر دو دستور به v2.1.347 یا بالاتر (یا v2.1.339 یا بالاتر با واکشی feature-flag روشن) نیاز دارند و از طریق یک LLM gateway در دسترس نیستند. Windows روی Arm64 به v2.1.334+ نیاز دارد، و Linux به v2.1.335+ و یک دسکتاپ گرافیکی؛ روی Linux این دو در Docker، از طریق SSH یا در یک نشست پس‌زمینه در دسترس نیستند. هیچ‌کدام روی یک ارائه‌دهندهٔ شخص ثالث، مانند Amazon Bedrock، Agent Platform در Google Cloud یا Microsoft Foundry، یا در نشست gateway برنامه‌های Claude کار نمی‌کند ([مستندات دسکتاپ](https://code.claude.com/docs/en/desktop#coming-from-the-cli)).
 
 ### ویژگی‌های اصلی
 
@@ -2220,6 +2222,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.allowWrite` | مسیرهای مجاز برای دسترسی نوشتن |
 | `sandbox.filesystem.allowRead` | مسیرهای مجاز برای دسترسی خواندن |
 | `sandbox.filesystem.denyRead` | مسیرهای ممنوع برای دسترسی خواندن |
+| `sandbox.filesystem.ask` | (v2.1.354) مسیرهایی که پیش از استفادهٔ دستورهای سندباکس‌شده از آن‌ها تأییدشان می‌کنید: وقتی خطای یک دستور مسدودشده نام مسیر را بیاورد، پس از پایان پاسخ‌دهی Claude یک درخواست مجوز می‌بینید. هر مدخل یک مسیر است، یا یک شیء با `path` و، به‌صورت اختیاری، `access: "write"` (فقط نوشتن را مسدود می‌کند)، `reason` (متنی برای درخواست)، یا `yesLasts: "session"` (گزینهٔ ذخیرهٔ تأیید شما برای نشست‌های بعدی را حذف می‌کند). `reason` در تنظیمات پروژه و محلی نادیده گرفته می‌شود، و `claude -p` مسیر را بدون نمایش درخواست مسدود می‌کند ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
 | `sandbox.network.allowedDomains` | دامنه‌هایی که فرایندهای اجراشده توسط Bash مجاز به دسترسی به آن‌ها هستند (از wildcard `*.` پشتیبانی می‌کند) |
 | `sandbox.network.deniedDomains` | دامنه‌هایی که باید مسدود شوند، حتی وقتی wildcard مربوط به `allowedDomains` در غیر این صورت آن‌ها را مجاز می‌کرد (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) رد میزبان‌های غیرمجاز برای دستورهای سندباکس‌شده بدون پرسیدن |
@@ -2266,7 +2269,7 @@ wildcard به همه‌چیز روی `example.com` اجازهٔ عبور می‌
 
 > **توجه** (v2.1.243): پرامپت مجوز ابزار Bash سندباکس‌شده **دیگر میزبان‌های شبکهٔ مجاز را فهرست نمی‌کند**. Claude صرفاً درخواست را امتحان می‌کند و شما هر میزبان جدید را هنگام ظاهر شدن تأیید می‌کنید — پس انتظار نداشته باشید که پرامپت فهرست مجاز را از قبل نشان دهد. همین نسخه همچنین دیگر جزئیات نقض شبکه را حذف نمی‌کند وقتی دستور مسدودشده با کد `0` خارج می‌شود؛ بنابراین یک موفقیت به‌ظاهر بی‌صدا اکنون همچنان گزارش می‌دهد چه چیزی مسدود شده است.
 
-> **تأیید یک سایت مسدودشده (v2.1.349، v2.1.353)**: [مستندات سندباکس](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains) می‌گویند در حالت‌های Manual و `acceptEdits` دربارهٔ میزبانی که مجاز نکرده‌اید از شما پرسیده می‌شود، و گزینهٔ **Yes** در پرامپت **Network request outside of sandbox** آن را برای نشست مجاز می‌کند؛ changelog v2.1.349 می‌گوید دستوری به سایتی که مجاز نکرده‌اید اکنون بی‌درنگ شکست می‌خورد و یک کارت پس از نوبت می‌پرسد: `Ctrl+X O` سایت را برای این نشست مجاز می‌کند، `Ctrl+X Y` برای همیشه، و Claude دوباره تلاش می‌کند. changelog v2.1.353 آن کارت را به دو خط زیر فراخوانی مسدودشده کوتاه می‌کند، `Ctrl+X D` را برای رد کردن و رفتن به پرامپت بعدی می‌افزاید، و «always allow» یک سایت را به‌محض حذف قاعده‌اش در `/permissions` پایان می‌دهد.
+> **تأیید یک سایت مسدودشده (v2.1.349 تا v2.1.354)**: [مستندات سندباکس](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains) می‌گویند در حالت‌های Manual و `acceptEdits` دربارهٔ میزبانی که مجاز نکرده‌اید از شما پرسیده می‌شود، و گزینهٔ **Yes** در پرامپت **Network request outside of sandbox** آن را برای نشست مجاز می‌کند؛ changelog v2.1.349 می‌گوید دستوری به سایتی که مجاز نکرده‌اید اکنون بی‌درنگ شکست می‌خورد و یک کارت پس از نوبت می‌پرسد: `Ctrl+X O` سایت را برای این نشست مجاز می‌کند، `Ctrl+X Y` برای همیشه، و Claude دوباره تلاش می‌کند. changelog v2.1.353 آن کارت را به دو خط زیر فراخوانی مسدودشده کوتاه می‌کند، `Ctrl+X D` را برای رد کردن و رفتن به پرامپت بعدی می‌افزاید، و «always allow» یک سایت را به‌محض حذف قاعده‌اش در `/permissions` پایان می‌دهد. changelog v2.1.354 به شما اجازه می‌دهد در حالت تمام‌صفحه با کلیک روی یک گزینه به پرامپت سندباکس پاسخ دهید، و خط **Sandbox blocked** بالای ورودی را حذف می‌کند: سایت‌های مسدودشده زیر همان دستوری که مسدود شد نشان داده می‌شوند، و اعلان پایان یافتن یک دستور پس‌زمینه تعداد آن‌ها را می‌گوید.
 
 ### اعتبارنامه‌های پنهان به‌طور پیش‌فرض (v2.1.341)
 
@@ -2377,7 +2380,7 @@ wildcard به همه‌چیز روی `example.com` اجازهٔ عبور می‌
 |---------|-------------|
 | `permissions.disableBypassPermissionsMode` | روی `"disable"` تنظیم کنید تا کاربران نتوانند حالت عبور از مجوزها را فعال کنند |
 | `availableModels` | محدودکردن مدل‌هایی که کاربران می‌توانند انتخاب کنند |
-| `enforceAvailableModels` | (v2.1.175) وقتی `true` باشد، فهرست مجاز `availableModels` *همچنین* مدل **Default** را محدود می‌کند — اگر پیش‌فرض پیکربندی‌شده در فهرست نباشد، Claude Code به اولین مدل مجاز بازمی‌گردد. تنظیمات کاربر و پروژه دیگر نمی‌توانند فهرست `availableModels` مدیریت‌شده را گسترش دهند. |
+| `enforceAvailableModels` | (v2.1.175) وقتی `true` باشد، فهرست مجاز `availableModels` *همچنین* مدل **Default** را محدود می‌کند — اگر پیش‌فرض پیکربندی‌شده در فهرست نباشد، Claude Code به اولین مدل فهرست که کاربر بتواند از آن استفاده کند بازمی‌گردد. از v2.1.354، پیش‌فرضی که Opus 5.6 یا Sonnet 5.6 است و در فهرست نیست، به‌جای آن به نسخهٔ 5.5 تغییر می‌کند، به شرطی که فهرست آن را مجاز بداند ([مستندات](https://code.claude.com/docs/en/model-config#enforce-the-allowlist-for-the-default-model)). تنظیمات کاربر و پروژه دیگر نمی‌توانند فهرست `availableModels` مدیریت‌شده را گسترش دهند. |
 | `allowedChannelPlugins` | کنترل اینکه کدام پلاگین‌های کانال مجاز هستند |
 | `autoMode.environment` | پیکربندی زیرساخت مورداعتماد برای حالت خودکار |
 | `workflowSizeGuideline` | (v2.1.219) تعیین [راهنمای اندازهٔ گردش‌کار پویا](#گردش‌کارهای-پویا) به‌صورت توصیه‌ای. از هر فایل تنظیماتی قابل خواندن است، نه فقط تنظیمات مدیریت‌شده؛ تا زمانی که یکی آن را تعیین کند، ردیف **Dynamic workflow size** از `/config` پنهان می‌شود |
@@ -2528,7 +2531,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 # پیکربندی تفکر
 export MAX_THINKING_TOKENS=16000
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low، medium، high، xhigh (روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7) یا max — پیش‌فرض روی Opus 5 و Opus 4.8 برابر high است (پشتیبانی‌شده روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6، Sonnet 4.6)
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low، medium، high، xhigh (روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7) یا max — پیش‌فرض روی Opus 5.5 و بالاتر برابر medium و روی Opus 5 و Opus 4.8 برابر high است (پشتیبانی‌شده روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8، Opus 4.7، Opus 4.6، Sonnet 4.6)
 
 # کلیدهای فعال‌سازی قابلیت‌ها
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1    # غیرفعال کردن حافظه خودکار (هیچ فایل حافظه خودکاری ساخته یا بارگذاری نمی‌شود)
@@ -2563,7 +2566,7 @@ export CLAUDE_CODE_NEW_INIT=1
 # زیرفرایند و استریم
 export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
-export CLAUDE_STREAM_IDLE_TIMEOUT_MS=30000
+export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # ۱۰ دقیقه؛ مقدارهای کمتر از 300000 به 300000 بالا برده می‌شوند
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model
 export SLASH_COMMAND_TOOL_CHAR_BUDGET=50000
 
@@ -2613,7 +2616,7 @@ export CLAUDE_CODE_GZIP_REQUEST_BODIES=0                    # (v2.1.300) خام�
 export CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS=0                 # (v2.1.300) ویرایش فایل‌های artifact با ابزارهای فایل و سپس انتشار در گامی جدا، به‌جای ویرایش هنگام انتشار.
 
 # متغیرهای جدیدتر (v2.1.301-v2.1.302)
-export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-4-6  # مدل طبقه‌بند حالت خودکار در سمت کلاینت (v2.1.302)؛ برای Opus 5، Sonnet 5.5، Opus 5.5 یا مدلی که سیاست شما حذف کرده نادیده گرفته می‌شود؛ از v2.1.323 در تنظیمات مدیریت‌شده برای نشست‌های Claude Desktop روی ارائه‌دهندگان شخص ثالث کار می‌کند (زمانی اعمال می‌شود که Claude Desktop آن نسخه را در بر بگیرد)
+export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-4-6  # مدل طبقه‌بند حالت خودکار در سمت کلاینت (v2.1.302)؛ برای Opus 5 یا بالاتر، Sonnet 5.5 یا بالاتر، یا مدلی که سیاست شما حذف کرده نادیده گرفته می‌شود؛ از v2.1.323 در تنظیمات مدیریت‌شده برای نشست‌های Claude Desktop روی ارائه‌دهندگان شخص ثالث کار می‌کند (زمانی اعمال می‌شود که Claude Desktop آن نسخه را در بر بگیرد)
 export CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS=3600000  # توقف انتظار برای بازنشانی‌های دوردست محدودیت مصرف (v2.1.301)
 
 # متغیرهای جدیدتر (v2.1.304-v2.1.310) — در شل راه‌انداز تنظیم کنید
@@ -2845,8 +2848,8 @@ claude --teammate-mode in-process
 
 ---
 
-**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.353
+**آخرین به‌روزرسانی**: ۲۶ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.358
 **منابع**:
 - https://code.claude.com/docs/en/permission-modes#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode
 - https://github.com/anthropics/claude-code/releases/tag/v2.1.314
@@ -2996,4 +2999,8 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled https://code.claude.com/docs/en/changelog#2-1-352
 - https://code.claude.com/docs/en/hooks#disable-or-remove-hooks https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning https://code.claude.com/docs/en/changelog#2-1-347
-**مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/changelog#2-1-358
+- https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask
+- https://code.claude.com/docs/en/model-config#enforce-the-allowlist-for-the-default-model
+**مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.6، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.6، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

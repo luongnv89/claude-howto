@@ -112,12 +112,12 @@ claude -p "列出待办事项" | grep "URGENT"
 | `--fallback-model` | 当前模型负载过高时自动切换的后备模型 | `claude -p --fallback-model sonnet "query"` |
 | `--agent` | 为当前会话指定 agent | `claude --agent my-custom-agent` |
 | `--agents` | 通过 JSON 定义自定义 subagents | 见 [Agents Configuration](#subagents-配置) |
-| `--effort` | 设置推理级别（low、medium、high、max） | `claude --effort high` |
+| `--effort` | 设置推理级别（low、medium、high、xhigh、max） | `claude --effort high` |
 
 ### 模型选择示例
 
 ```bash
-# 复杂任务使用 Opus 5.5
+# 复杂任务使用 Opus（自 v2.1.354 起，在大多数套餐和提供商上为 Opus 5.6）
 claude --model opus "设计一个缓存策略"
 
 # 快速任务使用 Haiku（自 v2.1.293 起在 Anthropic API 上为 Haiku 5.5；在 Bedrock、Vertex、Foundry、Claude Platform on AWS 和 Claude Models on Google Cloud 上为 Haiku 4.5）
@@ -547,10 +547,14 @@ claude --model haiku
 claude --model opusplan "design and implement the caching layer"
 
 # 会话中切换快速模式
-claude --model haiku --effort low
+/fast
 ```
 
-### Effort 级别（Opus 4.6）
+> **Opus 5.6 和 Sonnet 5.6（v2.1.354）**：自 v2.1.354 起，在大多数套餐和提供商上，`opus` 指 Opus 5.6（`claude-opus-5-6`），`sonnet` 指 Sonnet 5.6（`claude-sonnet-5-6`）；两者都有 1M 上下文窗口，默认 effort 为 `medium`（[模型配置文档](https://code.claude.com/docs/en/model-config#model-aliases)）。请使用 v2.1.354 或更高版本。Enterprise 套餐暂时仍使用 Opus 5.5。要换回 Opus 5.5，运行 `/model claude-opus-5-5`。你为 Opus 5.5 或 Sonnet 5.5 保存的 effort 级别或自动压缩（auto-compact）窗口不会沿用过来（来自 changelog）。如果 `CLAUDE_CODE_EXTRA_BODY` 把 thinking 设为 `disabled` 或 `between_tools`，Sonnet 5.6 会报错；请去掉该设置，或固定使用接受 `between_tools` 的 Sonnet 5.5（来自 changelog）。
+
+### Effort 级别（Opus 5 / Sonnet 5 / Opus 4.8 / Opus 4.7）
+
+级别从低到高依次为 `low`、`medium`、`high`、`xhigh` 和 `max`。`xhigh` 可用于 Fable 系列模型、Opus 5.5 及更高版本、Sonnet 5.5 及更高版本、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8 和 Opus 4.7；除这些模型外，`max`（仅对当前会话生效）还可用于 Opus 4.6 和 Sonnet 4.6；Haiku 4.5 没有 effort 级别。默认级别在 Fable 5.2、Opus 5.5 及更高版本、Sonnet 5.5 及更高版本和 Haiku 5.5 上为 `medium`，在 Fable 5.1、Fable 5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.6 和 Sonnet 4.6 上为 `high`，在 Opus 4.7 上为 `xhigh`。
 
 ```bash
 # 通过 CLI 参数设置 effort
@@ -560,16 +564,18 @@ claude --model opus --effort high "design the architecture"
 /effort max
 
 # 通过环境变量设置 effort
-CLAUDE_EFFORT=medium claude --model opus
+CLAUDE_CODE_EFFORT_LEVEL=medium claude --model opus
 ```
+
+要在提示输入框中上调或下调一级，按 `Shift+Up` 或 `Shift+Down`，也可以先按 `Ctrl+X`，再按 `=` 或 `-`（按第二个键之前先松开 Ctrl；在 Apple Terminal 中请使用这组按键）。更改只对当前会话生效。使用 Claude 订阅或 API key 时，会话需要开启[功能标志（feature flag）获取](https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching)。在云提供商上，这些快捷键需要 v2.1.354 或更高版本，并且模型为 Fable 5.1 或更高版本，或者 5.5 或更高版本的 Opus、Sonnet 或 Haiku。Claude apps gateway 会话没有这些快捷键（[effort 快捷键](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)）。
 
 ## 常用环境变量
 
 | 环境变量 | 说明 |
 |----------|------|
 | `ANTHROPIC_API_KEY` | API key |
-| `CLAUDE_MODEL` | 默认模型 |
-| `CLAUDE_EFFORT` | 默认推理强度 |
+| `ANTHROPIC_MODEL` | 覆盖默认模型 |
+| `CLAUDE_CODE_EFFORT_LEVEL` | 设置推理强度（`low`、`medium`、`high`、`xhigh` 或 `max`），优先于 `--effort` 和 `/effort`；各模型支持的级别和默认级别见上文 |
 | `CLAUDE_WORKING_DIRECTORY` | 默认工作目录 |
 | `CLAUDE_OUTPUT_FORMAT` | 默认输出格式 |
 | `CLAUDE_MCP_CONFIG` | 默认 MCP 配置 |
@@ -660,3 +666,7 @@ claude --working-directory ./backend --mcp-config ./mcp.json
 - https://code.claude.com/docs/en/changelog#2-1-339
 - https://code.claude.com/docs/en/changelog#2-1-341
 - https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
+- https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching

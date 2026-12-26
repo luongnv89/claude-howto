@@ -90,7 +90,7 @@
 | `/stats` | نام مستعار میان‌بر که تب آمار `/usage` را باز می‌کند (نسخه 2.1.118 به بعد) | مرور معیارهای نشست |
 | `/statusline` | پیکربندی خط وضعیت | سفارشی‌سازی نمایش وضعیت |
 | `/stickers` | بررسی در دسترس بودن استیکرهای Claude Code | پاداش‌های سرگرم‌کننده |
-| `/fast` | تغییر وضعیت حالت خروجی سریع؛ روی **Fable 5.2** (نسخه 2.1.321+)، **Opus 5.5** (پیش‌فرض از نسخه 2.1.280)، **Opus 5 و Opus 4.8** اعمال می‌شود (حالت fast روی Opus 4.8 از ۳۰ اکتبر ۲۰۲۶ منسوخ شده و در ۳۰ نوامبر ۲۰۲۶ حذف خواهد شد؛ به Opus 5.5 مهاجرت کنید) | افزایش سرعت پاسخ‌ها |
+| `/fast` | تغییر وضعیت حالت خروجی سریع؛ روی Anthropic API برای **Fable 5.2** (نسخه 2.1.321+)، **Opus 5.5** (پیش‌فرض حالت fast از نسخه 2.1.280) و **Opus 5** اعمال می‌شود، و برای Opus 5.6 به‌طور عمومی در دسترس نیست؛ روی Google Cloud، **Opus 5.6** هم سریع اجرا می‌شود (نسخه 2.1.354). حالت fast روی Opus 4.8 در ۳۰ نوامبر ۲۰۲۶ حذف شد؛ به Opus 5.5 بروید | افزایش سرعت پاسخ‌ها |
 | `/terminal-setup` | پیکربندی یکپارچه‌سازی ترمینال | راه‌اندازی ویژگی‌های ترمینال |
 | `/undo` | نام مستعار برای `/rewind` (نسخه 2.1.108) | مانند `/rewind` |
 | `/upgrade` | باز کردن صفحه ارتقا برای تغییر به طرح بالاتر | ارتقای طرح |
@@ -522,7 +522,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | **پشتیبانی LSP در پلاگین** | یکپارچه‌سازی پروتکل سرور زبان از طریق پلاگین‌ها | سرورهای LSP را در `plugin.json` برای ویژگی‌های ویرایشگر پیکربندی کنید |
 | **افزودنی‌های مدیریت‌شده** | پیکربندی‌های افزودنی مدیریت‌شده توسط سازمان (نسخه 2.1.83) | توسط ادمین از طریق خط‌مشی‌های مدیریت‌شده پیکربندی می‌شود؛ به‌طور خودکار برای همه کاربران اعمال می‌شود |
 | **`claude plugin init`** | ایجاد اسکلت یک پلاگین جدید در `.claude/skills`؛ چنین پلاگین‌هایی بدون بازار به‌طور خودکار بارگذاری می‌شوند (نسخه 2.1.157) | `claude plugin init <name>` را اجرا کنید |
-| **حالت خودکار روی ارائه‌دهندگان شخص ثالث** | به‌طور پیش‌فرض در Amazon Bedrock، Agent Platform گوگل کلاد، Microsoft Foundry و نشست‌های درگاه اپلیکیشن‌های Claude واردشده در دسترس است، جایی که مدل‌های پشتیبانی‌شده Claude Sonnet 5 یا جدیدتر، Opus 4.7 یا جدیدتر، Haiku 5.5 (نسخه 2.1.293 به بعد) و مدل‌های Fable هستند (نیازمند فعال‌سازی اختیاری در نسخه‌های 2.1.158 تا 2.1.206؛ در نسخه 2.1.207 حذف شد — `CLAUDE_CODE_ENABLE_AUTO_MODE` هنوز پذیرفته می‌شود اما اثری ندارد) | با `Shift+Tab` به آن بروید، یا `--permission-mode auto` |
+| **حالت خودکار روی ارائه‌دهندگان شخص ثالث** | به‌طور پیش‌فرض در Amazon Bedrock، Agent Platform گوگل کلاد، Microsoft Foundry و نشست‌های درگاه اپلیکیشن‌های Claude واردشده در دسترس است، جایی که مدل‌های پشتیبانی‌شده Claude Opus 4.6 یا جدیدتر و Sonnet 4.6 یا جدیدتر (برای Opus 4.6 و Sonnet 4.6 نسخه 2.1.328 به بعد)، Haiku 5.5 (نسخه 2.1.293 به بعد) و مدل‌های Fable هستند (نیازمند فعال‌سازی اختیاری در نسخه‌های 2.1.158 تا 2.1.206؛ در نسخه 2.1.207 حذف شد — `CLAUDE_CODE_ENABLE_AUTO_MODE` هنوز پذیرفته می‌شود اما اثری ندارد) | با `Shift+Tab` به آن بروید، یا `--permission-mode auto` |
 | **دستورات گفتگوی فوری** | `/permissions` می‌تواند در حین کار Claude باز شود (تغییرات قاعده برای باقی نوبت اعمال می‌شوند)، و گفتگوهای `/add-dir`، `/autocompact`، `/theme`، `/help`، `/config` و `/advisor` در میانه نوبت **در TUI تمام‌صفحه** باز می‌شوند به‌جای اینکه تا پایان پاسخ Claude در صف بمانند (`/bug` از نسخه 2.1.232 همین کار را می‌کرد) (نسخه 2.1.234) | یکی از این دستورات را در حین کار Claude اجرا کنید. به [دستورات اسلش](01-slash-commands/README.md) مراجعه کنید |
 | **`CLAUDE_CODE_PROJECT_DIR_NAME`** | متغیر محیطی که نام‌گذاری دایرکتوری رونوشت هر پروژه را کنترل می‌کند (نسخه 2.1.234) | پیش از راه‌اندازی Claude Code در شل یا محیط خود تعیین کنید؛ نادیده گرفته می‌شود مگر اینکه `CLAUDE_CONFIG_DIR` هم تعیین شده باشد. به [CLI](10-cli/README.md) مراجعه کنید |
 | **آستانه بررسی هدف** | وقتی یک `/goal` فعال است، اگر یک وظیفه پس‌زمینه بیش از ۳۰ دقیقه پیشرفت نکند، Claude به‌جای ادامه بی‌صدا یک به‌روزرسانی وضعیت می‌دهد؛ با `CLAUDE_CODE_GOAL_CHECKIN_MINUTES` تنظیم کنید، یا `0` بگذارید تا غیرفعال شود (نسخه 2.1.234) | `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=<n>` را همراه با یک `/goal` فعال تعیین کنید. به [دستورات اسلش](01-slash-commands/README.md) مراجعه کنید |
@@ -593,8 +593,8 @@ chmod +x ~/.claude/hooks/*.sh
 
 ---
 
-**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.353
+**آخرین به‌روزرسانی**: ۲۶ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.358
 **منابع**:
 - https://code.claude.com/docs/en/sub-agents
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
@@ -645,4 +645,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository
 - https://code.claude.com/docs/en/advisor
 - https://code.claude.com/docs/en/env-vars#variables
-**مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/changelog#2-1-354
+**مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.6، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.6، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

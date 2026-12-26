@@ -167,7 +167,7 @@ LLM はプロンプトを評価し、構造化された判定を返す（詳細�
 - `"tool"` -- そのサーバー上で呼び出すツール名
 - `"input"` -- ツールに渡す任意の引数。文字列値ではフックの JSON 入力から `${path}` 置換が使える（例：`"${tool_input.file_path}"`）
 
-ツールの引数は `input`（`${path}` 置換付き）から作られ、フック入力がそのまま渡されるわけではない。MCP サーバーの設定方法は [MCP サーバーセットアップ](../05-mcp/README.md) を参照。フックのサーバーが接続されていない場合、[フックのドキュメント](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)はそれをフックの失敗とみなし、`onFailure` が `"block"` でない限りアクションは続行される。changelog v2.1.353 によると、`mcp_tool` フックはサーバーの接続またはセッションが失われた場合に、保護対象のアクションを一部のケースでブロックするようになり、フックに `"onFailure": "continue"` を設定するとアクションを続行させられる。
+ツールの引数は `input`（`${path}` 置換付き）から作られ、フック入力がそのまま渡されるわけではない。MCP サーバーの設定方法は [MCP サーバーセットアップ](../05-mcp/README.md) を参照。フックのサーバーが接続されていない場合や、そのツールがエラーを返した場合はフックの失敗とみなされ、`onFailure` が `"block"` でない限りアクションは続行される（[フックのドキュメント](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)）。v2.1.354 以降、サーバーが再起動したり接続が何度も切れたりするとフックは再試行されるため、2 回実行されることがある。再試行も失敗した場合、`"onFailure": "block"` を設定しているとアクションはブロックされる（changelog）。
 
 ### Agent フック
 
@@ -340,7 +340,7 @@ Claude が応答を終えたとき（Stop）、サブエージェントが完了
 
 **追加入力フィールド：** `Stop` と `SubagentStop` の両フックは、JSON 入力に `last_assistant_message` フィールドを受け取る。これは停止前の Claude もしくはサブエージェントからの最終メッセージを含み、タスク完了の評価に有用である。
 
-`SubagentHandback` ツールで報告するサブエージェントの場合、[フックのドキュメント](https://code.claude.com/docs/en/hooks#subagentstop-input)では `last_assistant_message` は届けられたレポートではなくサブエージェントの締めくくりのテキストを保持し、レポートは `SubagentHandback` にマッチさせた `PreToolUse` または `PostToolUse` フックが `tool_input.message` として受け取るとしている。changelog v2.1.353 によると、`last_assistant_message` は現在そのレポートを保持し、`SubagentStop` フックはそのようなサブエージェントをブロックできるようになった（最大 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 回）。
+`SubagentHandback` ツールで報告するサブエージェントの場合、[フックのドキュメント](https://code.claude.com/docs/en/hooks#subagentstop-input)では `last_assistant_message` は届けられたレポートではなくサブエージェントの締めくくりのテキストを保持し、レポートは `SubagentHandback` にマッチさせた `PreToolUse` または `PostToolUse` フックが `tool_input.message` として受け取るとしている。changelog v2.1.353 によると、`last_assistant_message` は現在そのレポートを保持し、`SubagentStop` フックはそのようなサブエージェントをブロックできるようになった（最大 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 回）。v2.1.354 以降、`SubagentStop` フックは構造化出力をブロックすることも、それを `last_assistant_message` で読み取ることもできなくなった（どちらも v2.1.353 で追加されていた）。代わりに `StructuredOutput` にマッチさせた `PreToolUse` フックを使う（changelog）。
 
 両フックは `background_tasks` と `session_crons` の配列も受け取るため、フックは終了したセッションと、バックグラウンド作業やスケジュールされたタスクによって再び起こされるのを待っているセッションとを区別できる。`background_tasks` の各エントリには `shell`、`subagent`、`monitor`、`workflow`、`MCP task` などの `type` ラベルがある。v2.1.329 以降、Monitor のスクリプトは `shell` ではなく `monitor` として示される（changelog）。
 
@@ -535,7 +535,7 @@ hooks:
 | `agent_id` | このフックを実行しているエージェントの識別子 |
 | `agent_type` | エージェント名（例：`"Explore"`、`"security-reviewer"`）。セッションが `--agent` を使う場合か、フックがサブエージェント内で発火した場合にのみ存在する |
 | `worktree` | エージェントが git ワークツリーで動作している場合のパス |
-| `model`、`context_window.context_window_size` | （v2.1.345）ツール、権限、Stop の各フックもこの 2 つのフィールドを受け取る（changelog による情報。フックのドキュメントでは、`model` は `SessionStart` フックについてのみ記載されている） |
+| `model`、`context_window.context_window_size` | （v2.1.345 以降）使用中のモデルの ID（サブエージェント内ではそのサブエージェントのモデル）と、そのコンテキストウィンドウのトークン数。`PreToolUse`、`PostToolUse`、`PermissionRequest`、`Stop`、`SubagentStop` などのイベントに含まれる（[フックのドキュメント](https://code.claude.com/docs/en/hooks#common-input-fields)） |
 
 ### 終了コード
 
@@ -819,7 +819,7 @@ import sys
 import tempfile
 
 # 設定
-CONTEXT_LIMIT = 1000000  # Opus 5、Sonnet 5、Opus 4.8、Sonnet 4.6 は 1M、Haiku 4.5 は 200000（モデルに合わせて調整）
+CONTEXT_LIMIT = 1000000  # Opus/Sonnet 5.6、Opus/Sonnet/Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8 は 1M、Haiku 4.5 と [1m] なしの Sonnet 4.6 は 200000（モデルに合わせて調整）
 USE_TIKTOKEN = False    # tiktoken がインストール済みなら True にして精度向上
 
 
@@ -1429,4 +1429,6 @@ chmod +x ~/.claude/hooks/*.sh
 - https://code.claude.com/docs/en/hooks#subagentstop-input
 - https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
 - https://code.claude.com/docs/en/settings-reference#disableallhooks
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/hooks#common-input-fields
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

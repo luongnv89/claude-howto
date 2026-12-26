@@ -47,14 +47,14 @@
 | `/context` | 컨텍스트 사용량을 컬러 그리드로 시각화합니다. 사용량이 컨텍스트 창 한도를 넘으면 명시적인 경고를 표시합니다 (v2.1.216) |
 | `/copy [N]` | 어시스턴트 응답을 클립보드에 복사합니다. `w`는 파일에 씁니다 |
 | `/cost` | `/usage`의 타이핑 단축 별칭 — 비용 탭을 엽니다 (v2.1.118+) |
-| `/desktop` | 데스크톱 앱에서 계속 (별칭: `/app`). [Desktop 문서](https://code.claude.com/docs/en/desktop#coming-from-the-cli)는 Claude 구독이 필요하고 API 키 인증으로는 사용할 수 없다고 하며, 변경 로그 v2.1.347은 `/desktop`과 `claude --desktop`이 이제 API 키나 Console 계정으로 로그인한 사용자도 쓸 수 있고, `/desktop`은 세션을 Claude Desktop으로 복사하기 전에 묻는다고 기재합니다 |
+| `/desktop` | 데스크톱 앱에서 계속 (별칭: `/app`). Claude 구독이 있으면 세션을 저장하고 앱에서 연 뒤 종료합니다. Claude Console 계정이나 API 키를 사용하면 세션 사본이나 새 세션 등 앱에서 무엇을 열지 묻습니다. 이 경우 v2.1.347 이상(기능 플래그 가져오기가 켜져 있으면 v2.1.339 이상)이 필요하며 LLM 게이트웨이를 통해서는 사용할 수 없습니다. 서드파티 제공자나 Claude apps 게이트웨이 세션에서는 사용할 수 없습니다 ([Desktop 문서](https://code.claude.com/docs/en/desktop#coming-from-the-cli)) |
 | `/diff` | 커밋되지 않은 변경 사항에 대한 대화형 Diff 뷰어. 전체 화면 렌더링에서는 대신 대화 옆에 Diff 패널을 열어 작업을 계속하는 동안 열린 상태로 유지합니다 — 추가/삭제된 줄 수와 함께 변경된 파일을 나열하며, Claude가 파일을 편집하거나 셸 명령을 실행할 때마다 새로 고칩니다. `/diff`를 다시 실행하거나 `✕`를 클릭하면 닫힙니다 (v2.1.260+). 클래식 렌더러는 프롬프트 자리에 뷰어를 엽니다 |
-| `/doctor` | 설치 상태를 진단합니다 — Claude가 응답 중일 때도 열 수 있습니다. 번들 스킬로서 Claude가 설정을 점검하고 수정 사항을 제안하며, 사용자가 확인하면 적용합니다(`claude doctor`는 읽기 전용 진단을 실행). Pro, Max, Team, Enterprise 플랜에서는 점검 시 `/usage`가 권장하는 변경 사항도 제안합니다 (v2.1.305, 원격 제어가 연결된 동안에는 건너뜀). `/doctor prompt-audit`(또는 `/checkup prompt-audit`)는 CLAUDE.md 파일, 스킬, 에이전트, 명령어에서 이전 모델용으로 작성된 프롬프트 패턴을 점검합니다 (v2.1.283) |
-| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | 대화형 화살표 키 슬라이더로 노력 수준을 설정합니다. 수준: `low` → `medium` → `high` → `xhigh` (v2.1.111에 새로 추가) → `max`. 기본값은 Opus 5.5(v2.1.280부터 기본 모델), Sonnet 5.5, Haiku 5.5, Fable 5.2에서 `medium`, Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8에서 `high`, Opus 4.7에서 `xhigh`입니다. `xhigh`는 Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 또는 Opus 4.7이 필요합니다. `max`는 Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 및 Sonnet 4.6에서 작동합니다. `/effort`가 모델별 설정이 되기 전에 저장된 수준은 Opus 5.5처럼 새로 출시된 모델에는 적용되지 않습니다 (v2.1.280). 슬라이더에는 **Ultracode** 토글(Tab 또는 `/effort ultracode [on\|off]`)도 있습니다 — 모델 노력 수준이 아니며, 세션이 실행 중인 노력 수준에서 Claude가 동적 워크플로를 조율하게 합니다. v2.1.284부터 더 이상 `xhigh`를 강제하지 않으며 수준을 바꿔도 켜진 상태로 유지됩니다. `/effort ultracode`는 세션 동안 유지되며, `ultracode` 설정을 사용하면 영구적으로 유지됩니다 |
+| `/doctor` | 설치 상태를 진단합니다 — Claude가 응답 중일 때도 열 수 있습니다. 번들 스킬로서 Claude가 설정을 점검하고 수정 사항을 제안하며, 사용자가 확인하면 적용합니다(`claude doctor`는 읽기 전용 진단을 실행). Pro, Max, Ultra, Team, Enterprise 플랜에서는 점검 시 `/usage`가 권장하는 변경 사항도 제안합니다 (v2.1.305, 원격 제어가 연결된 동안에는 건너뜀). `/doctor prompt-audit`(또는 `/checkup prompt-audit`)는 CLAUDE.md 파일, 스킬, 에이전트, 명령어에서 이전 모델용으로 작성된 프롬프트 패턴을 점검합니다 (v2.1.283). v2.1.354부터는 저장된 메모리도 점검하고, "sacrifice grammar"처럼 Claude의 글을 더 나쁘게 만드는 글쓰기 스타일 규칙도 찾아냅니다 (변경 로그 기준) |
+| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | 대화형 화살표 키 슬라이더로 노력 수준을 설정합니다. 수준: `low` → `medium` → `high` → `xhigh` (v2.1.111에 새로 추가) → `max`. 기본값은 Opus 5.5 이상(v2.1.354부터 대부분의 플랜과 제공자에서 Opus 5.6이 기본 모델), Sonnet 5.5 이상, Haiku 5.5, Fable 5.2에서 `medium`, Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8에서 `high`, Opus 4.7에서 `xhigh`입니다. `xhigh`는 Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 또는 Opus 4.7이 필요합니다. `max`는 Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 및 Sonnet 4.6에서 작동합니다. `/effort`가 모델별 설정이 되기 전에 저장된 수준은 Opus 5.5처럼 새로 출시된 모델에는 적용되지 않으며 (v2.1.280), Opus 5.5나 Sonnet 5.5에 저장한 수준은 Opus 5.6이나 Sonnet 5.6으로 이어지지 않습니다 (v2.1.354, 변경 로그 기준). 현재 세션에서만 한 단계 옮기려면 `Shift+Up` 또는 `Shift+Down`을 누르거나, `Ctrl+X`를 누른 다음 `=` 또는 `-`를 누르십시오 ([요구 사항](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)). 슬라이더에는 **Ultracode** 토글(Tab 또는 `/effort ultracode [on\|off]`)도 있습니다 — 모델 노력 수준이 아니며, 세션이 실행 중인 노력 수준에서 Claude가 동적 워크플로를 조율하게 합니다. v2.1.284부터 더 이상 `xhigh`를 강제하지 않으며 수준을 바꿔도 켜진 상태로 유지됩니다. `/effort ultracode`는 세션 동안 유지되며, `ultracode` 설정을 사용하면 영구적으로 유지됩니다 |
 | `/exit` | REPL 종료 (별칭: `/quit`) |
 | `/export [filename]` | 현재 대화를 파일 또는 클립보드로 내보냅니다 |
 | `/usage-credits` | 속도 제한을 위한 추가 사용량 구성 (v2.1.144에서 `/extra-usage`에서 이름 변경, `/extra-usage`는 여전히 별칭으로 작동) |
-| `/fast [on\|off]` | 빠른 모드 전환. Fable 5.2(v2.1.321+), Opus 5.5(v2.1.280부터 빠른 모드 기본값), Opus 5, Opus 4.8에 적용됩니다 |
+| `/fast [on\|off]` | 빠른 모드 전환. Anthropic API에서는 Fable 5.2(v2.1.321+), Opus 5.5(v2.1.280부터 빠른 모드 기본값), Opus 5에 적용됩니다. 그곳에서 Opus 5.6의 빠른 모드는 정식 출시(GA)되지 않았습니다. 빠른 모드가 켜져 있으면 새 터미널, VS Code, Agent SDK 세션은 Opus 5.5로 시작합니다 ([빠른 모드 문서](https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode)). Google Cloud's Agent Platform과 Claude Models on Google Cloud에서는 Opus 5.6이 빠르게 실행됩니다 (v2.1.354). Opus 4.8의 빠른 모드는 2026년 11월 30일에 제거되었습니다. 이제 Opus 4.8의 빠른 모드 요청은 오류를 반환하므로, 속도 향상을 유지하려면 Opus 5.5로 전환하고, 표준 속도로 Opus 4.8을 계속 사용하려면 `/fast off`를 실행하십시오 |
 | `/feedback` | 피드백 제출. v2.1.141부터 최근 세션(지난 24시간 또는 7일)을 첨부할 수 있어 여러 세션에 걸친 보고서에 컨텍스트가 포함됩니다. v2.1.178부터 `/bug`는 제출 전에 설명이 필요합니다. |
 | `/focus` | 포커스 뷰 전환 (v2.1.110에 추가, 포커스 토글용 `Ctrl+O`를 대체) |
 | `/goal <statement>` | 세션 수준 완료 조건을 등록합니다. Claude는 목표가 달성될 때까지 계속 작업합니다. `/goal clear`는 이를 제거합니다. 활성 목표는 상태 표시줄에 나타나며, 경과 시간, 턴 수, 토큰 사용량을 보여주는 라이브 오버레이 패널이 함께 표시됩니다 (v2.1.139에 추가). |
@@ -165,7 +165,7 @@
 - 세션 컨텍스트 요약을 수동으로 트리거하는 `/recap` 명령어가 추가되었습니다 (v2.1.108)
 - `/undo`가 `/rewind`의 별칭으로 추가되었습니다 (v2.1.108). `/checkpoint`와 함께 여전히 `/rewind`의 별칭입니다
 - `/proactive`가 `/loop`의 별칭으로 추가되었습니다 (v2.1.105)
-- `/effort`에 대화형 화살표 키 슬라이더와 `high`와 `max` 사이의 새 `xhigh` 수준이 추가되었습니다. Opus 4.7 플랜의 기본 노력 수준은 `xhigh`로 상향되었습니다 (v2.1.111). Opus 4.8의 기본값은 `high`이며 (v2.1.154), Opus 5도 기본값이 `high`입니다 (v2.1.219)
+- `/effort`에 대화형 화살표 키 슬라이더와 `high`와 `max` 사이의 새 `xhigh` 수준이 추가되었습니다. Opus 4.7 플랜의 기본 노력 수준은 `xhigh`로 상향되었습니다 (v2.1.111). Opus 4.8의 기본값은 `high`이며 (v2.1.154), Opus 5도 기본값이 `high`입니다 (v2.1.219). Opus 5.5 이상은 기본값이 `medium`입니다
 - 포괄적인 클라우드 기반 다중 에이전트 코드 리뷰를 위한 `/ultrareview`가 추가되었습니다 (v2.1.111)
 - Bash/MCP 도구 호출을 분석하고 `.claude/settings.json`의 허용 목록으로 권한 프롬프트를 줄이는 `/fewer-permission-prompts`가 추가되었습니다 (v2.1.111)
 - Opus 4.7의 Max 구독자는 자동 모드에 더 이상 `--enable-auto-mode` 플래그가 필요하지 않습니다 (v2.1.112)
@@ -196,7 +196,7 @@
 
 > **v2.1.139에 새로 추가**
 
-`/goal`을 사용하여 현재 세션의 완료 조건을 등록하십시오. Claude는 여러 턴에 걸쳐 이를 달성하기 위해 작업하며, 오버레이 패널에 경과 시간, 턴 수, 사용된 토큰이 표시됩니다. `/goal clear`로 지울 수 있습니다. 대화형 모드, `claude -p`, 원격 제어에서 작동합니다.
+`/goal`을 사용하여 현재 세션의 완료 조건을 등록하십시오. Claude는 여러 턴에 걸쳐 이를 달성하기 위해 작업하며, 오버레이 패널에 경과 시간, 턴 수, 사용된 토큰이 표시됩니다. `/goal clear`로 지울 수 있습니다. 대화형 모드, `claude -p`, 원격 제어에서 작동합니다. 실행에 한도를 두려면 조건에 `or stop after 20 turns` 같은 제한을 추가하십시오 ([goal 문서](https://code.claude.com/docs/en/goal#write-an-effective-condition)). v2.1.354부터는 목표가 그 제한 때문에만 끝난 경우 Claude Code가 이를 알려 주며, 이때는 작업이 완료되지 않았을 수 있습니다 ([goal 문서](https://code.claude.com/docs/en/goal#when-a-goal-ends-at-a-limit-in-its-condition), 버전은 변경 로그 기준).
 
 ```
 User: /goal Migrate the payments service from REST to gRPC and get the integration tests passing.
@@ -373,6 +373,8 @@ Based on the above changes, create a single git commit.
 Review the implementation in @src/utils/helpers.js
 Compare @src/old-version.js with @src/new-version.js
 ```
+
+v2.1.354부터 `@`는 프로젝트 외부로 이어지는 일부 심볼릭 링크를 제외합니다. 이런 링크를 첨부하려면 링크가 가리키는 파일에 대한 `Read` 허용 규칙을 추가하십시오 (변경 로그 기준).
 
 ## 플러그인 명령어
 
@@ -671,8 +673,8 @@ Deploy the application to production:
 
 ---
 
-**최종 업데이트**: 2026년 12월 21일
-**Claude Code 버전**: 2.1.353
+**최종 업데이트**: 2026년 12월 26일
+**Claude Code 버전**: 2.1.358
 **출처**:
 - https://code.claude.com/docs/en/output-styles
 - https://code.claude.com/docs/en/skills
@@ -735,6 +737,10 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/changelog#2-1-348
 - https://code.claude.com/docs/en/changelog#2-1-352
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
-**호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
+- https://code.claude.com/docs/en/goal#write-an-effective-condition
+**호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *[Claude How To](../) 가이드 시리즈의 일부입니다*

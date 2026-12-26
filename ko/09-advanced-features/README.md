@@ -57,7 +57,7 @@ Claude Code의 고급 기능은 계획, 추론, 자동화 및 제어 메커니�
 - **확장 사고**: 복잡한 문제에 대한 심층적인 추론
 - **자동 모드**: 백그라운드 안전 분류기가 각 작업 실행 전에 검토
 - **백그라운드 작업**: 대화를 차단하지 않고 긴 작업 실행
-- **코드 모드** (실험적 기능, 기본적으로 꺼짐): Claude가 여러 도구 호출을 한 단계에서 수행하는 JavaScript를 작성합니다. 셸 또는 사용자 설정에서 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`로 켭니다(프로젝트 설정으로는 켤 수 없음). v2.1.323+, 대화형 터미널 세션, Claude 구독, Console 계정 또는 v2.1.331부터는 Amazon Bedrock, Google Cloud's Agent Platform 또는 Microsoft Foundry 같은 클라우드 제공자(게이트웨이는 불가), 그리고 Opus 5.5, Sonnet 5.5, Haiku 5.5 또는 Fable 5.2가 필요합니다. OpenTelemetry 트레이싱이 켜져 있으면 v2.1.333+가 필요하며, Anthropic에 직접 연결할 때의 `apiKeyHelper` 같은 일부 설정은 시작을 막습니다 — [Code Mode](https://code.claude.com/docs/en/code-mode) 참조. [Code Mode 문서](https://code.claude.com/docs/en/code-mode#code-mode-limitations)는 Remote Control을 사용할 수 없는 기능으로 나열하고, 세션을 백그라운드 세션으로 전환할 수 없으며 `/fork`로 백그라운드 사본을 시작할 수 없다고 설명합니다. 변경 로그 v2.1.339는 Code Mode에 Remote Control, `/background`, `/fork`를 추가했다고 기재합니다
+- **코드 모드** (실험적 기능, 기본적으로 꺼짐): Claude가 여러 도구 호출을 한 단계에서 수행하는 JavaScript를 작성합니다. 셸 또는 사용자 설정에서 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`로 켭니다(프로젝트 설정으로는 켤 수 없음). v2.1.323+, 대화형 터미널 세션, Claude 구독, Console 계정 또는 v2.1.331부터는 Amazon Bedrock, Google Cloud's Agent Platform 또는 Microsoft Foundry 같은 클라우드 제공자(게이트웨이는 불가), 그리고 Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 또는 그 이후 모델이 필요합니다. OpenTelemetry 트레이싱이 켜져 있으면 v2.1.333+가 필요하며, Anthropic에 직접 연결할 때의 `apiKeyHelper` 같은 일부 설정은 시작을 막습니다 — [Code Mode](https://code.claude.com/docs/en/code-mode) 참조. [Code Mode 문서](https://code.claude.com/docs/en/code-mode#code-mode-limitations)는 Remote Control을 사용할 수 없는 기능으로 나열하고, 세션을 백그라운드 세션으로 전환할 수 없으며 `/fork`로 백그라운드 사본을 시작할 수 없다고 설명합니다. 변경 로그 v2.1.339는 Code Mode에 Remote Control, `/background`, `/fork`를 추가했다고 기재합니다
 - **권한 모드**: Claude가 수행할 수 있는 작업 제어 (`manual` — 이전 명칭 `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **인쇄 모드**: 자동화 및 CI/CD를 위해 Claude Code를 비대화형으로 실행 (`claude -p`)
 - **세션 관리**: 여러 작업 세션 관리
@@ -230,11 +230,11 @@ claude --model opusplan "design and implement the new API"
 ### 확장 사고 활성화
 
 **키보드 단축키**:
-- `Option + T` (macOS) / `Alt + T` (Windows/Linux) - 확장 사고 전환. Opus 5.5(v2.1.280부터 기본 모델), Sonnet 5.5, Haiku 5.5 및 Fable 모델에서는 사고를 끌 수 없습니다. 이 모델들에서는 전환 키, `alwaysThinkingEnabled`, `MAX_THINKING_TOKENS=0`이 아무 효과가 없습니다.
+- `Option + T` (macOS) / `Alt + T` (Windows/Linux) - 확장 사고 전환. Opus 5.5 이상(v2.1.354부터 대부분의 플랜과 제공자에서 Opus 5.6이 기본 모델), Sonnet 5.5 이상, Haiku 5.5 및 Fable 모델에서는 사고를 끌 수 없습니다. 이 모델들에서는 전환 키, `alwaysThinkingEnabled`, `MAX_THINKING_TOKENS=0`이 아무 효과가 없습니다.
 
 **자동 활성화**:
-- 모든 모델 (Opus 5, Opus 4.8, Opus 4.7, Sonnet 4.6, Haiku 4.5)에 기본적으로 활성화되어 있습니다.
-- Opus 5 / Opus 4.8: 노력 수준이 있는 적응형 추론: `low` (○), `medium` (◐), `high` (●), `xhigh`, `max`. 기본값은 Fable 5.2, Opus 5.5(v2.1.280부터 기본 모델), Sonnet 5.5, Haiku 5.5에서 `medium`이고, Fable 5.1, Fable 5, Opus 5 (v2.1.219), Sonnet 5, Opus 4.8 (v2.1.154), Opus 4.6, Sonnet 4.6에서 `high`이며, Opus 4.7에서 `xhigh`입니다. `xhigh`는 Fable 모델, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7에서 사용할 수 있습니다 (Opus 4.6 / Sonnet 4.6에서는 `high`로 대체됩니다). `max`는 Fable 모델, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 및 Sonnet 4.6에서 작동합니다 (세션 전용). Haiku 4.5에는 노력 수준이 없습니다. Opus 5, Opus 4.8, Opus 4.7은 1M 토큰의 기본 컨텍스트 창을 가집니다 (1M 컨텍스트 수정은 v2.1.117에 적용됨 — 이전에는 `/context`가 Opus 4.7을 200K 창에 대해 잘못 계산하여 조기 자동 압축을 트리거했습니다). v2.1.129부터 `/context`는 UI 내에서만 시각화를 표시합니다. ASCII 시각화는 더 이상 대화 컨텍스트로 유출되지 않으므로 (호출당 약 1.6k 토큰 절약), `/context`는 자유롭게 호출해도 안전합니다.
+- 모든 모델 (Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Fable 모델, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Sonnet 4.6, Haiku 4.5)에 기본적으로 활성화되어 있습니다.
+- Opus 5 / Opus 4.8: 노력 수준이 있는 적응형 추론: `low` (○), `medium` (◐), `high` (●), `xhigh`, `max`. 기본값은 Fable 5.2, Opus 5.5 이상(v2.1.354부터 대부분의 플랜과 제공자에서 Opus 5.6이 기본 모델이며, Enterprise 플랜은 당분간 Opus 5.5 유지), Sonnet 5.5 이상, Haiku 5.5에서 `medium`이고, Fable 5.1, Fable 5, Opus 5 (v2.1.219), Sonnet 5, Opus 4.8 (v2.1.154), Opus 4.6, Sonnet 4.6에서 `high`이며, Opus 4.7에서 `xhigh`입니다. `xhigh`는 Fable 모델, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7에서 사용할 수 있습니다 (Opus 4.6 / Sonnet 4.6에서는 `high`로 대체됩니다). `max`는 Fable 모델, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 및 Sonnet 4.6에서 작동합니다 (세션 전용). Haiku 4.5에는 노력 수준이 없습니다. Opus 5, Opus 4.8, Opus 4.7은 1M 토큰의 기본 컨텍스트 창을 가집니다 (1M 컨텍스트 수정은 v2.1.117에 적용됨 — 이전에는 `/context`가 Opus 4.7을 200K 창에 대해 잘못 계산하여 조기 자동 압축을 트리거했습니다). v2.1.129부터 `/context`는 UI 내에서만 시각화를 표시합니다. ASCII 시각화는 더 이상 대화 컨텍스트로 유출되지 않으므로 (호출당 약 1.6k 토큰 절약), `/context`는 자유롭게 호출해도 안전합니다.
 - Opus 4.6 / Sonnet 4.6의 Pro/Max 구독자: v2.1.117에서 기본 노력 수준이 `medium`에서 `high`로 상향 조정되었습니다.
 - 다른 모델: 최대 31,999 토큰의 고정 예산
 
@@ -248,9 +248,9 @@ claude --model opusplan "design and implement the new API"
 export MAX_THINKING_TOKENS=1024
 ```
 
-**노력 수준** (Fable 모델, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6에서 지원 — Haiku 4.5 제외):
+**노력 수준** (Fable 모델, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6에서 지원 — Haiku 4.5 제외):
 ```bash
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○), medium (◐), high (●), xhigh (Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is high on Opus 5 and Opus 4.8
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○), medium (◐), high (●), xhigh (Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is medium on Opus 5.5 and later, high on Opus 5 and Opus 4.8
 ```
 
 **CLI 플래그**:
@@ -263,7 +263,7 @@ claude --effort high "complex architectural review"
 /effort high
 ```
 
-> **참고:** 프롬프트의 "ultrathink" 키워드는 심층 추론 모드를 활성화합니다. 노력 수준 `low`, `medium`, `high`, `max`는 Fable 모델, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6에서 지원됩니다 (Haiku 4.5는 지원하지 않음). `xhigh`는 Fable 모델, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7에서 사용할 수 있습니다. 기본 노력 수준은 Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5에서 `medium`이고, Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8 (및 Opus 4.6 / Sonnet 4.6)에서 `high`이며, Opus 4.7에서 `xhigh`입니다. 첫 실행 시 기본 노력 수준을 고정하는 Opus 4.8 및 Opus 4.7과 달리 Opus 5에는 그런 고정이 없으므로, 이전에 설정한 수준이 그대로 유지됩니다. `/effort` 슬라이더에는 **Ultracode** 토글(Tab 또는 `/effort ultracode [on|off]`)도 있는데, 이는 모델 노력 수준이 **아니며** 세션이 실행 중인 노력 수준에서 Claude가 동적 워크플로를 조율하도록 합니다. v2.1.284부터는 더 이상 `xhigh`를 강제하지 않고 수준을 바꿔도 켜진 상태로 유지됩니다. `--effort ultracode`와 Agent SDK의 `effortLevel: "ultracode"`는 여전히 `xhigh`를 설정합니다.
+> **참고:** 프롬프트의 "ultrathink" 키워드는 심층 추론 모드를 활성화합니다. 또한 터미널(v2.1.311+), VS Code 또는 데스크톱 앱 Code 탭의 로컬 세션(둘 다 v2.1.316+)에서 입력하면, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Fable 5.1 이상에서는 해당 턴을 `xhigh` 노력 수준으로 실행합니다(그럴 수 있을 때는 단어가 무지개색으로 바뀌며, Claude가 작업 중일 때 입력하면 그 턴의 나머지 부분에 대해 노력 수준을 높입니다). Amazon Bedrock, Google Cloud's Agent Platform, Claude apps gateway에서 턴의 노력 수준을 높이려면 v2.1.347 이상이 필요합니다. 다른 모델에서는 대신 노력 수준을 직접 설정하십시오([모델 구성 문서](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning)). `CLAUDE_CODE_DISABLE_ULTRATHINK=1`(v2.1.316)은 이 키워드를 끕니다. 노력 수준 `low`, `medium`, `high`, `max`는 Fable 모델, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6에서 지원됩니다 (Haiku 4.5는 지원하지 않음). `xhigh`는 Fable 모델, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7에서 사용할 수 있습니다. 기본 노력 수준은 Fable 5.2, Opus 5.5 이상, Sonnet 5.5 이상, Haiku 5.5에서 `medium`이고, Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8 (및 Opus 4.6 / Sonnet 4.6)에서 `high`이며, Opus 4.7에서 `xhigh`입니다. Claude Code는 선택한 수준을 모델별로 저장하므로 각 모델은 자체 수준을 유지합니다. Opus 5.5나 Sonnet 5.5에 저장한 수준이나 자동 압축 창은 Opus 5.6이나 Sonnet 5.6으로 이어지지 않습니다(v2.1.354, 변경 로그 기준). `/effort` 슬라이더에는 **Ultracode** 토글(Tab 또는 `/effort ultracode [on|off]`)도 있는데, 이는 모델 노력 수준이 **아니며** 세션이 실행 중인 노력 수준에서 Claude가 동적 워크플로를 조율하도록 합니다. v2.1.284부터는 더 이상 `xhigh`를 강제하지 않고 수준을 바꿔도 켜진 상태로 유지됩니다. `--effort ultracode`와 Agent SDK의 `effortLevel: "ultracode"`는 여전히 `xhigh`를 설정합니다.
 
 ### Opus 5의 안전 분류기 대체 동작
 
@@ -368,13 +368,13 @@ Migration path: When you reach 50k+ users or specific modules need independent s
 # Set thinking token budget
 export MAX_THINKING_TOKENS=16000
 
-# Set effort level (Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6): low (○), medium (◐), high (●), xhigh (Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is high on Opus 5 and Opus 4.8
+# Set effort level (Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6): low (○), medium (◐), high (●), xhigh (Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is medium on Opus 5.5 and later, high on Opus 5 and Opus 4.8
 export CLAUDE_CODE_EFFORT_LEVEL=high
 ```
 
 세션 중에 `Alt+T` / `Option+T`로 전환하거나 `/effort`로 노력 수준을 설정하거나 `/config`를 통해 구성할 수 있습니다.
 
-> **간소화된 시스템 프롬프트 (v2.1.154):** 간소화된 시스템 프롬프트는 이제 Haiku 4.5, Sonnet 5, Opus 4.7 및 해당 계열의 이전 모델을 제외한 모든 모델의 **기본값**이며(Haiku 5.5와 Sonnet 5.5도 사용), Opus 5와 Opus 4.8의 기본 토큰 오버헤드를 줄입니다.
+> **간소화된 시스템 프롬프트 (v2.1.154):** 간소화된 시스템 프롬프트는 이제 Haiku 4.5, Sonnet 5, Opus 4.7 및 해당 계열의 이전 모델을 제외한 모든 모델의 **기본값**이며(Haiku 5.5, Sonnet 5.5 이상도 사용), Opus 5와 Opus 4.8의 기본 토큰 오버헤드를 줄입니다.
 
 ---
 
@@ -849,13 +849,13 @@ export CLAUDE_CODE_DISABLE_CRON=1
 
 > **참고**: `default` 권한 모드는 v2.1.200에서 **Manual**로 이름이 바뀌었으며(CLI, `--help`, VS Code, JetBrains 전반), 이 모드가 활성화된 동안에는 하단에 회색 ⏸ 배지가 표시됩니다(v2.1.203). `--permission-mode manual`과 `--permission-mode default` 모두 작동하며, 설정의 `"defaultMode": "manual"`과 `"defaultMode": "default"`도 마찬가지입니다. 설정 키는 `permissions.defaultMode`이며 `permissions.mode` 키는 없으므로, 아래 예시는 정식 철자를 사용합니다.
 
-CLI에서 `Shift+Tab`으로 모드를 순환할 수 있습니다. `--permission-mode` 플래그 또는 `permissions.defaultMode` 설정으로 기본값을 설정합니다. 권한 모드가 구성되지 않은 경우, v2.1.284부터 모든 플랜과 제공자에서 대화형 터미널 및 VS Code 세션은 자동 모드로 시작합니다(v2.1.283에서는 Bedrock, Google Cloud's Agent Platform, Foundry 같은 서드파티 제공자나 텔레메트리가 꺼진 경우에만 그랬습니다). `permissions.defaultMode`가 여전히 이를 재정의합니다. `--permission-mode` 플래그, 설정 파일 또는 이 기본값이 `auto`를 선택했지만 세션에서 자동 모드를 사용할 수 없는 경우, 세션은 먼저 묻는 Manual 모드로 시작합니다. v2.1.323에서는 `--permission-mode auto`와 설정의 `defaultMode: auto`가 이런 세션을 더 많은 것을 허용할 수 있는 모드로 시작하던 문제가 수정되었습니다. v2.1.302부터 권한 모드가 설정되지 않은 `claude -p` 또는 Agent SDK 실행은 Manual 모드(구성 값 `default`)로 시작하며 승인이 필요한 도구 호출을 거부합니다. `--permission-mode`(예: `auto` 또는 `acceptEdits`)나 `--allowedTools`를 전달하십시오.
+CLI에서 `Shift+Tab`으로 모드를 순환할 수 있습니다. `--permission-mode` 플래그 또는 `permissions.defaultMode` 설정으로 기본값을 설정합니다. 권한 모드가 구성되지 않은 경우, v2.1.284부터 모든 플랜과 제공자에서 대화형 터미널 및 VS Code 세션은 자동 모드로 시작합니다(v2.1.283에서는 Bedrock, Google Cloud's Agent Platform, Foundry 같은 서드파티 제공자나 텔레메트리가 꺼진 경우에만 그랬습니다). `permissions.defaultMode`가 여전히 이를 재정의합니다. Amazon Bedrock에서 v2.1.354가 Sonnet 5.6으로 옮긴 터미널 및 VS Code 세션도 이렇게 자동 모드로 시작하며, 이를 막으려면 `disableAutoMode`를 `"disable"`로 설정하십시오(변경 로그 기준). `--permission-mode` 플래그, 설정 파일 또는 이 기본값이 `auto`를 선택했지만 세션에서 자동 모드를 사용할 수 없는 경우, 세션은 먼저 묻는 Manual 모드로 시작합니다. v2.1.323에서는 `--permission-mode auto`와 설정의 `defaultMode: auto`가 이런 세션을 더 많은 것을 허용할 수 있는 모드로 시작하던 문제가 수정되었습니다. v2.1.302부터 권한 모드가 설정되지 않은 `claude -p` 또는 Agent SDK 실행은 Manual 모드(구성 값 `default`)로 시작하며 승인이 필요한 도구 호출을 거부합니다. `--permission-mode`(예: `auto` 또는 `acceptEdits`)나 `--allowedTools`를 전달하십시오.
 
 > **계획 모드는 셸 명령어를 분류기에 맡깁니다 (v2.1.218)**: [자동 모드](#자동-모드)를 사용할 수 있고 `useAutoModeDuringPlan` 설정이 켜져 있으면(기본값), 계획 중에 분류기가 프롬프트 대신 셸 명령어를 검토합니다. 승인된 명령어는 실행되고 거부된 명령어는 차단됩니다. 계획 모드는 여전히 파일 쓰기를 무조건 차단합니다.
 
 v2.1.160부터 `acceptEdits` 모드에서도 셸 시작 파일 (`.zshenv`, `.zlogin`, `.bash_login`, `~/.config/git/`) 및 코드 실행 빌드 구성 (`.npmrc`, `.yarnrc*`, `bunfig.toml`, `.bazelrc`, `.pre-commit-config.yaml`, `.devcontainer/`, …)을 작성하기 전에 프롬프트를 표시합니다. 그렇지 않으면 의도치 않은 명령어 실행으로 이어질 수 있기 때문입니다.
 
-> **`--dangerously-skip-permissions` 확장 경로 범위 (v2.1.121, v2.1.126)**: `--dangerously-skip-permissions` CLI 플래그 (및 동등한 `bypassPermissions` 모드)는 이제 훨씬 더 광범위한 허용 목록 (`.claude/skills/`, `.claude/agents/`, `.claude/commands/`, `.claude/`, `.git/`, `.vscode/`, 셸 구성 파일)에 대한 쓰기 프롬프트를 우회합니다. 재앙적인 삭제 명령어 (`rm -rf /` 등)는 이 모드에서도 여전히 프롬프트를 표시합니다. v2.1.281부터 터미널 프롬프트는 2분간 기다린 후 재작성 힌트와 함께 명령어를 거부하여 무인 세션이 계속 진행되도록 하며, v2.1.309부터 데스크톱 앱과 VS Code는 같은 힌트와 함께 즉시 거부합니다(`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1`로 타임아웃을 끌 수 있습니다). 자동 모드도 이러한 중요 경로 삭제를 같은 방식으로 처리하며(터미널에서는 2분 프롬프트, 그 외에서는 즉시 거부), 해당 변수가 설정된 경우에만 분류기로 보냅니다. v2.1.304부터 `/Volumes/USB`나 WSL의 `/mnt/c/Users` 같은 마운트된 드라이브 경로에 대한 재귀 `rm`은 `rm` 허용 규칙이 있더라도 같은 처리를 받습니다. 이 프롬프트를 끄려면 `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT=1`로 Claude Code를 시작하십시오(설정의 `env` 블록은 무시됩니다). 이 플래그는 이전보다 더 날카로운 도구로 취급하십시오. 일회용 샌드박스에서만 사용하십시오.
+> **`--dangerously-skip-permissions` 확장 경로 범위 (v2.1.121, v2.1.126)**: `--dangerously-skip-permissions` CLI 플래그 (및 동등한 `bypassPermissions` 모드)는 이제 훨씬 더 광범위한 허용 목록 (`.claude/skills/`, `.claude/agents/`, `.claude/commands/`, `.claude/`, `.git/`, `.vscode/`, 셸 구성 파일)에 대한 쓰기 프롬프트를 우회합니다. 재앙적인 삭제 명령어 (`rm -rf /` 등)는 이 모드에서도 여전히 프롬프트를 표시합니다. v2.1.281부터 터미널 프롬프트는 2분간 기다린 후 재작성 힌트와 함께 명령어를 거부하여 무인 세션이 계속 진행되도록 하며, v2.1.309부터 데스크톱 앱과 VS Code는 같은 힌트와 함께 즉시 거부합니다(`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1`로 타임아웃을 끌 수 있습니다). 자동 모드도 이러한 중요 경로 삭제를 같은 방식으로 처리하며(터미널에서는 2분 프롬프트, 그 외에서는 즉시 거부), 해당 변수가 설정된 경우에만 분류기로 보냅니다. v2.1.358부터 Windows의 자동 모드는 `cd out && rm -rf *`처럼 삭제 대상이 명시되지 않은 Git Bash의 `rm`을 묻거나 거부하는 대신 검사합니다(변경 로그 기준). v2.1.304부터 `/Volumes/USB`나 WSL의 `/mnt/c/Users` 같은 마운트된 드라이브 경로에 대한 재귀 `rm`은 `rm` 허용 규칙이 있더라도 같은 처리를 받습니다. 이 프롬프트를 끄려면 `CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT=1`로 Claude Code를 시작하십시오(설정의 `env` 블록은 무시됩니다). 이 플래그는 이전보다 더 날카로운 도구로 취급하십시오. 일회용 샌드박스에서만 사용하십시오.
 
 > **Windows 셸 감지 (v2.1.120, v2.1.126)**: Git for Windows / Git Bash는 더 이상 필수가 아닙니다. Git Bash가 없으면 Claude Code는 PowerShell을 셸 도구로 사용합니다. v2.1.126부터 PowerShell 도구가 활성화되면 PowerShell이 *기본* 셸이며, Microsoft Store, PATH가 없는 MSI, 또는 `.NET 전역 도구`를 통해 설치된 PowerShell 7도 감지합니다.
 
@@ -1109,6 +1109,8 @@ claude -r "auth-refactor" "finish this PR"
 > **v2.1.212 업데이트**: 이제 에이전트 보기에서 인수 없이 `/resume`을 입력하면 지난 세션 선택기(표시 목록에서 제거된 세션 포함)가 열리고, 선택한 세션을 백그라운드 세션으로 다시 시작합니다.
 
 > **v2.1.304 업데이트**: Pro 및 Max 플랜에서 오래 비활성 상태였던 대화를 다시 시작할 때 5시간 사용 한도의 상당 부분을 사용하게 되면 **Resume this conversation?** 대화 상자가 표시됩니다. 그래도 다시 시작하거나 새 대화를 시작할 수 있습니다(이전 대화를 언급하면 Claude가 여전히 찾아볼 수 있습니다).
+
+> **v2.1.354 업데이트**: 데스크톱 앱이나 다른 터미널에 아직 열려 있는 대화를 터미널에서 다시 시작하면, 둘이 서로의 작업을 볼 수 없으므로 Claude Code가 알림을 표시합니다(변경 로그 기준).
 
 ### 세션 포크 및 브랜치
 
@@ -1959,7 +1961,7 @@ Claude Code 데스크톱 앱은 시각적 차이 검토, 병렬 세션 및 통�
 /desktop
 ```
 
-`/desktop`과 셸에서 실행하는 `claude --desktop`은 Claude 구독이 필요하며 macOS, Windows, 그리고 WSL 외부의 Linux에서 작동합니다. Arm64 Windows에는 v2.1.334+가, Linux에는 v2.1.335+와 그래픽 데스크톱이 필요하며, Linux에서는 Docker 안, SSH 경유, 백그라운드 세션에서 사용할 수 없습니다. 둘 다 Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry에서는 작동하지 않습니다. [데스크톱 문서](https://code.claude.com/docs/en/desktop#coming-from-the-cli)는 둘 다 API 키 인증에서 작동하지 않는다고 설명합니다. 변경 로그 v2.1.347은 API 키나 Console 계정으로 로그인한 사용자를 위해 `/desktop`과 `claude --desktop`을 추가했으며, `/desktop`은 세션을 Claude Desktop으로 복사하기 전에 묻는다고 기재합니다.
+`/desktop`과 셸에서 실행하는 `claude --desktop`은 macOS, Windows, 그리고 WSL 외부의 Linux에서 작동합니다. Claude 구독이 있으면 `/desktop`은 세션을 저장하고 앱에서 연 뒤 종료합니다. Claude Console 계정이나 API 키를 사용하면 세션 사본이나 새 세션 등 앱에서 무엇을 열지 묻습니다. 이 경우 두 명령어 모두 v2.1.347 이상(기능 플래그 가져오기가 켜져 있으면 v2.1.339 이상)이 필요하며 LLM 게이트웨이를 통해서는 사용할 수 없습니다. Arm64 Windows에는 v2.1.334+가, Linux에는 v2.1.335+와 그래픽 데스크톱이 필요하며, Linux에서는 Docker 안, SSH 경유, 백그라운드 세션에서 사용할 수 없습니다. 둘 다 Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry 같은 서드파티 제공자나 Claude apps gateway 세션에서는 작동하지 않습니다([데스크톱 문서](https://code.claude.com/docs/en/desktop#coming-from-the-cli)).
 
 ### 핵심 기능
 
@@ -2197,6 +2199,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.allowWrite` | 쓰기 액세스 허용 경로 |
 | `sandbox.filesystem.allowRead` | 읽기 액세스 허용 경로 |
 | `sandbox.filesystem.denyRead` | 읽기 액세스 거부 경로 |
+| `sandbox.filesystem.ask` | (v2.1.354) 샌드박스 명령어가 사용하기 전에 사용자가 승인하는 경로입니다. 차단된 명령어의 오류에 이 경로가 나오면 Claude가 응답을 마친 뒤 권한 프롬프트가 표시됩니다. 항목은 경로이거나, `path`와 함께 선택적으로 `access: "write"`(쓰기만 차단), `reason`(프롬프트에 표시할 텍스트), `yesLasts: "session"`(이후 세션을 위해 승인을 저장하는 선택지를 제거)을 지정하는 객체입니다. `reason`은 프로젝트 및 로컬 설정에서 무시되며, `claude -p`는 프롬프트 없이 해당 경로를 차단합니다([설정 참조](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
 | `sandbox.network.allowedDomains` | Bash로 시작된 프로세스가 도달할 수 있는 도메인 ( `*.` 와일드카드 지원) |
 | `sandbox.network.deniedDomains` | `allowedDomains` 와일드카드가 허용하더라도 차단할 도메인 (v2.1.113+) |
 | `sandbox.network.strictAllowlist` | (v2.1.219) 샌드박스 명령어에 대해 허용 목록에 없는 호스트를 프롬프트 없이 거부 |
@@ -2243,7 +2246,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 
 > **참고** (v2.1.243): 샌드박스 Bash 도구의 권한 프롬프트는 **더 이상 허용된 네트워크 호스트를 나열하지 않습니다**. Claude는 그냥 요청을 시도하고, 새 호스트가 나타날 때마다 사용자가 승인합니다. 따라서 프롬프트가 허용 목록을 미리 보여 줄 것이라고 기대하지 마십시오. 같은 릴리스에서 차단된 명령어가 `0`으로 종료되는 경우에도 네트워크 위반 세부 정보가 더 이상 누락되지 않으므로, 조용해 보이는 성공도 무엇이 차단되었는지 보고합니다.
 
-> **차단된 사이트 승인 (v2.1.349, v2.1.353)**: [샌드박스 문서](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains)는 Manual 및 `acceptEdits` 모드에서 허용하지 않은 호스트에 대해 묻고, **Network request outside of sandbox** 프롬프트의 **Yes**가 해당 세션 동안 그 호스트를 허용한다고 설명합니다. 변경 로그 v2.1.349는 허용하지 않은 사이트로 향하는 명령어가 이제 즉시 실패하고 턴이 끝난 뒤 카드가 묻는다고 기재합니다. `Ctrl+X O`는 이 세션 동안 사이트를 허용하고, `Ctrl+X Y`는 항상 허용하며, Claude가 다시 시도합니다. 변경 로그 v2.1.353은 그 카드를 차단된 호출 아래 두 줄로 줄이고, 거부하고 다음 프롬프트로 넘어가는 `Ctrl+X D`를 추가했으며, `/permissions`에서 사이트의 규칙을 삭제하는 즉시 그 사이트의 "always allow"가 끝나도록 했습니다.
+> **차단된 사이트 승인 (v2.1.349–v2.1.354)**: [샌드박스 문서](https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains)는 Manual 및 `acceptEdits` 모드에서 허용하지 않은 호스트에 대해 묻고, **Network request outside of sandbox** 프롬프트의 **Yes**가 해당 세션 동안 그 호스트를 허용한다고 설명합니다. 변경 로그 v2.1.349는 허용하지 않은 사이트로 향하는 명령어가 이제 즉시 실패하고 턴이 끝난 뒤 카드가 묻는다고 기재합니다. `Ctrl+X O`는 이 세션 동안 사이트를 허용하고, `Ctrl+X Y`는 항상 허용하며, Claude가 다시 시도합니다. 변경 로그 v2.1.353은 그 카드를 차단된 호출 아래 두 줄로 줄이고, 거부하고 다음 프롬프트로 넘어가는 `Ctrl+X D`를 추가했으며, `/permissions`에서 사이트의 규칙을 삭제하는 즉시 그 사이트의 "always allow"가 끝나도록 했습니다. 변경 로그 v2.1.354는 전체 화면에서 선택지를 클릭해 샌드박스 프롬프트에 답할 수 있게 하고, 입력창 위의 **Sandbox blocked** 줄을 제거했습니다. 차단된 사이트는 차단된 명령어 아래에 표시되며, 백그라운드 명령어가 끝났다는 알림에 그 수가 나옵니다.
 
 ### 기본적으로 숨겨지는 자격 증명 (v2.1.341)
 
@@ -2354,7 +2357,7 @@ v2.1.83부터 관리자는 `managed-settings.d/` 디렉터리에 여러 관리�
 |---------|-------------|
 | `permissions.disableBypassPermissionsMode` | `"disable"`로 설정하면 사용자가 권한 우회 모드를 활성화하지 못하도록 방지 |
 | `availableModels` | 사용자가 선택할 수 있는 모델 제한 |
-| `enforceAvailableModels` | (v2.1.175) `true`인 경우, `availableModels` 허용 목록은 **기본** 모델*도* 제한합니다. 구성된 기본값이 목록에 없으면 Claude Code는 허용된 첫 번째 모델로 대체됩니다. 사용자 및 프로젝트 설정은 더 이상 관리되는 `availableModels` 목록을 확장할 수 없습니다. |
+| `enforceAvailableModels` | (v2.1.175) `true`인 경우, `availableModels` 허용 목록은 **기본** 모델*도* 제한합니다. 구성된 기본값이 목록에 없으면 Claude Code는 목록에서 사용자가 사용할 수 있는 첫 번째 모델로 대체합니다. v2.1.354부터는 제외된 기본값이 Opus 5.6이나 Sonnet 5.6이면, 목록이 허용하는 경우 대신 5.5 버전으로 전환합니다([문서](https://code.claude.com/docs/en/model-config#enforce-the-allowlist-for-the-default-model)). 사용자 및 프로젝트 설정은 더 이상 관리되는 `availableModels` 목록을 확장할 수 없습니다. |
 | `allowedChannelPlugins` | 허용되는 채널 플러그인 제어 |
 | `autoMode.environment` | 자동 모드에 대한 신뢰할 수 있는 인프라 구성 |
 | `workflowSizeGuideline` | (v2.1.219) 권고용 [동적 워크플로 크기 지침](#동적-워크플로)을 설정합니다. 관리형 설정뿐 아니라 모든 설정 파일에서 읽을 수 있으며, 설정 파일에서 이를 지정하면 `/config`에서 **Dynamic workflow size** 행이 숨겨집니다 |
@@ -2505,7 +2508,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 # 사고 구성
 export MAX_THINKING_TOKENS=16000
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is high on Opus 5 and Opus 4.8 (supported on Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6)
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7), or max — default is medium on Opus 5.5 and later, high on Opus 5 and Opus 4.8 (supported on Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6)
 
 # 기능 토글
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1    # 자동 메모리 비활성화 (자동 메모리 파일을 만들거나 로드하지 않음)
@@ -2540,7 +2543,7 @@ export CLAUDE_CODE_NEW_INIT=1
 # 하위 프로세스 및 스트리밍
 export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
-export CLAUDE_STREAM_IDLE_TIMEOUT_MS=30000
+export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10분; 300000보다 작은 값은 300000으로 올려짐
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model
 export SLASH_COMMAND_TOOL_CHAR_BUDGET=50000
 
@@ -2590,7 +2593,7 @@ export CLAUDE_CODE_GZIP_REQUEST_BODIES=0                    # (v2.1.300) api.ant
 export CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS=0                 # (v2.1.300) 게시 중 편집 대신, 파일 도구로 아티팩트 파일을 편집한 뒤 별도 단계로 게시.
 
 # 새 변수 (v2.1.301-v2.1.302)
-export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-4-6  # 클라이언트 측 자동 모드 분류기 모델 (v2.1.302); Opus 5, Sonnet 5.5, Opus 5.5 또는 정책에서 제외한 모델에는 무시됨; v2.1.323부터 서드파티 제공자의 Claude Desktop 세션용 관리형 설정에서 작동 (Claude Desktop에 해당 버전이 포함되면 적용됨)
+export CLAUDE_CODE_AUTO_MODE_MODEL=claude-sonnet-4-6  # 클라이언트 측 자동 모드 분류기 모델 (v2.1.302); Opus 5 이상, Sonnet 5.5 이상 또는 정책에서 제외한 모델에는 무시됨; v2.1.323부터 서드파티 제공자의 Claude Desktop 세션용 관리형 설정에서 작동 (Claude Desktop에 해당 버전이 포함되면 적용됨)
 export CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS=3600000  # 먼 사용 한도 재설정을 기다리지 않고 중지 (v2.1.301)
 
 # 새 변수 (v2.1.304-v2.1.310) — 실행하는 셸에서 설정
@@ -2808,8 +2811,8 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 
 ---
 
-**최종 업데이트**: 2026년 12월 21일
-**Claude Code 버전**: 2.1.353
+**최종 업데이트**: 2026년 12월 26일
+**Claude Code 버전**: 2.1.358
 **출처**:
 - https://code.claude.com/docs/en/output-styles
 - https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
@@ -2947,4 +2950,8 @@ Claude Code 및 관련 기능에 대한 자세한 정보는 다음을 참조하�
 - https://code.claude.com/docs/en/sandbox-reference#hosts-outside-your-allowed-domains https://code.claude.com/docs/en/changelog#2-1-349 https://code.claude.com/docs/en/changelog#2-1-353
 - https://code.claude.com/docs/en/settings-reference#wheelscrollaccelerationenabled https://code.claude.com/docs/en/changelog#2-1-352
 - https://code.claude.com/docs/en/hooks#disable-or-remove-hooks https://code.claude.com/docs/en/changelog#2-1-353
-**호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/changelog#2-1-358
+- https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask
+- https://code.claude.com/docs/en/model-config#enforce-the-allowlist-for-the-default-model
+**호환 모델**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

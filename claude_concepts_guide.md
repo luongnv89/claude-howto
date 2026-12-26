@@ -1286,7 +1286,7 @@ Deep reasoning for complex problems.
 **Activation:**
 - Toggle with `Alt+T` (or `Option+T` on macOS) during a session
 - Opus 4.7+, Sonnet 5+, Haiku 5.5 and Fable always use adaptive reasoning, so a fixed `MAX_THINKING_TOKENS` budget does not apply; control depth with `/effort`
-- Type `ultrathink` in a prompt to run that one turn at `xhigh` effort on Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (v2.1.321+) and Fable 5.1 through the Anthropic API (terminal v2.1.311+, VS Code v2.1.316+); `CLAUDE_CODE_DISABLE_ULTRATHINK` turns the keyword off
+- Type `ultrathink` in a prompt to run that one turn at `xhigh` effort on Opus 5.5 or later, Sonnet 5.5 or later, Haiku 5.5, and Fable 5.1 or later (terminal v2.1.311+; VS Code and the desktop app's Code tab v2.1.316+; Amazon Bedrock, Google Cloud's Agent Platform and a Claude apps gateway v2.1.347+); `CLAUDE_CODE_DISABLE_ULTRATHINK` turns the keyword off
 
 ```bash
 # Control reasoning depth with the effort level
@@ -1422,17 +1422,19 @@ Claude Code supports the following models with adaptive reasoning effort:
 | Claude Fable 5.2 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — default Fable model since v2.1.321 (requires Claude Code v2.1.321+) |
 | Claude Fable 5.1 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `high` (requires Claude Code v2.1.257+) |
 | Claude Fable 5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `high` |
-| Claude Opus 5.5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — default model and default Opus model since v2.1.280 (requires Claude Code v2.1.280+) |
-| Claude Sonnet 5.5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — default Sonnet model on the Anthropic API since v2.1.284 (requires Claude Code v2.1.284+) |
+| Claude Opus 5.6 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — default model and default Opus model on most plans and providers since v2.1.354; Enterprise plans stay on Opus 5.5 for now (requires Claude Code v2.1.354+) |
+| Claude Sonnet 5.6 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — default Sonnet model on most plans and providers since v2.1.354 (requires Claude Code v2.1.354+) |
+| Claude Opus 5.5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — default model and default Opus model from v2.1.280 until v2.1.354; still the Enterprise default for now (requires Claude Code v2.1.280+) |
+| Claude Sonnet 5.5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — default Sonnet model on the Anthropic API from v2.1.284 until v2.1.354 (requires Claude Code v2.1.284+) |
 | Claude Haiku 5.5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — default Haiku model on the Anthropic API since v2.1.293 (requires Claude Code v2.1.293+) |
 | Claude Opus 5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `high` — default Opus model from v2.1.219 until v2.1.280 (requires Claude Code v2.1.219+) |
-| Claude Sonnet 5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `high` — default model for Pro/Team Standard from v2.1.197 until v2.1.280 (now Opus 5.5) |
+| Claude Sonnet 5 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `high` — default model for Pro/Team Standard from v2.1.197 until v2.1.280 (then Opus 5.5) |
 | Claude Opus 4.8 | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `high` (since v2.1.154) |
 | Claude Opus 4.7 (legacy) | 1M tokens (native) | `low`, `medium`, `high`, `xhigh`, `max` | `xhigh` (since Opus 4.7 launch, 2026-04-16) |
-| Claude Sonnet 4.6 | 1M tokens | `low`, `medium`, `high`, `max` | `high` (raised from `medium` for Pro/Max subscribers in v2.1.117) |
+| Claude Sonnet 4.6 | 200K tokens (1M with `[1m]`) | `low`, `medium`, `high`, `max` | `high` (raised from `medium` for Pro/Max subscribers in v2.1.117) |
 | Claude Haiku 4.5 | 200K tokens | — (no effort support) | — |
 
-> **Note**: `xhigh` is available on the Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, and Opus 4.7; `max` works on the Fable models, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 and Sonnet 4.6 (session-only). Haiku 4.5 does not support effort levels.
+> **Note**: `xhigh` is available on the Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, and Opus 4.7; `max` works on the Fable models, Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 and Sonnet 4.6 (session-only). Haiku 4.5 does not support effort levels.
 
 > **Note**: v2.1.117 fixed a bug where Opus 4.7 sessions computed `/context` against 200K instead of the native 1M window — upgrade to v2.1.117 or later to actually get the 1M context on Opus 4.7. Opus 5 and Opus 4.8 also have a native 1M-token window.
 
@@ -1446,8 +1448,8 @@ Claude Code supports the following models with adaptive reasoning effort:
 - [Anthropic Cookbook](https://github.com/anthropics/anthropic-cookbook)
 
 ---
-**Last Updated**: December 21, 2026
-**Claude Code Version**: 2.1.353
+**Last Updated**: December 26, 2026
+**Claude Code Version**: 2.1.358
 **Sources**:
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/create
@@ -1479,4 +1481,6 @@ Claude Code supports the following models with adaptive reasoning effort:
 - https://code.claude.com/docs/en/changelog#2-1-319
 - https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
 - https://code.claude.com/docs/en/changelog#2-1-349
-**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/changelog#2-1-354
+**Compatible Models**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

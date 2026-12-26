@@ -43,14 +43,14 @@
 | `/context` | تجسم استفاده از زمینه به‌عنوان شبکه رنگی. هنگامی که استفاده بیش از حد پنجره زمینه است یک هشدار صریح نشان می‌دهد (v2.1.216) |
 | `/copy [N]` | کپس‌کردن پاسخ دستیار به کلیپ‌بورد؛ `w` در فایل می‌نویسد |
 | `/cost` | نام مستعار میانبر تایپ برای `/usage` — تب هزینه را باز می‌کند (v2.1.118+) |
-| `/desktop` | ادامه در برنامه دسکتاپ (نام مستعار: `/app`). [مستندات Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) می‌گویند به اشتراک Claude نیاز دارد و با احراز هویت API key در دسترس نیست؛ changelog v2.1.347 می‌گوید `/desktop` و `claude --desktop` اکنون برای کسانی که با API key یا حساب Console وارد شده‌اند کار می‌کنند، و `/desktop` پیش از کپی‌کردن نشست شما به Claude Desktop می‌پرسد |
+| `/desktop` | ادامه در برنامه دسکتاپ (نام مستعار: `/app`). با اشتراک Claude، نشست شما را ذخیره می‌کند، آن را در برنامه باز می‌کند و خارج می‌شود. با حساب Claude Console یا API key، می‌پرسد چه چیزی را در برنامه باز کند، مثلاً یک کپی از نشست شما یا یک نشست جدید؛ این کار به v2.1.347 یا بالاتر (یا v2.1.339 یا بالاتر با واکشی feature-flag روشن) نیاز دارد و از طریق دروازهٔ LLM در دسترس نیست. روی ارائه‌دهندهٔ شخص ثالث یا در نشست دروازهٔ اپ‌های Claude در دسترس نیست ([مستندات Desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli)) |
 | `/diff` | نمایشگر diff تعاملی برای تغییرات commit‌نشده. در رندر fullscreen به‌جای آن یک پنل diff در کنار گفت‌وگو باز می‌کند که باز می‌ماند در حالی که به کار ادامه می‌دهید — فایل‌های تغییر یافته با تعداد خطوط اضافه/حذف‌شده لیست می‌شود و هر بار که Claude فایلی را ویرایش می‌کند یا دستور شل اجرا می‌کند تازه می‌شود؛ `/diff` را مجدداً اجرا کنید یا `✕` را کلیک کنید تا بسته شود (v2.1.260+). رندر کلاسیک نمایشگر را به‌جای نوار پرامپت باز می‌کند |
-| `/doctor` | تشخیص سلامت نصب — در حین پاسخ‌گویی Claude قابل باز شدن است؛ یک مهارت همراه: Claude نصب شما را بررسی می‌کند و راه‌حل‌هایی پیشنهاد می‌کند که پس از تأیید شما اعمال می‌کند (`claude doctor` تشخیص فقط‌خواندی اجرا می‌کند); در طرح‌های Pro، Max، Ultra، Team و Enterprise این بررسی همچنین تغییراتی را که `/usage` پیشنهاد می‌کند پیشنهاد می‌دهد (v2.1.305؛ وقتی Remote Control متصل است رد می‌شود)؛ `/doctor prompt-audit` (همچنین `/checkup prompt-audit`) فایل‌های CLAUDE.md، مهارت‌ها، agentها و دستورات را برای الگوهای پرامپت‌نویسی نوشته‌شده برای مدل‌های قدیمی‌تر ممیزی می‌کند (v2.1.283) |
-| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | تنظیم سطح تلاش از طریق اسلایدر فلش کلیدی تعاملی. سطوح: `low` → `medium` → `high` → `xhigh` (جدید در v2.1.111) → `max`. پیش‌فرض `medium` روی Opus 5.5 (مدل پیش‌فرض از v2.1.280)، Sonnet 5.5، Haiku 5.5 و Fable 5.2، `high` روی Fable 5.1، Fable 5، Opus 5، Sonnet 5 و Opus 4.8، و `xhigh` روی Opus 4.7 است؛ `xhigh` نیازمند Fable 5.2، Fable 5.1، Fable 5، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 یا Opus 4.7 است؛ `max` روی Fable 5.2، Fable 5.1، Fable 5، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7/4.6 و Sonnet 4.6 کار می‌کند. یک سطح ذخیره‌شده پیش از اینکه `/effort` به‌ازای مدل شود برای مدل‌های جدید منتشر‌شده مثل Opus 5.5 اعمال نمی‌شود (v2.1.280). اسلایدر همچنین یک toggle **Ultracode** دارد (Tab یا `/effort ultracode [on\|off]`) — یک سطح تلاش مدل نیست: به Claude می‌گوید گردش کارهای پویا را در هر سطح تلاشی که نشست اجرا می‌شود هماهنگ کند. از v2.1.284 دیگر `xhigh` را تحمیل نمی‌کند و با تغییر سطح روشن می‌ماند؛ `/effort ultracode` برای نشست باقی می‌ماند و تنظیم `ultracode` آن را پایدار می‌کند. اگر هنگام کار Claude اجرا شود، سطح جدید از پیام بعدی شما آغاز می‌شود؛ برای تغییر سطح در همین نوبت، در حالی که Claude در حال اجرای فراخوانی‌های ابزار است یک پیام (مثل `keep going`) در صف بگذارید |
+| `/doctor` | تشخیص سلامت نصب — در حین پاسخ‌گویی Claude قابل باز شدن است؛ یک مهارت همراه: Claude نصب شما را بررسی می‌کند و راه‌حل‌هایی پیشنهاد می‌کند که پس از تأیید شما اعمال می‌کند (`claude doctor` تشخیص فقط‌خواندی اجرا می‌کند); در طرح‌های Pro، Max، Ultra، Team و Enterprise این بررسی همچنین تغییراتی را که `/usage` پیشنهاد می‌کند پیشنهاد می‌دهد (v2.1.305؛ وقتی Remote Control متصل است رد می‌شود)؛ `/doctor prompt-audit` (همچنین `/checkup prompt-audit`) فایل‌های CLAUDE.md، مهارت‌ها، agentها و دستورات را برای الگوهای پرامپت‌نویسی نوشته‌شده برای مدل‌های قدیمی‌تر ممیزی می‌کند (v2.1.283)؛ از v2.1.354 حافظه‌های ذخیره‌شده را هم بررسی می‌کند و قاعده‌های سبک نوشتاری را که نوشتهٔ Claude را بدتر می‌کنند، مانند "sacrifice grammar"، پیدا می‌کند (changelog) |
+| `/effort [low\|medium\|high\|xhigh\|max\|auto\|ultracode [on\|off]]` | تنظیم سطح تلاش از طریق اسلایدر فلش کلیدی تعاملی. سطوح: `low` → `medium` → `high` → `xhigh` (جدید در v2.1.111) → `max`. پیش‌فرض `medium` روی Opus 5.5 و بالاتر (Opus 5.6 از v2.1.354 در بیشتر طرح‌ها و ارائه‌دهندگان مدل پیش‌فرض است)، Sonnet 5.5 و بالاتر، Haiku 5.5 و Fable 5.2، `high` روی Fable 5.1، Fable 5، Opus 5، Sonnet 5 و Opus 4.8، و `xhigh` روی Opus 4.7 است؛ `xhigh` نیازمند Fable 5.2، Fable 5.1، Fable 5، Opus 5.5 یا بالاتر، Sonnet 5.5 یا بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 یا Opus 4.7 است؛ `max` روی Fable 5.2، Fable 5.1، Fable 5، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7/4.6 و Sonnet 4.6 کار می‌کند. یک سطح ذخیره‌شده پیش از اینکه `/effort` به‌ازای مدل شود برای مدل‌های جدید منتشر‌شده مثل Opus 5.5 اعمال نمی‌شود (v2.1.280)، و سطحی که برای Opus 5.5 یا Sonnet 5.5 ذخیره کرده‌اید به Opus 5.6 یا Sonnet 5.6 منتقل نمی‌شود (v2.1.354، changelog). برای یک سطح بالا یا پایین رفتن فقط در نشست فعلی، `Shift+Up` یا `Shift+Down`، یا `Ctrl+X` و سپس `=` یا `-` را بفشارید ([الزامات](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)). اسلایدر همچنین یک toggle **Ultracode** دارد (Tab یا `/effort ultracode [on\|off]`) — یک سطح تلاش مدل نیست: به Claude می‌گوید گردش کارهای پویا را در هر سطح تلاشی که نشست اجرا می‌شود هماهنگ کند. از v2.1.284 دیگر `xhigh` را تحمیل نمی‌کند و با تغییر سطح روشن می‌ماند؛ `/effort ultracode` برای نشست باقی می‌ماند و تنظیم `ultracode` آن را پایدار می‌کند. اگر هنگام کار Claude اجرا شود، سطح جدید از پیام بعدی شما آغاز می‌شود؛ برای تغییر سطح در همین نوبت، در حالی که Claude در حال اجرای فراخوانی‌های ابزار است یک پیام (مثل `keep going`) در صف بگذارید |
 | `/exit` | خروج از REPL (نام مستعار: `/quit`) |
 | `/export [filename]` | صادرات گفت‌وگوی فعلی به یک فایل یا کلیپ‌بورد |
 | `/usage-credits` | پیکربندی استفاده اضافی برای محدودیت‌های نرخ (تغییر نام از `/extra-usage` در v2.1.144؛ `/extra-usage` همچنان به‌عنوان نام مستعار کار می‌کند) |
-| `/fast [on\|off]` | toggle حالت سریع. برای Fable 5.2 (v2.1.321+)، Opus 5.5 (پیش‌فرض حالت سریع از v2.1.280)، Opus 5 و Opus 4.8 اعمال می‌شود. حالت سریع روی Opus 4.8 از ۳۰ اکتبر ۲۰۲۶ منسوخ شده و در ۳۰ نوامبر ۲۰۲۶ حذف خواهد شد؛ پس از آن، درخواست‌های سریع روی Opus 4.8 به‌جای بازگشت به سرعت استاندارد خطا برمی‌گردانند، پس برای حفظ افزایش سرعت به Opus 5.5 بروید (v2.1.316) |
+| `/fast [on\|off]` | toggle حالت سریع. روی Anthropic API برای Fable 5.2 (v2.1.321+)، Opus 5.5 (پیش‌فرض حالت سریع از v2.1.280) و Opus 5 اعمال می‌شود. در آنجا برای Opus 5.6 به‌طور عمومی در دسترس نیست: با حالت سریع روشن، نشست‌های جدید ترمینال، VS Code و Agent SDK روی Opus 5.5 شروع می‌شوند ([مستندات حالت سریع](https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode)). Opus 5.6 روی Agent Platform گوگل کلاد و Claude Models on Google Cloud سریع اجرا می‌شود (v2.1.354). حالت سریع روی Opus 4.8 در ۳۰ نوامبر ۲۰۲۶ حذف شد: درخواست‌های سریع روی Opus 4.8 اکنون خطا برمی‌گردانند، پس برای حفظ افزایش سرعت به Opus 5.5 بروید، یا برای ماندن روی Opus 4.8 با سرعت استاندارد `/fast off` را اجرا کنید |
 | `/feedback` | ارسال بازخورد. از v2.1.141، می‌تواند نشست‌های اخیر (آخر ۲۴ ساعت یا ۷ روز) را ضمیمه کند تا گزارش‌هایی که بیش از یک نشست را در بر می‌گیرند شامل زمینه باشند. از v2.1.178، `/bug` نیازمند یک توضیح پیش از ارسال است. |
 | `/focus` | toggle نمای تمرکز (اضافه شده در v2.1.110؛ جایگزین `Ctrl+O` برای toggle تمرکز) |
 | `/goal <statement>` | ثبت یک شرط تکمیل سطح نشست؛ Claude تا زمان تحقق هدف کار می‌کند. `/goal clear` آن را حذف می‌کند. هدف فعال در خط وضعیت ظاهر می‌شود، با یک پنل overlay زنده که زمان سپری‌شده، تعداد نوبت و استفاده از token را نشان می‌دهد (اضافه شده در v2.1.139). |
@@ -162,7 +162,7 @@
 - `/recap` برای راه‌اندازی دستی خلاصه زمینه نشست اضافه شد (v2.1.108)
 - `/undo` به‌عنوان نام مستعار `/rewind` اضافه شد (v2.1.108); همچنان یک نام مستعار `/rewind` است، در کنار `/checkpoint`
 - `/proactive` به‌عنوان نام مستعار `/loop` اضافه شد (v2.1.105)
-- `/effort` اسلایدر فلش کلیدی تعاملی و سطح جدید `xhigh` بین `high` و `max` گرفت; تلاش پیش‌فرض برای طرح‌های Opus 4.7 به `xhigh` افزایش یافت (v2.1.111). روی Opus 4.8 پیش‌فرض `high` است (v2.1.154); Opus 5 نیز پیش‌فرض `high` (v2.1.219)
+- `/effort` اسلایدر فلش کلیدی تعاملی و سطح جدید `xhigh` بین `high` و `max` گرفت; تلاش پیش‌فرض برای طرح‌های Opus 4.7 به `xhigh` افزایش یافت (v2.1.111). روی Opus 4.8 پیش‌فرض `high` است (v2.1.154); Opus 5 نیز پیش‌فرض `high` (v2.1.219); پیش‌فرض Opus 5.5 و بالاتر `medium` است
 - `/ultrareview` برای بازبینی کد جامع مبتنی بر cloud با چند agent اضافه شد (v2.1.111)
 - `/fewer-permission-prompts` برای تحلیل فراخوانی‌های Bash/MCP و کاهش اعلان‌های مجوز از طریق allowlist در `.claude/settings.json` اضافه شد (v2.1.111)
 - حالت Auto دیگر برای مشترکین Max روی Opus 4.7 نیازمند flag `--enable-auto-mode` نیست (v2.1.112)
@@ -193,7 +193,7 @@
 
 > **جدید در v2.1.139**
 
-از `/goal` برای ثبت یک شرط تکمیل برای نشست فعلی استفاده کنید. Claude در طول نوبت‌ها به‌سوی آن کار می‌کند، و یک پنل overlay زمان سپری‌شده، تعداد نوبت و tokenهای استفاده‌شده را نشان می‌دهد. با `/goal clear` آن را پاک کنید. در حالت تعاملی، `claude -p` و Remote Control کار می‌کند.
+از `/goal` برای ثبت یک شرط تکمیل برای نشست فعلی استفاده کنید. Claude در طول نوبت‌ها به‌سوی آن کار می‌کند، و یک پنل overlay زمان سپری‌شده، تعداد نوبت و tokenهای استفاده‌شده را نشان می‌دهد. با `/goal clear` آن را پاک کنید. در حالت تعاملی، `claude -p` و Remote Control کار می‌کند. برای محدود کردن یک اجرا، حدی به شرط اضافه کنید، مانند `or stop after 20 turns` ([مستندات goal](https://code.claude.com/docs/en/goal#write-an-effective-condition))؛ از v2.1.354، وقتی فقط همان حد به هدف پایان داده باشد Claude Code این را می‌گوید، پس ممکن است کار ناتمام مانده باشد ([مستندات goal](https://code.claude.com/docs/en/goal#when-a-goal-ends-at-a-limit-in-its-condition)؛ نسخه از changelog).
 
 ```
 User: /goal Migrate the payments service from REST to gRPC and get the integration tests passing.
@@ -370,6 +370,8 @@ Based on the above changes, create a single git commit.
 Review the implementation in @src/utils/helpers.js
 Compare @src/old-version.js with @src/new-version.js
 ```
+
+از v2.1.354، `@` برخی symlinkهایی را که به بیرون از پروژه می‌رسند کنار می‌گذارد. برای پیوست‌کردن یکی از آن‌ها، یک قاعدهٔ allow از نوع `Read` برای فایلی که به آن می‌رسد اضافه کنید (changelog).
 
 ## دستورات پلاگین
 
@@ -668,8 +670,8 @@ Deploy the application to production:
 
 ---
 
-**آخرین به‌روزرسانی**: ۲۱ دسامبر ۲۰۲۶
-**نسخه Claude Code**: 2.1.353
+**آخرین به‌روزرسانی**: ۲۶ دسامبر ۲۰۲۶
+**نسخه Claude Code**: 2.1.358
 **منبع**:
 - https://code.claude.com/docs/en/output-styles
 - https://code.claude.com/docs/en/skills
@@ -735,6 +737,10 @@ Deploy the application to production:
 - https://code.claude.com/docs/en/changelog#2-1-348
 - https://code.claude.com/docs/en/changelog#2-1-352
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session
-**مدل‌های سازگار**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/fast-mode#opus-5-6-and-fast-mode
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
+- https://code.claude.com/docs/en/goal#write-an-effective-condition
+**مدل‌های سازگار**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
 
 *بخشی از سری راهنمای [Claude How To](../)*

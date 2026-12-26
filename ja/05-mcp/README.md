@@ -157,6 +157,7 @@ claude mcp add --transport http my-service https://my-service.example.com/mcp \
 | 機能 | 説明 |
 |------|------|
 | **対話型 OAuth** | `/mcp` を使ってブラウザベースの OAuth フローをトリガー |
+| **サインインプロンプト** | ツール呼び出し中にサーバーまたは claude.ai コネクタが認証を求めると、Claude Code はサインインプロンプトを表示する（v2.1.349）。Claude が開始したサインインはブラウザで完了し、v2.1.354 以降は Claude Code で 2 回目の確認を求められない（changelog） |
 | **事前設定済み OAuth クライアント** | Notion、Stripe など一般的なサービス向けの組み込み OAuth クライアント（v2.1.30 以降） |
 | **事前設定済み認証情報** | 自動セットアップ用の `--client-id`、`--client-secret`、`--callback-port` フラグ。`--callback-port` を指定しない場合、Claude Code は OAuth コールバック用に空いているポートをランダムに選ぶ。サーバーが事前登録済みの `http://localhost:PORT/callback` リダイレクト URI を必要とする場合は指定する。v2.1.341 で MCP サインインがローカルポートを選ぶ方法が変わったため、プロバイダーが 1 つのポートしか受け付けない場合も指定する（changelog） |
 | **トークンの保存** | トークンはシステムキーチェーンに安全に保存される |
@@ -195,6 +196,8 @@ Claude.ai MCP コネクタは `--print` モード（v2.1.83 以降）でも利�
 ```bash
 claude mcp add --web notion https://mcp.notion.com/mcp
 ```
+
+ファイル転送に対応したコネクタへコンピューター上のファイルを送るには、`Attach ./reports/q3-summary.pdf to the ticket I opened today` のようにファイル名を挙げて Claude に依頼する（v2.1.333 以降）。[MCP ドキュメント](https://code.claude.com/docs/en/mcp#send-files-to-a-connector)は、これをターミナルまたは VS Code での対話型ローカルセッション向けのベータと説明している。changelog v2.1.354 はデスクトップアプリも挙げているが、`-p` は対象外としている。同じ changelog によると、Claude は各コネクタに最初のファイルを送る前に確認を求め、コネクタが提供するファイルを `~/.claude/projects` 配下の `connector-downloads` に保存することもできる。Team と Enterprise プランでは、オーナーがこの機能を有効にする必要がある。この設定を changelog は **File transfers**、ドキュメントは **File uploads to connectors** と呼んでいる。
 
 > **起動時の注意（v2.1.117 以降）：** ローカルと claude.ai の MCP サーバーの両方が設定されている場合、並行接続がデフォルトとなる（以前は逐次接続）。複数サーバー使用時の起動レイテンシが削減される。
 
@@ -1243,4 +1246,6 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 - https://code.claude.com/docs/en/mcp#mcp-events
 - https://code.claude.com/docs/en/changelog#2-1-349
 - https://code.claude.com/docs/en/changelog#2-1-352
+- https://code.claude.com/docs/en/mcp#send-files-to-a-connector
+- https://code.claude.com/docs/en/changelog#2-1-354
 **対応モデル：** Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

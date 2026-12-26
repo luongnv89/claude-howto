@@ -151,7 +151,7 @@ disable-model-invocation: true              # Chỉ người dùng có thể g�
 user-invocable: false                       # Ẩn từ menu slash
 allowed-tools: Read, Grep, Glob             # Phê duyệt trước các công cụ này (không hỏi quyền) khi skill chạy
 model: opus                                 # Mô hình cụ thể để sử dụng
-effort: high                                # Ghi đè mức nỗ lực (low, medium, high, max)
+effort: high                                # Mức nỗ lực cho phần còn lại của lượt (low, medium, high, xhigh, max)
 context: fork                               # Chạy trong tác nhân con cô lập
 agent: Explore                              # Loại tác nhân nào (với context: fork)
 shell: bash                                 # Shell cho các lệnh: bash (mặc định) hoặc powershell
@@ -173,8 +173,8 @@ hooks:                                      # Hooks được đăng ký khi skil
 | `disable-model-invocation` | `true` = chỉ người dùng có thể gọi qua `/name`. Claude sẽ không bao giờ tự gọi. |
 | `user-invocable` | `false` = ẩn từ menu `/`. Chỉ Claude có thể gọi nó tự động. |
 | `allowed-tools` | Danh sách phân tách bằng dấu phẩy của các công cụ mà skill có thể sử dụng mà không cần nhắc quyền. |
-| `model` | Mô hình cho lượt khi bạn chạy skill bằng `/name`; nhận các giá trị của `/model` (ví dụ: `opus`, `sonnet`) hoặc `inherit`. Khi Claude tự chạy skill, phiên giữ nguyên mô hình của nó; từ v2.1.330 điều này bao gồm cả các tác nhân con, fork, quá trình nén bối cảnh và `/recap` (changelog). Ở chế độ lập kế hoạch, chế độ auto hoặc khi mô hình bị giới hạn, phiên cũng có thể giữ nguyên mô hình của nó. Với `context: fork`, giá trị này thay vào đó đặt mô hình cho tác nhân con được fork. |
-| `effort` | Mức nỗ lực cho phần còn lại của lượt hiện tại (không ghi đè `CLAUDE_CODE_EFFORT_LEVEL`): `low`, `medium`, `high`, hoặc `max`. |
+| `model` | Mô hình cho lượt khi bạn chạy skill bằng `/name`; nhận các giá trị của `/model` (ví dụ: `opus`, `sonnet`) hoặc `inherit`. Khi Claude tự chạy skill, phiên giữ nguyên mô hình của nó; từ v2.1.330 điều này bao gồm cả các tác nhân con, fork, quá trình nén bối cảnh và `/recap` (changelog). Ở chế độ lập kế hoạch, chế độ auto hoặc khi mô hình bị giới hạn, phiên cũng có thể giữ nguyên mô hình của nó. Với `context: fork`, giá trị này thay vào đó đặt mô hình cho tác nhân con được fork. Từ v2.1.354, trên Amazon Bedrock, Agent Platform của Google Cloud và Microsoft Foundry, `opus`, `sonnet` và `haiku` ở đây dùng phiên bản mà phiên đang dùng cho dòng mô hình đó (changelog). |
+| `effort` | Mức nỗ lực cho phần còn lại của lượt hiện tại (với `context: fork`, thay vào đó là mức của tác nhân con được fork). Ghi đè mức nỗ lực của phiên nhưng không ghi đè biến môi trường `CLAUDE_CODE_EFFORT_LEVEL`. Giá trị: `low`, `medium`, `high`, `xhigh` hoặc `max` — cả năm mức đều được hỗ trợ trên Fable 5.2, Fable 5.1, Fable 5, Opus 5.5 trở lên, Sonnet 5.5 trở lên, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 và Opus 4.7. Mức mặc định là `high` trên mọi mô hình có hỗ trợ mức nỗ lực, ngoại trừ Fable 5.2, Opus 5.5 trở lên, Sonnet 5.5 trở lên và Haiku 5.5, vốn mặc định là `medium`, và Opus 4.7, vốn mặc định là `xhigh`. |
 | `context` | `fork` để chạy skill trong bối cảnh tác nhân con được fork với cửa sổ bối cảnh riêng. |
 | `agent` | Loại tác nhân con khi `context: fork` (ví dụ: `Explore`, `Plan`, `general-purpose`). |
 | `shell` | Shell được sử dụng cho các thay thế `` !`command` `` và scripts: `bash` (mặc định) hoặc `powershell`. |
@@ -828,4 +828,5 @@ Khi bạn bắt đầu xây dựng skills một cách nghiêm túc, hai điều 
 - https://code.claude.com/docs/en/changelog#2-1-340
 - https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/skills#pass-arguments-to-skills
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

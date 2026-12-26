@@ -1286,7 +1286,7 @@ Esc + Esc
 **فعال‌سازی:**
 - در طول نشست با `Alt+T` (یا `Option+T` در macOS) وضعیت را تغییر دهید
 - مدل‌های Opus 4.7+، Sonnet 5+، Haiku 5.5 و Fable همیشه از استدلال تطبیقی استفاده می‌کنند، بنابراین بودجهٔ ثابت `MAX_THINKING_TOKENS` اعمال نمی‌شود؛ عمق را با `/effort` کنترل کنید
-- برای اجرای همان یک نوبت با تلاش `xhigh` روی Opus 5.5، Sonnet 5.5، Haiku 5.5، Fable 5.2 (v2.1.321+) و Fable 5.1 از طریق Anthropic API، در پرامپت `ultrathink` تایپ کنید (ترمینال v2.1.311+، VS Code v2.1.316+)؛ `CLAUDE_CODE_DISABLE_ULTRATHINK` این کلیدواژه را خاموش می‌کند
+- برای اجرای همان یک نوبت با تلاش `xhigh` روی Opus 5.5 یا بالاتر، Sonnet 5.5 یا بالاتر، Haiku 5.5 و Fable 5.1 یا بالاتر، در پرامپت `ultrathink` تایپ کنید (ترمینال v2.1.311+؛ VS Code و زبانهٔ Code اپلیکیشن دسکتاپ v2.1.316+؛ Amazon Bedrock، Agent Platform گوگل کلاد و درگاه اپلیکیشن‌های Claude v2.1.347+)؛ `CLAUDE_CODE_DISABLE_ULTRATHINK` این کلیدواژه را خاموش می‌کند
 
 ```bash
 # عمق استدلال را با سطح تلاش کنترل کنید
@@ -1422,17 +1422,19 @@ Claude Code از مدل‌های زیر با تلاش استدلال تطبیق�
 | Claude Fable 5.2 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — مدل پیش‌فرض Fable از نسخه v2.1.321 (نیازمند Claude Code v2.1.321+) |
 | Claude Fable 5.1 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `high` (نیازمند Claude Code v2.1.257+) |
 | Claude Fable 5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `high` |
-| Claude Opus 5.5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — مدل پیش‌فرض و مدل پیش‌فرض Opus از نسخه v2.1.280 (نیازمند Claude Code v2.1.280+) |
-| Claude Sonnet 5.5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — مدل پیش‌فرض Sonnet در API آنتروپیک از نسخه v2.1.284 (نیازمند Claude Code v2.1.284+) |
+| Claude Opus 5.6 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — مدل پیش‌فرض و مدل پیش‌فرض Opus در بیشتر طرح‌ها و ارائه‌دهندگان از نسخه v2.1.354؛ طرح‌های Enterprise فعلاً روی Opus 5.5 می‌مانند (نیازمند Claude Code v2.1.354+) |
+| Claude Sonnet 5.6 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — مدل پیش‌فرض Sonnet در بیشتر طرح‌ها و ارائه‌دهندگان از نسخه v2.1.354 (نیازمند Claude Code v2.1.354+) |
+| Claude Opus 5.5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — مدل پیش‌فرض و مدل پیش‌فرض Opus از نسخه v2.1.280 تا v2.1.354؛ فعلاً هنوز پیش‌فرض Enterprise است (نیازمند Claude Code v2.1.280+) |
+| Claude Sonnet 5.5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — مدل پیش‌فرض Sonnet در API آنتروپیک از نسخه v2.1.284 تا v2.1.354 (نیازمند Claude Code v2.1.284+) |
 | Claude Haiku 5.5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `medium` — مدل پیش‌فرض Haiku در API آنتروپیک از نسخه v2.1.293 (نیازمند Claude Code v2.1.293+) |
 | Claude Opus 5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `high` — مدل پیش‌فرض Opus از v2.1.219 تا v2.1.280 (نیازمند Claude Code v2.1.219+) |
-| Claude Sonnet 5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `high` — مدل پیش‌فرض برای Pro/Team Standard از v2.1.197 تا v2.1.280 (اکنون Opus 5.5) |
+| Claude Sonnet 5 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `high` — مدل پیش‌فرض برای Pro/Team Standard از v2.1.197 تا v2.1.280 (سپس Opus 5.5) |
 | Claude Opus 4.8 | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `high` (از v2.1.154) |
 | Claude Opus 4.7 (قدیمی) | ۱ میلیون توکن (بومی) | `low`, `medium`, `high`, `xhigh`, `max` | `xhigh` (از زمان عرضه Opus 4.7، 2026-04-16) |
-| Claude Sonnet 4.6 | ۱ میلیون توکن | `low`, `medium`, `high`, `max` | `high` (در v2.1.117 برای مشترکان Pro/Max از `medium` افزایش یافت) |
+| Claude Sonnet 4.6 | ۲۰۰ هزار توکن (با `[1m]` ۱ میلیون) | `low`, `medium`, `high`, `max` | `high` (در v2.1.117 برای مشترکان Pro/Max از `medium` افزایش یافت) |
 | Claude Haiku 4.5 | ۲۰۰ هزار توکن | — (بدون پشتیبانی از سطح تلاش) | — |
 
-> **توجه**: `xhigh` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 و Opus 4.7 در دسترس است؛ `max` روی مدل‌های Fable، Opus 5.5، Sonnet 5.5، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7/4.6 و Sonnet 4.6 کار می‌کند (فقط در محدوده نشست). Haiku 4.5 از سطوح تلاش پشتیبانی نمی‌کند.
+> **توجه**: `xhigh` روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8 و Opus 4.7 در دسترس است؛ `max` روی مدل‌های Fable، Opus 5.5 و بالاتر، Sonnet 5.5 و بالاتر، Haiku 5.5، Opus 5، Sonnet 5، Opus 4.8/4.7/4.6 و Sonnet 4.6 کار می‌کند (فقط در محدوده نشست). Haiku 4.5 از سطوح تلاش پشتیبانی نمی‌کند.
 
 > **توجه**: نسخه v2.1.117 باگی را برطرف کرد که در آن نشست‌های Opus 4.7 مقدار `/context` را بر مبنای ۲۰۰ هزار توکن به‌جای پنجره بومی ۱ میلیون توکن محاسبه می‌کردند — برای اینکه واقعاً زمینه ۱ میلیونی را روی Opus 4.7 دریافت کنید، به v2.1.117 یا بالاتر ارتقا دهید. Opus 5 و Opus 4.8 نیز پنجره بومی ۱ میلیون توکنی دارند.
 
@@ -1478,4 +1480,6 @@ Claude Code از مدل‌های زیر با تلاش استدلال تطبیق�
 - https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning
 - https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit
 - https://code.claude.com/docs/en/changelog#2-1-349
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/changelog#2-1-354
 **مدل‌های سازگار**: Claude Fable 5.2، Claude Fable 5.1، Claude Fable 5، Claude Opus 5.5، Claude Opus 5، Claude Sonnet 5.5، Claude Sonnet 5، Claude Sonnet 4.6، Claude Opus 4.8، Claude Haiku 5.5، Claude Haiku 4.5

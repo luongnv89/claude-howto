@@ -19,7 +19,7 @@ import sys
 import tempfile
 
 # Configuration
-CONTEXT_LIMIT = 1000000  # 1M trên Opus 5, Sonnet 5, Opus 4.8, Sonnet 4.6; 200000 trên Haiku 4.5 (điều chỉnh theo model của bạn)
+CONTEXT_LIMIT = 1000000  # 1M trên Opus/Sonnet 5.6, Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8; 200000 trên Haiku 4.5 và trên Sonnet 4.6 khi không có [1m] (điều chỉnh theo model của bạn)
 
 
 def get_state_file(session_id: str) -> str:

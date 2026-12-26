@@ -46,7 +46,7 @@ Claude Code 的高级功能把基础能力扩展到了规划、推理、自动�
 - **Extended Thinking**：对复杂问题进行更深入的推理
 - **Auto Mode**：由后台安全分类器在每一步执行前进行审查
 - **Background Tasks**：长时间任务不阻塞对话
-- **Code Mode**（实验性，默认关闭）：Claude 编写 JavaScript，在一步内完成多次工具调用。在 shell 或用户设置中设置 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` 即可开启（项目设置无法开启）；需要 v2.1.323+、交互式终端会话、Claude 订阅、Console 账号或（从 v2.1.331 起）云提供商，例如 Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry（不支持网关），以及 Opus 5.5、Sonnet 5.5、Haiku 5.5 或 Fable 5.2。开启 OpenTelemetry 追踪时需要 v2.1.333+，并且某些设置会使其无法启动，例如直连 Anthropic 时的 `apiKeyHelper` — 参见 [Code Mode](https://code.claude.com/docs/en/code-mode)。[Code Mode 文档](https://code.claude.com/docs/en/code-mode#code-mode-limitations)将 Remote Control 列为不可用，并说明无法把该会话转为后台会话，`/fork` 也无法启动后台副本；changelog v2.1.339 则称已为 Code Mode 加入 Remote Control、`/background` 和 `/fork`
+- **Code Mode**（实验性，默认关闭）：Claude 编写 JavaScript，在一步内完成多次工具调用。在 shell 或用户设置中设置 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` 即可开启（项目设置无法开启）；需要 v2.1.323+、交互式终端会话、Claude 订阅、Console 账号或（从 v2.1.331 起）云提供商，例如 Amazon Bedrock、Google Cloud 的 Agent Platform 或 Microsoft Foundry（不支持网关），以及 Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2 或更新的模型。开启 OpenTelemetry 追踪时需要 v2.1.333+，并且某些设置会使其无法启动，例如直连 Anthropic 时的 `apiKeyHelper` — 参见 [Code Mode](https://code.claude.com/docs/en/code-mode)。[Code Mode 文档](https://code.claude.com/docs/en/code-mode#code-mode-limitations)将 Remote Control 列为不可用，并说明无法把该会话转为后台会话，`/fork` 也无法启动后台副本；changelog v2.1.339 则称已为 Code Mode 加入 Remote Control、`/background` 和 `/fork`
 - **Permission Modes**：控制 Claude 可以做什么（`default`、`acceptEdits`、`plan`、`auto`、`dontAsk`、`bypassPermissions`）
 - **Print Mode**：非交互式运行，适合自动化和 CI/CD（`claude -p`）
 - **Session Management**：管理多个会话
@@ -211,11 +211,11 @@ Extended thinking 让 Claude 在给出解决方案前，花更多时间进行复
 ### 如何启用
 
 **快捷键：**
-- `Option + T`（macOS）/ `Alt + T`（Windows/Linux）- 切换 extended thinking
+- `Option + T`（macOS）/ `Alt + T`（Windows/Linux）- 切换 extended thinking。在 Opus 5.5 及更高版本（自 v2.1.354 起，Opus 5.6 在大多数套餐和提供商上是默认模型）、Sonnet 5.5 及更高版本、Haiku 5.5 和 Fable 系列模型上无法关闭思考：该快捷键、`alwaysThinkingEnabled` 和 `MAX_THINKING_TOKENS=0` 在这些模型上都不起作用
 
 **自动启用：**
-- 对所有模型默认开启（Opus 4.6、Sonnet 4.6、Haiku 4.5）
-- Opus 4.6 支持自适应推理，effort 等级为 `low`（○）、`medium`（◐）、`high`（●）、`max`（仅 Opus 4.6）
+- 对所有模型默认开启（Opus 5.5 及更高版本、Sonnet 5.5 及更高版本、Haiku 5.5、Fable 系列模型、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7、Sonnet 4.6、Haiku 4.5）
+- 自适应推理的 effort 等级为 `low`（○）、`medium`（◐）、`high`（●）、`xhigh`、`max`。默认等级：Fable 5.2、Opus 5.5 及更高版本（自 v2.1.354 起，Opus 5.6 在大多数套餐和提供商上是默认模型；Enterprise 套餐暂时仍使用 Opus 5.5）、Sonnet 5.5 及更高版本和 Haiku 5.5 为 `medium`；Fable 5.1、Fable 5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.6 和 Sonnet 4.6 为 `high`；Opus 4.7 为 `xhigh`。`xhigh` 可用于 Fable 系列模型、Opus 5.5 及更高版本、Sonnet 5.5 及更高版本、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8 和 Opus 4.7（在 Opus 4.6 和 Sonnet 4.6 上会回退到 `high`）；除这些模型外，`max`（仅对当前会话生效）还可用于 Opus 4.6 和 Sonnet 4.6。Haiku 4.5 没有 effort 等级
 
 ### 好处
 
@@ -264,6 +264,8 @@ claude --permission-mode auto
 
 # 或者在 REPL 中用 Shift+Tab 切换到它
 ```
+
+在 Amazon Bedrock 上，自 v2.1.354 起改用 Sonnet 5.6 的终端和 VS Code 会话在未配置权限模式时也会以 auto mode 启动；如需阻止，请将 `disableAutoMode` 设为 `"disable"`（来自 changelog）。
 
 ### 分类器如何工作
 
@@ -486,6 +488,8 @@ claude -c
 # 恢复指定名称或 ID 的会话
 claude -r "feature-auth"
 ```
+
+自 v2.1.354 起，如果你在终端中恢复的对话仍在桌面应用或另一个终端中打开，Claude Code 会显示提示，因为两边看不到彼此的工作（来自 changelog）。
 
 ### 分叉会话
 
@@ -881,7 +885,7 @@ worktree 场景下依然可以配合工具和 hooks 自动化流程。
 #### 模型选择
 
 - `ANTHROPIC_API_KEY`
-- `CLAUDE_MODEL`
+- `ANTHROPIC_MODEL`
 
 #### API 配置
 
@@ -889,7 +893,7 @@ worktree 场景下依然可以配合工具和 hooks 自动化流程。
 
 #### Thinking 配置
 
-- `CLAUDE_EFFORT`
+- `CLAUDE_CODE_EFFORT_LEVEL`
 
 #### 功能开关
 
@@ -972,3 +976,5 @@ worktree 场景下依然可以配合工具和 hooks 自动化流程。
 - https://code.claude.com/docs/en/remote-control#limitations
 - https://code.claude.com/docs/en/fast-mode#use-fast-mode-in-cloud-sessions
 - https://code.claude.com/docs/en/changelog#2-1-345
+- https://code.claude.com/docs/en/model-config
+- https://code.claude.com/docs/en/changelog#2-1-354

@@ -227,7 +227,7 @@ Loại `mcp_tool` gọi trực tiếp một công cụ MCP đã được cấu h
 - `"tool"` -- tên công cụ cần gọi trên server đó
 - `"input"` -- tham số tùy chọn truyền cho công cụ; giá trị chuỗi hỗ trợ thay thế `${path}` từ đầu vào JSON của hook, ví dụ `"${tool_input.file_path}"`
 
-Tham số của công cụ lấy từ `input` (có thay thế `${path}`), không lấy trực tiếp từ đầu vào của hook. Xem [thiết lập MCP server](../05-mcp/README.md) để cấu hình MCP servers. Khi server của hook không được kết nối, [tài liệu hooks](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) coi đó là một lần hook thất bại, và hành động vẫn tiếp tục trừ khi `onFailure` là `"block"`; changelog v2.1.353 cho biết hook `mcp_tool` giờ chặn hành động mà nó bảo vệ trong một số trường hợp khi kết nối hoặc phiên của server bị mất, và đặt `"onFailure": "continue"` trên hook sẽ cho hành động tiếp tục.
+Tham số của công cụ lấy từ `input` (có thay thế `${path}`), không lấy trực tiếp từ đầu vào của hook. Xem [thiết lập MCP server](../05-mcp/README.md) để cấu hình MCP servers. Khi server của hook không được kết nối hoặc công cụ của nó trả về lỗi, đó được tính là một lần hook thất bại, và hành động vẫn tiếp tục trừ khi `onFailure` là `"block"` ([tài liệu hooks](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails)). Từ v2.1.354, hook thử lại khi server của nó khởi động lại hoặc kết nối liên tục bị ngắt, nên nó có thể chạy hai lần, và `"onFailure": "block"` chặn hành động nếu lần thử lại thất bại (changelog).
 
 ### Agent Hooks / Hooks Agent
 
@@ -432,7 +432,7 @@ Chạy khi Claude hoàn thành phản hồi (Stop) hoặc một subagent hoàn t
 
 **Trường đầu vào thêm:** Cả hai hooks `Stop` và `SubagentStop` nhận một trường `last_assistant_message` trong đầu vào JSON của chúng, chứa thông báo cuối cùng từ Claude hoặc subagent trước khi dừng. Điều này hữu ích để đánh giá hoàn thành tác vụ.
 
-Với một subagent báo cáo qua công cụ `SubagentHandback`, [tài liệu hooks](https://code.claude.com/docs/en/hooks#subagentstop-input) cho biết `last_assistant_message` chứa văn bản kết thúc của subagent, không phải báo cáo đã gửi; hook `PreToolUse` hoặc `PostToolUse` khớp với `SubagentHandback` nhận báo cáo đó dưới dạng `tool_input.message`. Changelog v2.1.353 cho biết `last_assistant_message` giờ chứa báo cáo đó, và hook `SubagentStop` giờ có thể chặn một subagent như vậy (tối đa `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` lần).
+Với một subagent báo cáo qua công cụ `SubagentHandback`, [tài liệu hooks](https://code.claude.com/docs/en/hooks#subagentstop-input) cho biết `last_assistant_message` chứa văn bản kết thúc của subagent, không phải báo cáo đã gửi; hook `PreToolUse` hoặc `PostToolUse` khớp với `SubagentHandback` nhận báo cáo đó dưới dạng `tool_input.message`. Changelog v2.1.353 cho biết `last_assistant_message` giờ chứa báo cáo đó, và hook `SubagentStop` giờ có thể chặn một subagent như vậy (tối đa `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` lần). Từ v2.1.354, hook `SubagentStop` không còn chặn được đầu ra có cấu trúc (structured output) hay đọc nó trong `last_assistant_message`, điều mà v2.1.353 đã thêm vào; thay vào đó, hãy dùng hook `PreToolUse` khớp với `StructuredOutput` (changelog).
 
 Cả hai cũng nhận các mảng `background_tasks` và `session_crons`, nhờ đó hook có thể phân biệt một phiên đã xong với một phiên đang chờ công việc nền hoặc một tác vụ theo lịch đánh thức nó. Mỗi mục trong `background_tasks` có nhãn `type` như `shell`, `subagent`, `monitor`, `workflow` hoặc `MCP task`; từ v2.1.329, script của một Monitor được liệt kê là `monitor`, không phải `shell` (changelog).
 
@@ -752,7 +752,7 @@ Tất cả hooks nhận đầu vào JSON qua stdin:
 | `agent_type` | Tên agent (ví dụ `"Explore"` hoặc `"security-reviewer"`); chỉ có khi phiên dùng `--agent` hoặc hook chạy bên trong subagent |
 | `worktree` | Đường dẫn đến git worktree, nếu agent chạy trong một |
 | `effort.level` | (v2.1.133+) Thiết lập mức effort khi hook chạy, bao gồm mức của skill, của subagent, hoặc của `ultrathink`: `low`, `medium`, `high`, `xhigh`, hoặc `max`. Một mức bạn vừa thay đổi có thể hiện ở đây trước khi nó bắt đầu có hiệu lực |
-| `model`, `context_window.context_window_size` | (v2.1.345) Các hook công cụ, hook quyền và hook Stop cũng nhận hai trường này (lấy từ changelog; tài liệu hooks chỉ liệt kê `model` cho các hook `SessionStart`) |
+| `model`, `context_window.context_window_size` | (v2.1.345+) ID của model đang dùng (bên trong một subagent là model của subagent đó) và cửa sổ ngữ cảnh của nó, tính bằng token. Có trong các sự kiện như `PreToolUse`, `PostToolUse`, `PermissionRequest`, `Stop` và `SubagentStop` ([tài liệu hooks](https://code.claude.com/docs/en/hooks#common-input-fields)) |
 
 ### Exit Codes
 
@@ -781,7 +781,7 @@ Tất cả hooks nhận đầu vào JSON qua stdin:
 }
 ```
 
-> **Phạm vi (v2.1.121+):** `hookSpecificOutput.updatedToolOutput` giờ được áp dụng cho **mọi** công cụ, không chỉ công cụ MCP. Một hook `PostToolUse` trên `Bash`, `Edit`, `Read`, v.v. có thể viết lại đầu ra của công cụ trước khi Claude nhìn thấy — hữu ích để che giấu secrets, chuẩn hóa diffs, hoặc lọc đầu ra lệnh nhiều nhiễu. Giá trị phải khớp với cấu trúc đầu ra của công cụ — `Bash` trả về một đối tượng có `stdout`, `stderr`, `interrupted`, và `isImage`. Khi giá trị cho một công cụ tích hợp sẵn không khớp, [tài liệu hooks](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) ghi rằng Claude có thể nhận những gì công cụ trả về thay cho giá trị thay thế của bạn; changelog v2.1.334 ghi rằng với một hook `PostToolUse` được quản lý, Claude nhận một lỗi báo điều đó. Ví dụ (loại bỏ mã màu ANSI khỏi đầu ra `Bash`):
+> **Phạm vi (v2.1.121+):** `hookSpecificOutput.updatedToolOutput` giờ được áp dụng cho **mọi** công cụ, không chỉ công cụ MCP. Một hook `PostToolUse` trên `Bash`, `Edit`, `Read`, v.v. có thể viết lại đầu ra của công cụ trước khi Claude nhìn thấy — hữu ích để che giấu secrets, chuẩn hóa diffs, hoặc lọc đầu ra lệnh nhiều nhiễu. Giá trị phải khớp với cấu trúc đầu ra của công cụ — `Bash` trả về một đối tượng có `stdout`, `stderr`, `interrupted`, và `isImage`. Khi giá trị cho một công cụ tích hợp sẵn không khớp, [tài liệu hooks](https://code.claude.com/docs/en/hooks#posttooluse-decision-control) ghi rằng Claude có thể nhận những gì công cụ trả về thay cho giá trị thay thế của bạn; changelog v2.1.334 ghi rằng với một hook `PostToolUse` được quản lý, Claude nhận một lỗi báo điều đó. Từ v2.1.354, một lệnh gọi công cụ thất bại vẫn là lỗi khi một hook `PostToolUse` được quản lý viết lại đầu ra của nó, nên hook không thể biến nó thành một kết quả thành công (changelog). Ví dụ (loại bỏ mã màu ANSI khỏi đầu ra `Bash`):
 >
 > ```json
 > {
@@ -1081,7 +1081,7 @@ import sys
 import tempfile
 
 # Cấu hình
-CONTEXT_LIMIT = 1000000  # 1M trên Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Sonnet 4.6; 200000 trên Haiku 4.5 (điều chỉnh theo model của bạn)
+CONTEXT_LIMIT = 1000000  # 1M trên Opus/Sonnet 5.6, Opus/Sonnet/Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8; 200000 trên Haiku 4.5 và trên Sonnet 4.6 khi không có [1m] (điều chỉnh theo model của bạn)
 USE_TIKTOKEN = False    # Đặt True nếu đã cài tiktoken để chính xác hơn
 
 
@@ -1711,4 +1711,5 @@ Chỉnh sửa `~/.claude/settings.json` hoặc `.claude/settings.json` với c�
 - https://code.claude.com/docs/en/hooks#subagentstop-input
 - https://code.claude.com/docs/en/hooks#disable-or-remove-hooks
 - https://code.claude.com/docs/en/settings-reference#disableallhooks
+- https://code.claude.com/docs/en/changelog#2-1-354
 **Các Mô Hình Tương Thích**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

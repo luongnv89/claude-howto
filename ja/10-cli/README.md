@@ -137,7 +137,7 @@ claude -p "list todos" | grep "URGENT"
 ### モデル選択の例
 
 ```bash
-# 複雑なタスクには Opus 5.5
+# 複雑なタスクには Opus（v2.1.354 以降、ほとんどのプランとプロバイダーで Opus 5.6）
 claude --model opus "design a caching strategy"
 
 # 速いタスクには Haiku（Anthropic API では v2.1.293 以降 Haiku 5.5、Bedrock・Vertex・Foundry・Claude Platform on AWS・Claude Models on Google Cloud では Haiku 4.5）
@@ -696,9 +696,36 @@ Claude Code は能力の異なる複数のモデルをサポートする：
 
 | モデル | ID | コンテキストウィンドウ | 備考 |
 |-------|-----|----------------------|------|
-| Opus 4.7 | `claude-opus-4-7` | 1M トークン（1M コンテキスト対応は v2.1.117 で実装） | 最も能力が高く、適応的な労力レベルを備える。Claude Code では Opus 4.7 ローンチ（2026-04-16）以降 `xhigh` がデフォルトの労力レベル |
-| Sonnet 4.6 | `claude-sonnet-4-6` | 1M トークン | 速度と能力のバランスが良い。Pro／Max 加入者のデフォルト労力は v2.1.117 で `medium` から `high` に引き上げられた |
-| Haiku 4.5 | `claude-haiku-4-5` | 200K トークン | 最速で、軽いタスクに最適 |
+| Opus 5.6 | `claude-opus-5-6` | 1M トークン | v2.1.354 以降、ほとんどのプランとプロバイダーでデフォルトの Opus モデルであり、デフォルトモデルでもある。対象は Pro、Max、Ultra、Team、Anthropic API、Claude Platform on AWS、Claude Models on Google Cloud、Google Cloud の Agent Platform、Amazon Bedrock（Mantle を使う場合と、[リージョンで古いバージョンのままになる場合](https://code.claude.com/docs/en/amazon-bedrock#when-a-default-model-would-run-outside-your-region)を除く）。Enterprise プランは当面 Opus 5.5 のままで、Opus 5.6 を選択するには組織による許可が必要。適応的な労力レベル `low → max`、デフォルト労力 `medium`。思考はオフにできない。v2.1.354+ が必要 |
+| Sonnet 5.6 | `claude-sonnet-5-6` | 1M トークン | v2.1.354 以降、ほとんどのプランとプロバイダーでデフォルトの Sonnet モデル（そこでは `sonnet` エイリアスがこのモデルに解決される。Enterprise プランでは管理者が許可した後）。Microsoft Foundry と、保存済みのログインがない `claude setup-token` トークンではデフォルトモデルでもある。Amazon Bedrock ではリージョンによって Sonnet 4.5 のままになることがある。適応的な労力レベル `low → max`、デフォルト労力 `medium`。思考はオフにできない。ファストモードでは利用できない。v2.1.354+ が必要 |
+| Opus 5.5 | `claude-opus-5-5` | 1M トークン | v2.1.280 から v2.1.354 の直前まで、デフォルトモデルかつデフォルトの Opus モデルだった（現在はほとんどのプランとプロバイダーで Opus 5.6）。Enterprise プランでは当面デフォルトのままで、Claude apps gateway セッションも、管理者が 5.6 モデルをリストに載せるまで Opus 5.5 のままになる（changelog）。ファストモードがオンの場合、Anthropic API の新しいセッションはこのモデルで開始する。適応的な労力レベル `low → max`、デフォルト労力 `medium`。思考はオフにできない。v2.1.280+ が必要 |
+| Sonnet 5.5 | `claude-sonnet-5-5` | 1M トークン | Anthropic API では v2.1.284 から、Google Cloud の Agent Platform と Microsoft Foundry では v2.1.332 から、いずれも v2.1.354 の直前までデフォルトの Sonnet モデルだった（現在はほとんどのプランとプロバイダーで Sonnet 5.6）。引き続き選択できる。適応的な労力レベル `low → max`、デフォルト労力 `medium`。思考はオフにできない。ファストモードでは利用できない。v2.1.284+ が必要 |
+| Haiku 5.5 | `claude-haiku-5-5` | 1M トークン | v2.1.293 以降、Anthropic API でのデフォルトの Haiku モデル（そこでは `haiku` エイリアスがこのモデルに解決される。Bedrock、Vertex、Foundry、Claude Platform on AWS、Claude Models on Google Cloud では `haiku` は引き続き Haiku 4.5 に解決されるが、v2.1.339 以降の `/model` は Bedrock、Vertex、Foundry で Haiku 5.5 も表示する（changelog））。適応的な労力レベル `low → max`、デフォルト労力 `medium`。思考はオフにできない。v2.1.293+ が必要 |
+| Sonnet 5 | `claude-sonnet-5` | 1M トークン | v2.1.197 から、v2.1.280 で Opus 5.5 に移行するまで、Pro ／ Team Standard シートのデフォルトだった。ネイティブの 1M トークンコンテキストウィンドウを持つ |
+| Opus 5 | `claude-opus-5` | 1M トークン | v2.1.219 から v2.1.280 の直前まで、デフォルトの Opus モデルだった（その後は Opus 5.5）。引き続き選択できる。適応的な労力レベル `low → max`、デフォルト労力 `high` |
+| Opus 4.8 | `claude-opus-4-8` | 1M トークン | 以前のフラッグシップ Opus。引き続き選択できる。適応的な労力レベル `low → max`、デフォルト労力 `high`（v2.1.154） |
+| Sonnet 4.6 | `claude-sonnet-4-6` | 200K トークン（`[1m]` 付きは 1M） | 速度と能力のバランスが良い。Pro／Max 加入者のデフォルト労力は v2.1.117 で `medium` から `high` に引き上げられた。Pro、Max、Ultra プランでは 2026 年 12 月 17 日に `/model` のリストから外れたため、これらのプランでは `claude --model claude-sonnet-4-6` で起動する |
+| Haiku 4.5 | `claude-haiku-4-5` | 200K トークン | 以前の Haiku。Bedrock、Vertex、Foundry、Claude Platform on AWS、Claude Models on Google Cloud では、引き続き `haiku` エイリアスが指すモデルである。労力レベルはない |
+| Fable 5.2 | `claude-fable-5-2` | 1M トークン | v2.1.321 以降の現行の Fable モデル。`fable` エイリアスはこのモデルに解決される（Claude apps gateway セッションでは Fable 5）。デフォルト労力 `medium`。ファストモードに対応する。v2.1.321+ が必要 |
+| Fable 5.1 | `claude-fable-5-1` | — | 以前の Fable モデル（v2.1.257 から v2.1.321 の直前まで `fable` エイリアスが指していた）。`/model claude-fable-5-1` で選択する。v2.1.257+ が必要 |
+| Fable 5 | `claude-fable-5` | — | Mythos クラスのモデルで、一般利用向けに安全化されている（v2.1.170） |
+
+> **注記**: Sonnet 4.5 は、Claude API、Claude Platform on AWS、Claude Models on Google Cloud（Anthropic managed）、Microsoft Foundry では 2026 年 11 月 30 日に提供を終了した。Amazon Bedrock と Google Cloud の Agent Platform では、それぞれが独自に終了日を定める。v2.1.332 より前は、Google Cloud の Agent Platform と Microsoft Foundry の `sonnet`、および Foundry の `default` が Sonnet 4.5 に解決されていた。Amazon Bedrock Invoke API の `sonnet` も、v2.1.354 より前は Sonnet 4.5 に解決されていた。そのため、古いバージョンを使う場合、これらの環境ではより新しいモデルを明示的に設定する。
+
+### Opus 5.6 と Sonnet 5.6 への移行（v2.1.354）
+
+v2.1.354 以降、ほとんどのプランとプロバイダーで、`opus` は Opus 5.6（Mtok あたり $4/$20）、`sonnet` は Sonnet 5.6（Mtok あたり $2/$10）を指す（[モデル設定のドキュメント](https://code.claude.com/docs/en/model-config#model-aliases)）。どちらも v2.1.354 以降で使うこと。v2.1.354 の changelog は、これらのモデルに伴う変更点を挙げている：
+
+- **労力と自動コンパクション**: どちらのモデルでも、労力は `medium` から始まる。Opus 5.5 または Sonnet 5.5 用に保存したレベルや自動コンパクションのウィンドウは引き継がれないため、`/effort` または `/autocompact` で設定し直す。
+- **保存済みの選択**: アカウントに保存した Opus 5.5 と Sonnet 5.5 の選択は 5.6 に移行する（Enterprise では管理者が許可した後）。設定に書かれたモデル ID はそのまま残る。元に戻すには `/model claude-opus-5-5` を実行する。
+- **Enterprise プラン**: 最初はどちらのモデルもオフで、管理者がオンにできる。オンにすると、`opus`、`sonnet`、保存済みの 5.5 の選択はこれらのモデルを使う。デフォルトは当面 Opus 5.5 のままである。
+- **データ保持**: デフォルトの Opus は、データ保持を必要とするようになった（組織がこのモデルでのゼロデータ保持の対象として確認されている場合を除く）。Opus 5.5 を使い続けるには、`ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-5-5` を設定する。
+- **Claude apps gateway**: 管理者が `models` に 5.6 モデルを載せるまで、セッションは 5.5 モデルのままになる。
+- **クラウドプロバイダー**: Microsoft Foundry のデフォルトモデルは Sonnet 5.6 なので、`claude-sonnet-5-6` をデプロイするか、`ANTHROPIC_DEFAULT_SONNET_MODEL` にデプロイ済みのモデルを設定する。Google Cloud の Agent Platform とほとんどの Amazon Bedrock リージョンでは、5.6 のクォータがないとリクエストが失敗するか、応答しなくなる。その場合は `ANTHROPIC_DEFAULT_OPUS_MODEL` と `ANTHROPIC_DEFAULT_SONNET_MODEL` を設定する。EU、日本、オーストラリアに 5.6 のプロファイルがない間、Bedrock はこれらの地域で古い Opus と Sonnet を使い続ける。`ANTHROPIC_BEDROCK_REGION_PREFIX=global` を設定すると、すべてのモデルがグローバルプロファイルに移る。
+- **todo リスト**: `sonnet` と `opusplan` は、ほとんどの Bedrock リージョン（以前は 4.5）と Claude Platform on AWS（以前は 4.6）で Sonnet 5.6 を使うようになり、todo リストがオフになる。`CLAUDE_CODE_ENABLE_TODO_TOOLS=1` を設定すると維持できる。
+- **Bedrock での自動モード**: Sonnet 5.6 に移行したターミナルと VS Code のセッションは、モードが設定されていなければ自動モードで開始する。これを止めるには、`disableAutoMode` を `"disable"` に設定する。
+- **破壊的変更: `CLAUDE_CODE_EXTRA_BODY`**: モデルへのリクエストに JSON をマージするこの変数で思考を `disabled` または `between_tools` に設定していると、Sonnet 5.6 はエラーを返す。その設定を外すか、`between_tools` を受け付ける Sonnet 5.5 に固定する。
+- **モデルの許可リスト**: 許可リストが以前のデフォルトモデルを許可し、新しいデフォルトモデルを許可していない場合、`enforceAvailableModels` は以前のデフォルトモデルを維持する。
 
 ### モデルの選択
 
@@ -715,22 +742,24 @@ claude --model opusplan "design and implement the API"
 /fast
 ```
 
-### 労力レベル（Opus 4.7）
+### 労力レベル（Opus 5 ／ Sonnet 5 ／ Opus 4.8 ／ Opus 4.7）
 
-Opus 4.7 は適応的推論をサポートし、軽い順から `low`（○）、`medium`（◐）、`high`（●）、`xhigh`（Claude Code では Opus 4.7 ローンチ以降のデフォルト、2026-04-16）、`max` の労力レベルを持つ。Opus 4.6 ／ Sonnet 4.6 では、Pro／Max 加入者のデフォルト労力が v2.1.117 で `medium` から `high` に引き上げられた。
+Fable モデル、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 は、労力レベルを伴う適応的推論をサポートする。レベルは軽い順に `low`（○）、`medium`（◐）、`high`（●）、`xhigh`、`max` である。Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5 も 5 つのレベルすべてをサポートする。**デフォルト**は、Fable 5.2、Opus 5.5 以降（v2.1.354 以降、ほとんどのプランとプロバイダーで Opus 5.6 がデフォルトモデル）、Sonnet 5.5 以降、Haiku 5.5 では `medium`、Fable 5.1、Fable 5、Opus 5、Sonnet 5、Opus 4.8（v2.1.154 以降）、Opus 4.6、Sonnet 4.6 では `high`、Opus 4.7 では `xhigh` である。`xhigh` は Fable モデル、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8、Opus 4.7 で使える。`max` は Fable モデル、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7/4.6、Sonnet 4.6 で使える（セッション限り）。Haiku 4.5 に労力レベルはない。Opus 4.6 ／ Sonnet 4.6 では、Pro／Max 加入者のデフォルト労力が v2.1.117 で `medium` から `high` に引き上げられた。
 
 ```bash
 # CLI フラグで労力レベルを設定
-claude --effort xhigh "complex review"
+claude --effort high "complex review"
 
 # スラッシュコマンドで労力レベルを設定
-/effort xhigh
+/effort high
 
 # 環境変数で労力レベルを設定
-export CLAUDE_CODE_EFFORT_LEVEL=xhigh   # low, medium, high, xhigh (default on Opus 4.7), or max
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (Fable モデル、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7), max。デフォルトは Opus 5.5 以降で medium、Opus 5 で high
 ```
 
-プロンプト内のキーワード「ultrathink」は深い推論を有効化する。v2.1.311 以降、対話型ターミナルで入力すると、Anthropic の API 経由の Opus 5.5、Sonnet 5.5、Haiku 5.5、Fable 5.2（v2.1.321 以降）、Fable 5.1 ではそのターンを `xhigh` で実行する（可能な場合は虹色で表示される。VS Code は v2.1.316 以降）。`CLAUDE_CODE_DISABLE_ULTRATHINK=1`（v2.1.316）でこのキーワードを無効化できる。
+プロンプト入力欄でレベルを 1 段階上げ下げするには、`Shift+Up` または `Shift+Down` を押すか、`Ctrl+X` に続けて `=` または `-` を押す（2 つ目のキーを押す前に Ctrl を離す。Apple Terminal では後者を使う）。変更は現在のセッションにだけ有効である。Claude サブスクリプションまたは API キーの場合、セッションには[フィーチャーフラグの取得](https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching)が必要である。クラウドプロバイダーでは、v2.1.354 以降に加えて、Fable 5.1 以降か、バージョン 5.5 以降の Opus、Sonnet、Haiku が必要である。Claude apps gateway セッションではこれらのショートカットを使えない（[労力のショートカット](https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts)）。
+
+プロンプト内のキーワード「ultrathink」は深い推論を有効化する。ターミナル（v2.1.311 以降）、または VS Code かデスクトップアプリの Code タブのローカルセッション（どちらも v2.1.316 以降）で入力すると、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Fable 5.1 以降ではそのターンを `xhigh` で実行する（可能な場合は虹色で表示される）。Amazon Bedrock、Google Cloud の Agent Platform、Claude apps gateway でターンの労力を引き上げるには v2.1.347 以降が必要である（[モデル設定のドキュメント](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning)）。`CLAUDE_CODE_DISABLE_ULTRATHINK=1`（v2.1.316）でこのキーワードを無効化できる。`/effort` スライダーには **Ultracode** の切り替え（Tab、または `/effort ultracode [on|off]`）もある。これはモデルの労力レベルでは**ない**。セッションの労力レベルがどれであっても、そのレベルのまま Claude に動的ワークフロー（dynamic workflows）をオーケストレートさせる。v2.1.284 以降は `xhigh` を強制せず、レベルを変更してもオンのまま維持される。ただし、`--effort ultracode` と Agent SDK の `effortLevel: "ultracode"` は引き続き `xhigh` を設定する。
 
 ---
 
@@ -745,7 +774,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=xhigh   # low, medium, high, xhigh (default on O
 | `ANTHROPIC_DEFAULT_SONNET_MODEL` | デフォルトの Sonnet モデル ID を上書き |
 | `ANTHROPIC_DEFAULT_HAIKU_MODEL` | デフォルトの Haiku モデル ID を上書き |
 | `MAX_THINKING_TOKENS` | 拡張思考のトークン予算を設定 |
-| `CLAUDE_CODE_EFFORT_LEVEL` | 労力レベルを設定（`low`／`medium`／`high`／`xhigh`／`max`） — デフォルトは Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 では `medium`、Fable 5.1、Fable 5、Opus 5、Sonnet 5、Opus 4.8 では `high`（Opus 4.7 では `xhigh`）。`xhigh` には Fable モデル、Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7 が必要。`max` は Fable モデル、Opus 5.5、Sonnet 5.5、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7/4.6、Sonnet 4.6 で使える |
+| `CLAUDE_CODE_EFFORT_LEVEL` | 労力レベルを設定（`low`／`medium`／`high`／`xhigh`／`max`） — デフォルトは Fable 5.2、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5 では `medium`、Fable 5.1、Fable 5、Opus 5、Sonnet 5、Opus 4.8 では `high`（Opus 4.7 では `xhigh`）。`xhigh` には Fable モデル、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7 が必要。`max` は Fable モデル、Opus 5.5 以降、Sonnet 5.5 以降、Haiku 5.5、Opus 5、Sonnet 5、Opus 4.8/4.7/4.6、Sonnet 4.6 で使える |
 | `CLAUDE_CODE_SIMPLE` | 最小モード（`--bare` フラグで設定される） |
 | `CLAUDE_CODE_DISABLE_AUTO_MEMORY` | `1` を設定すると自動メモリを無効化する（自動メモリファイルを作成も読み込みもしない） |
 | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` | バックグラウンドタスク実行を無効化 |
@@ -763,7 +792,7 @@ export CLAUDE_CODE_EFFORT_LEVEL=xhigh   # low, medium, high, xhigh (default on O
 | `CLAUDE_CODE_PLUGIN_SEED_DIR` | プラグインシードファイル用ディレクトリ |
 | `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` | サブプロセスから取り除く環境変数 |
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` | 自動コンパクションのパーセンテージを上書き |
-| `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | ストリームのアイドルタイムアウト（ミリ秒） |
+| `CLAUDE_STREAM_IDLE_TIMEOUT_MS` | ストリームのアイドルタイムアウト（ミリ秒）。設定した値は、少なくとも `300000`（5 分）に引き上げられる。v2.1.347 以降、カスタムのベース URL、ゲートウェイ、Bedrock、Vertex、Foundry では、最初の応答を待つ時間は 5 分で終わる（以前は 5〜6 分）。より長く待つにはこの変数の値を大きくする。v2.1.354 以降、ベータをオフにした Bedrock リクエストと、ストリームが失敗した後の Bedrock リクエストは、`CLAUDE_CODE_RETRY_WATCHDOG` が設定されていない限り、最大 15 分待ち、再試行の回数を減らす。この変数を `300000` に設定すると元に戻る（changelog） |
 | `SLASH_COMMAND_TOOL_CHAR_BUDGET` | スラッシュコマンドツールの文字数予算 |
 | `ENABLE_TOOL_SEARCH` | ツール検索機能を有効化 |
 | `MAX_MCP_OUTPUT_TOKENS` | MCP ツール出力の最大トークン数 |
@@ -927,4 +956,12 @@ claude -p --output-format json "query"
 - https://code.claude.com/docs/en/changelog#2-1-346
 - https://code.claude.com/docs/en/monitoring-usage#cost-counter
 - https://code.claude.com/docs/en/changelog#2-1-348
+- https://code.claude.com/docs/en/changelog#2-1-321
+- https://code.claude.com/docs/en/changelog#2-1-347
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/model-config#model-aliases
+- https://code.claude.com/docs/en/model-config#change-the-effort-level-with-keyboard-shortcuts
+- https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching
+- https://code.claude.com/docs/en/amazon-bedrock#when-a-default-model-would-run-outside-your-region
+- https://platform.claude.com/docs/en/about-claude/model-deprecations
 **対応モデル**: Claude Fable 5.2、Claude Fable 5.1、Claude Fable 5、Claude Opus 5.5、Claude Opus 5、Claude Sonnet 5.5、Claude Sonnet 5、Claude Sonnet 4.6、Claude Opus 4.8、Claude Haiku 5.5、Claude Haiku 4.5

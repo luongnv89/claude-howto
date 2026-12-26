@@ -46,7 +46,7 @@
 - **Розширене мислення**: Глибоке міркування для складних проблем
 - **Auto Mode**: Фоновий класифікатор безпеки перевіряє кожну дію перед виконанням
 - **Фонові завдання**: Виконання тривалих операцій без блокування розмови
-- **Code Mode** (експериментальний, за замовчуванням вимкнений): Claude пише JavaScript, який робить кілька викликів інструментів за один крок. Увімкніть його через `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` у вашій оболонці або користувацьких налаштуваннях (налаштування проєкту цього не можуть); потрібні v2.1.323+, інтерактивна сесія в терміналі, підписка Claude, акаунт Console або, з v2.1.331, хмарний провайдер, як-от Amazon Bedrock, Agent Platform від Google Cloud чи Microsoft Foundry (не шлюз), а також Opus 5.5, Sonnet 5.5, Haiku 5.5 чи Fable 5.2. З увімкненим трасуванням OpenTelemetry потрібна v2.1.333+, а деякі налаштування не дають йому запуститися, як-от `apiKeyHelper` за прямого зʼєднання з Anthropic — див. [Code Mode](https://code.claude.com/docs/en/code-mode). [Документація Code Mode](https://code.claude.com/docs/en/code-mode#code-mode-limitations) зазначає Remote Control як недоступний і каже, що сесію не можна перетворити на фонову, а `/fork` не може запустити фонову копію; changelog v2.1.339 каже, що до Code Mode додано Remote Control, `/background` і `/fork`
+- **Code Mode** (експериментальний, за замовчуванням вимкнений): Claude пише JavaScript, який робить кілька викликів інструментів за один крок. Увімкніть його через `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` у вашій оболонці або користувацьких налаштуваннях (налаштування проєкту цього не можуть); потрібні v2.1.323+, інтерактивна сесія в терміналі, підписка Claude, акаунт Console або, з v2.1.331, хмарний провайдер, як-от Amazon Bedrock, Agent Platform від Google Cloud чи Microsoft Foundry (не шлюз і не Claude for Government), а також Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 чи новіша модель. З увімкненим трасуванням OpenTelemetry потрібна v2.1.333+, а деякі налаштування не дають йому запуститися, як-от `apiKeyHelper` за прямого зʼєднання з Anthropic — див. [Code Mode](https://code.claude.com/docs/en/code-mode). [Документація Code Mode](https://code.claude.com/docs/en/code-mode#code-mode-limitations) зазначає Remote Control як недоступний і каже, що сесію не можна перетворити на фонову, а `/fork` не може запустити фонову копію; changelog v2.1.339 каже, що до Code Mode додано Remote Control, `/background` і `/fork`
 - **Режими дозволів**: Контроль дій Claude (`default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`)
 - **Режим друку**: Неінтерактивний запуск Claude Code для автоматизації та CI/CD (`claude -p`)
 - **Управління сесіями**: Управління кількома робочими сесіями
@@ -215,11 +215,11 @@ claude --model opusplan "design and implement the new API"
 ### Активація розширеного мислення
 
 **Клавіатурне скорочення**:
-- `Option + T` (macOS) / `Alt + T` (Windows/Linux) — Перемикання розширеного мислення
+- `Option + T` (macOS) / `Alt + T` (Windows/Linux) — Перемикання розширеного мислення. На Opus 5.5 і новіших (Opus 5.6 — модель за замовчуванням у більшості планів і провайдерів з v2.1.354), Sonnet 5.5 і новіших, Haiku 5.5 та моделях Fable мислення не можна вимкнути — перемикач, `alwaysThinkingEnabled` і `MAX_THINKING_TOKENS=0` там не діють.
 
 **Автоматична активація**:
-- Увімкнено за замовчуванням для всіх моделей (Opus 4.6, Sonnet 4.6, Haiku 4.5)
-- Opus 4.6: Адаптивне міркування з рівнями зусиль: `low` (○), `medium` (◐), `high` (●), `max`
+- Увімкнено за замовчуванням для всіх моделей (Opus 5.5 і новіші, Sonnet 5.5 і новіші, Haiku 5.5, моделі Fable, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Sonnet 4.6, Haiku 4.5)
+- Opus 5 / Opus 4.8: Адаптивне міркування з рівнями зусиль: `low` (○), `medium` (◐), `high` (●), `xhigh`, `max`. За замовчуванням — `medium` на Fable 5.2, Opus 5.5 і новіших (Opus 5.6 — модель за замовчуванням у більшості планів і провайдерів з v2.1.354; плани Enterprise поки що лишаються на Opus 5.5), Sonnet 5.5 і новіших та Haiku 5.5, `high` на Fable 5.1, Fable 5, Opus 5 (v2.1.219), Sonnet 5, Opus 4.8 (v2.1.154), Opus 4.6 та Sonnet 4.6 і `xhigh` на Opus 4.7. `xhigh` доступний на моделях Fable, Opus 5.5 і новіших, Sonnet 5.5 і новіших, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 та Opus 4.7 (на Opus 4.6 / Sonnet 4.6 натомість застосовується `high`). `max` працює на моделях Fable, Opus 5.5 і новіших, Sonnet 5.5 і новіших, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7/4.6 та Sonnet 4.6 (лише для сесії). Haiku 4.5 не має рівнів зусиль.
 - Інші моделі: Фіксований бюджет до 31 999 токенів
 
 **Методи конфігурації**:
@@ -232,9 +232,9 @@ claude --model opusplan "design and implement the new API"
 export MAX_THINKING_TOKENS=1024
 ```
 
-**Рівень зусиль** (підтримується на моделях Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6 та Sonnet 4.6 — не на Haiku 4.5):
+**Рівень зусиль** (підтримується на моделях Fable, Opus 5.5 і новіших, Sonnet 5.5 і новіших, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6 та Sonnet 4.6 — не на Haiku 4.5):
 ```bash
-export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○), medium (◐), high (●), xhigh (моделі Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7) або max
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low (○), medium (◐), high (●), xhigh (моделі Fable, Opus 5.5 і новіші, Sonnet 5.5 і новіші, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7) або max — за замовчуванням medium на Opus 5.5 і новіших, high на Opus 5 та Opus 4.8
 ```
 
 **Прапорець CLI**:
@@ -247,7 +247,7 @@ claude --effort high "complex architectural review"
 /effort high
 ```
 
-> **Примітка:** Ключове слово "ultrathink" у промптах активує режим глибокого міркування. Починаючи з v2.1.311, якщо ввести його в інтерактивному терміналі, воно також запускає цей хід із рівнем зусиль `xhigh` на Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 (v2.1.321+) та Fable 5.1 через API Anthropic (слово підсвічується веселкою, коли це можливо; введене під час роботи Claude, воно підвищує рівень для решти цього ходу; у VS Code — з v2.1.316). На Bedrock або інших моделях натомість задайте рівень зусиль: [документація з налаштування моделі](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning) каже, що це слово не може підвищити рівень ходу в Amazon Bedrock, Agent Platform від Google Cloud або Claude apps gateway; changelog v2.1.347 каже, що `ultrathink` тепер запускає свій хід із рівнем xhigh і там, на новіших моделях. `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) вимикає це ключове слово. Рівні зусиль `low`, `medium`, `high` та `max` підтримуються на моделях Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6 та Sonnet 4.6 (Haiku 4.5 не має жодного). `xhigh` доступний на моделях Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 та Opus 4.7. Рівень зусиль за замовчуванням — `medium` на Fable 5.2, Opus 5.5, Sonnet 5.5 та Haiku 5.5, `high` на Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8 (а також Opus 4.6 / Sonnet 4.6) і `xhigh` на Opus 4.7.
+> **Примітка:** Ключове слово "ultrathink" у промптах активує режим глибокого міркування. Введене в терміналі (v2.1.311+), у VS Code або в локальній сесії на вкладці Code десктопного додатку (в обох — v2.1.316+), воно також запускає цей хід із рівнем зусиль `xhigh` на Opus 5.5 або новішій, Sonnet 5.5 або новішій, Haiku 5.5 та Fable 5.1 або новішій (слово підсвічується веселкою, коли це можливо; введене під час роботи Claude, воно підвищує рівень для решти цього ходу). В Amazon Bedrock, Agent Platform від Google Cloud і Claude apps gateway підвищення рівня ходу потребує v2.1.347 або новішої; на інших моделях натомість задайте рівень зусиль ([документація з налаштування моделі](https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning)). `CLAUDE_CODE_DISABLE_ULTRATHINK=1` (v2.1.316) вимикає це ключове слово. Рівні зусиль `low`, `medium`, `high` та `max` підтримуються на моделях Fable, Opus 5.5 і новіших, Sonnet 5.5 і новіших, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6 та Sonnet 4.6 (Haiku 4.5 не має жодного). `xhigh` доступний на моделях Fable, Opus 5.5 і новіших, Sonnet 5.5 і новіших, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8 та Opus 4.7. Рівень зусиль за замовчуванням — `medium` на Fable 5.2, Opus 5.5 і новіших, Sonnet 5.5 і новіших та Haiku 5.5, `high` на Fable 5.1, Fable 5, Opus 5, Sonnet 5, Opus 4.8 (а також Opus 4.6 / Sonnet 4.6) і `xhigh` на Opus 4.7. Claude Code зберігає вибраний вами рівень окремо для кожної моделі, тож кожна модель має власний; рівень або вікно автостиснення (auto-compact), які ви зберегли для Opus 5.5 чи Sonnet 5.5, не переносяться на Opus 5.6 чи Sonnet 5.6 (v2.1.354, changelog).
 
 ### Переваги розширеного мислення
 
@@ -335,7 +335,7 @@ This approach balances your current constraints (team size, timeline, DevOps res
 # Встановлення бюджету токенів мислення
 export MAX_THINKING_TOKENS=16000
 
-# Встановлення рівня зусиль: low (○), medium (◐), high (●), xhigh (моделі Fable, Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7) або max
+# Встановлення рівня зусиль: low (○), medium (◐), high (●), xhigh (моделі Fable, Opus 5.5 і новіші, Sonnet 5.5 і новіші, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7) або max — за замовчуванням medium на Opus 5.5 і новіших, high на Opus 5 та Opus 4.8
 export CLAUDE_CODE_EFFORT_LEVEL=high
 ```
 
@@ -659,7 +659,7 @@ export CLAUDE_CODE_DISABLE_CRON=1
 | `bypassPermissions` | Усі дії, без перевірки дозволів (небезпечно) |
 | `dontAsk` | Виконуються лише попередньо затверджені інструменти; всі інші відхиляються |
 
-Перемикайте режими через `Shift+Tab` у CLI. Встановіть режим за замовчуванням через прапорець `--permission-mode` або налаштування `permissions.defaultMode`. Якщо режим дозволів не налаштовано, інтерактивні сесії в терміналі та VS Code починаючи з v2.1.284 запускаються в режимі auto на будь-якому плані та в будь-якого провайдера (у v2.1.283 так було лише у сторонніх провайдерів, як-от Bedrock, Agent Platform від Google Cloud і Foundry, або з вимкненою телеметрією); `permissions.defaultMode` і далі має пріоритет. Коли прапорець `--permission-mode`, файл налаштувань або це значення за замовчуванням вибирає `auto`, але режим auto недоступний для сесії, сесія запускається в режимі `default` (Manual), який спершу питає; у v2.1.323 виправлено те, що `--permission-mode auto` і налаштування `defaultMode: auto` запускали таку сесію в режимі, який міг дозволяти більше. Починаючи з v2.1.302, запуск `claude -p` або Agent SDK, у якому не задано режим дозволів, стартує в режимі Manual (значення конфігурації `default`) і відхиляє виклики інструментів, які потребують схвалення; передайте `--permission-mode` (наприклад, `auto` або `acceptEdits`) або `--allowedTools`.
+Перемикайте режими через `Shift+Tab` у CLI. Встановіть режим за замовчуванням через прапорець `--permission-mode` або налаштування `permissions.defaultMode`. Якщо режим дозволів не налаштовано, інтерактивні сесії в терміналі та VS Code починаючи з v2.1.284 запускаються в режимі auto на будь-якому плані та в будь-якого провайдера (у v2.1.283 так було лише у сторонніх провайдерів, як-от Bedrock, Agent Platform від Google Cloud і Foundry, або з вимкненою телеметрією); `permissions.defaultMode` і далі має пріоритет. В Amazon Bedrock це стосується й сесій у терміналі та VS Code, які v2.1.354 перевела на Sonnet 5.6; щоб цього не було, задайте `disableAutoMode` значення `"disable"` (changelog). Коли прапорець `--permission-mode`, файл налаштувань або це значення за замовчуванням вибирає `auto`, але режим auto недоступний для сесії, сесія запускається в режимі `default` (Manual), який спершу питає; у v2.1.323 виправлено те, що `--permission-mode auto` і налаштування `defaultMode: auto` запускали таку сесію в режимі, який міг дозволяти більше. Починаючи з v2.1.302, запуск `claude -p` або Agent SDK, у якому не задано режим дозволів, стартує в режимі Manual (значення конфігурації `default`) і відхиляє виклики інструментів, які потребують схвалення; передайте `--permission-mode` (наприклад, `auto` або `acceptEdits`) або `--allowedTools`.
 
 ### Методи активації
 
@@ -889,6 +889,8 @@ claude -r "auth-refactor" "finish this PR"
 ```
 /rename auth-refactor
 ```
+
+> **Оновлення v2.1.354**: коли ви відновлюєте в терміналі розмову, яка ще відкрита в десктопному додатку або в іншому терміналі, Claude Code показує сповіщення, бо ці дві сесії не бачать роботи одна одної (changelog).
 
 ### Розгалуження сесій
 
@@ -1380,7 +1382,7 @@ claude --teleport
 /desktop
 ```
 
-`/desktop`, а також `claude --desktop` з вашої оболонки, потребують підписки Claude і працюють на macOS, Windows та Linux поза WSL. Windows на Arm64 потребує v2.1.334+, а Linux — v2.1.335+ і графічного робочого столу; на Linux вони недоступні в Docker, через SSH або у фоновій сесії. Жодна з цих команд не працює в Amazon Bedrock, Agent Platform від Google Cloud чи Microsoft Foundry. [Документація desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli) каже, що жодна з них не працює з автентифікацією через API-ключ; changelog v2.1.347 каже, що додано `/desktop` і `claude --desktop` для тих, хто ввійшов з API-ключем або обліковим записом Console, і що `/desktop` питає, перш ніж скопіювати вашу сесію в Claude Desktop.
+`/desktop`, а також `claude --desktop` з вашої оболонки, працюють на macOS, Windows та Linux поза WSL. З підпискою Claude `/desktop` зберігає вашу сесію, відкриває її в додатку й виходить із CLI. З обліковим записом Claude Console або API-ключем ця команда питає, що відкрити в додатку, наприклад копію вашої сесії чи нову сесію; тоді обидві команди потребують v2.1.347 або новішої (або v2.1.339 чи новішої з увімкненим отриманням feature flags) і недоступні через LLM-шлюз. Windows на Arm64 потребує v2.1.334+, а Linux — v2.1.335+ і графічного робочого столу; на Linux вони недоступні в Docker, через SSH або у фоновій сесії. Жодна з цих команд не працює на сторонньому провайдері, як-от Amazon Bedrock, Agent Platform від Google Cloud чи Microsoft Foundry, а також у сесії Claude apps gateway ([документація desktop](https://code.claude.com/docs/en/desktop#coming-from-the-cli)).
 
 ### Основні функції
 
@@ -1591,6 +1593,7 @@ claude --settings '{"sandbox": {"enabled": true}}'
 | `sandbox.filesystem.allowWrite` | Шляхи з дозволом на запис |
 | `sandbox.filesystem.allowRead` | Шляхи з дозволом на читання |
 | `sandbox.filesystem.denyRead` | Шляхи з забороною читання |
+| `sandbox.filesystem.ask` | (v2.1.354) Шляхи, які ви схвалюєте, перш ніж ними скористаються команди в пісочниці: коли помилка заблокованої команди називає такий шлях, ви бачите запит дозволу після того, як Claude завершить відповідь. Запис — це шлях або обʼєкт із `path` і необовʼязковим `access: "write"` (блокує лише запис), `reason` (текст для запиту) або `yesLasts: "session"` (прибирає можливість зберегти ваше схвалення для наступних сесій). `reason` ігнорується в проєктних і локальних налаштуваннях, а `claude -p` блокує шлях без запиту ([settings reference](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask)) |
 | `sandbox.enableWeakerNetworkIsolation` | Увімкнути слабшу ізоляцію мережі на macOS |
 | `sandbox.allowManagedExcludedCommandsOnly` | (v2.1.345, керовані налаштування) З ним виключати команди з пісочниці можуть лише адміністратори (за changelog; settings reference його ще не наводить) |
 | `sandbox.allowNewRepositories` | (v2.1.346+, macOS; користувацькі або керовані налаштування) Дозволити командам у пісочниці клонувати або створювати Git-репозиторій у новій теці до двох рівнів углиб вашої робочої директорії, як-от `lib` або `vendor/lib`; шлях, що починається з крапки, як-от `.build/lib`, і далі заблоковано. Увімкнення послаблює пісочницю. За замовчуванням `false`; тоді `git clone` у пісочниці в нову теку вашої робочої директорії може завершитися помилкою `Operation not permitted` |
@@ -1783,7 +1786,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 # Конфігурація мислення
 export MAX_THINKING_TOKENS=16000
-export CLAUDE_CODE_EFFORT_LEVEL=high
+export CLAUDE_CODE_EFFORT_LEVEL=high   # low, medium, high, xhigh (моделі Fable, Opus 5.5 і новіші, Sonnet 5.5 і новіші, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8/4.7) або max — за замовчуванням medium на Opus 5.5 і новіших, high на Opus 5 та Opus 4.8 (підтримується на моделях Fable, Opus 5.5 і новіших, Sonnet 5.5 і новіших, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 4.6)
 
 # Перемикачі функцій
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1    # Вимкнути auto memory (файли auto memory не створюються і не завантажуються)
@@ -1815,7 +1818,7 @@ export CLAUDE_CODE_NEW_INIT=1
 # Підпроцеси та стрімінг
 export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB="SECRET_KEY,DB_PASSWORD"
 export CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=80
-export CLAUDE_STREAM_IDLE_TIMEOUT_MS=30000
+export CLAUDE_STREAM_IDLE_TIMEOUT_MS=600000                 # 10 хвилин; значення, менші за 300000, підвищуються до 300000
 export ANTHROPIC_CUSTOM_MODEL_OPTION=my-custom-model
 export SLASH_COMMAND_TOOL_CHAR_BUDGET=50000
 ```
@@ -1983,8 +1986,8 @@ claude --teammate-mode in-process
 - [Офіційна документація Agent Teams](https://code.claude.com/docs/en/agent-teams)
 
 ---
-**Останнє оновлення**: 21 грудня 2026
-**Версія Claude Code**: 2.1.353
+**Останнє оновлення**: 26 грудня 2026
+**Версія Claude Code**: 2.1.358
 **Джерела**:
 - https://code.claude.com/docs/en/desktop#run-a-session-in-its-own-worktree
 - https://code.claude.com/docs/en/settings-reference#worktree-sparsepaths
@@ -2062,4 +2065,6 @@ claude --teammate-mode in-process
 - https://code.claude.com/docs/en/remote-control#start-a-remote-control-session https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/desktop#coming-from-the-cli https://code.claude.com/docs/en/changelog#2-1-347
 - https://code.claude.com/docs/en/model-config#use-ultrathink-for-one-off-deep-reasoning https://code.claude.com/docs/en/changelog#2-1-347
-**Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5
+- https://code.claude.com/docs/en/changelog#2-1-354
+- https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-ask
+**Сумісні моделі**: Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Haiku 5.5, Claude Haiku 4.5

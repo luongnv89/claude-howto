@@ -570,7 +570,7 @@ graph TB
 | **Git 子目录** | `{ "source": "git-subdir", "url": "...", "path": "..." }` | `{ "source": "git-subdir", "url": "https://github.com/org/monorepo.git", "path": "packages/plugin" }` |
 | **npm** | `{ "source": "npm", "package": "..." }` | `{ "source": "npm", "package": "@acme/claude-plugin", "version": "^2.0" }` |
 
-GitHub 和 git 来源支持可选的 `ref`（分支/标签）和 `sha`（提交哈希）字段用于版本锁定。
+GitHub 和 git 来源支持可选的 `ref`（分支/标签）和 `sha`（提交哈希）字段用于版本锁定。自 v2.1.354 起，**npm** 来源需要 npm 7 或更高版本；`npm` 的包装脚本（wrapper）必须把 `NODE_OPTIONS` 传递下去，并停留在同一文件夹中（来自 changelog）。
 
 **市场**来源（`github` 或 `git`，写在 `extraKnownMarketplaces` 中，或在添加市场时写成 `owner/repo@ref`）同样接受 `ref`：一个分支、一个标签，或某个分支或标签上一次提交的完整小写 SHA。根据市场参考文档，SHA 锁定需要 v2.1.324 或更高版本（changelog 将其列在 v2.1.325），并且对 `claude-plugins-official` 这类保留市场名称会被拒绝。早于该版本的客户端无法克隆这种锁定，因此以这种方式锁定的市场在这些客户端上会停止加载。
 
@@ -1052,3 +1052,4 @@ claude plugin update plugin-name
 - https://code.claude.com/docs/en/plugins/mods/admin#install-your-organizations-mods
 - https://code.claude.com/docs/en/plugins/install#install-from-a-git-address
 - https://code.claude.com/docs/en/plugins/cli-reference#plugin-update
+- https://code.claude.com/docs/en/changelog#2-1-354
