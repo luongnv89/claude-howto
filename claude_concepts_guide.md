@@ -1319,7 +1319,7 @@ Control what Claude can do.
 | Mode | Description | Use Case |
 |------|-------------|----------|
 | **manual** | Standard permissions with prompts for sensitive actions (shown as Manual since v2.1.200; config value is still `default`, which hooks and the SDK report) | General development |
-| **acceptEdits** | Automatically accept file edits without confirmation | Trusted editing workflows |
+| **acceptEdits** | Auto-accept file edits and [some filesystem commands](09-advanced-features/README.md#available-permission-modes) | Trusted editing workflows |
 | **plan** | Analysis and planning only, no file modifications | Code review, architecture planning |
 | **auto** | A classifier approves safe actions and blocks risky ones; prompts return only after 3 blocks in a row or 20 in total | Balanced autonomy with safety |
 | **dontAsk** | Auto-deny anything that would prompt; only pre-approved tools and reads run | Locked-down CI and scripts |
