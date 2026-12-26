@@ -389,10 +389,10 @@ claude -p "analyze performance" --agents ./configs/agents.json --model opus
 
 当同时存在多种 agent 定义时，加载优先级如下：
 1. **CLI 定义**（`--agents` 参数）- 当前会话专用
-2. **用户级**（`~/.claude/agents/`）- 所有项目可用
-3. **项目级**（`.claude/agents/`）- 当前项目可用
+2. **项目级**（`.claude/agents/`）- 当前项目可用
+3. **用户级**（`~/.claude/agents/`）- 所有项目可用
 
-命令行定义的 agents 会覆盖本次会话里的用户级和项目级 agents。
+命令行定义的 agents 会覆盖本次会话里的项目级和用户级 agents。名称冲突时，项目级 agents 会覆盖用户级 agents。包含插件级 agents 的完整优先级表见[第 04 课 — Subagents](../04-subagents/README.md#文件位置)。
 
 ## 高价值使用场景
 
