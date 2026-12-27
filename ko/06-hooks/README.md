@@ -1430,7 +1430,7 @@ open local-progress/index.html
 
 플러그인은 `hooks/hooks.json` 파일에 훅을 포함할 수 있습니다.
 
-**파일:** `plugins/hooks/hooks.json`
+**파일:** `07-plugins/devops-automation/hooks/hooks.json`
 
 ```json
 {
@@ -1441,7 +1441,22 @@ open local-progress/index.html
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/validate.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/pre-deploy.js"],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/post-deploy.js"],
+            "timeout": 180
           }
         ]
       }

@@ -1003,7 +1003,7 @@ python3 09-advanced-features/setup-auto-mode-permissions.py
 
 Плагіни можуть включати хуки у файлі `hooks/hooks.json`:
 
-**Файл:** `plugins/hooks/hooks.json`
+**Файл:** `07-plugins/devops-automation/hooks/hooks.json`
 
 ```json
 {
@@ -1014,7 +1014,22 @@ python3 09-advanced-features/setup-auto-mode-permissions.py
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/validate.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/pre-deploy.js"],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/post-deploy.js"],
+            "timeout": 180
           }
         ]
       }

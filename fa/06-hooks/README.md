@@ -1430,7 +1430,7 @@ open local-progress/index.html
 
 پلاگین‌ها می‌توانند هوک‌ها را در فایل `hooks/hooks.json` خود بگنجانند:
 
-**فایل:** `plugins/hooks/hooks.json`
+**فایل:** `07-plugins/devops-automation/hooks/hooks.json`
 
 ```json
 {
@@ -1441,7 +1441,22 @@ open local-progress/index.html
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/validate.sh"
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/pre-deploy.js"],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/post-deploy.js"],
+            "timeout": 180
           }
         ]
       }
