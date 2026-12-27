@@ -155,7 +155,7 @@ jobs:
     needs: [pytest, lint, security, type-check]
     if: ${{ !failure() && !cancelled() }}
     env:
-      # Pin every uv command (uv venv and the PEP 723 env of `uv run`) to 3.11.
+      # Pin the EPUB script's isolated environment to Python 3.11.
       UV_PYTHON: '3.11'
 
     # This job is the only gate on the full EPUB build, which stays out of
@@ -179,17 +179,13 @@ jobs:
       - name: Set up Python
         run: uv python install 3.11
 
-      - name: Create venv and install dependencies
-        run: |
-          uv venv
-          uv pip install -r scripts/requirements-dev.txt
-
       # Pele renders the diagrams and needs Node.js >= 20.
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
+      # uv installs the PEP 723 dependencies declared in build_epub.py.
       - name: Build EPUB
         run: uv run scripts/build_epub.py --lang ${{ matrix.lang }}
 
