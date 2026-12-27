@@ -61,16 +61,16 @@ You checked **N/8** items.
 | Plugins | N/2 | [None/Basic/Proficient] | [Learn/Review/Mastered] |
 | CLI | N/2 | [None/Basic/Proficient] | [Learn/Review/Mastered] |
 
-**Mastery key:** 0 = None, 1 = Basic, 2 = Proficient
+**Mastery key:** 0 = None, the topic's maximum = Proficient, anything in between = Basic
 
 ### Strength Areas
-[List topics with score 2/2 — these are mastered]
+[List topics at their maximum score (2/2, Checkpoints 1/1, Advanced Features 3/3): these are mastered]
 
 ### Priority Gaps (Learn Next)
 [List topics with score 0 — these need attention first, ordered by dependency]
 
 ### Review Areas
-[List topics with score 1/2 — basics known but advanced features not yet used]
+[List topics scored above 0 but below their maximum: basics known but advanced features not yet used]
 
 ### Your Personalized Learning Path
 

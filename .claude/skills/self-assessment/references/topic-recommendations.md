@@ -74,7 +74,7 @@ Use these specific recommendations when a topic is a gap. Paths are relative to 
 - Key exercise: Use planning mode to design a feature, then implement it
 - Done when: You can switch between planning and implementation modes fluently
 
-**Advanced Features (score 1 — review)**:
+**Advanced Features (score 1 or 2, review)**:
 - Focus on: Remote control (`claude --remote-control`, alias `--rc`), web sessions (`claude --cloud`; `--remote` is a deprecated alias), desktop handoff (`/desktop`), worktrees (`claude -w`), task lists (Ctrl+T), managed settings for enterprise
 - Done when: You can hand off sessions between CLI, web, and desktop
 
