@@ -15,7 +15,7 @@ jobs:
     name: Build EPUB (${{ matrix.lang }})
     runs-on: ubuntu-latest
     env:
-      # Pin every uv command (uv venv and the PEP 723 env of `uv run`) to 3.11.
+      # Pin the EPUB script's isolated environment to Python 3.11.
       UV_PYTHON: '3.11'
     strategy:
       # Don't cancel other languages if one fails — the release job still
@@ -41,11 +41,7 @@ jobs:
       - name: Set up Python
         run: uv python install 3.11
 
-      - name: Install Python dependencies
-        run: |
-          uv venv
-          uv pip install -r scripts/requirements-dev.txt
-
+      # uv installs the PEP 723 dependencies declared in build_epub.py.
       - name: Build EPUB
         run: uv run scripts/build_epub.py --lang ${{ matrix.lang }}
 
