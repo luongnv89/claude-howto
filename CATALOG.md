@@ -19,10 +19,10 @@
 | **Subagents** | 6 | 9 | 15 | [04-subagents/](04-subagents/) |
 | **Skills** | 20 bundled | 6 | 26 | [03-skills/](03-skills/) |
 | **Plugins** | - | 3 | 3 | [07-plugins/](07-plugins/) |
-| **MCP Servers** | - | 4 | 4 | [05-mcp/](05-mcp/) |
+| **MCP Servers** | - | 5 | 5 | [05-mcp/](05-mcp/) |
 | **Hooks** | 35 events | 11 | 46 | [06-hooks/](06-hooks/) |
 | **Memory** | 7 types | 3 | 10 | [02-memory/](02-memory/) |
-| **Total** | **128** | **44** | **172** | |
+| **Total** | **128** | **45** | **173** | |
 
 ---
 
@@ -328,6 +328,7 @@ Model Context Protocol servers for external tool and API access.
 | **Stripe** | Payment data | Financial analysis | Project | Configure in settings |
 | **Memory** | Persistent memory | Cross-session recall | User | Configure in settings |
 | **Context7** | Library documentation | Up-to-date docs lookup | User | Configure in settings (third-party server) |
+| **Health Vietnam** | Multilingual health reference & 16 clinical calculators | Zero-auth Streamable HTTP MCP lookup & non-PHI calculations | User | `claude mcp add --transport http health-vietnam https://healthvietnam.com/mcp` |
 
 > **Scope**: `Local` = default for `claude mcp add` with no `--scope` (only you, this project; `~/.claude.json`), `Project` = team (`.mcp.json`, `--scope project`), `User` = personal (`~/.claude.json`, `--scope user`), `Built-in` = pre-installed
 
