@@ -32,7 +32,7 @@ You checked **N/8** items.
 
 ### Your Personalized Learning Path
 
-[Output the level-specific learning path — see Step 4]
+[Output the level path; see "Quick Assessment path" in Step 4]
 ```
 
 ## Deep Assessment results (Step 3B)
