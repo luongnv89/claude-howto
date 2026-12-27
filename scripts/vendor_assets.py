@@ -52,6 +52,7 @@ GOOGLE_FONTS_CSS_URL = (
     "&family=Inter:wght@400;500;600;700;800"
     "&family=JetBrains+Mono:wght@400;500;600"
     "&family=Manrope:wght@400;500;600;700"
+    "&family=Noto+Naskh+Arabic:wght@400;600;700"
     "&display=swap"
 )
 GOOGLE_FONTS_UA = (
@@ -264,7 +265,13 @@ def write_vendor_manifest(target_dir: Path, fonts_count: int) -> None:
         "tailwind": TAILWIND_VERSION,
         "pele": PELE_VERSION,
         "fonts": {
-            "family": ["Fraunces", "Inter", "JetBrains Mono", "Manrope"],
+            "family": [
+                "Fraunces",
+                "Inter",
+                "JetBrains Mono",
+                "Manrope",
+                "Noto Naskh Arabic",
+            ],
             "files": fonts_count,
         },
     }

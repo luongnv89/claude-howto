@@ -4,11 +4,34 @@ html {
   font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Arabic edition (lang="ar"): switch to an Arabic web font and keep the
+   reading direction right-to-left. Code stays monospace in every language. */
+html[lang="ar"] {
+  font-family: 'Noto Naskh Arabic', 'Traditional Arabic', 'Amiri', 'Segoe UI', Tahoma, sans-serif;
+}
+
 code,
 pre,
 kbd,
 samp {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html[lang="ar"] .mermaid {
+  --pele-font: 'Noto Naskh Arabic', 'Traditional Arabic', 'Amiri', 'Segoe UI', sans-serif;
+}
+
+/* Arabic edition renders right-to-left: mirror the sidebar to the
+   inline-end side so navigation reads like the prose. */
+html[dir="rtl"] #sidebar {
+  right: 0;
+  left: auto;
+}
+
+/* The sidebar hides off-canvas via -translate-x-full; mirror that shift so
+   the off-canvas panel slides from the inline-end (right in RTL) side. */
+html[dir="rtl"] #sidebar.-translate-x-full {
+  --tw-translate-x: 100%;
 }
 
 /* Mermaid diagrams (rendered by Pele). Pele draws with the --pele-* custom

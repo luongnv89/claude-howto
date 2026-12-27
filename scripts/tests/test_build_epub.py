@@ -24,6 +24,7 @@ from build_epub import (
     MermaidRenderError,
     ValidationError,
     create_chapter_html,
+    create_stylesheet,
     extract_all_mermaid_blocks,
     flatten_svg_vars,
     get_chapter_order,
@@ -226,6 +227,16 @@ class TestEPUBConfig:
             title="Custom Title",
         )
         assert config.title == "Custom Title"
+
+    def test_arabic_metadata_defaults(self, tmp_path: Path) -> None:
+        """Test the Arabic (ar) edition metadata."""
+        config = EPUBConfig(
+            root_path=tmp_path,
+            output_path=tmp_path / "out.epub",
+        )
+        assert config.language == "en"
+        assert config.ar_title == "دليل Claude Code"
+        assert config.ar_subtitle == "أتقن Claude Code خلال عطلة نهاية الأسبوع"
 
 
 # =============================================================================
@@ -568,6 +579,44 @@ class TestHTMLGeneration:
         assert "&lt;script&gt;" in html
         # Note: Python's html.escape uses &#x27; for single quotes
         assert "<script>alert" not in html
+
+    def test_create_chapter_html_arabic_rtl(self) -> None:
+        """Arabic chapters render with an Arabic lang and dir=rtl."""
+        html = create_chapter_html(
+            display_name="مقدمة",
+            file_title="مقدمة",
+            html_content="<p>Content</p>",
+            is_overview=True,
+            lang="ar",
+        )
+
+        assert '<html xmlns="http://www.w3.org/1999/xhtml" lang="ar" dir="rtl">' in html
+        assert "<h1>مقدمة</h1>" in html
+        assert "<p>Content</p>" in html
+
+    def test_create_chapter_html_english_defaults_to_ltr(self) -> None:
+        """English chapters keep a plain LTR document."""
+        html = create_chapter_html(
+            display_name="Introduction",
+            file_title="Introduction",
+            html_content="<p>Content</p>",
+            is_overview=True,
+        )
+
+        assert '<html xmlns="http://www.w3.org/1999/xhtml" lang="en">' in html
+        assert ' dir="rtl"' not in html
+
+    def test_stylesheet_arabic_uses_arabic_font_and_rtl(self) -> None:
+        """The Arabic stylesheet swaps in the Arabic font stack and RTL rules."""
+        ar_item = create_stylesheet(lang="ar")
+        ar_css = ar_item.content
+        assert "Noto Naskh Arabic" in ar_css
+        assert 'html[dir="rtl"] th, html[dir="rtl"] td' in ar_css
+
+        en_item = create_stylesheet()
+        en_css = en_item.content
+        assert "Georgia, serif" in en_css
+        assert "Noto Naskh Arabic" not in en_css
 
 
 # =============================================================================

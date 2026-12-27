@@ -297,3 +297,38 @@ repos:
         pass_filenames: false
         files: ^fa/.*\.md$
         verbose: true
+
+  # Arabic translations (ar/)
+  - repo: local
+    hooks:
+      - id: arabic-markdown-lint
+        name: arabic-markdown-lint
+        language: node
+        entry: markdownlint
+        args: ['--ignore', 'node_modules', '--ignore', '.venv', '--config', '.markdownlint.json']
+        files: ^ar/.*\.md$
+        additional_dependencies: ['markdownlint-cli']
+
+      - id: arabic-cross-references
+        name: arabic-cross-references
+        language: system
+        entry: python scripts/check_cross_references.py
+        pass_filenames: false
+        files: ^ar/.*\.md$
+
+      - id: arabic-mermaid
+        name: arabic-mermaid-syntax
+        language: node
+        language_version: 22.12.0
+        entry: python scripts/check_mermaid.py --strict
+        pass_filenames: false
+        files: ^ar/.*\.md$
+        verbose: true
+
+      - id: arabic-link-check
+        name: arabic-link-check
+        language: system
+        entry: python scripts/check_links.py
+        pass_filenames: false
+        files: ^ar/.*\.md$
+        verbose: true

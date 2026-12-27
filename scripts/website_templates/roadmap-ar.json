@@ -1,0 +1,188 @@
+{
+  "levels": [
+    {
+      "id": "beginner",
+      "name": "المستوى 1 — مبتدئ",
+      "title": "البداية السريعة",
+      "summary": "ابدأ الإنتاجية من اليوم الأول: الأوامر، الذاكرة، الترجيع الآمن، وأساسيات سطر الأوامر.",
+      "modules": [
+        {
+          "id": "slash-commands",
+          "number": "01",
+          "title": "أوامر Slash",
+          "source": "01-slash-commands/README.md",
+          "time": "30 دقيقة",
+          "tagline": "الأوامر المدمجة، والأوامر المخصصة، واختصارات الفريق.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "built-in", "title": "مرجع الأوامر المدمجة", "heading": "مرجع الأوامر المدمجة"},
+            {"id": "custom", "title": "الأوامر المخصصة (أصبحت الآن مهارات)", "heading": "الأوامر المخصصة (أصبحت الآن مهارات)"},
+            {"id": "mcp-prompts", "title": "موجهات MCP كأوامر", "heading": "موجهات MCP كأوامر"},
+            {"id": "create", "title": "إنشاء أوامرك الخاصة", "heading": "إنشاء أوامرك الخاصة"},
+            {"id": "best-practices", "title": "أفضل الممارسات", "heading": "أفضل الممارسات"}
+          ]
+        },
+        {
+          "id": "memory",
+          "number": "02",
+          "title": "الذاكرة",
+          "source": "02-memory/README.md",
+          "time": "45 دقيقة",
+          "tagline": "CLAUDE.md، والقواعد، والذاكرة التلقائية المستمرة عبر الجلسات.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "quick-start", "title": "البدء السريع: تهيئة الذاكرة", "heading": "البدء السريع: تهيئة الذاكرة"},
+            {"id": "hierarchy", "title": "التسلسل الهرمي للذاكرة", "heading": "التسلسل الهرمي للذاكرة في Claude Code"},
+            {"id": "rules", "title": "نظام القواعد المعياري", "heading": "نظام القواعد المعياري (Modular Rules System)"},
+            {"id": "auto-memory", "title": "الذاكرة التلقائية", "heading": "الذاكرة التلقائية"}
+          ]
+        },
+        {
+          "id": "checkpoints",
+          "number": "08",
+          "title": "نقاط الحفظ",
+          "source": "08-checkpoints/README.md",
+          "time": "45 دقيقة",
+          "tagline": "جرّب أفكاراً جريئة وتراجع بضغطة زر واحدة.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "accessing", "title": "الوصول إلى نقاط الحفظ", "heading": "الوصول إلى نقاط الحفظ"},
+            {"id": "rewind", "title": "خيارات الترجيع", "heading": "خيارات الترجيع"},
+            {"id": "patterns", "title": "أنماط سير العمل", "heading": "أنماط سير العمل"},
+            {"id": "git", "title": "التكامل مع Git", "heading": "التكامل مع Git"}
+          ]
+        },
+        {
+          "id": "cli",
+          "number": "10",
+          "title": "سطر الأوامر (CLI)",
+          "source": "10-cli/README.md",
+          "time": "30 دقيقة",
+          "tagline": "الوضع التفاعلي ووضع الطباعة والخيارات والبرمجة النصية.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "commands", "title": "أوامر CLI", "heading": "أوامر CLI"},
+            {"id": "flags", "title": "الخيارات الأساسية", "heading": "الخيارات الأساسية (Core Flags)"},
+            {"id": "output", "title": "المخرجات والتنسيق", "heading": "المخرجات والتنسيق"},
+            {"id": "use-cases", "title": "حالات استخدام عالية القيمة", "heading": "حالات استخدام عالية القيمة"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intermediate",
+      "name": "المستوى 2 — متوسط",
+      "title": "بناء مسارات العمل",
+      "summary": "أتمت عبر المهارات والخطافات، ثم اربط البيانات الحية وفوّض المهام للوكلاء الفرعيين.",
+      "modules": [
+        {
+          "id": "skills",
+          "number": "03",
+          "title": "المهارات (Skills)",
+          "source": "03-skills/README.md",
+          "time": "ساعة واحدة",
+          "tagline": "خبرات قابلة لإعادة الاستخدام يحمّلها Claude عند الحاجة فقط.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "progressive-disclosure", "title": "الكشف التدريجي", "heading": "كيف تعمل المهارات: الكشف التدريجي (Progressive Disclosure)"},
+            {"id": "create", "title": "إنشاء مهارات مخصصة", "heading": "إنشاء مهارات مخصصة"},
+            {"id": "invocation", "title": "التحكم في استدعاء المهارات", "heading": "التحكم في استدعاء المهارات"},
+            {"id": "subagents", "title": "تشغيل المهارات في الوكلاء الفرعيين", "heading": "تشغيل المهارات في الوكلاء الفرعيين"},
+            {"id": "manage", "title": "إدارة المهارات", "heading": "إدارة المهارات"}
+          ]
+        },
+        {
+          "id": "hooks",
+          "number": "06",
+          "title": "الخطافات (Hooks)",
+          "source": "06-hooks/README.md",
+          "time": "ساعة واحدة",
+          "tagline": "بوابات جودة وأتمتة تلقائية عند كل استدعاء أداة أو حدث.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "configuration", "title": "الإعداد والتهيئة", "heading": "الإعداد والتهيئة"},
+            {"id": "types", "title": "أنواع الخطافات", "heading": "أنواع الخطافات"},
+            {"id": "events", "title": "أحداث الخطافات", "heading": "أحداث الخطافات (Hook Events)"},
+            {"id": "io", "title": "مدخلات ومخرجات الخطافات", "heading": "مدخلات ومخرجات الخطافات"},
+            {"id": "prompt-hooks", "title": "الخطافات المعتمدة على Prompt", "heading": "الخطافات المعتمدة على Prompt"},
+            {"id": "debugging", "title": "التصحيح (Debugging)", "heading": "التصحيح (Debugging)"}
+          ]
+        },
+        {
+          "id": "mcp",
+          "number": "05",
+          "title": "بروتوكول MCP",
+          "source": "05-mcp/README.md",
+          "time": "ساعة واحدة",
+          "tagline": "اربط GitHub وقواعد البيانات والـ APIs كأدوات حية.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "install", "title": "طرق تثبيت MCP", "heading": "طرق تثبيت MCP"},
+            {"id": "scopes", "title": "نطاقات MCP", "heading": "نطاقات MCP (Scopes)"},
+            {"id": "resources", "title": "موارد MCP عبر إشارات @", "heading": "موارد MCP عبر إشارات @"},
+            {"id": "tool-search", "title": "البحث عن أدوات MCP", "heading": "البحث عن أدوات MCP (Tool Search)"},
+            {"id": "serve", "title": "Claude كخادم MCP", "heading": "Claude كخادم MCP (`claude mcp serve`)"}
+          ]
+        },
+        {
+          "id": "subagents",
+          "number": "04",
+          "title": "الوكلاء الفرعيون",
+          "source": "04-subagents/README.md",
+          "time": "1.5 ساعة",
+          "tagline": "فوّض المهام لوكلاء متخصصين بسياق وأدوات مستقلة.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "configuration", "title": "الإعدادات والتهيئة", "heading": "الإعدادات والتهيئة"},
+            {"id": "built-in", "title": "الوكلاء الفرعيون المدمجون", "heading": "الوكلاء الفرعيون المدمجون"},
+            {"id": "chaining", "title": "تسلسل الوكلاء الفرعيين", "heading": "تسلسل الوكلاء الفرعيين"},
+            {"id": "background", "title": "الوكلاء الفرعيون في الخلفية", "heading": "الوكلاء الفرعيون في الخلفية"},
+            {"id": "worktree", "title": "العزل عبر Worktree", "heading": "العزل عبر Worktree"},
+            {"id": "teams", "title": "فرق الوكلاء (تجريبي)", "heading": "فرق الوكلاء (تجريبي)"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "name": "المستوى 3 — متقدم",
+      "title": "المستخدم المحترف",
+      "summary": "خطّط ونفّذ في الخلفية وبشكل مجدول، ثم حزّم كل شيء كإضافة لفريقك.",
+      "modules": [
+        {
+          "id": "advanced-features",
+          "number": "09",
+          "title": "الميزات المتقدمة",
+          "source": "09-advanced-features/README.md",
+          "time": "2–3 ساعات",
+          "tagline": "وضع التخطيط، الوضع التلقائي، الأذونات، الوضع غير التفاعلي والمزيد.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "planning", "title": "وضع التخطيط", "heading": "وضع التخطيط"},
+            {"id": "thinking", "title": "التفكير الموسّع", "heading": "التفكير الموسّع"},
+            {"id": "auto-mode", "title": "الوضع التلقائي", "heading": "الوضع التلقائي"},
+            {"id": "scheduled", "title": "المهام المجدولة", "heading": "المهام المجدولة"},
+            {"id": "permissions", "title": "أوضاع الأذونات", "heading": "أوضاع الأذونات"},
+            {"id": "headless", "title": "الوضع غير التفاعلي", "heading": "الوضع غير التفاعلي (Headless Mode)"}
+          ]
+        },
+        {
+          "id": "plugins",
+          "number": "07",
+          "title": "الإضافات (Plugins)",
+          "source": "07-plugins/README.md",
+          "time": "ساعتان",
+          "tagline": "اجمع الأوامر والوكلاء والخطافات وMCP في حزمة تثبيت واحدة.",
+          "lessons": [
+            {"id": "overview", "title": "نظرة عامة", "heading": "نظرة عامة"},
+            {"id": "architecture", "title": "بنية الإضافة", "heading": "بنية الإضافة (Plugin Architecture)"},
+            {"id": "structure", "title": "هيكل تعريف الإضافة", "heading": "هيكل تعريف الإضافة"},
+            {"id": "marketplace", "title": "سوق الإضافات", "heading": "سوق الإضافات"},
+            {"id": "testing", "title": "اختبار الإضافة", "heading": "اختبار الإضافة"},
+            {"id": "publishing", "title": "نشر إضافة", "heading": "نشر إضافة"}
+          ]
+        }
+      ]
+    }
+  ]
+}

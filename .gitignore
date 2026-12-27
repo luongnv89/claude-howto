@@ -91,6 +91,7 @@ promo-video/
 
 update-plan*.md
 site/
+site-ar/
 .gstack/
 
 # Cached vendor binaries/assets (Tailwind CLI, Pele bundle, fonts) for the website,
