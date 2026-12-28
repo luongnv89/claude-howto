@@ -426,6 +426,7 @@ cp 04-subagents/*.md /path/to/project/.claude/agents/
 - `database-mcp.json` - Database queries (point `DATABASE_URL` at a SELECT-only user; see [read-only setup](05-mcp/README.md#example-2-database-mcp-setup))
 - `filesystem-mcp.json` - File operations
 - `multi-mcp.json` - Multiple MCP servers
+- [job-status-mcp.json](05-mcp/job-status-mcp.json) - Check one saved job after a restart
 
 **Installation**:
 ```bash
