@@ -738,6 +738,29 @@ export SLACK_TEAM_ID="your_slack_team_id"
 claude mcp add --transport stdio filesystem -- npx @modelcontextprotocol/server-filesystem /home/user/projects
 ```
 
+### Example 5: Check one job
+
+Did the report finish after you closed your terminal? A read-only database account can still see many rows. The local server in this example exposes one tool, `check_job`, with no arguments. The operator selects one saved job. Claude gets its status without the input or result.
+
+1. Review the [local forecast example](https://github.com/primitivesystemsdev/examples/tree/0223f059d5ca059e5a14911105d2ed670d33928a/examples/agent-job#download-the-example), [launcher](job-status.sh) and [stdio configuration](job-status-mcp.json). Use Bash, Node.js 24.24+ on 24.x and npm 11. These files run with your permissions.
+2. For a fresh trial, verify the download and follow steps 1–3 of the included README. This saves a synthetic job and discards the reply. If you already saved it, keep the original directory and skip the save.
+3. From this guide's root, set `job` to the absolute directory containing `check-status.ts`. The first command after setup needs no account or model.
+
+```bash
+job="/absolute/path/to/agent-forecast"
+bash 05-mcp/job-status.sh "$job"
+```
+
+Expect `pending`. With no other worker running, complete step 5 in the example. Run the same command in a new terminal with the same path. Expect `succeeded`. If a check fails, stop and verify the original approval and input. A lost reply doesn't mean you should submit again.
+
+**Optional Claude Code session** (normal usage charges may apply):
+
+```bash
+bash 05-mcp/job-status.sh "$job" --connect
+```
+
+The launcher checks again before connecting. It sets `JOB_NODE` and `JOB_SERVER` to absolute paths for the template. Ask Claude to call `check_job` with `{}`. The [CLI flags](https://code.claude.com/docs/en/cli-reference) disable built-in tools and skip other configured MCP servers for this session. Managed settings and built-in services may still apply. The flags don't sandbox the server.
+
 ## MCP vs Memory: Decision Matrix
 
 ```mermaid

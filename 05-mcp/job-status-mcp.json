@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "job_status": {
+      "type": "stdio",
+      "command": "${JOB_NODE}",
+      "args": [
+        "${JOB_SERVER}"
+      ]
+    }
+  }
+}
