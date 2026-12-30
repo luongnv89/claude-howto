@@ -322,8 +322,8 @@ claude plugin update <name>   # 플러그인 업데이트(CLI. /plugin update �
 
 | Server | Description | When to Use | Scope | Installation |
 |--------|-------------|-------------|-------|--------------|
-| **GitHub** | PR 관리, 이슈, 코드 | GitHub 워크플로 | 로컬 | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
-| **Database** | SQL 쿼리 및 데이터 접근 | 데이터베이스 작업 | 로컬 | `claude mcp add db -- npx -y @modelcontextprotocol/server-postgres` |
+| **GitHub** | PR 관리, 이슈, 코드 | GitHub 워크플로 | 로컬 | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
+| **Database** | SQL 쿼리 및 데이터 접근 | 데이터베이스 작업 | 로컬 | `claude mcp add --transport stdio database -- npx -y @bytebase/dbhub --dsn "$DATABASE_URL"` |
 | **Filesystem** | 고급 파일 작업 | 복잡한 파일 작업 | 로컬 | `claude mcp add fs -- npx -y @modelcontextprotocol/server-filesystem` |
 | **Slack** | 팀 커뮤니케이션 | 알림, 업데이트 | 프로젝트 | 설정에서 구성 |
 | **Google Docs** | 문서 접근 | 문서 편집 및 검토 | 프로젝트 | 설정에서 구성 |
@@ -340,10 +340,10 @@ claude plugin update <name>   # 플러그인 업데이트(CLI. /plugin update �
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
     }
   }
@@ -354,7 +354,7 @@ claude plugin update <name>   # 플러그인 업데이트(CLI. /plugin update �
 
 **빠른 설치(GitHub MCP)**:
 ```bash
-export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontextprotocol/server-github
+export GITHUB_PERSONAL_ACCESS_TOKEN="your_token" && claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"
 ```
 
 ---
@@ -562,7 +562,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | 2. 일상 사용 | Slash Commands | `cp 01-slash-commands/*.md .claude/commands/` |
 | 3. 품질 향상 | Subagents | `cp 04-subagents/*.md .claude/agents/` |
 | 4. 자동화 | Hooks | `cp 06-hooks/*.sh ~/.claude/hooks/ && chmod +x ~/.claude/hooks/*.sh` |
-| 5. 외부 연동 | MCP | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
+| 5. 외부 연동 | MCP | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
 | 6. 고급 기능 | Skills | `cp -r 03-skills/* ~/.claude/skills/` |
 | 7. 통합 기능 | Plugins | `claude --plugin-dir ./07-plugins/pr-review` |
 

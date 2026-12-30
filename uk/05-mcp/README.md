@@ -1114,7 +1114,7 @@ claude /mcp
 
 **GitHub MCP:**
 ```bash
-npm install -g @modelcontextprotocol/server-github
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 **Database MCP:**
@@ -1136,11 +1136,11 @@ npm install -g @modelcontextprotocol/server-slack
 
 ### MCP-сервер не знайдено
 ```bash
-# Перевірте, чи встановлений MCP-сервер
-npm list -g @modelcontextprotocol/server-github
+# Перевірте, чи налаштований MCP-сервер
+claude mcp list
 
-# Встановіть, якщо відсутній
-npm install -g @modelcontextprotocol/server-github
+# Додайте, якщо відсутній
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 ### Помилка автентифікації

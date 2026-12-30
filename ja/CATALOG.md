@@ -298,8 +298,8 @@ claude plugin update <name>   # プラグインを更新（CLI。/plugin update 
 
 | サーバ | 説明 | 利用シーン | スコープ | インストール |
 |--------|-------------|-------------|-------|--------------|
-| **GitHub** | PR 管理、issue、コード | GitHub ワークフロー | ローカル | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
-| **Database** | SQL クエリ、データアクセス | DB 操作 | ローカル | `claude mcp add db -- npx -y @modelcontextprotocol/server-postgres` |
+| **GitHub** | PR 管理、issue、コード | GitHub ワークフロー | ローカル | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
+| **Database** | SQL クエリ、データアクセス | DB 操作 | ローカル | `claude mcp add --transport stdio database -- npx -y @bytebase/dbhub --dsn "$DATABASE_URL"` |
 | **Filesystem** | 高度なファイル操作 | 複雑なファイルタスク | ローカル | `claude mcp add fs -- npx -y @modelcontextprotocol/server-filesystem` |
 | **Slack** | チームコミュニケーション | 通知、更新 | プロジェクト | 設定で構成 |
 | **Google Docs** | ドキュメントアクセス | ドキュメント編集・レビュー | プロジェクト | 設定で構成 |
@@ -316,10 +316,10 @@ claude plugin update <name>   # プラグインを更新（CLI。/plugin update 
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
     }
   }
@@ -330,7 +330,7 @@ claude plugin update <name>   # プラグインを更新（CLI。/plugin update 
 
 **クイックインストール（GitHub MCP）**：
 ```bash
-export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontextprotocol/server-github
+export GITHUB_PERSONAL_ACCESS_TOKEN="your_token" && claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"
 ```
 
 ---
@@ -513,7 +513,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | 2. 日常利用 | スラッシュコマンド | `cp 01-slash-commands/*.md .claude/commands/` |
 | 3. 品質 | サブエージェント | `cp 04-subagents/*.md .claude/agents/` |
 | 4. 自動化 | フック | `cp 06-hooks/*.sh ~/.claude/hooks/ && chmod +x ~/.claude/hooks/*.sh` |
-| 5. 外部 | MCP | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
+| 5. 外部 | MCP | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
 | 6. 高度 | スキル | `cp -r 03-skills/* ~/.claude/skills/` |
 | 7. 完全 | プラグイン | `claude --plugin-dir ./07-plugins/pr-review` |
 

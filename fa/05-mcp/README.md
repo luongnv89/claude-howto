@@ -1265,7 +1265,7 @@ claude /mcp
 
 **MCP گیت‌هاب:**
 ```bash
-npm install -g @modelcontextprotocol/server-github
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 **MCP پایگاه داده:**
@@ -1327,11 +1327,11 @@ claude -p "list my tools" --mcp-config ./servers.json \
 
 ### سرور MCP پیدا نشد
 ```bash
-# بررسی نصب بودن سرور MCP
-npm list -g @modelcontextprotocol/server-github
+# بررسی پیکربندی سرور MCP
+claude mcp list
 
-# در صورت نبود، نصب کنید
-npm install -g @modelcontextprotocol/server-github
+# در صورت نبود، اضافه کنید
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 ### احراز هویت ناموفق بود

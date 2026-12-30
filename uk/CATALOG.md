@@ -294,8 +294,8 @@ claude plugin update <name>   # Оновити плагін (CLI; форма з�
 
 | Сервер | Опис | Коли використовувати | Область | Встановлення |
 |--------|------|---------------------|---------|-------------|
-| **GitHub** | Управління PR, issues, код | Процеси з GitHub | Локальний | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
-| **Database** | SQL-запити, доступ до даних | Операції з БД | Локальний | `claude mcp add db -- npx -y @modelcontextprotocol/server-postgres` |
+| **GitHub** | Управління PR, issues, код | Процеси з GitHub | Локальний | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
+| **Database** | SQL-запити, доступ до даних | Операції з БД | Локальний | `claude mcp add --transport stdio database -- npx -y @bytebase/dbhub --dsn "$DATABASE_URL"` |
 | **Filesystem** | Розширені файлові операції | Складна робота з файлами | Локальний | `claude mcp add fs -- npx -y @modelcontextprotocol/server-filesystem` |
 | **Slack** | Комунікація команди | Сповіщення, оновлення | Проект | Налаштування в settings |
 | **Google Docs** | Доступ до документів | Редагування, ревʼю документів | Проект | Налаштування в settings |
@@ -312,10 +312,10 @@ claude plugin update <name>   # Оновити плагін (CLI; форма з�
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
     }
   }
@@ -327,7 +327,7 @@ claude plugin update <name>   # Оновити плагін (CLI; форма з�
 **Швидке встановлення (GitHub MCP)**:
 
 ```bash
-export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontextprotocol/server-github
+export GITHUB_PERSONAL_ACCESS_TOKEN="your_token" && claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"
 ```
 
 ---
@@ -505,7 +505,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | 2. Щоденне | Слеш-команди | `cp 01-slash-commands/*.md .claude/commands/` |
 | 3. Якість | Субагенти | `cp 04-subagents/*.md .claude/agents/` |
 | 4. Автоматизація | Хуки | `cp 06-hooks/*.sh ~/.claude/hooks/ && chmod +x ~/.claude/hooks/*.sh` |
-| 5. Зовнішнє | MCP | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
+| 5. Зовнішнє | MCP | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
 | 6. Просунуте | Навички | `cp -r 03-skills/* ~/.claude/skills/` |
 | 7. Комплексне | Плагіни | `claude --plugin-dir ./07-plugins/pr-review` |
 
