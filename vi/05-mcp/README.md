@@ -1264,7 +1264,7 @@ claude /mcp
 
 **GitHub MCP:**
 ```bash
-npm install -g @modelcontextprotocol/server-github
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 **Database MCP:**
@@ -1326,11 +1326,11 @@ claude -p "list my tools" --mcp-config ./servers.json \
 
 ### Không Tìm Thấy MCP Server
 ```bash
-# Xác minh MCP server đã được cài đặt
-npm list -g @modelcontextprotocol/server-github
+# Xác minh MCP server đã được cấu hình
+claude mcp list
 
-# Cài đặt nếu thiếu
-npm install -g @modelcontextprotocol/server-github
+# Thêm nếu thiếu
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 ### Xác Thực Thất Bại

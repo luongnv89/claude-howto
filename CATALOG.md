@@ -319,8 +319,8 @@ Model Context Protocol servers for external tool and API access.
 
 | Server | Description | When to Use | Scope | Installation |
 |--------|-------------|-------------|-------|--------------|
-| **GitHub** | PR management, issues, code | GitHub workflows | Local | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
-| **Database** | SQL queries, data access | Database operations | Local | `claude mcp add db -- npx -y @modelcontextprotocol/server-postgres` |
+| **GitHub** | PR management, issues, code | GitHub workflows | Local | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
+| **Database** | SQL queries, data access | Database operations | Local | `claude mcp add --transport stdio database -- npx -y @bytebase/dbhub --dsn "$DATABASE_URL"` |
 | **Filesystem** | Advanced file operations | Complex file tasks | Local | `claude mcp add fs -- npx -y @modelcontextprotocol/server-filesystem` |
 | **Slack** | Team communication | Notifications, updates | Project | Configure in settings |
 | **Google Docs** | Document access | Doc editing, review | Project | Configure in settings |
@@ -337,10 +337,10 @@ Model Context Protocol servers for external tool and API access.
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
     }
   }
@@ -351,7 +351,7 @@ Model Context Protocol servers for external tool and API access.
 
 **Quick Install (GitHub MCP)**:
 ```bash
-export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontextprotocol/server-github
+export GITHUB_PERSONAL_ACCESS_TOKEN="your_token" && claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"
 ```
 
 ---
@@ -559,7 +559,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | 2. Daily Use | Slash Commands | `cp 01-slash-commands/*.md .claude/commands/` |
 | 3. Quality | Subagents | `cp 04-subagents/*.md .claude/agents/` |
 | 4. Automation | Hooks | `cp 06-hooks/*.sh ~/.claude/hooks/ && chmod +x ~/.claude/hooks/*.sh` |
-| 5. External | MCP | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
+| 5. External | MCP | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
 | 6. Advanced | Skills | `cp -r 03-skills/* ~/.claude/skills/` |
 | 7. Complete | Plugins | `claude --plugin-dir ./07-plugins/pr-review` |
 

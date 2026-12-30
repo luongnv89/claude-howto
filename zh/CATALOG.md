@@ -291,8 +291,8 @@ claude plugin update <name>   # 更新 plugin（CLI；/plugin update 斜杠命�
 
 | Server | 说明 | 适用场景 | 作用域 | 安装 |
 |--------|-------------|-------------|-------|--------------|
-| **GitHub** | PR 管理、issues、代码 | GitHub 工作流 | 本地 | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
-| **Database** | SQL 查询、数据访问 | 数据库操作 | 本地 | `claude mcp add db -- npx -y @modelcontextprotocol/server-postgres` |
+| **GitHub** | PR 管理、issues、代码 | GitHub 工作流 | 本地 | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
+| **Database** | SQL 查询、数据访问 | 数据库操作 | 本地 | `claude mcp add --transport stdio database -- npx -y @bytebase/dbhub --dsn "$DATABASE_URL"` |
 | **Filesystem** | 高级文件操作 | 复杂文件任务 | 本地 | `claude mcp add fs -- npx -y @modelcontextprotocol/server-filesystem` |
 | **Slack** | 团队沟通 | 通知、更新 | 项目 | 在设置中配置 |
 | **Google Docs** | 文档访问 | 文档编辑、审阅 | 项目 | 在设置中配置 |
@@ -309,10 +309,10 @@ claude plugin update <name>   # 更新 plugin（CLI；/plugin update 斜杠命�
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
     }
   }
@@ -323,7 +323,7 @@ claude plugin update <name>   # 更新 plugin（CLI；/plugin update 斜杠命�
 
 **快速安装（GitHub MCP）**：
 ```bash
-export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontextprotocol/server-github
+export GITHUB_PERSONAL_ACCESS_TOKEN="your_token" && claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"
 ```
 
 ---
@@ -499,7 +499,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | 2. 日常使用 | Slash Commands | `cp 01-slash-commands/*.md .claude/commands/` |
 | 3. 质量提升 | Subagents | `cp 04-subagents/*.md .claude/agents/` |
 | 4. 自动化 | Hooks | `cp 06-hooks/*.sh ~/.claude/hooks/` |
-| 5. 集成 | MCP Servers | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
+| 5. 集成 | MCP Servers | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
 | 6. 全量打包 | Plugins | `/plugin install <name>` |
 
 ---
@@ -518,8 +518,8 @@ cp 06-hooks/*.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/*.sh
 
 # 配置 MCP
-export GITHUB_TOKEN="your_token"
-claude mcp add github -- npx -y @modelcontextprotocol/server-github
+export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"
 
 # 为单个会话加载 Plugins
 claude --plugin-dir ./07-plugins/pr-review --plugin-dir ./07-plugins/devops-automation

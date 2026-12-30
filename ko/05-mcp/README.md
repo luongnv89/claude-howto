@@ -1255,7 +1255,7 @@ claude /mcp
 
 **GitHub MCP:**
 ```bash
-npm install -g @modelcontextprotocol/server-github
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 **데이터베이스 MCP:**
@@ -1317,11 +1317,11 @@ claude -p "list my tools" --mcp-config ./servers.json \
 
 ### MCP 서버를 찾을 수 없음
 ```bash
-# MCP 서버 설치 여부 확인
-npm list -g @modelcontextprotocol/server-github
+# MCP 서버 설정 여부 확인
+claude mcp list
 
-# 없으면 설치
-npm install -g @modelcontextprotocol/server-github
+# 없으면 추가
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 ### 인증 실패

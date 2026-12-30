@@ -319,8 +319,8 @@ claude plugin update <name>   # به‌روزرسانی پلاگین (CLI؛ شک
 
 | سرور | توضیح | زمان استفاده | دامنه | نصب |
 |--------|-------------|-------------|-------|--------------|
-| **GitHub** | مدیریت PR، issueها، کد | جریان‌های کاری GitHub | محلی | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
-| **Database** | پرس‌وجوهای SQL، دسترسی به داده | عملیات پایگاه داده | محلی | `claude mcp add db -- npx -y @modelcontextprotocol/server-postgres` |
+| **GitHub** | مدیریت PR، issueها، کد | جریان‌های کاری GitHub | محلی | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
+| **Database** | پرس‌وجوهای SQL، دسترسی به داده | عملیات پایگاه داده | محلی | `claude mcp add --transport stdio database -- npx -y @bytebase/dbhub --dsn "$DATABASE_URL"` |
 | **Filesystem** | عملیات پیشرفته فایل | وظایف پیچیده فایل | محلی | `claude mcp add fs -- npx -y @modelcontextprotocol/server-filesystem` |
 | **Slack** | ارتباطات تیمی | اعلان‌ها، به‌روزرسانی‌ها | پروژه | پیکربندی در تنظیمات |
 | **Google Docs** | دسترسی به اسناد | ویرایش و بازبینی سند | پروژه | پیکربندی در تنظیمات |
@@ -337,10 +337,10 @@ claude plugin update <name>   # به‌روزرسانی پلاگین (CLI؛ شک
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
     }
   }
@@ -351,7 +351,7 @@ claude plugin update <name>   # به‌روزرسانی پلاگین (CLI؛ شک
 
 **نصب سریع (GitHub MCP)**:
 ```bash
-export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontextprotocol/server-github
+export GITHUB_PERSONAL_ACCESS_TOKEN="your_token" && claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"
 ```
 
 ---
@@ -559,7 +559,7 @@ cp 02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | ۲. استفاده روزانه | دستورات اسلش | `cp 01-slash-commands/*.md .claude/commands/` |
 | ۳. کیفیت | زیرایجنت‌ها | `cp 04-subagents/*.md .claude/agents/` |
 | ۴. خودکارسازی | هوک‌ها | `cp 06-hooks/*.sh ~/.claude/hooks/ && chmod +x ~/.claude/hooks/*.sh` |
-| ۵. خارجی | MCP | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
+| ۵. خارجی | MCP | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
 | ۶. پیشرفته | مهارت‌ها | `cp -r 03-skills/* ~/.claude/skills/` |
 | ۷. کامل | پلاگین‌ها | `claude --plugin-dir ./07-plugins/pr-review` |
 

@@ -1266,7 +1266,7 @@ claude /mcp
 
 **GitHub MCP:**
 ```bash
-npm install -g @modelcontextprotocol/server-github
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 **Database MCP:**
@@ -1328,11 +1328,11 @@ claude -p "list my tools" --mcp-config ./servers.json \
 
 ### MCP Server Not Found
 ```bash
-# Verify MCP server is installed
-npm list -g @modelcontextprotocol/server-github
+# Verify the MCP server is configured
+claude mcp list
 
-# Install if missing
-npm install -g @modelcontextprotocol/server-github
+# Add it if missing
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"
 ```
 
 ### Authentication Failed

@@ -287,8 +287,8 @@ Máy chủ Model Context Protocol cho truy cập công cụ và API bên ngoài.
 
 | Server | Mô Tả | Khi Nào Dùng | Phạm Vi | Cài Đặt |
 |--------|-------------|-------------|-------|--------------|
-| **GitHub** | Quản lý PR, issues, code | Workflows GitHub | Local | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
-| **Database** | Truy vấn SQL, truy cập dữ liệu | Operations database | Local | `claude mcp add db -- npx -y @modelcontextprotocol/server-postgres` |
+| **GitHub** | Quản lý PR, issues, code | Workflows GitHub | Local | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
+| **Database** | Truy vấn SQL, truy cập dữ liệu | Operations database | Local | `claude mcp add --transport stdio database -- npx -y @bytebase/dbhub --dsn "$DATABASE_URL"` |
 | **Filesystem** | Operations file nâng cao | Tasks file phức tạp | Local | `claude mcp add fs -- npx -y @modelcontextprotocol/server-filesystem` |
 | **Slack** | Communication team | Thông báo, cập nhật | Project | Cấu hình trong settings |
 | **Google Docs** | Truy cập tài liệu | Chỉnh sửa, review docs | Project | Cấu hình trong settings |
@@ -305,10 +305,10 @@ Máy chủ Model Context Protocol cho truy cập công cụ và API bên ngoài.
 {
   "mcpServers": {
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": {
-        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
     }
   }
@@ -319,7 +319,7 @@ Máy chủ Model Context Protocol cho truy cập công cụ và API bên ngoài.
 
 **Cài Đặt Nhanh (GitHub MCP)**:
 ```bash
-export GITHUB_TOKEN="your_token" && claude mcp add github -- npx -y @modelcontextprotocol/server-github
+export GITHUB_PERSONAL_ACCESS_TOKEN="your_token" && claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"
 ```
 
 ---
@@ -495,7 +495,7 @@ cp ../02-memory/personal-CLAUDE.md ~/.claude/CLAUDE.md
 | 2. Dùng Hàng Ngày | Lệnh Slash | `cp ../01-slash-commands/*.md .claude/commands/` |
 | 3. Chất Lượng | Tác Nhân Con | `cp ../04-subagents/*.md .claude/agents/` |
 | 4. Tự Động Hóa | Hooks | `cp ../06-hooks/*.sh ~/.claude/hooks/ && chmod +x ~/.claude/hooks/*.sh` |
-| 5. Bên Ngoài | MCP | `claude mcp add github -- npx -y @modelcontextprotocol/server-github` |
+| 5. Bên Ngoài | MCP | `claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_GITHUB_PAT"` |
 | 6. Nâng Cao | Skills | `cp -r ../03-skills/* ~/.claude/skills/` |
 | 7. Hoàn Chỉnh | Plugins | `claude --plugin-dir ./07-plugins/pr-review` |
 
