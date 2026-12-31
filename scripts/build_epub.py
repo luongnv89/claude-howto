@@ -17,7 +17,7 @@ Usage:
         --root, -r      Root directory containing markdown files (default: repo root)
         --output, -o    Output EPUB file path (default: <root>/claude-howto-guide.epub)
         --verbose, -v   Enable verbose logging
-        --lang          Language tree to build: en, vi, zh, ja, ko or fa (default: en)
+        --lang          Language tree to build: en, vi, zh, ja, ko, fa or uk (default: en)
 
     The script uses inline script dependencies (PEP 723), so uv will
     automatically install required packages in an isolated environment.
@@ -132,6 +132,8 @@ class EPUBConfig:
     ko_subtitle: str = "주말 동안 Claude Code 마스터하기"
     fa_title: str = "راهنمای Claude Code"
     fa_subtitle: str = "Claude Code را در یک آخر هفته بیاموزید"
+    uk_title: str = "Посібник із Claude Code"
+    uk_subtitle: str = "Опануй Claude Code за вихідні"
 
     # Cover Settings
     cover_width: int = 600
@@ -751,7 +753,11 @@ def create_cover_image(
 
 
 def create_chapter_html(
-    display_name: str, file_title: str, html_content: str, is_overview: bool = False
+    display_name: str,
+    file_title: str,
+    html_content: str,
+    is_overview: bool = False,
+    lang: str = "en",
 ) -> str:
     """Create chapter HTML with proper escaping."""
     safe_display = html.escape(display_name)
@@ -759,7 +765,7 @@ def create_chapter_html(
 
     if is_overview:
         return f"""<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="{lang}">
 <head>
     <meta charset="utf-8"/>
     <title>{safe_display}</title>
@@ -771,7 +777,7 @@ def create_chapter_html(
 </html>"""
     else:
         return f"""<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="{lang}">
 <head>
     <meta charset="utf-8"/>
     <title>{safe_title}</title>
@@ -1080,7 +1086,7 @@ def build_epub_async(
         chapter = epub.EpubHtml(
             title=chapter_info.file_title,
             file_name=chapter_info.chapter_filename,
-            lang="en",
+            lang=config.language,
         )
 
         chapter.content = create_chapter_html(
@@ -1089,6 +1095,7 @@ def build_epub_async(
             html_content,
             is_overview=chapter_info.is_folder_overview
             or chapter_info.folder_name is None,
+            lang=config.language,
         )
         chapter.add_item(nav_css)
         book.add_item(chapter)
@@ -1177,11 +1184,11 @@ def main() -> int:
         "--lang",
         type=str,
         default="en",
-        choices=["en", "vi", "zh", "ja", "ko", "fa"],
+        choices=["en", "vi", "zh", "ja", "ko", "fa", "uk"],
         help=(
             "Language code: 'en' for English, 'vi' for Vietnamese, "
             "'zh' for Chinese, 'ja' for Japanese, 'ko' for Korean, "
-            "'fa' for Persian (default: en)"
+            "'fa' for Persian, 'uk' for Ukrainian (default: en)"
         ),
     )
 
@@ -1200,6 +1207,7 @@ def main() -> int:
         "ja": (repo_root / "ja", "claude-howto-guide-ja.epub", EPUBConfig.ja_title),
         "ko": (repo_root / "ko", "claude-howto-guide-ko.epub", EPUBConfig.ko_title),
         "fa": (repo_root / "fa", "claude-howto-guide-fa.epub", EPUBConfig.fa_title),
+        "uk": (repo_root / "uk", "claude-howto-guide-uk.epub", EPUBConfig.uk_title),
     }
     root, default_output_name, title = lang_map[args.lang]
     output = args.output or (repo_root / default_output_name)
