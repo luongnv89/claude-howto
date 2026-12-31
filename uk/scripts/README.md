@@ -69,8 +69,8 @@ uv run scripts/build_epub.py --verbose
 # Custom output location
 uv run scripts/build_epub.py --output ~/Desktop/claude-guide.epub
 
-# Build a translated edition
-uv run scripts/build_epub.py --lang vi
+# Зібрати українське видання
+uv run scripts/build_epub.py --lang uk
 ```
 
 ## Вивід

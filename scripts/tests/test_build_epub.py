@@ -895,6 +895,55 @@ class TestIntegration:
         assert "var(" not in svg
         assert check_epub(config.output_path) == []
 
+    def test_create_chapter_html_uses_language(self) -> None:
+        """Chapter XHTML declares the requested language, not a hardcoded en."""
+        overview = create_chapter_html(
+            display_name="Вступ",
+            file_title="Вступ",
+            html_content="<p>Привіт</p>",
+            is_overview=True,
+            lang="uk",
+        )
+        section = create_chapter_html(
+            display_name="Розділ",
+            file_title="Хуки",
+            html_content="<p>Текст</p>",
+            is_overview=False,
+            lang="uk",
+        )
+        assert '<html xmlns="http://www.w3.org/1999/xhtml" lang="uk">' in overview
+        assert '<html xmlns="http://www.w3.org/1999/xhtml" lang="uk">' in section
+        assert create_chapter_html("A", "A", "<p>A</p>").count('lang="en"') == 1
+
+    def test_uk_metadata(self) -> None:
+        """Ukrainian edition has localized title and subtitle."""
+        assert EPUBConfig.uk_title == "Посібник із Claude Code"
+        assert EPUBConfig.uk_subtitle == "Опануй Claude Code за вихідні"
+
+    def test_build_sets_opf_and_chapter_language(
+        self, tmp_project: Path, logger: logging.Logger
+    ) -> None:
+        """Non-English builds tag both OPF metadata and chapter XHTML."""
+        from build_epub import build_epub_async
+
+        config = EPUBConfig(
+            root_path=tmp_project,
+            output_path=tmp_project / "uk.epub",
+            language="uk",
+            title=EPUBConfig.uk_title,
+        )
+        with patch("build_epub.get_chapter_order") as mock_order:
+            mock_order.return_value = [("README.md", "Вступ")]
+            result = build_epub_async(config, logger)
+
+        with zipfile.ZipFile(result) as zf:
+            opf_name = next(n for n in zf.namelist() if n.endswith(".opf"))
+            opf = zf.read(opf_name).decode("utf-8")
+            chapter = zf.read("EPUB/chap_01.xhtml").decode("utf-8")
+
+        assert "<dc:language>uk</dc:language>" in opf
+        assert 'lang="uk" xml:lang="uk"' in chapter
+
 
 # =============================================================================
 # Run tests

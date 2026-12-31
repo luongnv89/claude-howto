@@ -167,7 +167,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [en, vi, zh, ja, ko, fa]
+        lang: [en, vi, zh, ja, ko, fa, uk]
 
     steps:
       - name: Checkout code
