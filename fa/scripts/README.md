@@ -82,8 +82,8 @@ uv run scripts/build_epub.py --verbose
 # مسیر خروجی سفارشی
 uv run scripts/build_epub.py --output ~/Desktop/claude-guide.epub
 
-# ساخت نسخهٔ ترجمه‌شده
-uv run scripts/build_epub.py --lang vi
+# ساخت نسخهٔ فارسی
+uv run scripts/build_epub.py --lang fa
 ```
 
 ## خروجی
