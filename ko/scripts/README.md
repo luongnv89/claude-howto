@@ -84,8 +84,8 @@ uv run scripts/build_epub.py --verbose
 # Custom output location
 uv run scripts/build_epub.py --output ~/Desktop/claude-guide.epub
 
-# Build a translated edition
-uv run scripts/build_epub.py --lang vi
+# 한국어판 빌드
+uv run scripts/build_epub.py --lang ko
 ```
 
 ## 출력 결과

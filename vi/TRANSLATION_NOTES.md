@@ -247,8 +247,8 @@ Slash commands giúp bạn tiết kiệm thời gian bằng cách tự động h
 
 2. Test links:
    ```bash
-   python scripts/check_cross_references.py --lang vi
-   python scripts/check_links.py --lang vi
+   python scripts/check_cross_references.py
+   python scripts/check_links.py --strict
    ```
 
 3. Build EPUB (nếu applicable):
