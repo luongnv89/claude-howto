@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check external URLs in Markdown files are reachable."""
 
+import argparse
+import os
 import re
 import sys
 import urllib.error
@@ -81,7 +83,8 @@ def check_url(url: str) -> tuple[str, bool, str]:
         return url, False, str(e)
 
 
-def main(strict: bool = False) -> int:
+def collect_urls() -> dict[str, list[str]]:
+    """Collect unique external URLs and the Markdown files referencing them."""
     urls: dict[str, list[str]] = {}  # url -> [file, ...]
 
     md_files = [
@@ -109,6 +112,21 @@ def main(strict: bool = False) -> int:
                 continue
             urls.setdefault(clean_url, []).append(str(file_path))
 
+    return urls
+
+
+def list_urls() -> int:
+    """Print collected URLs without making any network requests."""
+    urls = collect_urls()
+    for url in sorted(urls):
+        print(f"{url}  ({len(urls[url])} reference(s))")
+    print(f"Found {len(urls)} unique external URL(s)")
+    return 0
+
+
+def main(strict: bool = False) -> int:
+    urls = collect_urls()
+
     if not urls:
         print("✅ No external URLs found")
         return 0
@@ -133,7 +151,38 @@ def main(strict: bool = False) -> int:
     return 0
 
 
-if __name__ == "__main__":
-    import os
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Check external URLs in Markdown files are reachable."
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        default=None,
+        help=(
+            "Return exit code 1 when dead links are found "
+            "(default: follow LINK_CHECK_STRICT=1; non-strict by default for pre-commit)"
+        ),
+    )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="List unique external URLs and their reference counts without network requests",
+    )
+    return parser
 
-    sys.exit(main(strict=os.environ.get("LINK_CHECK_STRICT") == "1"))
+
+def cli(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.list:
+        return list_urls()
+    strict = (
+        args.strict
+        if args.strict is not None
+        else os.environ.get("LINK_CHECK_STRICT") == "1"
+    )
+    return main(strict=strict)
+
+
+if __name__ == "__main__":
+    sys.exit(cli())
