@@ -1,6 +1,6 @@
 # Hướng Dẫn Claude Code
 
-🌐 **Language / Ngôn ngữ:** [English](../README.md) | [Tiếng Việt](README.md) | [日本語](../ja/README.md) | [한국어](../ko/README.md) | [فارسی](../fa/README.md)
+🌐 **Language / Ngôn ngữ:** [English](../README.md) | [Tiếng Việt](README.md) | [中文](../zh/README.md) | [Українська](../uk/README.md) | [日本語](../ja/README.md) | [한국어](../ko/README.md) | [فارسی](../fa/README.md)
 
 > **Làm chủ Claude Code trong một cuối tuần**
 

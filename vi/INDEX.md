@@ -357,7 +357,7 @@ Lưu trạng thái conversation và khám phá các cách tiếp cận thay th�
 
 ---
 
-## 09. Tính Năng Nâng Cao (3 files)
+## 09. Tính Năng Nâng Cao (4 files)
 
 Các khả năng nâng cao cho workflows phức tạp.
 
@@ -389,8 +389,14 @@ Các khả năng nâng cao cho workflows phức tạp.
 - Workflows phát triển song song
 - Quản lý và giám sát tasks
 
+### Dynamic Workflows (v2.1.154)
+- Điều phối xác định hàng chục đến hàng trăm subagent chạy nền
+- Các giai đoạn fan-out / pipeline / parallel để phủ toàn diện
+- Xem các lần chạy với `/workflows`; công tắc Ultracode trong `/effort` (`/effort ultracode [on|off]`) bật tính năng này cho phiên hiện tại mà không đổi mức effort (v2.1.284); thiết lập `ultracode` giúp bật vĩnh viễn
+- Kích thước mặc định là medium (v2.1.219), hoặc small trên gói Pro (v2.1.271+); medium hướng tới ít hơn 10 agent từ v2.1.271 (trước đó là 15) — đổi qua **Dynamic workflow size** trong `/config`
+
 ### Permission Modes
-- **default**: Hỏi phê duyệt cho hành động rủi ro
+- **manual**: Hỏi phê duyệt trước mọi hành động ngoài đọc file (hiển thị là Manual từ v2.1.200; giá trị cấu hình vẫn là `default`)
 - **acceptEdits**: Tự động chấp nhận edits file, hỏi cho các khác
 - **plan**: Nghiên cứu và đề xuất thay đổi mà không thực hiện — Claude đọc file, chạy lệnh shell để khám phá và viết kế hoạch; việc chỉnh sửa bị chặn cho đến khi bạn duyệt kế hoạch (trừ phiên terminal tương tác có sẵn bypass permissions)
 - **auto**: Mọi thứ, với kiểm tra an toàn chạy nền — một classifier review các lệnh và thao tác ghi vào thư mục được bảo vệ (cấu hình qua đối tượng settings `autoMode`)
@@ -432,6 +438,11 @@ Các khả năng nâng cao cho workflows phức tạp.
 - Phương thức và giao thức kết nối
 - Cân nhắc bảo mật và best practices
 - Bảng so sánh các tùy chọn truy cập từ xa
+
+### Cross-Session Messaging
+- `SendMessage` tới các phiên khác trên máy này và, từ phiên kết nối Remote Control với đăng nhập claude.ai, tới các phiên trên máy khác hoặc trên đám mây (phiên đám mây không thể trả lời bằng `SendMessage`)
+- `notify_when_idle` — một thông báo đăng ký khi phiên kia rảnh lần tiếp theo (v2.1.236)
+- `ListAgents` báo tên của chính phiên và liệt kê các thành viên đang hoạt động (v2.1.239)
 
 ### Keyboard Customization
 - Cấu hình keybinding tùy chỉnh
