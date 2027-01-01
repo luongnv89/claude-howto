@@ -183,3 +183,31 @@ def test_main_scans_translation_dirs(
     out = capsys.readouterr().out
     for lang in ("fa", "ja", "ko", "uk", "vi", "zh"):
         assert lang in out
+
+
+# ----- variable-length (CommonMark) fences -----------------------------------
+
+
+def test_four_backtick_fence_with_inner_three_backticks_masked() -> None:
+    """A 4-backtick fence containing 3-backtick examples must mask all of it."""
+    content = (
+        "````markdown\n"
+        "```bash\n"
+        "echo $ARGUMENTS `unmatched\n"
+        "```\n"
+        "````\n"
+        "\n"
+        "Prose with $ARGUMENTS outside code.\n"
+    )
+    errors = cmr.rule_stray_argument_placeholder(Path("README.md"), content)
+    assert len(errors) == 1
+    assert "README.md:7:" in errors[0]
+    assert cmr.rule_backtick_in_inline_code(Path("README.md"), content) == []
+    assert cmr.rule_unmatched_fence(Path("README.md"), content) == []
+
+
+def test_unclosed_four_backtick_fence_reports_opening_line() -> None:
+    content = "# Title\n\n````markdown\n```bash\necho ok\n```\n"
+    errors = cmr.rule_unmatched_fence(Path("README.md"), content)
+    assert len(errors) == 1
+    assert "README.md:3:" in errors[0]
