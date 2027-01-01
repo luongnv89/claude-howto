@@ -715,6 +715,33 @@ ASSET_EXTENSIONS = {
 }
 
 
+def _copy_logo_assets(
+    config: WebsiteConfig, assets_dir: Path, copied: set[Path]
+) -> None:
+    """Copy the repo's logo SVGs into assets/resources/logos/.
+
+    Localized source trees (zh/, uk/, ...) have no resources/logos/, but their
+    templates still reference assets/resources/logos/... from the repo root.
+    """
+    logo_dir = config.root_path / "resources" / "logos"
+    if not logo_dir.is_dir():
+        repo_logo_dir = Path(__file__).parent.parent / "resources" / "logos"
+        if repo_logo_dir.is_dir():
+            logo_dir = repo_logo_dir
+    if not logo_dir.is_dir():
+        return
+    logo_base = logo_dir.parent.parent  # directory containing "resources/"
+    for logo in logo_dir.glob("*.svg"):
+        try:
+            rel = logo.relative_to(logo_base)
+        except ValueError:
+            continue
+        target = assets_dir / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(logo, target)
+        copied.add(target)
+
+
 def copy_assets(
     config: WebsiteConfig, state: BuildState, logger: logging.Logger
 ) -> None:
@@ -748,17 +775,7 @@ def copy_assets(
             copied.add(target)
 
     # Always copy the logo set so the site header can reuse it.
-    logo_dir = config.root_path / "resources" / "logos"
-    if logo_dir.exists():
-        for logo in logo_dir.glob("*.svg"):
-            try:
-                rel = logo.relative_to(config.root_path)
-            except ValueError:
-                continue
-            target = assets_dir / rel
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(logo, target)
-            copied.add(target)
+    _copy_logo_assets(config, assets_dir, copied)
 
     logger.info(f"Copied {len(copied)} asset file(s) into {assets_dir}")
 
