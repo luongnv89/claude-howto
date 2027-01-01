@@ -26,6 +26,7 @@ from build_website import (
     build_website,
     collect_folder_markdown,
     collect_pages,
+    copy_assets,
     derive_page_title,
     heading_to_anchor,
     is_excluded_dir,
@@ -662,6 +663,41 @@ class TestBuildWebsite:
             assert hostile not in index_html, (
                 f"Built HTML still references {hostile} — CDN should be self-hosted"
             )
+
+    def test_localized_build_copies_shared_logos(
+        self, tmp_path: Path, logger: logging.Logger
+    ) -> None:
+        """A locale tree without resources/logos still gets the shared logo set."""
+        locale_root = tmp_path / "uk"
+        locale_root.mkdir()
+        readme = locale_root / "README.md"
+        readme.write_text("# Вступ\n", encoding="utf-8")
+        out_dir = tmp_path / "site-uk"
+
+        config = WebsiteConfig(
+            root_path=locale_root,
+            output_path=out_dir,
+            repo_url="https://github.com/example/repo",
+            branch="main",
+        )
+        state = BuildState()
+        state.pages = [
+            PageInfo(
+                source=readme,
+                rel_source="README.md",
+                output_url="index.html",
+                title="Вступ",
+                section="Introduction",
+                is_section_index=True,
+                content="# Вступ\n",
+            )
+        ]
+
+        copy_assets(config, state, logger)
+
+        logos = out_dir / "assets" / "resources" / "logos"
+        assert (logos / "claude-howto-logo.svg").is_file()
+        assert (logos / "claude-howto-logo-dark.svg").is_file()
 
 
 # =============================================================================
