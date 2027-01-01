@@ -94,7 +94,7 @@ repos:
       # hook (nodeenv), so no system Node is needed, and `--strict` makes a
       # failed bundle download fail the hook instead of skipping it. The first
       # run needs network access; offline, skip them with
-      # SKIP=mermaid,vietnamese-mermaid,japanese-mermaid,korean-mermaid,persian-mermaid.
+      # SKIP=mermaid,vietnamese-mermaid,japanese-mermaid,korean-mermaid,persian-mermaid,ukrainian-mermaid.
       - id: mermaid
         name: mermaid-syntax
         language: node
@@ -172,7 +172,7 @@ repos:
       - id: vietnamese-cross-references
         name: vietnamese-cross-references
         language: system
-        entry: python scripts/check_cross_references.py --lang vi
+        entry: python scripts/check_cross_references.py
         pass_filenames: false
         files: ^vi/.*\.md$
 
@@ -296,4 +296,39 @@ repos:
         entry: python scripts/check_links.py
         pass_filenames: false
         files: ^fa/.*\.md$
+        verbose: true
+
+  # Ukrainian documentation checks
+  - repo: local
+    hooks:
+      - id: ukrainian-markdown-lint
+        name: ukrainian-markdown-lint
+        language: node
+        entry: markdownlint
+        args: ['--ignore', 'node_modules', '--ignore', '.venv', '--config', '.markdownlint.json']
+        files: ^uk/.*\.md$
+        additional_dependencies: ['markdownlint-cli']
+
+      - id: ukrainian-cross-references
+        name: ukrainian-cross-references
+        language: system
+        entry: python scripts/check_cross_references.py
+        pass_filenames: false
+        files: ^uk/.*\.md$
+
+      - id: ukrainian-mermaid
+        name: ukrainian-mermaid-syntax
+        language: node
+        language_version: 22.12.0
+        entry: python scripts/check_mermaid.py --strict
+        pass_filenames: false
+        files: ^uk/.*\.md$
+        verbose: true
+
+      - id: ukrainian-link-check
+        name: ukrainian-link-check
+        language: system
+        entry: python scripts/check_links.py
+        pass_filenames: false
+        files: ^uk/.*\.md$
         verbose: true
