@@ -43,26 +43,50 @@ def iter_readme_files() -> list[Path]:
     ]
 
 
-_FENCE_RE = re.compile(r"^ {0,3}(?:>\s*)*```")
+# CommonMark fenced code block: 0-3 spaces (plus optional blockquote markers),
+# 3+ backticks, and an info string that may not contain backticks.
+_FENCE_RE = re.compile(
+    r"^(?P<prefix> {0,3}(?:>\s*)*)(?P<ticks>`{3,})(?P<info>[^`\n]*)$"
+)
+
+
+def _fence_events(content: str) -> tuple[str, int | None]:
+    """Return (masked_content, unmatched_fence_lineno).
+
+    A fence opened with N backticks closes only at a line with >= N backticks,
+    no info string, and the same blockquote prefix. This lets a 4-backtick
+    fence contain 3-backtick examples (used throughout the tutorials) without
+    toggling on the inner fences. Masked lines keep their line numbers.
+    """
+    out: list[str] = []
+    open_fence: tuple[str, int, int] | None = None  # (prefix, ticks, lineno)
+    unmatched: int | None = None
+
+    for lineno, line in enumerate(content.split("\n"), start=1):
+        match = _FENCE_RE.match(line)
+        prefix = match.group("prefix").replace(" ", "") if match else ""
+        ticks = len(match.group("ticks")) if match else 0
+        info = match.group("info").strip() if match else ""
+
+        if open_fence is None:
+            if match:
+                open_fence = (prefix, ticks, lineno)
+            out.append("" if match else line)
+            continue
+
+        open_prefix, open_ticks, _open_lineno = open_fence
+        if match and prefix == open_prefix and ticks >= open_ticks and not info:
+            open_fence = None
+        out.append("")
+
+    if open_fence is not None:
+        unmatched = open_fence[2]
+    return "\n".join(out), unmatched
 
 
 def _mask_fenced_blocks(content: str) -> str:
-    """Replace fenced code blocks with blank lines so line numbers survive.
-
-    Triple-backtick fences only. Recognises fences inside blockquotes
-    (``` > ``` ``` ```), matching how GitHub renders them. Lines inside
-    fences become empty so subsequent rules see no code content but still
-    report accurate line numbers.
-    """
-    out: list[str] = []
-    in_fence = False
-    for line in content.split("\n"):
-        if _FENCE_RE.match(line):
-            in_fence = not in_fence
-            out.append("")
-            continue
-        out.append("" if in_fence else line)
-    return "\n".join(out)
+    """Replace fenced code blocks with blank lines so line numbers survive."""
+    return _fence_events(content)[0]
 
 
 def _strip_inline_code(line: str) -> str:
@@ -209,16 +233,15 @@ def rule_stray_argument_placeholder(file_path: Path, content: str) -> list[str]:
 
 
 def rule_unmatched_fence(file_path: Path, content: str) -> list[str]:
-    """Flag files with an odd number of triple-backtick fences.
+    """Flag files with an unclosed fenced code block.
 
-    Redundant safety net — `scripts/check_cross_references.py` also
-    enforces this. Kept here so the validator stays self-contained.
+    Uses the same variable-length fence scanner as `_mask_fenced_blocks`, so
+    4-backtick fences containing 3-backtick examples are parsed correctly.
     """
-    fences = re.findall(r"^\s*```", content, re.MULTILINE)
-    if len(fences) % 2 != 0:
+    _masked, unmatched = _fence_events(content)
+    if unmatched is not None:
         return [
-            f"{file_path}:1: unmatched-fence — "
-            "odd number of triple-backtick fences in file"
+            f"{file_path}:{unmatched}: unmatched-fence — unclosed fenced code block"
         ]
     return []
 
