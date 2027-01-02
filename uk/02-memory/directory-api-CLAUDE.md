@@ -25,7 +25,7 @@
 ```json
 {
   "success": true,
-  "data": { /* фактичні дані */ },
+  "data": { "id": "abc123", "name": "Example User" },
   "timestamp": "2025-11-06T10:30:00Z",
   "version": "1.0"
 }
@@ -38,7 +38,7 @@
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "Повідомлення для користувача",
-    "details": { /* помилки полів */ }
+    "details": { "email": "Invalid email format" }
   },
   "timestamp": "2025-11-06T10:30:00Z"
 }

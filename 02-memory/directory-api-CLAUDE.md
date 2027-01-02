@@ -25,7 +25,7 @@ All responses must follow this structure:
 ```json
 {
   "success": true,
-  "data": { /* actual data */ },
+  "data": { "id": "abc123", "name": "Example User" },
   "timestamp": "2025-11-06T10:30:00Z",
   "version": "1.0"
 }
@@ -38,7 +38,7 @@ Error responses:
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "User message",
-    "details": { /* field errors */ }
+    "details": { "email": "Invalid email format" }
   },
   "timestamp": "2025-11-06T10:30:00Z"
 }
