@@ -25,7 +25,7 @@ Tất cả response phải tuân theo cấu trúc này:
 ```json
 {
   "success": true,
-  "data": { /* dữ liệu thực tế */ },
+  "data": { "id": "abc123", "name": "Example User" },
   "timestamp": "2025-11-06T10:30:00Z",
   "version": "1.0"
 }
@@ -38,7 +38,7 @@ Response lỗi:
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "User message",
-    "details": { /* lỗi theo từng trường */ }
+    "details": { "email": "Invalid email format" }
   },
   "timestamp": "2025-11-06T10:30:00Z"
 }

@@ -23,7 +23,7 @@
 ```json
 {
   "success": true,
-  "data": { /* 实际数据 */ },
+  "data": { "id": "abc123", "name": "Example User" },
   "timestamp": "2025-11-06T10:30:00Z",
   "version": "1.0"
 }
@@ -37,7 +37,7 @@
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "用户可读消息",
-    "details": { /* 字段错误 */ }
+    "details": { "email": "Invalid email format" }
   },
   "timestamp": "2025-11-06T10:30:00Z"
 }
