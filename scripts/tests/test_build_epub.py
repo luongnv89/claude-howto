@@ -903,3 +903,41 @@ class TestIntegration:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+class TestEmbeddedRasterImages:
+    def test_build_embeds_local_png_screenshots(self, tmp_project: Path) -> None:
+        """Markdown PNG references become real EPUB image items, not dead links."""
+        import logging
+        import zipfile
+        from unittest.mock import patch
+
+        from build_epub import EPUBConfig, build_epub_async
+
+        img_dir = tmp_project / "01-slash-commands"
+        img_dir.mkdir(exist_ok=True)
+        png_bytes = b"\x89PNG\r\n\x1a\n" + b"fake-png-data"
+        screenshot = img_dir / "pr-slash-command.png"
+        screenshot.write_bytes(png_bytes)
+        (img_dir / "README.md").write_text(
+            "# Slash Commands\n\n![/pr](pr-slash-command.png)\n", encoding="utf-8"
+        )
+
+        config = EPUBConfig(
+            root_path=tmp_project,
+            output_path=tmp_project / "guide.epub",
+            language="en",
+        )
+        with patch(
+            "build_epub.get_chapter_order",
+            return_value=[("01-slash-commands/README.md", "Slash Commands")],
+        ):
+            epub_path = build_epub_async(config, logging.getLogger("test"))
+
+        with zipfile.ZipFile(epub_path) as zf:
+            names = zf.namelist()
+            imgs = [n for n in names if n.startswith("EPUB/images/img_")]
+            assert len(imgs) == 1, names
+            assert zf.read(imgs[0]) == png_bytes
+            chapter = zf.read("EPUB/chap_01.xhtml").decode("utf-8")
+            assert f'src="images/{Path(imgs[0]).name}"' in chapter
