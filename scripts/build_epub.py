@@ -166,6 +166,7 @@ class BuildState:
     mermaid_cache: dict[str, tuple[bytes, str]] = field(default_factory=dict)
     mermaid_counter: int = 0
     mermaid_added_to_book: set[str] = field(default_factory=set)
+    # Cache for all non-Mermaid images (SVG and raster screenshots).
     svg_cache: dict[str, tuple[bytes, str]] = field(default_factory=dict)
     svg_counter: int = 0
     svg_added_to_book: set[str] = field(default_factory=set)
@@ -783,6 +784,16 @@ def create_chapter_html(
 </html>"""
 
 
+IMAGE_MEDIA_TYPES = {
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".gif": "image/gif",
+    ".webp": "image/webp",
+}
+
+
 def handle_svg_image(
     src: str,
     alt: str,
@@ -792,40 +803,41 @@ def handle_svg_image(
     root_path: Path,
     logger: logging.Logger,
 ) -> str:
-    """Embed an SVG image in the EPUB as a proper image resource."""
-    # Resolve the SVG file path
-    svg_path = (chapter_dir / src).resolve()
-    if not svg_path.is_file():
-        # Try relative to repo root
-        svg_path = (root_path / src).resolve()
-    if not svg_path.is_file():
-        logger.warning(f"SVG file not found: {src}")
-        return f"<p><em>[SVG not found: {html.escape(src)}]</em></p>"
+    """Embed a local SVG or raster image in the EPUB as an image resource."""
+    repo_root = Path(__file__).resolve().parent.parent
+    img_path = (chapter_dir / src).resolve()
+    if not img_path.is_file():
+        img_path = (root_path / src).resolve()
+    if not img_path.is_file():
+        img_path = (repo_root / src).resolve()
+    suffix = img_path.suffix.lower()
+    if not img_path.is_file() or suffix not in IMAGE_MEDIA_TYPES:
+        logger.warning(f"Image file not found: {src}")
+        label = "SVG" if src.lower().endswith(".svg") else "Image"
+        return f"<p><em>[{label} not found: {html.escape(src)}]</em></p>"
 
-    svg_key = str(svg_path)
-
-    # Check cache for the assigned image name
-    if svg_key in state.svg_cache:
-        _, img_name = state.svg_cache[svg_key]
+    img_key = str(img_path)
+    if img_key in state.svg_cache:
+        _, img_name = state.svg_cache[img_key]
     else:
-        svg_data = svg_path.read_bytes()
+        img_data = img_path.read_bytes()
         state.svg_counter += 1
-        img_name = f"svg_{state.svg_counter}.svg"
-        state.svg_cache[svg_key] = (svg_data, img_name)
+        prefix = "svg" if suffix == ".svg" else "img"
+        img_name = f"{prefix}_{state.svg_counter}{suffix}"
+        state.svg_cache[img_key] = (img_data, img_name)
 
-    # Add image to book once
     if img_name not in state.svg_added_to_book:
-        svg_data, _ = state.svg_cache[svg_key]
+        img_data, _ = state.svg_cache[img_key]
         img_item = epub.EpubItem(
             uid=img_name.replace(".", "_"),
             file_name=f"images/{img_name}",
-            media_type="image/svg+xml",
-            content=svg_data,
+            media_type=IMAGE_MEDIA_TYPES[suffix],
+            content=img_data,
         )
         book.add_item(img_item)
         state.svg_added_to_book.add(img_name)
 
-    logger.debug(f"Embedded SVG image: {src} -> {img_name}")
+    logger.debug(f"Embedded image: {src} -> {img_name}")
     return f'<img src="images/{img_name}" alt="{html.escape(alt)}"/>'
 
 
@@ -956,11 +968,12 @@ def md_to_html(
             picture.decompose()
 
     for img in soup.find_all("img"):
-        src = img.get("src", "")
-        if not src.endswith(".svg"):
+        src = img.get("src", "").split("#", 1)[0].split("?", 1)[0]
+        suffix = Path(src).suffix.lower()
+        if suffix not in IMAGE_MEDIA_TYPES:
             continue
         # Skip external URLs (badges, shields, etc.)
-        if src.startswith(("http://", "https://")):
+        if src.startswith(("http://", "https://", "data:")):
             continue
         # Rendered diagrams are already EPUB items, not files on disk; sending
         # them to handle_svg_image would swap them for a "not found" note.
