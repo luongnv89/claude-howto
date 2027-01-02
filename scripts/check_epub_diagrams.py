@@ -8,7 +8,8 @@ For each EPUB given on the command line:
   left in any attribute value (EPUB readers lack CSS custom properties), and
   start with an opaque background ``<rect>`` covering its viewBox;
 - every diagram SVG must be referenced by an ``<img>`` in some chapter, and
-  every such reference must resolve to an item in the EPUB;
+  every local ``<img>`` reference (diagrams, screenshots, cover) must resolve
+  to an item in the EPUB;
 - no chapter may contain the ``SVG not found`` placeholder.
 
 Exit 0 when every EPUB passes, 1 when any check fails, 2 on usage errors.
@@ -111,15 +112,20 @@ def inspect_epub(path: Path) -> EpubReport:
                         f"{doc} contains an {PLACEHOLDER!r} placeholder"
                     )
                 for _quote, src in IMG_SRC_RE.findall(text):
-                    if not DIAGRAM_NAME_RE.match(posixpath.basename(src)):
+                    if src.startswith(("http://", "https://", "data:")):
                         continue
-                    report.references += 1
                     target = posixpath.normpath(
                         posixpath.join(posixpath.dirname(doc), src)
                     )
-                    if target not in diagrams:
-                        report.errors.append(f"{doc} references missing diagram {src}")
-                    referenced.add(target)
+                    if DIAGRAM_NAME_RE.match(posixpath.basename(src)):
+                        report.references += 1
+                        if target not in diagrams:
+                            report.errors.append(
+                                f"{doc} references missing diagram {src}"
+                            )
+                        referenced.add(target)
+                    elif target not in names:
+                        report.errors.append(f"{doc} references missing image {src}")
             report.errors.extend(
                 f"{name} is never referenced by a chapter"
                 for name in sorted(diagrams - referenced)
