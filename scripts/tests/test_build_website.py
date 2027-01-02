@@ -1394,3 +1394,20 @@ class TestLandingJavaScript:
             "rejection-legacy-false",
             "rapid-clicks",
         }
+
+
+class TestDocsSidebarAccessibility:
+    def test_nav_toggle_exposes_state_and_escape_closes_sidebar(
+        self, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "en"
+        root.mkdir()
+        (root / "README.md").write_text("# Guide\n\nHello.\n", encoding="utf-8")
+        config = WebsiteConfig(root_path=root, output_path=tmp_path / "out")
+        build_website(config, logging.getLogger("test"), skip_vendor=True)
+        html = (config.output_path / "index.html").read_text(encoding="utf-8")
+        assert 'aria-controls="sidebar"' in html
+        assert 'aria-expanded="false"' in html
+        assert "e.key === 'Escape'" in html
+        assert "navToggle.setAttribute('aria-expanded', 'true')" in html
+        assert "navToggle.setAttribute('aria-expanded', 'false')" in html
