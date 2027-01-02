@@ -60,7 +60,7 @@ Ngữ cảnh lưu trữ và tiêu chuẩn dự án.
 
 ---
 
-## 03. Skills (28 files)
+## 03. Skills (23 files)
 
 Các khả năng tự động gọi với scripts và templates.
 
@@ -158,7 +158,7 @@ blog-draft/
 
 ---
 
-## 04. Tác Nhân Con (9 files)
+## 04. Tác Nhân Con (10 files)
 
 Các trợ lý AI chuyên biệt với khả năng tùy chỉnh.
 
