@@ -67,7 +67,7 @@ model: inherit
 
 ## API ドキュメント例
 
-```markdown
+````markdown
 ## GET /api/users/:id
 
 ユーザーを一意な識別子で取得する。
@@ -101,7 +101,7 @@ model: inherit
 curl -X GET https://api.example.com/api/users/abc123 \
   -H "Authorization: Bearer <token>"
 ```
-```
+````
 
 ---
 **最終更新**：2026 年 4 月 9 日

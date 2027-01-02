@@ -61,7 +61,7 @@ Khi được gọi:
 
 ## Ví Dụ Tài Liệu API
 
-```markdown
+````markdown
 ## GET /api/users/:id
 
 Truy xuất người dùng bằng định danh duy nhất của họ.
@@ -95,4 +95,4 @@ Truy xuất người dùng bằng định danh duy nhất của họ.
 curl -X GET https://api.example.com/api/users/abc123 \
   -H "Authorization: Bearer <token>"
 ```
-```
+````
