@@ -61,7 +61,7 @@ model: inherit
 
 ## Приклад API-документації
 
-```markdown
+````markdown
 ## GET /api/users/:id
 
 Отримання користувача за унікальним ідентифікатором.
@@ -95,7 +95,7 @@ model: inherit
 curl -X GET https://api.example.com/api/users/abc123 \
   -H "Authorization: Bearer <token>"
 ```
-```
+````
 
 ---
 **Останнє оновлення**: 9 квітня 2026

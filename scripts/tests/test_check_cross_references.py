@@ -174,3 +174,24 @@ def test_in_page_link_missing_combining_mark_is_reported(
 
     assert check_cross_references.main() == 1
     assert "broken anchor" in capsys.readouterr().out
+
+
+class TestVariableLengthFences:
+    def test_nested_three_backticks_inside_four_backticks_are_masked(self) -> None:
+        content = (
+            "````markdown\n"
+            "```bash\n"
+            "echo '[example](nonexistent.md)'\n"
+            "```\n"
+            "````\n"
+            "\n"
+            "Real [broken](missing.md)\n"
+        )
+        masked = check_cross_references.strip_code_blocks(content)
+        assert "nonexistent.md" not in masked
+        assert "[broken](missing.md)" in masked
+        assert check_cross_references.unclosed_fence_lines(content) == []
+
+    def test_unclosed_four_backtick_fence_reports_opening_line(self) -> None:
+        content = "# Title\n\n````markdown\n```bash\necho ok\n```\n"
+        assert check_cross_references.unclosed_fence_lines(content) == [3]

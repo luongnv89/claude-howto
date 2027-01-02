@@ -61,7 +61,7 @@ model: inherit
 
 ## API 文档示例
 
-```markdown
+````markdown
 ## GET /api/users/:id
 
 通过唯一标识符检索用户。
@@ -95,4 +95,4 @@ model: inherit
 curl -X GET https://api.example.com/api/users/abc123 \
   -H "Authorization: Bearer <token>"
 ```
-```
+````

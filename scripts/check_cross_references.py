@@ -69,13 +69,59 @@ def heading_to_anchor(heading: str) -> str:
     return anchor.rstrip("-")
 
 
+# CommonMark-style fence: 3+ backticks, optional blockquote prefix, optional info.
+FENCE_LINE_RE = re.compile(r"^ {0,3}(?:>\s*)*(?P<ticks>`{3,})(?P<info>[^`\n]*)$")
+
+
+def unclosed_fence_lines(content: str) -> list[int]:
+    """Return 1-based line numbers of opening fences with no matching close."""
+    open_line: int | None = None
+    open_ticks = 0
+    unclosed: list[int] = []
+    for lineno, line in enumerate(content.split("\n"), start=1):
+        match = FENCE_LINE_RE.match(line)
+        if open_line is None:
+            if match:
+                open_line, open_ticks = lineno, len(match.group("ticks"))
+        elif (
+            match
+            and len(match.group("ticks")) >= open_ticks
+            and not match.group("info").strip()
+        ):
+            open_line, open_ticks = None, 0
+    if open_line is not None:
+        unclosed.append(open_line)
+    return unclosed
+
+
 def strip_code_blocks(content: str) -> str:
-    """Remove fenced code blocks and inline code spans to avoid scanning example links."""
-    # Strip fenced code blocks (``` ... ```)
-    content = re.sub(r"```[^\n]*\n.*?```", "", content, flags=re.DOTALL)
+    """Remove fenced code blocks and inline code spans to avoid scanning example links.
+
+    Handles variable-length fences (CommonMark): a fence of N backticks is
+    closed only by at least N backticks with no info string, so nested
+    triple-backtick examples inside a four-backtick block stay masked.
+    """
+    out: list[str] = []
+    open_ticks = 0
+    for line in content.split("\n"):
+        match = FENCE_LINE_RE.match(line)
+        if open_ticks == 0:
+            if match:
+                open_ticks = len(match.group("ticks"))
+                out.append("")
+                continue
+        elif (
+            match
+            and len(match.group("ticks")) >= open_ticks
+            and not match.group("info").strip()
+        ):
+            open_ticks = 0
+            out.append("")
+            continue
+        out.append("" if open_ticks else line)
+    result = "\n".join(out)
     # Strip inline code spans (` ... `)
-    content = re.sub(r"`[^`\n]+`", "", content)
-    return content
+    return re.sub(r"`[^`\n]+`", "", result)
 
 
 def main() -> int:
@@ -107,9 +153,11 @@ def main() -> int:
                 if anchor not in valid_anchors
             )
 
-        # Unmatched code fences (only count fences at start of line)
-        if len(re.findall(r"^```", content, re.MULTILINE)) % 2 != 0:
-            errors.append(f"{file_path}: unmatched code fences")
+        # Unclosed fenced code blocks (CommonMark variable-length fences)
+        errors.extend(
+            f"{file_path}:{lineno}: unclosed code fence"
+            for lineno in unclosed_fence_lines(content)
+        )
 
     # All numbered lesson dirs must have README.md
     for i in range(1, 11):
