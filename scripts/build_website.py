@@ -855,6 +855,7 @@ def render_pages(
         next_page = state.pages[idx + 1] if idx < total - 1 else None
 
         rendered = template.render(
+            language=config.language,
             site_title=config.site_title,
             site_subtitle=config.site_subtitle,
             page_title=page.title,
@@ -1024,6 +1025,7 @@ def render_landing(
 
     template = env.get_template("landing.html.j2")
     rendered = template.render(
+        language=config.language,
         site_title=config.site_title,
         site_subtitle=config.site_subtitle,
         levels=levels,
