@@ -30,6 +30,8 @@
       <button
         type="button"
         id="nav-toggle"
+        aria-controls="sidebar"
+        aria-expanded="false"
         class="inline-flex items-center justify-center rounded-md border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
         aria-label="Open navigation"
       >
@@ -273,11 +275,13 @@
         if (!sidebar) return;
         sidebar.classList.add('-translate-x-full');
         if (backdrop) backdrop.classList.add('hidden');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
       }
       function openSidebar() {
         if (!sidebar) return;
         sidebar.classList.remove('-translate-x-full');
         if (backdrop) backdrop.classList.remove('hidden');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'true');
       }
       if (navToggle && sidebar) {
         navToggle.addEventListener('click', function () {
@@ -285,6 +289,15 @@
             openSidebar();
           } else {
             closeSidebar();
+          }
+        });
+        sidebar.addEventListener('click', function (e) {
+          if (e.target.closest('a')) closeSidebar();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !sidebar.classList.contains('-translate-x-full')) {
+            closeSidebar();
+            navToggle.focus();
           }
         });
       }
