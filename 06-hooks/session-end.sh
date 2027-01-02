@@ -15,11 +15,6 @@ if [[ "$CLAUDE_PROJECT_DIR" != *"claude-howto"* ]] && [[ "$PWD" != *"claude-howt
   exit 0
 fi
 
-# Create progress file if it doesn't exist
-if [ ! -f "$PROGRESS_FILE" ]; then
-  echo '{"sessions":[]}' > "$PROGRESS_FILE"
-fi
-
 DATE=$(date +"%Y-%m-%d")
 TIME=$(date +"%H:%M")
 
@@ -40,51 +35,58 @@ if [ -z "$INPUT" ] || [ "$INPUT" = "skip" ]; then
   exit 0
 fi
 
-# Map short numbers to module names (for loop avoids pipeline+while, which bash 3.2 can't parse)
-IFS=',' read -ra PARTS <<< "$INPUT"
-MODULES_JSON=""
-for m in "${PARTS[@]}"; do
-  m="${m// /}"  # strip spaces
-  case "$m" in
-    01) label='"01-slash-commands"' ;;
-    02) label='"02-memory"' ;;
-    03) label='"03-skills"' ;;
-    04) label='"04-subagents"' ;;
-    05) label='"05-mcp"' ;;
-    06) label='"06-hooks"' ;;
-    07) label='"07-plugins"' ;;
-    08) label='"08-checkpoints"' ;;
-    09) label='"09-advanced-features"' ;;
-    10) label='"10-cli"' ;;
-    *)  label="\"$m\"" ;;
-  esac
-  MODULES_JSON="${MODULES_JSON:+$MODULES_JSON,}$label"
-done
-
 # Optional notes, e.g. CLAUDE_HOWTO_NOTES="tried the pre-commit example"
 NOTES="${CLAUDE_HOWTO_NOTES:-}"
 
-# Pass NOTES as a separate argument so Python handles JSON escaping —
-# avoids broken JSON when notes contain quotes or backslashes.
-python3 - "$PROGRESS_FILE" "$DATE" "$TIME" "$MODULES_JSON" "$NOTES" <<'PYEOF'
-import sys, json
+python3 - "$PROGRESS_FILE" "$DATE" "$TIME" "$INPUT" "$NOTES" <<'PYEOF'
+import json
+import os
+import sys
 
-path, date, time_str, modules_raw, notes = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
-
-new_session = {
-    "date": date,
-    "time": time_str,
-    "modules": json.loads(f"[{modules_raw}]") if modules_raw else [],
-    "notes": notes,
+path, date, time_str, modules_raw, notes = sys.argv[1:6]
+MODULE_NAMES = {
+    "01": "01-slash-commands",
+    "02": "02-memory",
+    "03": "03-skills",
+    "04": "04-subagents",
+    "05": "05-mcp",
+    "06": "06-hooks",
+    "07": "07-plugins",
+    "08": "08-checkpoints",
+    "09": "09-advanced-features",
+    "10": "10-cli",
 }
+# json.dumps handles quotes, backslashes and arbitrary user input safely,
+# unlike interpolating the raw env var into a JSON array literal.
+modules = [
+    MODULE_NAMES.get(part.strip(), part.strip())
+    for part in modules_raw.split(",")
+    if part.strip()
+]
 
-with open(path, 'r') as f:
-    data = json.load(f)
+# A truncated or corrupted progress file must not crash the SessionEnd hook.
+try:
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, dict) or not isinstance(data.get("sessions"), list):
+        data = {"sessions": []}
+except (OSError, ValueError):
+    data = {"sessions": []}
 
-data.setdefault('sessions', []).append(new_session)
+data.setdefault("sessions", []).append(
+    {
+        "date": date,
+        "time": time_str,
+        "modules": modules,
+        "notes": notes,
+    }
+)
 
-with open(path, 'w') as f:
-    json.dump(data, f, indent=2)
+tmp = path + ".tmp"
+with open(tmp, "w", encoding="utf-8") as f:
+    json.dump(data, f, indent=2, ensure_ascii=False)
+    f.write("\n")
+os.replace(tmp, path)
 PYEOF
 
 echo ""
