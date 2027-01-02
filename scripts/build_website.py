@@ -150,6 +150,7 @@ class WebsiteConfig:
     language: str = "en"
     landing: bool = False  # render the marketing landing page as index.html
     roadmap_path: Path | None = None  # defaults to website_templates/roadmap.json
+    repo_root: Path | None = None  # defaults to the repository containing this script
 
 
 @dataclass
@@ -441,14 +442,60 @@ def relative_link(from_url: str, to_url: str, anchor: str = "") -> str:
     return rel + anchor
 
 
-def _resolve_repo_relative(href: str, page_dir: Path, root_path: Path) -> str | None:
-    """Resolve `href` relative to `page_dir` and return its repo-relative path."""
+def _effective_repo_root(root_path: Path, repo_root: Path | None) -> Path:
+    """Repository root used for assets shared across localized trees."""
+    return (repo_root or Path(__file__).resolve().parent.parent).resolve()
+
+
+def _resolve_repo_relative(
+    href: str, page_dir: Path, root_path: Path, repo_root: Path | None = None
+) -> str | None:
+    """Resolve `href` relative to `page_dir` as a path inside the repository.
+
+    Localized builds set `root_path` to a locale directory, while translated
+    Markdown often links to shared assets or the English README using paths
+    that escape that directory. Resolve against both `root_path` and the
+    repository root so those links still point at real files.
+    """
     resolved = (page_dir / href).resolve()
+    for base in (root_path.resolve(), _effective_repo_root(root_path, repo_root)):
+        try:
+            return resolved.relative_to(base).as_posix()
+        except ValueError:
+            continue
+    return None
+
+
+def _resolve_asset(
+    src: str, page_dir: Path, root_path: Path, repo_root: Path | None = None
+) -> tuple[Path, str] | None:
+    """Find an on-disk asset and its `<output>/assets/` relative path.
+
+    Returns `(source_file, asset_relative_path)` or None. Handles three cases:
+    an asset inside the locale tree, a shared asset reached via `../` from a
+    locale tree, and a translated Markdown file that copied an English image
+    reference (e.g. `pr-slash-command.png`) whose file only exists at the same
+    relative path under the repository root.
+    """
+    resolved = (page_dir / src).resolve()
+    root = root_path.resolve()
+    repo = _effective_repo_root(root_path, repo_root)
     try:
-        rel_to_root = resolved.relative_to(root_path)
+        rel = resolved.relative_to(root).as_posix()
     except ValueError:
-        return None
-    return rel_to_root.as_posix()
+        rel = None
+    if resolved.is_file():
+        if rel is not None:
+            return resolved, rel
+        try:
+            return resolved, resolved.relative_to(repo).as_posix()
+        except ValueError:
+            return None
+    if rel is not None:
+        candidate = (repo / rel).resolve()
+        if candidate.is_file() and candidate.is_relative_to(repo):
+            return candidate, rel
+    return None
 
 
 def _github_source_url(
@@ -479,7 +526,9 @@ def _rewrite_anchor(
     if not href:
         return
 
-    rel_str = _resolve_repo_relative(href, page.source.parent, config.root_path)
+    rel_str = _resolve_repo_relative(
+        href, page.source.parent, config.root_path, config.repo_root
+    )
     if rel_str is None:
         logger.debug(f"Link outside repo skipped: {href} (in {page.rel_source})")
         return
@@ -517,10 +566,13 @@ def _rewrite_asset_ref(
     first = raw_value.split(",", 1)[0].strip().split(" ", 1)[0]
     if not first or is_external(first):
         return
-    rel_str = _resolve_repo_relative(first, page.source.parent, config.root_path)
-    if rel_str is None:
+    found = _resolve_asset(
+        first, page.source.parent, config.root_path, config.repo_root
+    )
+    if found is None:
         return
-    target = "assets/" + rel_str
+    _, asset_rel = found
+    target = "assets/" + asset_rel
     element[attr] = relative_link(page.output_url, target)  # type: ignore[index]
 
 
@@ -731,16 +783,15 @@ def copy_assets(
             src = match.group(1).split(" ", 1)[0]
             if is_external(src):
                 continue
-            resolved = (page.source.parent / src).resolve()
-            if not resolved.exists() or not resolved.is_file():
+            found = _resolve_asset(
+                src, page.source.parent, config.root_path, config.repo_root
+            )
+            if found is None:
                 continue
+            resolved, rel_str = found
             if resolved.suffix.lower() not in ASSET_EXTENSIONS:
                 continue
-            try:
-                rel = resolved.relative_to(config.root_path)
-            except ValueError:
-                continue
-            target = assets_dir / rel
+            target = assets_dir / rel_str
             if target in copied:
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
