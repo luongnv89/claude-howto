@@ -903,3 +903,47 @@ class TestIntegration:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+class TestExternalLinkFallback:
+    def test_unexported_repo_files_become_github_urls(
+        self, tmp_project: Path, tmp_path: Path
+    ) -> None:
+        """Links to repo files outside the chapter order get a GitHub URL."""
+        from build_epub import BuildState, convert_internal_links
+
+        (tmp_project / "LICENSE").write_text("MIT\n", encoding="utf-8")
+        (tmp_project / "README.md").write_text(
+            "# Guide\n\nSee [LICENSE](LICENSE) and [docs](docs/).\n", encoding="utf-8"
+        )
+        (tmp_project / "docs").mkdir()
+        chapter = tmp_project / "README.md"
+        state = BuildState()
+
+        html = '<p><a href="LICENSE">LICENSE</a> <a href="docs/">docs</a></p>'
+        result = convert_internal_links(
+            html,
+            chapter,
+            tmp_project,
+            state,
+            repo_root=tmp_path,
+            repo_url="https://github.com/example/repo",
+        )
+        assert 'href="https://github.com/example/repo/blob/main/LICENSE"' in result
+        assert 'href="https://github.com/example/repo/tree/main/docs"' in result
+        assert 'rel="noopener noreferrer"' in result
+
+    def test_nonexistent_relative_target_is_left_untouched(
+        self, tmp_project: Path, tmp_path: Path
+    ) -> None:
+        from build_epub import BuildState, convert_internal_links
+
+        html = '<a href="does-not-exist.md">missing</a>'
+        result = convert_internal_links(
+            html,
+            tmp_project / "README.md",
+            tmp_project,
+            BuildState(),
+            repo_root=tmp_path,
+        )
+        assert 'href="does-not-exist.md"' in result
