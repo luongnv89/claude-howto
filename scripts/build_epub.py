@@ -867,48 +867,88 @@ def process_mermaid_blocks(
     return MERMAID_BLOCK_RE.sub(replace_mermaid, md_content)
 
 
+REPO_URL = "https://github.com/luongnv89/claude-howto"
+DEFAULT_BRANCH = "main"
+
+
 def convert_internal_links(
-    html_content: str, current_file: Path, root_path: Path, state: BuildState
+    html_content: str,
+    current_file: Path,
+    root_path: Path,
+    state: BuildState,
+    *,
+    repo_root: Path | None = None,
+    repo_url: str = REPO_URL,
+    branch: str = DEFAULT_BRANCH,
 ) -> str:
-    """Convert markdown links to internal EPUB chapter links."""
+    """Convert markdown links to EPUB chapters, falling back to GitHub URLs.
+
+    Files that are not part of the exported book (LICENSE, CHANGELOG.md,
+    translated READMEs, directories outside the chapter order) used to keep
+    their relative `href`, which is dead inside an EPUB archive. Point those
+    at the corresponding GitHub blob/tree URL instead.
+    """
     soup = BeautifulSoup(html_content, "html.parser")
+    repo = (repo_root or Path(__file__).resolve().parent.parent).resolve()
 
     for link in soup.find_all("a"):
         href = link.get("href", "")
         if not href or href.startswith(("http://", "https://", "mailto:", "#")):
             continue
 
-        # Remove anchor part for path resolution
         anchor = ""
         if "#" in href:
-            href, anchor = href.split("#", 1)
-            anchor = "#" + anchor
+            href, anchor_part = href.split("#", 1)
+            anchor = "#" + anchor_part
 
-        # Resolve relative path from current file's directory
-        if href:
-            resolved = (current_file.parent / href).resolve()
+        if not href:
+            continue
+        resolved = (current_file.parent / href).resolve()
+        try:
+            rel_to_root = resolved.relative_to(root_path)
+        except ValueError:
+            # Link points outside the language tree; it may still point at a
+            # shared repository file via ../ from a localized tree.
             try:
-                rel_to_root = resolved.relative_to(root_path)
+                rel_to_repo = resolved.relative_to(repo).as_posix()
             except ValueError:
-                # Link points outside the repo
                 continue
+            if resolved.exists():
+                kind = "tree" if resolved.is_dir() else "blob"
+                link["href"] = f"{repo_url}/{kind}/{branch}/{rel_to_repo}{anchor}"
+                link["target"] = "_blank"
+                link["rel"] = "noopener noreferrer"
+            continue
 
-            # Normalize the path for lookup
-            lookup_path = str(rel_to_root)
+        lookup_path = str(rel_to_root)
+        paths_to_try = [
+            lookup_path,
+            lookup_path.rstrip("/"),
+            lookup_path + "/README.md"
+            if not lookup_path.endswith(".md")
+            else lookup_path,
+        ]
 
-            # Try various path forms for matching
-            paths_to_try = [
-                lookup_path,
-                lookup_path.rstrip("/"),
-                lookup_path + "/README.md"
-                if not lookup_path.endswith(".md")
-                else lookup_path,
-            ]
+        matched = False
+        for path in paths_to_try:
+            if path in state.path_to_chapter:
+                link["href"] = state.path_to_chapter[path] + anchor
+                matched = True
+                break
+        if matched:
+            continue
 
-            for path in paths_to_try:
-                if path in state.path_to_chapter:
-                    link["href"] = state.path_to_chapter[path] + anchor
-                    break
+        # Not exported as a chapter: link to the source on GitHub when it
+        # exists in the repository, so readers never hit a dead relative path.
+        if resolved.exists():
+            try:
+                rel_to_repo = resolved.relative_to(repo).as_posix()
+            except ValueError:
+                continue
+            kind = "tree" if resolved.is_dir() else "blob"
+            link["href"] = f"{repo_url}/{kind}/{branch}/{rel_to_repo}{anchor}"
+            link["target"] = "_blank"
+            link["rel"] = "noopener noreferrer"
 
     return str(soup)
 
