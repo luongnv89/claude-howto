@@ -27,6 +27,7 @@ from build_website import (
     collect_folder_markdown,
     collect_pages,
     derive_page_title,
+    extract_toc,
     heading_to_anchor,
     is_excluded_dir,
     is_excluded_top_level_markdown,
@@ -441,6 +442,34 @@ class TestRenderMarkdown:
         html_content = render_markdown("# Hi\n\n# Hi\n")
         assert 'id="hi"' in html_content
         assert 'id="hi-1"' in html_content
+
+    def test_duplicate_headings_across_levels_follow_document_order(self) -> None:
+        """GitHub numbers duplicate headings in document order, not by level."""
+        html_content = render_markdown("### Architecture\n\n## Architecture\n")
+        soup = BeautifulSoup(html_content, "html.parser")
+        assert [(h.name, h.get("id")) for h in soup.find_all(["h2", "h3"])] == [
+            ("h3", "architecture"),
+            ("h2", "architecture-1"),
+        ]
+
+    def test_toc_anchor_points_to_first_heading_in_document_order(self) -> None:
+        """A TOC link to `#architecture` must reach the earlier H3, not the later H2."""
+        html_content = render_markdown(
+            "- [Architecture](#architecture)\n\n"
+            "### Architecture\n\nAgent teams architecture\n\n"
+            "## Architecture\n\nHigh-level architecture\n"
+        )
+        toc = extract_toc(html_content)
+        assert toc == [
+            {"level": "h3", "text": "Architecture", "anchor": "architecture"},
+            {"level": "h2", "text": "Architecture", "anchor": "architecture-1"},
+        ]
+        assert 'href="#architecture"' in html_content
+
+    def test_heading_with_inline_code_keeps_space_in_anchor(self) -> None:
+        """Stripping each text node would merge words around `<code>`."""
+        html_content = render_markdown("## `claude agents` CLI Command\n")
+        assert 'id="claude-agents-cli-command"' in html_content
 
 
 # =============================================================================

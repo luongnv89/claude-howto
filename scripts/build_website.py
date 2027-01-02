@@ -616,17 +616,24 @@ def normalise_heading_ids_in_soup(soup: BeautifulSoup) -> None:
     `python-markdown`'s `toc` extension generates its own slug; we re-write them
     so they match `check_cross_references.heading_to_anchor`.
     """
+    # GitHub assigns duplicate-heading suffixes in document order, not by
+    # heading level. Iterate all heading levels together so `#anchor` and
+    # `#anchor-1` resolve to the same headings on the website as on GitHub
+    # (and pass the same in-page links in check_cross_references.py).
     used: dict[str, int] = {}
-    for level in ("h1", "h2", "h3", "h4", "h5", "h6"):
-        for h in soup.find_all(level):
-            text = h.get_text(strip=True)
-            anchor = heading_to_anchor(text)
-            if not anchor:
-                continue
-            count = used.get(anchor, 0)
-            final = anchor if count == 0 else f"{anchor}-{count}"
-            used[anchor] = count + 1
-            h["id"] = final
+    for h in soup.find_all(("h1", "h2", "h3", "h4", "h5", "h6")):
+        # Do not pass strip=True: BeautifulSoup strips every text node, which
+        # deletes the space around inline tags (`<code>claude agents</code>
+        # CLI Command` becomes `claude agentsCLI Command`) and diverges from
+        # GitHub's anchor for headings with inline code or emphasis.
+        text = h.get_text().strip()
+        anchor = heading_to_anchor(text)
+        if not anchor:
+            continue
+        count = used.get(anchor, 0)
+        final = anchor if count == 0 else f"{anchor}-{count}"
+        used[anchor] = count + 1
+        h["id"] = final
 
 
 def normalise_heading_ids(html_content: str) -> str:
