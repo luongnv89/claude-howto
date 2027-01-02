@@ -1394,3 +1394,74 @@ class TestLandingJavaScript:
             "rejection-legacy-false",
             "rapid-clicks",
         }
+
+
+class TestLocalizedSharedAssets:
+    def test_resolve_asset_falls_back_to_repo_root(self, tmp_path: Path) -> None:
+        from build_website import _resolve_asset
+
+        repo = tmp_path / "repo"
+        locale = repo / "vi"
+        page_dir = locale / "01-slash-commands"
+        page_dir.mkdir(parents=True)
+        shared = repo / "01-slash-commands" / "pr-slash-command.png"
+        shared.parent.mkdir(parents=True)
+        shared.write_bytes(b"PNG")
+
+        # Translated README copied English's relative image reference.
+        found = _resolve_asset("pr-slash-command.png", page_dir, locale, repo)
+        assert found == (shared, "01-slash-commands/pr-slash-command.png")
+
+        # Explicit cross-directory path escaping the locale tree.
+        found = _resolve_asset(
+            "../../01-slash-commands/pr-slash-command.png", page_dir, locale, repo
+        )
+        assert found == (shared, "01-slash-commands/pr-slash-command.png")
+
+        # Missing file returns None.
+        assert _resolve_asset("nope.png", page_dir, locale, repo) is None
+
+    def test_localized_build_copies_shared_images(self, tmp_path: Path) -> None:
+        repo = tmp_path / "repo"
+        locale = repo / "uk"
+        src_dir = repo / "01-slash-commands"
+        src_dir.mkdir(parents=True)
+        (locale / "01-slash-commands").mkdir(parents=True)
+        shared = src_dir / "pr-slash-command.png"
+        shared.write_bytes(b"\x89PNG\r\n\x1a\n")
+
+        # A translated README with an English-style image reference.
+        md = locale / "01-slash-commands" / "README.md"
+        md.write_text("# Overview\n\n![/pr](pr-slash-command.png)\n", encoding="utf-8")
+
+        config = WebsiteConfig(
+            root_path=locale,
+            output_path=tmp_path / "site-uk",
+            repo_root=repo,
+            landing=False,
+        )
+        state = BuildState(
+            pages=[
+                PageInfo(
+                    source=md,
+                    rel_source="uk/01-slash-commands/README.md",
+                    output_url="01-slash-commands/index.html",
+                    title="Overview",
+                    section="01",
+                )
+            ],
+            source_to_url={},
+        )
+        logger = logging.getLogger("test")
+        from build_website import copy_assets, rewrite_links
+
+        copy_assets(config, state, logger)
+        target = (
+            config.output_path / "assets" / "01-slash-commands" / "pr-slash-command.png"
+        )
+        assert target.read_bytes() == shared.read_bytes()
+
+        html = '<p><img src="pr-slash-command.png" alt="/pr"/></p>'
+        page = state.pages[0]
+        rewritten = rewrite_links(html, page, state, config, logger)
+        assert 'src="../assets/01-slash-commands/pr-slash-command.png"' in rewritten
