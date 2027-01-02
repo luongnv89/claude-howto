@@ -211,3 +211,25 @@ class TestCheckEpub:
         with pytest.raises(SystemExit) as exc:
             main([])
         assert exc.value.code == 2
+
+
+class TestNonMermaidImageReferences:
+    def test_missing_raster_screenshot_fails(self, tmp_path: Path) -> None:
+        chapter = _chapter(
+            "images/mermaid_1.svg", extra='<img alt="Shot" src="screenshot.png"/>'
+        )
+        epub = _epub(tmp_path / "g.epub", chapters={"chap_01.xhtml": chapter})
+
+        errors = check_epub(epub)
+        assert errors == ["EPUB/chap_01.xhtml references missing image screenshot.png"]
+
+    def test_embedded_raster_screenshot_passes(self, tmp_path: Path) -> None:
+        chapter = _chapter(
+            "images/mermaid_1.svg",
+            extra='<img alt="Shot" src="images/screenshot.png"/>',
+        )
+        epub = _epub(tmp_path / "g.epub", chapters={"chap_01.xhtml": chapter})
+        with zipfile.ZipFile(epub, "a") as zf:
+            zf.writestr("EPUB/images/screenshot.png", b"\x89PNG\r\n\x1a\n")
+
+        assert check_epub(epub) == []
