@@ -1394,3 +1394,25 @@ class TestLandingJavaScript:
             "rejection-legacy-false",
             "rapid-clicks",
         }
+
+
+class TestHtmlLanguageAttribute:
+    @pytest.mark.parametrize(
+        ("language", "landing"),
+        [("uk", False), ("ja", False), ("en", False)],
+    )
+    def test_rendered_html_declares_configured_language(
+        self, tmp_path: Path, language: str, landing: bool
+    ) -> None:
+        root = tmp_path / language
+        root.mkdir()
+        (root / "README.md").write_text("# Guide\n\nHello.\n", encoding="utf-8")
+        config = WebsiteConfig(
+            root_path=root,
+            output_path=tmp_path / "out",
+            language=language,
+            landing=landing,
+        )
+        build_website(config, logging.getLogger("test"), skip_vendor=True)
+        html = (config.output_path / "index.html").read_text(encoding="utf-8")
+        assert f'<html lang="{language}"' in html
